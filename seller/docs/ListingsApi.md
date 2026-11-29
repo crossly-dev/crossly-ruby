@@ -59,6 +59,7 @@ All URIs are relative to *https://crossly.net/api*
 | [**get_event_analytic**](ListingsApi.md#get_event_analytic) | **GET** /v1/events/{id}/analytics | Views, RSVPs, and what the linked listings sold on Crossly during the event (orders, units, revenue in cents). |
 | [**get_listing**](ListingsApi.md#get_listing) | **GET** /v1/listings/{id} | Get one listing with its platform rows. |
 | [**get_listing_facet**](ListingsApi.md#get_listing_facet) | **GET** /v1/listings/facets | Distinct brands + categories across listings + inventory. |
+| [**get_listing_readiness**](ListingsApi.md#get_listing_readiness) | **GET** /v1/listings/{id}/readiness | Check whether a listing has everything each marketplace requires before publishing. |
 | [**get_listing_sku_exist**](ListingsApi.md#get_listing_sku_exist) | **GET** /v1/listings/sku-exists | Check whether a SKU is already used by one of this user&#39;s items. |
 | [**get_live_stream_recap**](ListingsApi.md#get_live_stream_recap) | **GET** /v1/live-streams/{id}/recap | The show’s numbers: duration, peak viewers, items sold and gross, tips, chat messages, auctions run, lineup size and the replay URL. |
 | [**get_passport**](ListingsApi.md#get_passport) | **GET** /v1/passports/{id} | One passport: its item and every listing of it, the event history (created, printed, tag bound, transferred, claimed…), scans per day for 30 days, custody, grading. |
@@ -3803,6 +3804,77 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetListingFacetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_listing_readiness
+
+> <GetListingReadinessResponse> get_listing_readiness(id, opts)
+
+Check whether a listing has everything each marketplace requires before publishing.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+opts = {
+  platforms: 'platforms_example' # String | Comma-separated platform ids.
+}
+
+begin
+  # Check whether a listing has everything each marketplace requires before publishing.
+  result = api_instance.get_listing_readiness(id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_readiness: #{e}"
+end
+```
+
+#### Using the get_listing_readiness_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetListingReadinessResponse>, Integer, Hash)> get_listing_readiness_with_http_info(id, opts)
+
+```ruby
+begin
+  # Check whether a listing has everything each marketplace requires before publishing.
+  data, status_code, headers = api_instance.get_listing_readiness_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetListingReadinessResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_readiness_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **platforms** | **String** | Comma-separated platform ids. | [optional] |
+
+### Return type
+
+**GetListingReadinessResponse**
 
 ### Authorization
 

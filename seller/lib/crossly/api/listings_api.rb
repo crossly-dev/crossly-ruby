@@ -3563,6 +3563,70 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Check whether a listing has everything each marketplace requires before publishing.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :platforms Comma-separated platform ids.
+    # @return [GetListingReadinessResponse]
+    def get_listing_readiness(id, opts = {})
+      data, _status_code, _headers = get_listing_readiness_with_http_info(id, opts)
+      data
+    end
+
+    # Check whether a listing has everything each marketplace requires before publishing.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :platforms Comma-separated platform ids.
+    # @return [Array<(GetListingReadinessResponse, Integer, Hash)>] GetListingReadinessResponse data, response status code and response headers
+    def get_listing_readiness_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_listing_readiness ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.get_listing_readiness"
+      end
+      # resource path
+      local_var_path = '/v1/listings/{id}/readiness'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'platforms'] = opts[:'platforms'] if !opts[:'platforms'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetListingReadinessResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_listing_readiness",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_listing_readiness\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Check whether a SKU is already used by one of this user's items.
     # @param sku [String] 
     # @param [Hash] opts the optional parameters

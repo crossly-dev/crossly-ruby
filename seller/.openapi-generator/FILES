@@ -2946,6 +2946,8 @@ lib/crossly/models/get_listing_management_response_data.rb
 lib/crossly/models/get_listing_offer_floor_response.rb
 lib/crossly/models/get_listing_platform_reclone_response.rb
 lib/crossly/models/get_listing_platform_reclone_response_data.rb
+lib/crossly/models/get_listing_readiness_response.rb
+lib/crossly/models/get_listing_readiness_response_platforms.rb
 lib/crossly/models/get_listing_response.rb
 lib/crossly/models/get_listing_response_platform_listings.rb
 lib/crossly/models/get_listing_response_platform_listings_unmatched_sale.rb
