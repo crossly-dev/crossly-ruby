@@ -35,7 +35,7 @@ All URIs are relative to *https://crossly.net/api*
 
 ## create_developer_app
 
-> <CreateDeveloperAppResponse> create_developer_app
+> <CreateDeveloperAppResponse> create_developer_app(create_developer_app_request)
 
 Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
 
@@ -51,10 +51,11 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::DeveloperAppsApi.new
+create_developer_app_request = Crossly::CreateDeveloperAppRequest.new({name: 'name_example', redirect_uris: ['redirect_uris_example'], scopes: ['scopes_example']}) # CreateDeveloperAppRequest | 
 
 begin
   # Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
-  result = api_instance.create_developer_app
+  result = api_instance.create_developer_app(create_developer_app_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling DeveloperAppsApi->create_developer_app: #{e}"
@@ -65,12 +66,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateDeveloperAppResponse>, Integer, Hash)> create_developer_app_with_http_info
+> <Array(<CreateDeveloperAppResponse>, Integer, Hash)> create_developer_app_with_http_info(create_developer_app_request)
 
 ```ruby
 begin
   # Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
-  data, status_code, headers = api_instance.create_developer_app_with_http_info
+  data, status_code, headers = api_instance.create_developer_app_with_http_info(create_developer_app_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CreateDeveloperAppResponse>
@@ -81,7 +82,9 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_developer_app_request** | **CreateDeveloperAppRequest** |  |  |
 
 ### Return type
 
@@ -93,7 +96,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
@@ -1457,7 +1460,7 @@ end
 
 ## update_developer_app
 
-> <UpdateDeveloperAppResponse> update_developer_app(app_id)
+> <UpdateDeveloperAppResponse> update_developer_app(app_id, update_developer_app_request)
 
 Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
 
@@ -1474,10 +1477,11 @@ end
 
 api_instance = Crossly::DeveloperAppsApi.new
 app_id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+update_developer_app_request = Crossly::UpdateDeveloperAppRequest.new({name: 'name_example', redirect_uris: ['redirect_uris_example'], scopes: ['scopes_example']}) # UpdateDeveloperAppRequest | 
 
 begin
   # Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
-  result = api_instance.update_developer_app(app_id)
+  result = api_instance.update_developer_app(app_id, update_developer_app_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling DeveloperAppsApi->update_developer_app: #{e}"
@@ -1488,12 +1492,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateDeveloperAppResponse>, Integer, Hash)> update_developer_app_with_http_info(app_id)
+> <Array(<UpdateDeveloperAppResponse>, Integer, Hash)> update_developer_app_with_http_info(app_id, update_developer_app_request)
 
 ```ruby
 begin
   # Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
-  data, status_code, headers = api_instance.update_developer_app_with_http_info(app_id)
+  data, status_code, headers = api_instance.update_developer_app_with_http_info(app_id, update_developer_app_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <UpdateDeveloperAppResponse>
@@ -1507,6 +1511,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **app_id** | **String** |  |  |
+| **update_developer_app_request** | **UpdateDeveloperAppRequest** |  |  |
 
 ### Return type
 
@@ -1518,7 +1523,7 @@ end
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 

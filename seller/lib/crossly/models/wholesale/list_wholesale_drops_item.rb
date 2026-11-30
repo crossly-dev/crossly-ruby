@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -35,13 +35,13 @@ module Crossly
 
     attr_accessor :ends_at
 
-    attr_accessor :event_id
+    attr_accessor :supplier_name
+
+    attr_accessor :seller_user_id
 
     attr_accessor :format
 
     attr_accessor :config
-
-    attr_accessor :seller_user_id
 
     attr_accessor :cover_image_url
 
@@ -54,8 +54,6 @@ module Crossly
     attr_accessor :wholesale_unit_cost_cents
 
     attr_accessor :units_purchased
-
-    attr_accessor :supplier_name
 
     attr_accessor :po_reference
 
@@ -82,6 +80,8 @@ module Crossly
     attr_accessor :paused_at
 
     attr_accessor :live_stream_id
+
+    attr_accessor :event_id
 
     attr_accessor :spatial_drop_id
 
@@ -120,17 +120,16 @@ module Crossly
         :'storefront_id' => :'storefrontId',
         :'published' => :'published',
         :'ends_at' => :'endsAt',
-        :'event_id' => :'eventId',
+        :'supplier_name' => :'supplierName',
+        :'seller_user_id' => :'sellerUserId',
         :'format' => :'format',
         :'config' => :'config',
-        :'seller_user_id' => :'sellerUserId',
         :'cover_image_url' => :'coverImageUrl',
         :'platform_listing_ids' => :'platformListingIds',
         :'drop_at' => :'dropAt',
         :'partner_id' => :'partnerId',
         :'wholesale_unit_cost_cents' => :'wholesaleUnitCostCents',
         :'units_purchased' => :'unitsPurchased',
-        :'supplier_name' => :'supplierName',
         :'po_reference' => :'poReference',
         :'retail_unit_price_cents' => :'retailUnitPriceCents',
         :'buyer_api_enabled' => :'buyerApiEnabled',
@@ -144,6 +143,7 @@ module Crossly
         :'countdown_at' => :'countdownAt',
         :'paused_at' => :'pausedAt',
         :'live_stream_id' => :'liveStreamId',
+        :'event_id' => :'eventId',
         :'spatial_drop_id' => :'spatialDropId',
         :'timezone' => :'timezone',
         :'featured_status' => :'featuredStatus',
@@ -177,17 +177,16 @@ module Crossly
         :'storefront_id' => :'String',
         :'published' => :'Boolean',
         :'ends_at' => :'Time',
-        :'event_id' => :'String',
+        :'supplier_name' => :'String',
+        :'seller_user_id' => :'String',
         :'format' => :'String',
         :'config' => :'Hash<String, Object>',
-        :'seller_user_id' => :'String',
         :'cover_image_url' => :'String',
         :'platform_listing_ids' => :'Array<String>',
         :'drop_at' => :'Time',
         :'partner_id' => :'String',
         :'wholesale_unit_cost_cents' => :'Float',
         :'units_purchased' => :'Float',
-        :'supplier_name' => :'String',
         :'po_reference' => :'String',
         :'retail_unit_price_cents' => :'Float',
         :'buyer_api_enabled' => :'Boolean',
@@ -201,6 +200,7 @@ module Crossly
         :'countdown_at' => :'Time',
         :'paused_at' => :'Time',
         :'live_stream_id' => :'String',
+        :'event_id' => :'String',
         :'spatial_drop_id' => :'String',
         :'timezone' => :'String',
         :'featured_status' => :'String',
@@ -223,13 +223,12 @@ module Crossly
         :'released_at',
         :'storefront_id',
         :'ends_at',
-        :'event_id',
+        :'supplier_name',
         :'cover_image_url',
         :'platform_listing_ids',
         :'partner_id',
         :'wholesale_unit_cost_cents',
         :'units_purchased',
-        :'supplier_name',
         :'po_reference',
         :'retail_unit_price_cents',
         :'per_customer_limit',
@@ -241,6 +240,7 @@ module Crossly
         :'countdown_at',
         :'paused_at',
         :'live_stream_id',
+        :'event_id',
         :'spatial_drop_id',
         :'timezone',
         :'featured_status',
@@ -307,8 +307,12 @@ module Crossly
         self.ends_at = attributes[:'ends_at']
       end
 
-      if attributes.key?(:'event_id')
-        self.event_id = attributes[:'event_id']
+      if attributes.key?(:'supplier_name')
+        self.supplier_name = attributes[:'supplier_name']
+      end
+
+      if attributes.key?(:'seller_user_id')
+        self.seller_user_id = attributes[:'seller_user_id']
       end
 
       if attributes.key?(:'format')
@@ -319,10 +323,6 @@ module Crossly
         if (value = attributes[:'config']).is_a?(Hash)
           self.config = value
         end
-      end
-
-      if attributes.key?(:'seller_user_id')
-        self.seller_user_id = attributes[:'seller_user_id']
       end
 
       if attributes.key?(:'cover_image_url')
@@ -349,10 +349,6 @@ module Crossly
 
       if attributes.key?(:'units_purchased')
         self.units_purchased = attributes[:'units_purchased']
-      end
-
-      if attributes.key?(:'supplier_name')
-        self.supplier_name = attributes[:'supplier_name']
       end
 
       if attributes.key?(:'po_reference')
@@ -407,6 +403,10 @@ module Crossly
 
       if attributes.key?(:'live_stream_id')
         self.live_stream_id = attributes[:'live_stream_id']
+      end
+
+      if attributes.key?(:'event_id')
+        self.event_id = attributes[:'event_id']
       end
 
       if attributes.key?(:'spatial_drop_id')
@@ -486,16 +486,16 @@ module Crossly
         invalid_properties.push('invalid value for "published", published cannot be nil.')
       end
 
+      if @seller_user_id.nil?
+        invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
+      end
+
       if @format.nil?
         invalid_properties.push('invalid value for "format", format cannot be nil.')
       end
 
       if @config.nil?
         invalid_properties.push('invalid value for "config", config cannot be nil.')
-      end
-
-      if @seller_user_id.nil?
-        invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
       end
 
       if @drop_at.nil?
@@ -538,9 +538,9 @@ module Crossly
       return false if @updated_at.nil?
       return false if @status.nil?
       return false if @published.nil?
+      return false if @seller_user_id.nil?
       return false if @format.nil?
       return false if @config.nil?
-      return false if @seller_user_id.nil?
       return false if @drop_at.nil?
       return false if @buyer_api_enabled.nil?
       return false if @placements.nil?
@@ -566,17 +566,16 @@ module Crossly
           storefront_id == o.storefront_id &&
           published == o.published &&
           ends_at == o.ends_at &&
-          event_id == o.event_id &&
+          supplier_name == o.supplier_name &&
+          seller_user_id == o.seller_user_id &&
           format == o.format &&
           config == o.config &&
-          seller_user_id == o.seller_user_id &&
           cover_image_url == o.cover_image_url &&
           platform_listing_ids == o.platform_listing_ids &&
           drop_at == o.drop_at &&
           partner_id == o.partner_id &&
           wholesale_unit_cost_cents == o.wholesale_unit_cost_cents &&
           units_purchased == o.units_purchased &&
-          supplier_name == o.supplier_name &&
           po_reference == o.po_reference &&
           retail_unit_price_cents == o.retail_unit_price_cents &&
           buyer_api_enabled == o.buyer_api_enabled &&
@@ -590,6 +589,7 @@ module Crossly
           countdown_at == o.countdown_at &&
           paused_at == o.paused_at &&
           live_stream_id == o.live_stream_id &&
+          event_id == o.event_id &&
           spatial_drop_id == o.spatial_drop_id &&
           timezone == o.timezone &&
           featured_status == o.featured_status &&
@@ -613,7 +613,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, created_at, updated_at, description, status, released_at, storefront_id, published, ends_at, event_id, format, config, seller_user_id, cover_image_url, platform_listing_ids, drop_at, partner_id, wholesale_unit_cost_cents, units_purchased, supplier_name, po_reference, retail_unit_price_cents, buyer_api_enabled, per_customer_limit, preview_from, published_at, review_note, reviewed_at, placements, announce_at, countdown_at, paused_at, live_stream_id, spatial_drop_id, timezone, featured_status, audience, audience_catalog_id, drop_kind, deposit_bps, ship_by, balance_net_days, listing_count, catalog_name, reservations].hash
+      [id, name, created_at, updated_at, description, status, released_at, storefront_id, published, ends_at, supplier_name, seller_user_id, format, config, cover_image_url, platform_listing_ids, drop_at, partner_id, wholesale_unit_cost_cents, units_purchased, po_reference, retail_unit_price_cents, buyer_api_enabled, per_customer_limit, preview_from, published_at, review_note, reviewed_at, placements, announce_at, countdown_at, paused_at, live_stream_id, event_id, spatial_drop_id, timezone, featured_status, audience, audience_catalog_id, drop_kind, deposit_bps, ship_by, balance_net_days, listing_count, catalog_name, reservations].hash
     end
 
     # Builds the object from hash

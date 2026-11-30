@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,11 +19,14 @@ module Crossly
 
     attr_accessor :groups
 
+    attr_accessor :schedule
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'channels' => :'channels',
-        :'groups' => :'groups'
+        :'groups' => :'groups',
+        :'schedule' => :'schedule'
       }
     end
 
@@ -36,13 +39,15 @@ module Crossly
     def self.openapi_types
       {
         :'channels' => :'Array<GetAccountNotificationPreferenceResponseChannelsItem>',
-        :'groups' => :'Array<GetAccountNotificationPreferenceResponseGroups>'
+        :'groups' => :'Array<GetAccountNotificationPreferenceResponseGroups>',
+        :'schedule' => :'GetAccountNotificationPreferenceResponseSchedule'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'schedule'
       ])
     end
 
@@ -71,6 +76,10 @@ module Crossly
         if (value = attributes[:'groups']).is_a?(Array)
           self.groups = value
         end
+      end
+
+      if attributes.key?(:'schedule')
+        self.schedule = attributes[:'schedule']
       end
     end
 
@@ -103,7 +112,8 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           channels == o.channels &&
-          groups == o.groups
+          groups == o.groups &&
+          schedule == o.schedule
     end
 
     # @see the `==` method
@@ -115,7 +125,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [channels, groups].hash
+      [channels, groups, schedule].hash
     end
 
     # Builds the object from hash

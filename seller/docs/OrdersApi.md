@@ -6,12 +6,18 @@ All URIs are relative to *https://crossly.net/api*
 | ------ | ------------ | ----------- |
 | [**create_live_shipment_label**](OrdersApi.md#create_live_shipment_label) | **POST** /v1/live-shipments/{id}/label | Buy ONE label for a show box, rated for all its orders packed together; every order takes its tracking and the buyer’s extra postage is refunded. |
 | [**create_live_shipment_ship**](OrdersApi.md#create_live_shipment_ship) | **POST** /v1/live-shipments/{id}/ship | Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded. |
+| [**create_order_bulk_cancel**](OrdersApi.md#create_order_bulk_cancel) | **POST** /v1/orders/bulk-cancel | Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund. |
 | [**create_order_bulk_delete**](OrdersApi.md#create_order_bulk_delete) | **POST** /v1/orders/bulk-delete | Bulk soft- or hard-delete orders by id. |
 | [**create_order_bulk_export**](OrdersApi.md#create_order_bulk_export) | **POST** /v1/orders/bulk-export | Bulk export selected orders as CSV. |
+| [**create_order_bulk_mark_completed**](OrdersApi.md#create_order_bulk_mark_completed) | **POST** /v1/orders/bulk-mark-completed | Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason. |
+| [**create_order_bulk_mark_delivered**](OrdersApi.md#create_order_bulk_mark_delivered) | **POST** /v1/orders/bulk-mark-delivered | Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason. |
 | [**create_order_bulk_mark_disputed**](OrdersApi.md#create_order_bulk_mark_disputed) | **POST** /v1/orders/bulk-mark-disputed | Bulk mark orders as disputed with a shared reason. |
 | [**create_order_bulk_mark_shipped**](OrdersApi.md#create_order_bulk_mark_shipped) | **POST** /v1/orders/bulk-mark-shipped | Bulk flip status&#x3D;shipped, clear the reserved-stock marker, and notify each platform. |
+| [**create_order_bulk_message**](OrdersApi.md#create_order_bulk_message) | **POST** /v1/orders/bulk-message | Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order&#39;s channel or its existing conversation. Per-order results. |
 | [**create_order_bulk_packing_slip**](OrdersApi.md#create_order_bulk_packing_slip) | **POST** /v1/orders/bulk-packing-slips | Bulk packing slips PDF. |
+| [**create_order_bulk_reprint_label**](OrdersApi.md#create_order_bulk_reprint_label) | **POST** /v1/orders/bulk-reprint-labels | One PDF of the selected orders&#39; existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing. |
 | [**create_order_cancel**](OrdersApi.md#create_order_cancel) | **POST** /v1/orders/{id}/cancel | Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled. |
+| [**create_order_cancel_request_respond**](OrdersApi.md#create_order_cancel_request_respond) | **POST** /v1/orders/{id}/cancel-request/respond | Approve or decline the buyer&#39;s cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet. |
 | [**create_order_correct_tracking**](OrdersApi.md#create_order_correct_tracking) | **POST** /v1/orders/{id}/correct-tracking | Correct a wrong tracking number the marketplace already holds. |
 | [**create_order_dispute**](OrdersApi.md#create_order_dispute) | **POST** /v1/orders/{id}/dispute | Flag an order as disputed. |
 | [**create_order_import**](OrdersApi.md#create_order_import) | **POST** /v1/orders/import | Manually (re-)pull one or more connected platforms&#39; order history for a day-window. |
@@ -21,7 +27,7 @@ All URIs are relative to *https://crossly.net/api*
 | [**create_order_link_listing**](OrdersApi.md#create_order_link_listing) | **POST** /v1/orders/{id}/link-listing | Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere). |
 | [**create_order_message**](OrdersApi.md#create_order_message) | **POST** /v1/orders/{id}/message | Message the order&#39;s buyer on the marketplace. |
 | [**create_order_order_chat**](OrdersApi.md#create_order_order_chat) | **POST** /v1/orders/{id}/order-chat | Send a message to the order&#39;s buyer chat on the marketplace. Mirrored into the Crossly inbox. |
-| [**create_order_pack_scan**](OrdersApi.md#create_order_pack_scan) | **POST** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item. |
+| [**create_order_pack_scan**](OrdersApi.md#create_order_pack_scan) | **POST** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item. |
 | [**create_order_pickup**](OrdersApi.md#create_order_pickup) | **POST** /v1/orders/pickups | Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead). |
 | [**create_order_pickup_label**](OrdersApi.md#create_order_pickup_label) | **POST** /v1/orders/{id}/pickup-label | Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true. |
 | [**create_order_platform_label_package**](OrdersApi.md#create_order_platform_label_package) | **POST** /v1/orders/{id}/platform-label/package | Save the package (weight oz, box inches) the marketplace prices the label from. |
@@ -35,6 +41,7 @@ All URIs are relative to *https://crossly.net/api*
 | [**create_order_refund_by_id**](OrdersApi.md#create_order_refund_by_id) | **POST** /v1/orders/{id}/refunds | Refund an order, in full or in part. &#x60;amount&#x60; is dollars; omit it for everything left (or the line items&#39; value). Crossly-marketplace orders refund the buyer&#39;s card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order&#39;s status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded. |
 | [**create_order_refund_resolve**](OrdersApi.md#create_order_refund_resolve) | **POST** /v1/orders/{id}/refunds/{refundId}/resolve | Settle an &#x60;unverified&#x60; refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead. |
 | [**create_order_scan_form**](OrdersApi.md#create_order_scan_form) | **POST** /v1/orders/scan-forms | Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet. |
+| [**create_order_ship_group_label**](OrdersApi.md#create_order_ship_group_label) | **POST** /v1/orders/ship-groups/{key}/label | Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member&#39;s marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund). |
 | [**create_order_tracking**](OrdersApi.md#create_order_tracking) | **POST** /v1/orders/{id}/tracking | Submit tracking number + carrier and notify the platform. |
 | [**create_order_whatnot_label**](OrdersApi.md#create_order_whatnot_label) | **POST** /v1/orders/{id}/whatnot/label | Generate the Whatnot shipping label and record it on the order. |
 | [**create_order_whatnot_package**](OrdersApi.md#create_order_whatnot_package) | **POST** /v1/orders/{id}/whatnot/package | Save a Whatnot shipment package (weight oz, box inches). |
@@ -54,6 +61,7 @@ All URIs are relative to *https://crossly.net/api*
 | [**get_device_scale**](OrdersApi.md#get_device_scale) | **GET** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout). |
 | [**get_order**](OrdersApi.md#get_order) | **GET** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items. |
 | [**get_order_cancel_eligibility**](OrdersApi.md#get_order_cancel_eligibility) | **GET** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts. |
+| [**get_order_cancel_request**](OrdersApi.md#get_order_cancel_request) | **GET** /v1/orders/{id}/cancel-request | The buyer&#39;s cancel request on this order (state, deadline to answer, what the buyer gets back), or null. |
 | [**get_order_count**](OrdersApi.md#get_order_count) | **GET** /v1/orders/counts | Tab badge counts by status. |
 | [**get_order_delivery_photo**](OrdersApi.md#get_order_delivery_photo) | **GET** /v1/orders/{id}/delivery-photo | The courier&#39;s delivery photo for this order, pulled automatically, with where it came from. |
 | [**get_order_evidence**](OrdersApi.md#get_order_evidence) | **GET** /v1/orders/{id}/evidence | Everything recorded about how this order was packed and how it arrived. |
@@ -69,7 +77,9 @@ All URIs are relative to *https://crossly.net/api*
 | [**get_order_refund_option**](OrdersApi.md#get_order_refund_option) | **GET** /v1/orders/{id}/refund-options | What a refund on this order may be, from the platform&#39;s declared capability: whether Crossly can refund it at all, full and/or partial, what a partial is measured against (total &#x3D; what the buyer paid, item &#x3D; the item price only), whether it may precede shipment, the platform&#39;s own reason keys (when listed, a refund&#39;s reason must be one of them), whether a comment is sent, whether the refund IS cancelling the sale (cancelsSale: Mercari, full only), whether the window closes when the order completes (untilCompleted; windowClosed &#x3D; it has) and a one-line note on what the platform does not allow. |
 | [**get_order_sales_tax**](OrdersApi.md#get_order_sales_tax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice. |
 | [**get_order_scan_form**](OrdersApi.md#get_order_scan_form) | **GET** /v1/orders/scan-forms/{id} | One SCAN form; a queued form is re-read from the carrier and its PDF appears once built. |
+| [**get_order_ship_group**](OrdersApi.md#get_order_ship_group) | **GET** /v1/orders/ship-groups/{key} | One ship-together group. 404 once a member shipped or was cancelled. |
 | [**get_order_shipment**](OrdersApi.md#get_order_shipment) | **GET** /v1/orders/{id}/shipments | List the parcels an order shipped in. |
+| [**get_order_shipping_protection**](OrdersApi.md#get_order_shipping_protection) | **GET** /v1/orders/{id}/shipping-protection | Insurance, signature and customs starting values for a Crossly Shipping label. |
 | [**get_order_suggested_parcel**](OrdersApi.md#get_order_suggested_parcel) | **GET** /v1/orders/{id}/suggested-parcel | The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize. |
 | [**get_order_whatnot_packing_slip**](OrdersApi.md#get_order_whatnot_packing_slip) | **GET** /v1/orders/{id}/whatnot/packing-slip | A fresh link to Whatnot&#39;s packing slip PDF. |
 | [**get_order_whatnot_shipment**](OrdersApi.md#get_order_whatnot_shipment) | **GET** /v1/orders/{id}/whatnot/shipment | Whatnot shipment for an order (package, label, tracking). Records a label found on it. |
@@ -78,10 +88,13 @@ All URIs are relative to *https://crossly.net/api*
 | [**get_rental_inventory**](OrdersApi.md#get_rental_inventory) | **GET** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection. |
 | [**list_layaways**](OrdersApi.md#list_layaways) | **GET** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full. |
 | [**list_live_shipments**](OrdersApi.md#list_live_shipments) | **GET** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together. |
+| [**list_live_stream_vault_fulfilment**](OrdersApi.md#list_live_stream_vault_fulfilment) | **GET** /v1/live-streams/{id}/vault-fulfilment | A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking. |
+| [**list_order_cancel_requests**](OrdersApi.md#list_order_cancel_requests) | **GET** /v1/orders/cancel-requests | Buyer cancel requests still waiting on you, newest first. |
 | [**list_order_pickup_ready**](OrdersApi.md#list_order_pickup_ready) | **GET** /v1/orders/pickup-ready | Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier. |
 | [**list_order_pickups**](OrdersApi.md#list_order_pickups) | **GET** /v1/orders/pickups | Booked carrier pickups, newest first. |
 | [**list_order_refunds**](OrdersApi.md#list_order_refunds) | **GET** /v1/orders/{id}/refunds | Every refund requested on this order through the API or a cancel, newest first (amounts in dollars). |
 | [**list_order_scan_forms**](OrdersApi.md#list_order_scan_forms) | **GET** /v1/orders/scan-forms | SCAN forms, newest first. |
+| [**list_order_ship_groups**](OrdersApi.md#list_order_ship_groups) | **GET** /v1/orders/ship-groups | Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first. |
 | [**list_order_units**](OrdersApi.md#list_order_units) | **GET** /v1/orders/{id}/units | List the identified units that shipped on an order. |
 | [**list_orders**](OrdersApi.md#list_orders) | **GET** /v1/orders | List orders, each with its sale price, fees, SKU and line items. |
 | [**list_rental_history**](OrdersApi.md#list_rental_history) | **GET** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search. |
@@ -227,6 +240,73 @@ end
 - **Accept**: application/json
 
 
+## create_order_bulk_cancel
+
+> <CreateOrderBulkCancelResponse> create_order_bulk_cancel(create_order_bulk_cancel_request)
+
+Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+create_order_bulk_cancel_request = Crossly::CreateOrderBulkCancelRequest.new({order_ids: ['order_ids_example']}) # CreateOrderBulkCancelRequest | 
+
+begin
+  # Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+  result = api_instance.create_order_bulk_cancel(create_order_bulk_cancel_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_bulk_cancel: #{e}"
+end
+```
+
+#### Using the create_order_bulk_cancel_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateOrderBulkCancelResponse>, Integer, Hash)> create_order_bulk_cancel_with_http_info(create_order_bulk_cancel_request)
+
+```ruby
+begin
+  # Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+  data, status_code, headers = api_instance.create_order_bulk_cancel_with_http_info(create_order_bulk_cancel_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateOrderBulkCancelResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_bulk_cancel_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_order_bulk_cancel_request** | **CreateOrderBulkCancelRequest** |  |  |
+
+### Return type
+
+**CreateOrderBulkCancelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## create_order_bulk_delete
 
 > <CreateOrderBulkDeleteResponse> create_order_bulk_delete(create_order_bulk_delete_request)
@@ -350,6 +430,140 @@ end
 ### Return type
 
 **String**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: text/csv, application/json
+
+
+## create_order_bulk_mark_completed
+
+> <CreateOrderBulkMarkCompletedResponse> create_order_bulk_mark_completed(create_order_bulk_export_request)
+
+Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+create_order_bulk_export_request = Crossly::CreateOrderBulkExportRequest.new({order_ids: ['order_ids_example']}) # CreateOrderBulkExportRequest | 
+
+begin
+  # Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+  result = api_instance.create_order_bulk_mark_completed(create_order_bulk_export_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_bulk_mark_completed: #{e}"
+end
+```
+
+#### Using the create_order_bulk_mark_completed_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateOrderBulkMarkCompletedResponse>, Integer, Hash)> create_order_bulk_mark_completed_with_http_info(create_order_bulk_export_request)
+
+```ruby
+begin
+  # Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+  data, status_code, headers = api_instance.create_order_bulk_mark_completed_with_http_info(create_order_bulk_export_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateOrderBulkMarkCompletedResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_bulk_mark_completed_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_order_bulk_export_request** | **CreateOrderBulkExportRequest** |  |  |
+
+### Return type
+
+**CreateOrderBulkMarkCompletedResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_order_bulk_mark_delivered
+
+> <CreateOrderBulkMarkCompletedResponse> create_order_bulk_mark_delivered(create_order_bulk_export_request)
+
+Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+create_order_bulk_export_request = Crossly::CreateOrderBulkExportRequest.new({order_ids: ['order_ids_example']}) # CreateOrderBulkExportRequest | 
+
+begin
+  # Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+  result = api_instance.create_order_bulk_mark_delivered(create_order_bulk_export_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_bulk_mark_delivered: #{e}"
+end
+```
+
+#### Using the create_order_bulk_mark_delivered_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateOrderBulkMarkCompletedResponse>, Integer, Hash)> create_order_bulk_mark_delivered_with_http_info(create_order_bulk_export_request)
+
+```ruby
+begin
+  # Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+  data, status_code, headers = api_instance.create_order_bulk_mark_delivered_with_http_info(create_order_bulk_export_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateOrderBulkMarkCompletedResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_bulk_mark_delivered_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_order_bulk_export_request** | **CreateOrderBulkExportRequest** |  |  |
+
+### Return type
+
+**CreateOrderBulkMarkCompletedResponse**
 
 ### Authorization
 
@@ -495,6 +709,73 @@ end
 - **Accept**: application/json
 
 
+## create_order_bulk_message
+
+> <CreateOrderBulkMessageResponse> create_order_bulk_message(create_order_bulk_message_request)
+
+Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+create_order_bulk_message_request = Crossly::CreateOrderBulkMessageRequest.new({order_ids: ['order_ids_example']}) # CreateOrderBulkMessageRequest | 
+
+begin
+  # Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
+  result = api_instance.create_order_bulk_message(create_order_bulk_message_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_bulk_message: #{e}"
+end
+```
+
+#### Using the create_order_bulk_message_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateOrderBulkMessageResponse>, Integer, Hash)> create_order_bulk_message_with_http_info(create_order_bulk_message_request)
+
+```ruby
+begin
+  # Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
+  data, status_code, headers = api_instance.create_order_bulk_message_with_http_info(create_order_bulk_message_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateOrderBulkMessageResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_bulk_message_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_order_bulk_message_request** | **CreateOrderBulkMessageRequest** |  |  |
+
+### Return type
+
+**CreateOrderBulkMessageResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## create_order_bulk_packing_slip
 
 > File create_order_bulk_packing_slip(create_order_bulk_export_request)
@@ -547,6 +828,73 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **create_order_bulk_export_request** | **CreateOrderBulkExportRequest** |  |  |
+
+### Return type
+
+**File**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/pdf, application/json
+
+
+## create_order_bulk_reprint_label
+
+> File create_order_bulk_reprint_label(create_order_bulk_reprint_label_request)
+
+One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+create_order_bulk_reprint_label_request = Crossly::CreateOrderBulkReprintLabelRequest.new({order_ids: ['order_ids_example']}) # CreateOrderBulkReprintLabelRequest | 
+
+begin
+  # One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+  result = api_instance.create_order_bulk_reprint_label(create_order_bulk_reprint_label_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_bulk_reprint_label: #{e}"
+end
+```
+
+#### Using the create_order_bulk_reprint_label_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(File, Integer, Hash)> create_order_bulk_reprint_label_with_http_info(create_order_bulk_reprint_label_request)
+
+```ruby
+begin
+  # One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+  data, status_code, headers = api_instance.create_order_bulk_reprint_label_with_http_info(create_order_bulk_reprint_label_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => File
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_bulk_reprint_label_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_order_bulk_reprint_label_request** | **CreateOrderBulkReprintLabelRequest** |  |  |
 
 ### Return type
 
@@ -622,6 +970,77 @@ end
 ### Return type
 
 **CreateOrderCancelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_order_cancel_request_respond
+
+> <CreateOrderCancelRequestRespondResponse> create_order_cancel_request_respond(id, opts)
+
+Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+opts = {
+  create_order_cancel_request_respond_request: Crossly::CreateOrderCancelRequestRespondRequest.new({decision: 'decline'}) # CreateOrderCancelRequestRespondRequest | 
+}
+
+begin
+  # Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+  result = api_instance.create_order_cancel_request_respond(id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_cancel_request_respond: #{e}"
+end
+```
+
+#### Using the create_order_cancel_request_respond_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateOrderCancelRequestRespondResponse>, Integer, Hash)> create_order_cancel_request_respond_with_http_info(id, opts)
+
+```ruby
+begin
+  # Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+  data, status_code, headers = api_instance.create_order_cancel_request_respond_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateOrderCancelRequestRespondResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_cancel_request_respond_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **create_order_cancel_request_respond_request** | **CreateOrderCancelRequestRespondRequest** |  | [optional] |
+
+### Return type
+
+**CreateOrderCancelRequestRespondResponse**
 
 ### Authorization
 
@@ -1264,7 +1683,7 @@ end
 
 > <CreateOrderPackScanResponse> create_order_pack_scan(id, opts)
 
-Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
 
 ### Examples
 
@@ -1284,7 +1703,7 @@ opts = {
 }
 
 begin
-  # Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+  # Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
   result = api_instance.create_order_pack_scan(id, opts)
   p result
 rescue Crossly::ApiError => e
@@ -1300,7 +1719,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+  # Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
   data, status_code, headers = api_instance.create_order_pack_scan_with_http_info(id, opts)
   p status_code # => 2xx
   p headers # => { ... }
@@ -1877,6 +2296,8 @@ end
 
 Crossly Shipping rate quote for an order.
 
+Optional add-ons, priced into every quoted rate and carried by the label bought from one: `insurance` ({ amountCents }, null = none), `signature` (none | standard | adult) and, for a label that crosses a border, `customs` ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
+
 ### Examples
 
 ```ruby
@@ -2213,6 +2634,77 @@ end
 ### Return type
 
 **CreateOrderScanFormResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_order_ship_group_label
+
+> <CreateOrderShipGroupLabelResponse> create_order_ship_group_label(key, opts)
+
+Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+key = 'key_example' # String | The group key from GET /v1/orders/ship-groups (a-… or b-…).
+opts = {
+  create_order_ship_group_label_request: Crossly::CreateOrderShipGroupLabelRequest.new({rate_id: 'rate_id_example'}) # CreateOrderShipGroupLabelRequest | 
+}
+
+begin
+  # Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+  result = api_instance.create_order_ship_group_label(key, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_ship_group_label: #{e}"
+end
+```
+
+#### Using the create_order_ship_group_label_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateOrderShipGroupLabelResponse>, Integer, Hash)> create_order_ship_group_label_with_http_info(key, opts)
+
+```ruby
+begin
+  # Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+  data, status_code, headers = api_instance.create_order_ship_group_label_with_http_info(key, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateOrderShipGroupLabelResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->create_order_ship_group_label_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **key** | **String** | The group key from GET /v1/orders/ship-groups (a-… or b-…). |  |
+| **create_order_ship_group_label_request** | **CreateOrderShipGroupLabelRequest** |  | [optional] |
+
+### Return type
+
+**CreateOrderShipGroupLabelResponse**
 
 ### Authorization
 
@@ -3527,6 +4019,73 @@ end
 - **Accept**: application/json
 
 
+## get_order_cancel_request
+
+> <GetOrderCancelRequestResponse> get_order_cancel_request(id)
+
+The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+
+begin
+  # The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+  result = api_instance.get_order_cancel_request(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->get_order_cancel_request: #{e}"
+end
+```
+
+#### Using the get_order_cancel_request_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetOrderCancelRequestResponse>, Integer, Hash)> get_order_cancel_request_with_http_info(id)
+
+```ruby
+begin
+  # The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+  data, status_code, headers = api_instance.get_order_cancel_request_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetOrderCancelRequestResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->get_order_cancel_request_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**GetOrderCancelRequestResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_order_count
 
 > Hash&lt;String, Float&gt; get_order_count
@@ -4547,6 +5106,73 @@ end
 - **Accept**: application/json
 
 
+## get_order_ship_group
+
+> <GetOrderShipGroupResponse> get_order_ship_group(key)
+
+One ship-together group. 404 once a member shipped or was cancelled.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+key = 'key_example' # String | The group key from GET /v1/orders/ship-groups (a-… or b-…).
+
+begin
+  # One ship-together group. 404 once a member shipped or was cancelled.
+  result = api_instance.get_order_ship_group(key)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->get_order_ship_group: #{e}"
+end
+```
+
+#### Using the get_order_ship_group_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetOrderShipGroupResponse>, Integer, Hash)> get_order_ship_group_with_http_info(key)
+
+```ruby
+begin
+  # One ship-together group. 404 once a member shipped or was cancelled.
+  data, status_code, headers = api_instance.get_order_ship_group_with_http_info(key)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetOrderShipGroupResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->get_order_ship_group_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **key** | **String** | The group key from GET /v1/orders/ship-groups (a-… or b-…). |  |
+
+### Return type
+
+**GetOrderShipGroupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_order_shipment
 
 > <GetOrderShipmentResponse> get_order_shipment(id)
@@ -4605,6 +5231,75 @@ end
 ### Return type
 
 **GetOrderShipmentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_order_shipping_protection
+
+> <GetOrderShippingProtectionResponse> get_order_shipping_protection(id)
+
+Insurance, signature and customs starting values for a Crossly Shipping label.
+
+The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+
+begin
+  # Insurance, signature and customs starting values for a Crossly Shipping label.
+  result = api_instance.get_order_shipping_protection(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->get_order_shipping_protection: #{e}"
+end
+```
+
+#### Using the get_order_shipping_protection_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetOrderShippingProtectionResponse>, Integer, Hash)> get_order_shipping_protection_with_http_info(id)
+
+```ruby
+begin
+  # Insurance, signature and customs starting values for a Crossly Shipping label.
+  data, status_code, headers = api_instance.get_order_shipping_protection_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetOrderShippingProtectionResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->get_order_shipping_protection_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**GetOrderShippingProtectionResponse**
 
 ### Authorization
 
@@ -5159,6 +5854,137 @@ end
 - **Accept**: application/json
 
 
+## list_live_stream_vault_fulfilment
+
+> <ListLiveStreamVaultFulfilmentResponse> list_live_stream_vault_fulfilment(id)
+
+A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+id = 'id_example' # String | 
+
+begin
+  # A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+  result = api_instance.list_live_stream_vault_fulfilment(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->list_live_stream_vault_fulfilment: #{e}"
+end
+```
+
+#### Using the list_live_stream_vault_fulfilment_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListLiveStreamVaultFulfilmentResponse>, Integer, Hash)> list_live_stream_vault_fulfilment_with_http_info(id)
+
+```ruby
+begin
+  # A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+  data, status_code, headers = api_instance.list_live_stream_vault_fulfilment_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListLiveStreamVaultFulfilmentResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->list_live_stream_vault_fulfilment_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**ListLiveStreamVaultFulfilmentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_order_cancel_requests
+
+> <ListOrderCancelRequestsResponse> list_order_cancel_requests
+
+Buyer cancel requests still waiting on you, newest first.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+
+begin
+  # Buyer cancel requests still waiting on you, newest first.
+  result = api_instance.list_order_cancel_requests
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->list_order_cancel_requests: #{e}"
+end
+```
+
+#### Using the list_order_cancel_requests_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListOrderCancelRequestsResponse>, Integer, Hash)> list_order_cancel_requests_with_http_info
+
+```ruby
+begin
+  # Buyer cancel requests still waiting on you, newest first.
+  data, status_code, headers = api_instance.list_order_cancel_requests_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListOrderCancelRequestsResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->list_order_cancel_requests_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListOrderCancelRequestsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## list_order_pickup_ready
 
 > <ListOrderPickupReadyResponse> list_order_pickup_ready
@@ -5407,6 +6233,70 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListOrderScanFormsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_order_ship_groups
+
+> <ListOrderShipGroupsResponse> list_order_ship_groups
+
+Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::OrdersApi.new
+
+begin
+  # Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+  result = api_instance.list_order_ship_groups
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->list_order_ship_groups: #{e}"
+end
+```
+
+#### Using the list_order_ship_groups_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListOrderShipGroupsResponse>, Integer, Hash)> list_order_ship_groups_with_http_info
+
+```ruby
+begin
+  # Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+  data, status_code, headers = api_instance.list_order_ship_groups_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListOrderShipGroupsResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling OrdersApi->list_order_ship_groups_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListOrderShipGroupsResponse**
 
 ### Authorization
 

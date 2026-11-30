@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -144,7 +144,7 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @id.nil?
-      id_validator = EnumAttributeValidator.new('String', ["worlds", "continue", "featured", "friends", "classic", "sponsored", "recommended", "top-playing", "trending", "new-rising", "top-rated", "shop-the-world", "card-games", "genre:shopping", "genre:other", "genre:social", "genre:strategy", "genre:hangout", "genre:simulation", "genre:obby", "genre:adventure", "genre:roleplay", "genre:sports", "genre:arcade", "genre:card_games"])
+      id_validator = EnumAttributeValidator.new('String', ["worlds", "featured", "continue", "friends", "classic", "sponsored", "recommended", "top-playing", "trending", "new-rising", "top-rated", "shop-the-world", "card-games", "genre:shopping", "genre:other", "genre:social", "genre:strategy", "genre:hangout", "genre:simulation", "genre:obby", "genre:adventure", "genre:roleplay", "genre:sports", "genre:arcade", "genre:card_games"])
       return false unless id_validator.valid?(@id)
       return false if @title.nil?
       chart_validator = EnumAttributeValidator.new('String', ["friends", "top-playing", "trending", "new-rising", "top-rated", "most-favorited"])
@@ -158,7 +158,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] id Object to be assigned
     def id=(id)
-      validator = EnumAttributeValidator.new('String', ["worlds", "continue", "featured", "friends", "classic", "sponsored", "recommended", "top-playing", "trending", "new-rising", "top-rated", "shop-the-world", "card-games", "genre:shopping", "genre:other", "genre:social", "genre:strategy", "genre:hangout", "genre:simulation", "genre:obby", "genre:adventure", "genre:roleplay", "genre:sports", "genre:arcade", "genre:card_games"])
+      validator = EnumAttributeValidator.new('String', ["worlds", "featured", "continue", "friends", "classic", "sponsored", "recommended", "top-playing", "trending", "new-rising", "top-rated", "shop-the-world", "card-games", "genre:shopping", "genre:other", "genre:social", "genre:strategy", "genre:hangout", "genre:simulation", "genre:obby", "genre:adventure", "genre:roleplay", "genre:sports", "genre:arcade", "genre:card_games"])
       unless validator.valid?(id)
         fail ArgumentError, "invalid value for \"id\", must be one of #{validator.allowable_values}."
       end

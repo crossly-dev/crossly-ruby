@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -21,9 +21,9 @@ module Crossly
 
     attr_accessor :created_at
 
-    attr_accessor :buyer_user_id
-
     attr_accessor :seller_user_id
+
+    attr_accessor :buyer_user_id
 
     attr_accessor :net_days
 
@@ -37,8 +37,8 @@ module Crossly
         :'id' => :'id',
         :'active' => :'active',
         :'created_at' => :'createdAt',
-        :'buyer_user_id' => :'buyerUserId',
         :'seller_user_id' => :'sellerUserId',
+        :'buyer_user_id' => :'buyerUserId',
         :'net_days' => :'netDays',
         :'credit_limit_cents' => :'creditLimitCents',
         :'discount_percent_bps' => :'discountPercentBps'
@@ -56,8 +56,8 @@ module Crossly
         :'id' => :'String',
         :'active' => :'Boolean',
         :'created_at' => :'Time',
-        :'buyer_user_id' => :'String',
         :'seller_user_id' => :'String',
+        :'buyer_user_id' => :'String',
         :'net_days' => :'Float',
         :'credit_limit_cents' => :'Float',
         :'discount_percent_bps' => :'Float'
@@ -98,12 +98,12 @@ module Crossly
         self.created_at = attributes[:'created_at']
       end
 
-      if attributes.key?(:'buyer_user_id')
-        self.buyer_user_id = attributes[:'buyer_user_id']
-      end
-
       if attributes.key?(:'seller_user_id')
         self.seller_user_id = attributes[:'seller_user_id']
+      end
+
+      if attributes.key?(:'buyer_user_id')
+        self.buyer_user_id = attributes[:'buyer_user_id']
       end
 
       if attributes.key?(:'net_days')
@@ -135,12 +135,12 @@ module Crossly
         invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
       end
 
-      if @buyer_user_id.nil?
-        invalid_properties.push('invalid value for "buyer_user_id", buyer_user_id cannot be nil.')
-      end
-
       if @seller_user_id.nil?
         invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
+      end
+
+      if @buyer_user_id.nil?
+        invalid_properties.push('invalid value for "buyer_user_id", buyer_user_id cannot be nil.')
       end
 
       if @net_days.nil?
@@ -160,8 +160,8 @@ module Crossly
       return false if @id.nil?
       return false if @active.nil?
       return false if @created_at.nil?
-      return false if @buyer_user_id.nil?
       return false if @seller_user_id.nil?
+      return false if @buyer_user_id.nil?
       return false if @net_days.nil?
       return false if @discount_percent_bps.nil?
       true
@@ -175,8 +175,8 @@ module Crossly
           id == o.id &&
           active == o.active &&
           created_at == o.created_at &&
-          buyer_user_id == o.buyer_user_id &&
           seller_user_id == o.seller_user_id &&
+          buyer_user_id == o.buyer_user_id &&
           net_days == o.net_days &&
           credit_limit_cents == o.credit_limit_cents &&
           discount_percent_bps == o.discount_percent_bps
@@ -191,7 +191,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, active, created_at, buyer_user_id, seller_user_id, net_days, credit_limit_cents, discount_percent_bps].hash
+      [id, active, created_at, seller_user_id, buyer_user_id, net_days, credit_limit_cents, discount_percent_bps].hash
     end
 
     # Builds the object from hash

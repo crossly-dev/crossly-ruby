@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -67,6 +67,10 @@ module Crossly
 
     attr_accessor :automation
 
+    attr_accessor :automation_workflow_id
+
+    attr_accessor :automation_run_id
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -117,7 +121,9 @@ module Crossly
         :'read_at' => :'readAt',
         :'delivery_status' => :'deliveryStatus',
         :'delivery_error' => :'deliveryError',
-        :'automation' => :'automation'
+        :'automation' => :'automation',
+        :'automation_workflow_id' => :'automationWorkflowId',
+        :'automation_run_id' => :'automationRunId'
       }
     end
 
@@ -154,7 +160,9 @@ module Crossly
         :'read_at' => :'Time',
         :'delivery_status' => :'String',
         :'delivery_error' => :'String',
-        :'automation' => :'String'
+        :'automation' => :'String',
+        :'automation_workflow_id' => :'String',
+        :'automation_run_id' => :'String'
       }
     end
 
@@ -182,7 +190,9 @@ module Crossly
         :'read_at',
         :'delivery_status',
         :'delivery_error',
-        :'automation'
+        :'automation',
+        :'automation_workflow_id',
+        :'automation_run_id'
       ])
     end
 
@@ -306,6 +316,14 @@ module Crossly
       if attributes.key?(:'automation')
         self.automation = attributes[:'automation']
       end
+
+      if attributes.key?(:'automation_workflow_id')
+        self.automation_workflow_id = attributes[:'automation_workflow_id']
+      end
+
+      if attributes.key?(:'automation_run_id')
+        self.automation_run_id = attributes[:'automation_run_id']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -407,7 +425,9 @@ module Crossly
           read_at == o.read_at &&
           delivery_status == o.delivery_status &&
           delivery_error == o.delivery_error &&
-          automation == o.automation
+          automation == o.automation &&
+          automation_workflow_id == o.automation_workflow_id &&
+          automation_run_id == o.automation_run_id
     end
 
     # @see the `==` method
@@ -419,7 +439,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, video_url, synced_at, offer_amount, offer_status, conversation_id, platform_message_id, sender, body, author_user_id, attachments, sent_at, ai_intent, ai_urgency, ai_scam_score, ai_suggested_reply, ai_triaged_at, sticker_id, gif_url, video_thumb_url, voice_url, voice_duration_seconds, read_at, delivery_status, delivery_error, automation].hash
+      [id, video_url, synced_at, offer_amount, offer_status, conversation_id, platform_message_id, sender, body, author_user_id, attachments, sent_at, ai_intent, ai_urgency, ai_scam_score, ai_suggested_reply, ai_triaged_at, sticker_id, gif_url, video_thumb_url, voice_url, voice_duration_seconds, read_at, delivery_status, delivery_error, automation, automation_workflow_id, automation_run_id].hash
     end
 
     # Builds the object from hash

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -15,6 +15,9 @@ require 'time'
 
 module Crossly
   class GetWorkflowExportResponse
+    # The published JSON Schema (workflow-v1.json), so an editor validates a downloaded file. Ignored on import.
+    attr_accessor :schema
+
     attr_accessor :format
 
     attr_accessor :export_version
@@ -37,6 +40,7 @@ module Crossly
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'schema' => :'$schema',
         :'format' => :'format',
         :'export_version' => :'exportVersion',
         :'exported_at' => :'exportedAt',
@@ -57,6 +61,7 @@ module Crossly
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'schema' => :'String',
         :'format' => :'String',
         :'export_version' => :'Float',
         :'exported_at' => :'String',
@@ -91,6 +96,10 @@ module Crossly
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'schema')
+        self.schema = attributes[:'schema']
+      end
 
       if attributes.key?(:'format')
         self.format = attributes[:'format']
@@ -137,6 +146,10 @@ module Crossly
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
+      if @schema.nil?
+        invalid_properties.push('invalid value for "schema", schema cannot be nil.')
+      end
+
       if @format.nil?
         invalid_properties.push('invalid value for "format", format cannot be nil.')
       end
@@ -171,6 +184,7 @@ module Crossly
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
+      return false if @schema.nil?
       return false if @format.nil?
       return false if @export_version.nil?
       return false if @exported_at.nil?
@@ -186,6 +200,7 @@ module Crossly
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          schema == o.schema &&
           format == o.format &&
           export_version == o.export_version &&
           exported_at == o.exported_at &&
@@ -206,7 +221,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [format, export_version, exported_at, name, description, tags, template_id, graph, stripped].hash
+      [schema, format, export_version, exported_at, name, description, tags, template_id, graph, stripped].hash
     end
 
     # Builds the object from hash

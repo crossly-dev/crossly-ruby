@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,13 +19,15 @@ module Crossly
 
     attr_accessor :acquired_at
 
-    attr_accessor :cosmetic_id
-
     attr_accessor :merchant_id
 
-    attr_accessor :retired_at
-
     attr_accessor :subject_id
+
+    attr_accessor :payment_ref
+
+    attr_accessor :cosmetic_id
+
+    attr_accessor :retired_at
 
     attr_accessor :acquired_via
 
@@ -37,8 +39,6 @@ module Crossly
 
     attr_accessor :edition_number
 
-    attr_accessor :payment_ref
-
     attr_accessor :retired_reason
 
     attr_accessor :request_ref
@@ -48,16 +48,16 @@ module Crossly
       {
         :'id' => :'id',
         :'acquired_at' => :'acquiredAt',
-        :'cosmetic_id' => :'cosmeticId',
         :'merchant_id' => :'merchantId',
-        :'retired_at' => :'retiredAt',
         :'subject_id' => :'subjectId',
+        :'payment_ref' => :'paymentRef',
+        :'cosmetic_id' => :'cosmeticId',
+        :'retired_at' => :'retiredAt',
         :'acquired_via' => :'acquiredVia',
         :'bound' => :'bound',
         :'paid_cents' => :'paidCents',
         :'ledger_id' => :'ledgerId',
         :'edition_number' => :'editionNumber',
-        :'payment_ref' => :'paymentRef',
         :'retired_reason' => :'retiredReason',
         :'request_ref' => :'requestRef'
       }
@@ -73,16 +73,16 @@ module Crossly
       {
         :'id' => :'String',
         :'acquired_at' => :'Time',
-        :'cosmetic_id' => :'String',
         :'merchant_id' => :'String',
-        :'retired_at' => :'Time',
         :'subject_id' => :'String',
+        :'payment_ref' => :'String',
+        :'cosmetic_id' => :'String',
+        :'retired_at' => :'Time',
         :'acquired_via' => :'String',
         :'bound' => :'Boolean',
         :'paid_cents' => :'Float',
         :'ledger_id' => :'String',
         :'edition_number' => :'Float',
-        :'payment_ref' => :'String',
         :'retired_reason' => :'String',
         :'request_ref' => :'String'
       }
@@ -91,11 +91,11 @@ module Crossly
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'payment_ref',
         :'retired_at',
         :'paid_cents',
         :'ledger_id',
         :'edition_number',
-        :'payment_ref',
         :'retired_reason',
         :'request_ref'
       ])
@@ -124,20 +124,24 @@ module Crossly
         self.acquired_at = attributes[:'acquired_at']
       end
 
-      if attributes.key?(:'cosmetic_id')
-        self.cosmetic_id = attributes[:'cosmetic_id']
-      end
-
       if attributes.key?(:'merchant_id')
         self.merchant_id = attributes[:'merchant_id']
       end
 
-      if attributes.key?(:'retired_at')
-        self.retired_at = attributes[:'retired_at']
-      end
-
       if attributes.key?(:'subject_id')
         self.subject_id = attributes[:'subject_id']
+      end
+
+      if attributes.key?(:'payment_ref')
+        self.payment_ref = attributes[:'payment_ref']
+      end
+
+      if attributes.key?(:'cosmetic_id')
+        self.cosmetic_id = attributes[:'cosmetic_id']
+      end
+
+      if attributes.key?(:'retired_at')
+        self.retired_at = attributes[:'retired_at']
       end
 
       if attributes.key?(:'acquired_via')
@@ -158,10 +162,6 @@ module Crossly
 
       if attributes.key?(:'edition_number')
         self.edition_number = attributes[:'edition_number']
-      end
-
-      if attributes.key?(:'payment_ref')
-        self.payment_ref = attributes[:'payment_ref']
       end
 
       if attributes.key?(:'retired_reason')
@@ -185,16 +185,16 @@ module Crossly
         invalid_properties.push('invalid value for "acquired_at", acquired_at cannot be nil.')
       end
 
-      if @cosmetic_id.nil?
-        invalid_properties.push('invalid value for "cosmetic_id", cosmetic_id cannot be nil.')
-      end
-
       if @merchant_id.nil?
         invalid_properties.push('invalid value for "merchant_id", merchant_id cannot be nil.')
       end
 
       if @subject_id.nil?
         invalid_properties.push('invalid value for "subject_id", subject_id cannot be nil.')
+      end
+
+      if @cosmetic_id.nil?
+        invalid_properties.push('invalid value for "cosmetic_id", cosmetic_id cannot be nil.')
       end
 
       if @acquired_via.nil?
@@ -213,9 +213,9 @@ module Crossly
     def valid?
       return false if @id.nil?
       return false if @acquired_at.nil?
-      return false if @cosmetic_id.nil?
       return false if @merchant_id.nil?
       return false if @subject_id.nil?
+      return false if @cosmetic_id.nil?
       return false if @acquired_via.nil?
       return false if @bound.nil?
       true
@@ -228,16 +228,16 @@ module Crossly
       self.class == o.class &&
           id == o.id &&
           acquired_at == o.acquired_at &&
-          cosmetic_id == o.cosmetic_id &&
           merchant_id == o.merchant_id &&
-          retired_at == o.retired_at &&
           subject_id == o.subject_id &&
+          payment_ref == o.payment_ref &&
+          cosmetic_id == o.cosmetic_id &&
+          retired_at == o.retired_at &&
           acquired_via == o.acquired_via &&
           bound == o.bound &&
           paid_cents == o.paid_cents &&
           ledger_id == o.ledger_id &&
           edition_number == o.edition_number &&
-          payment_ref == o.payment_ref &&
           retired_reason == o.retired_reason &&
           request_ref == o.request_ref
     end
@@ -251,7 +251,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, acquired_at, cosmetic_id, merchant_id, retired_at, subject_id, acquired_via, bound, paid_cents, ledger_id, edition_number, payment_ref, retired_reason, request_ref].hash
+      [id, acquired_at, merchant_id, subject_id, payment_ref, cosmetic_id, retired_at, acquired_via, bound, paid_cents, ledger_id, edition_number, retired_reason, request_ref].hash
     end
 
     # Builds the object from hash

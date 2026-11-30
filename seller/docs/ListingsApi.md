@@ -9,27 +9,60 @@ All URIs are relative to *https://crossly.net/api*
 | [**create_event_publish**](ListingsApi.md#create_event_publish) | **POST** /v1/events/{id}/publish | Publish an event: its page goes live, and with notifyFollowers your followers are told once. |
 | [**create_listing**](ListingsApi.md#create_listing) | **POST** /v1/listings | Create a listing and fan out crosspost jobs across platforms. |
 | [**create_listing_bulk**](ListingsApi.md#create_listing_bulk) | **POST** /v1/listings/bulk | Create up to 50 listings in one call, with a result per item. |
+| [**create_listing_bulk_attach_show**](ListingsApi.md#create_listing_bulk_attach_show) | **POST** /v1/listings/bulk-attach-show | Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent). |
+| [**create_listing_bulk_automation**](ListingsApi.md#create_listing_bulk_automation) | **POST** /v1/listings/bulk-automation | Run a one-click bulk automation (offers, share, relist, price drop) on a selection. |
+| [**create_listing_bulk_automation_preview**](ListingsApi.md#create_listing_bulk_automation_preview) | **POST** /v1/listings/bulk-automation/preview | Preview a one-click bulk automation: which listings are eligible and why the others are skipped. |
 | [**create_listing_bulk_check_status**](ListingsApi.md#create_listing_bulk_check_status) | **POST** /v1/listings/bulk-check-status | Check listing status on platforms |
 | [**create_listing_bulk_crosspost**](ListingsApi.md#create_listing_bulk_crosspost) | **POST** /v1/listings/bulk-crosspost | Bulk crosspost (no delist phase) |
+| [**create_listing_bulk_crosspost_preflight**](ListingsApi.md#create_listing_bulk_crosspost_preflight) | **POST** /v1/listings/bulk-crosspost/preflight | Preflight a bulk crosspost: which marketplaces can take the selection |
 | [**create_listing_bulk_delete**](ListingsApi.md#create_listing_bulk_delete) | **POST** /v1/listings/bulk-delete | Bulk archive + delist |
 | [**create_listing_bulk_delist**](ListingsApi.md#create_listing_bulk_delist) | **POST** /v1/listings/bulk-delist | Bulk delist from platforms |
 | [**create_listing_bulk_delist_preview**](ListingsApi.md#create_listing_bulk_delist_preview) | **POST** /v1/listings/bulk-delist-preview | Preview which marketplaces a delist would touch |
+| [**create_listing_bulk_duplicate**](ListingsApi.md#create_listing_bulk_duplicate) | **POST** /v1/listings/bulk-duplicate | One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused. |
 | [**create_listing_bulk_hard_delete**](ListingsApi.md#create_listing_bulk_hard_delete) | **POST** /v1/listings/bulk-hard-delete | Permanently delete listings (live ones need allowLive) |
 | [**create_listing_bulk_relist**](ListingsApi.md#create_listing_bulk_relist) | **POST** /v1/listings/bulk-relist | Bulk relist across platforms |
 | [**create_listing_bulk_update**](ListingsApi.md#create_listing_bulk_update) | **POST** /v1/listings/bulk-update | Bulk update listing fields |
+| [**create_listing_bulk_update_preview**](ListingsApi.md#create_listing_bulk_update_preview) | **POST** /v1/listings/bulk-update/preview | Preview a bulk listing field update |
 | [**create_listing_by_id**](ListingsApi.md#create_listing_by_id) | **POST** /v1/listings/by-ids | Fetch hydrated listings by ID |
+| [**create_listing_change_set_revert**](ListingsApi.md#create_listing_change_set_revert) | **POST** /v1/listings/change-sets/{id}/revert | Undo a change set. |
 | [**create_listing_check_duplicate**](ListingsApi.md#create_listing_check_duplicate) | **POST** /v1/listings/check-duplicates | Check whether the seller already owns something matching this title/photo, and what to do about it. |
 | [**create_listing_combine**](ListingsApi.md#create_listing_combine) | **POST** /v1/listings/combine | Combine duplicate listings into one: sums their stock, delists and archives the rest. |
+| [**create_listing_csv_export**](ListingsApi.md#create_listing_csv_export) | **POST** /v1/listings/csv/export | Export listings as CSV: the listings list query as &#x60;filter&#x60;, or &#x60;listingIds&#x60;, with &#x60;columns&#x60; [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding). |
+| [**create_listing_csv_import_commit**](ListingsApi.md#create_listing_csv_import_commit) | **POST** /v1/listings/csv/import/commit | Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written. |
+| [**create_listing_csv_import_validate**](ListingsApi.md#create_listing_csv_import_validate) | **POST** /v1/listings/csv/import/validate | Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems. |
+| [**create_listing_delist_outcome_retry**](ListingsApi.md#create_listing_delist_outcome_retry) | **POST** /v1/listings/delist-outcomes/{id}/retry | Retry a sale&#39;s failed delist on one marketplace. |
 | [**create_listing_discrepancy_resolve**](ListingsApi.md#create_listing_discrepancy_resolve) | **POST** /v1/listings/{id}/discrepancies/{discrepancyId}/resolve | Resolve a detected marketplace-drift discrepancy: accept the platform value, push ours back, relist to apply it, or dismiss. |
+| [**create_listing_duplicate**](ListingsApi.md#create_listing_duplicate) | **POST** /v1/listings/{id}/duplicate | Copy a listing into 1-50 new drafts titled like the original (no \&quot;[COPY]\&quot; suffix; &#x60;duplicatedFromId&#x60; links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar). |
 | [**create_listing_import_by_url**](ListingsApi.md#create_listing_import_by_url) | **POST** /v1/listings/{id}/import-by-url | Attach a real platform listing to this listing by pasting its live URL. |
+| [**create_listing_issue_dismiss**](ListingsApi.md#create_listing_issue_dismiss) | **POST** /v1/listings/issues/{key}/dismiss | Dismiss a listing issue for 7 or 30 days, or for good. |
+| [**create_listing_issue_fix**](ListingsApi.md#create_listing_issue_fix) | **POST** /v1/listings/issues/{key}/fix | Run a listing issue&#39;s one-click fix. |
 | [**create_listing_magic_fill**](ListingsApi.md#create_listing_magic_fill) | **POST** /v1/listings/{id}/magic-fill | Auto-fill empty fields on one platform tab from the master listing + AI/deterministic taxonomy resolution. |
+| [**create_listing_marketplace_fit**](ListingsApi.md#create_listing_marketplace_fit) | **POST** /v1/listings/marketplace-fit | Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through. |
 | [**create_listing_merge**](ListingsApi.md#create_listing_merge) | **POST** /v1/listings/merge | Merge the same item listed on different marketplaces into one listing; all stay live. |
+| [**create_listing_photo_cleanup**](ListingsApi.md#create_listing_photo_cleanup) | **POST** /v1/listings/photos/cleanup | Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan&#39;s monthly photo edits (failed photos are free). Returns a jobId to poll. |
+| [**create_listing_photo_variant_revert**](ListingsApi.md#create_listing_photo_variant_revert) | **POST** /v1/listings/photos/variants/{variantId}/revert | Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing). |
+| [**create_listing_proposal**](ListingsApi.md#create_listing_proposal) | **POST** /v1/listings/proposals | Propose listing changes for review. |
+| [**create_listing_proposal_apply**](ListingsApi.md#create_listing_proposal_apply) | **POST** /v1/listings/proposals/{id}/apply | Approve proposed changes. |
+| [**create_listing_proposal_regenerate**](ListingsApi.md#create_listing_proposal_regenerate) | **POST** /v1/listings/proposals/{id}/regenerate | Rewrite proposed changes with a new instruction. |
+| [**create_listing_proposal_reject**](ListingsApi.md#create_listing_proposal_reject) | **POST** /v1/listings/proposals/{id}/reject | Reject proposed changes. |
+| [**create_listing_publish_task_discard**](ListingsApi.md#create_listing_publish_task_discard) | **POST** /v1/listings/publish-tasks/{id}/discard | Discard a failed publish task. |
+| [**create_listing_publish_task_retry**](ListingsApi.md#create_listing_publish_task_retry) | **POST** /v1/listings/publish-tasks/retry | Retry failed publish tasks. |
+| [**create_listing_revision_restore**](ListingsApi.md#create_listing_revision_restore) | **POST** /v1/listings/{id}/revisions/{revisionId}/restore | Restore a listing to an earlier version. |
+| [**create_listing_schedule**](ListingsApi.md#create_listing_schedule) | **POST** /v1/listings/schedule | Schedule a publish, delist or relist of listings for a time, or on a drip over days. |
+| [**create_listing_search_parse**](ListingsApi.md#create_listing_search_parse) | **POST** /v1/listings/search/parse | Turn a request in words (\&quot;sold Nike over $50 this month\&quot;) into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in &#x60;dropped&#x60;. |
 | [**create_listing_tag_bulk**](ListingsApi.md#create_listing_tag_bulk) | **POST** /v1/listings/tags/bulk | Add and/or remove tags on many listings (yours only; max 30 tags a listing, 40 chars a tag). &#x60;dryRun&#x60; reports what would change. |
 | [**create_listing_tag_rename**](ListingsApi.md#create_listing_tag_rename) | **POST** /v1/listings/tags/rename | Rename a tag on every listing; merges into &#x60;to&#x60; when it already exists. |
-| [**create_live_stream**](ListingsApi.md#create_live_stream) | **POST** /v1/live-streams | Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order). |
+| [**create_listing_unschedule**](ListingsApi.md#create_listing_unschedule) | **POST** /v1/listings/{id}/unschedule | Take a listing off the scheduled queue. |
+| [**create_listing_word_check**](ListingsApi.md#create_listing_word_check) | **POST** /v1/listings/word-check | Check a listing&#39;s words against the store&#39;s word alerts. |
+| [**create_listing_word_rule**](ListingsApi.md#create_listing_word_rule) | **POST** /v1/listing-word-rules | Add a word alert to the store. |
+| [**create_live_destination**](ListingsApi.md#create_live_destination) | **POST** /v1/live/destinations | Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned. |
+| [**create_live_destination_test**](ListingsApi.md#create_live_destination_test) | **POST** /v1/live/destinations/{id}/test | Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video. |
+| [**create_live_stream**](ListingsApi.md#create_live_stream) | **POST** /v1/live-streams | Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); &#x60;fromVault&#x60; names those that ship from your Crossly vault. |
+| [**create_live_stream_clip**](ListingsApi.md#create_live_stream_clip) | **POST** /v1/live-streams/{id}/clips | Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block. |
 | [**create_live_stream_connection**](ListingsApi.md#create_live_stream_connection) | **POST** /v1/live-streams/{id}/connection | The show’s video connection, minted on first call and identical after: RTMP(S) server + stream key, SRT URL, WHIP URL for browser publishing (null where the ingest has none) and the HLS playback URL. configured&#x3D;false (with a reason) when the deployment has no streaming provider. |
 | [**create_live_stream_connection_rotate**](ListingsApi.md#create_live_stream_connection_rotate) | **POST** /v1/live-streams/{id}/connection/rotate | Replace the show’s stream key (e.g. after it was shown on screen). Refused while the show is live. |
 | [**create_live_stream_end**](ListingsApi.md#create_live_stream_end) | **POST** /v1/live-streams/{id}/end | End the show. Idempotent. |
+| [**create_live_stream_next_lineup**](ListingsApi.md#create_live_stream_next_lineup) | **POST** /v1/live-streams/next/lineup | Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly. |
 | [**create_live_stream_pin_launch**](ListingsApi.md#create_live_stream_pin_launch) | **POST** /v1/live-streams/{id}/pin-launch | Pin one of your live NFT launches on your live show; viewers mint it from the stream. Returns &#x60;{ ok }&#x60;. |
 | [**create_live_stream_start**](ListingsApi.md#create_live_stream_start) | **POST** /v1/live-streams/{id}/start | Go live: the show’s status becomes live and followers are notified once. Idempotent while live; refused once ended. |
 | [**create_passport**](ListingsApi.md#create_passport) | **POST** /v1/passports | Register a product passport for a Crossly listing or an inventory item you sell, optionally bound to an NFC tag UID (hex). Active at once. Returns the URL to write to the NFC tag or print as a QR; ownership then follows the item’s sales. For several items with photos and labels, use the drafts flow (POST /passports/drafts). |
@@ -41,7 +74,7 @@ All URIs are relative to *https://crossly.net/api*
 | [**create_passport_tag**](ListingsApi.md#create_passport_tag) | **POST** /v1/passports/{id}/tag | Bind (or re-bind) a passport to the NFC tag you wrote its nfcUrl to: the tag UID (hex), and whether you locked the tag read-only. Refused once the item has sold, for a locked tag, or a tag already on another item. |
 | [**create_rental_bulk_rentable**](ListingsApi.md#create_rental_bulk_rentable) | **POST** /v1/rentals/bulk-rentable | Make up to 200 Crossly listings rentable with the same options (a day rate, or a share of each price). |
 | [**create_shop_limit_request**](ListingsApi.md#create_shop_limit_request) | **POST** /v1/shop-limits/requests | Ask for a higher Crossly Shop selling limit. |
-| [**create_story**](ListingsApi.md#create_story) | **POST** /v1/stories | Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48. |
+| [**create_story**](ListingsApi.md#create_story) | **POST** /v1/stories | Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after. |
 | [**create_variation_group**](ListingsApi.md#create_variation_group) | **POST** /v1/variation-groups | Group listings you already have: a variation (one product, an axis such as Size) or a purchase-rule group (\&quot;buy any 3\&quot;). |
 | [**create_variation_group_generate**](ListingsApi.md#create_variation_group_generate) | **POST** /v1/variation-groups/generate | Turn one listing into a variation group: each new value becomes its own listing (a copy, with its own price, quantity and SKU) and all of them one group. |
 | [**create_variation_group_generate_matrix**](ListingsApi.md#create_variation_group_generate_matrix) | **POST** /v1/variation-groups/generate-matrix | Turn one listing into a variation group over up to three axes (Size × Color): each other cell is a listing you already have (listingId) or a new copy of this one with its own price, quantity and SKU. |
@@ -51,6 +84,9 @@ All URIs are relative to *https://crossly.net/api*
 | [**delete_event**](ListingsApi.md#delete_event) | **DELETE** /v1/events/{id} | Delete a draft, or cancel a published event (its page then says it was called off). |
 | [**delete_listing**](ListingsApi.md#delete_listing) | **DELETE** /v1/listings/{id} | Delist a listing (optionally narrowed to specific platforms via ?platforms&#x3D;). |
 | [**delete_listing_tag**](ListingsApi.md#delete_listing_tag) | **DELETE** /v1/listings/tags/{tag} | Remove a tag (any case) from every listing. |
+| [**delete_listing_word_rule**](ListingsApi.md#delete_listing_word_rule) | **DELETE** /v1/listing-word-rules/{id} | Remove a word alert. |
+| [**delete_live_clip**](ListingsApi.md#delete_live_clip) | **DELETE** /v1/live-clips/{clipId} | Take a clip down. |
+| [**delete_live_destination**](ListingsApi.md#delete_live_destination) | **DELETE** /v1/live/destinations/{id} | Remove a simulcast destination. Refused while a live show is sending to it. |
 | [**delete_live_stream_pin_launch**](ListingsApi.md#delete_live_stream_pin_launch) | **DELETE** /v1/live-streams/{id}/pin-launch | Unpin the launch from your live show. Returns &#x60;{ ok }&#x60;. |
 | [**delete_rental_offer**](ListingsApi.md#delete_rental_offer) | **DELETE** /v1/rentals/offers/{platformListingId} | Stop offering a listing for rent (existing bookings stand). |
 | [**delete_story**](ListingsApi.md#delete_story) | **DELETE** /v1/stories/{id} | Take one story slide down before it expires. |
@@ -58,9 +94,22 @@ All URIs are relative to *https://crossly.net/api*
 | [**get_event**](ListingsApi.md#get_event) | **GET** /v1/events/{id} | One of your events. |
 | [**get_event_analytic**](ListingsApi.md#get_event_analytic) | **GET** /v1/events/{id}/analytics | Views, RSVPs, and what the linked listings sold on Crossly during the event (orders, units, revenue in cents). |
 | [**get_listing**](ListingsApi.md#get_listing) | **GET** /v1/listings/{id} | Get one listing with its platform rows. |
+| [**get_listing_change_set**](ListingsApi.md#get_listing_change_set) | **GET** /v1/listings/change-sets/{id} | Get a change set with its revisions. |
+| [**get_listing_csv_column**](ListingsApi.md#get_listing_csv_column) | **GET** /v1/listings/csv/columns | The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets. |
+| [**get_listing_default**](ListingsApi.md#get_listing_default) | **GET** /v1/listing-defaults | Get the store&#39;s listing defaults. |
 | [**get_listing_facet**](ListingsApi.md#get_listing_facet) | **GET** /v1/listings/facets | Distinct brands + categories across listings + inventory. |
+| [**get_listing_photo_cleanup**](ListingsApi.md#get_listing_photo_cleanup) | **GET** /v1/listings/photos/cleanup/{jobId} | A photo cleanup&#39;s progress and every photo it replaced (sourceUrl → url, with the variant id to revert). |
+| [**get_listing_proposal**](ListingsApi.md#get_listing_proposal) | **GET** /v1/listings/proposals/{id} | Get a proposal with its items. |
 | [**get_listing_readiness**](ListingsApi.md#get_listing_readiness) | **GET** /v1/listings/{id}/readiness | Check whether a listing has everything each marketplace requires before publishing. |
 | [**get_listing_sku_exist**](ListingsApi.md#get_listing_sku_exist) | **GET** /v1/listings/sku-exists | Check whether a SKU is already used by one of this user&#39;s items. |
+| [**get_listing_word_rule**](ListingsApi.md#get_listing_word_rule) | **GET** /v1/listing-word-rules | List the store&#39;s word alerts. |
+| [**get_live_destination**](ListingsApi.md#get_live_destination) | **GET** /v1/live/destinations | The store&#39;s simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported&#x3D;false when this deployment&#39;s video provider cannot re-broadcast. |
+| [**get_live_setting**](ListingsApi.md#get_live_setting) | **GET** /v1/live-settings | The store&#39;s live-show defaults: the control room&#39;s preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool&#39;s starting entry rule (follow | comment + keyword | tip) and winner count. |
+| [**get_live_show_upcoming**](ListingsApi.md#get_live_show_upcoming) | **GET** /v1/live/shows/upcoming | Your shows that can still take listings (scheduled or live), soonest first. include&#x3D;whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire). |
+| [**get_live_stream_analytic**](ListingsApi.md#get_live_stream_analytic) | **GET** /v1/live-streams/{id}/analytics | A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales. |
+| [**get_live_stream_destination**](ListingsApi.md#get_live_stream_destination) | **GET** /v1/live-streams/{id}/destinations | Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly&#39;s chat and checkout. |
+| [**get_live_stream_promote**](ListingsApi.md#get_live_stream_promote) | **GET** /v1/live-streams/{id}/promote | A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email). |
+| [**get_live_stream_promote_setting**](ListingsApi.md#get_live_stream_promote_setting) | **GET** /v1/live-streams/promote-settings | Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send). |
 | [**get_live_stream_recap**](ListingsApi.md#get_live_stream_recap) | **GET** /v1/live-streams/{id}/recap | The show’s numbers: duration, peak viewers, items sold and gross, tips, chat messages, auctions run, lineup size and the replay URL. |
 | [**get_passport**](ListingsApi.md#get_passport) | **GET** /v1/passports/{id} | One passport: its item and every listing of it, the event history (created, printed, tag bound, transferred, claimed…), scans per day for 30 days, custody, grading. |
 | [**get_passport_draft**](ListingsApi.md#get_passport_draft) | **GET** /v1/passports/drafts/{id} | A passport draft and its passports (photos, serial, tag and label state of each). |
@@ -72,14 +121,24 @@ All URIs are relative to *https://crossly.net/api*
 | [**get_shop_limit**](ListingsApi.md#get_shop_limit) | **GET** /v1/shop-limits | Your Crossly Shop selling limit: live listings and listed value, used of limit, per store, and the next step. |
 | [**get_stockx_catalog**](ListingsApi.md#get_stockx_catalog) | **GET** /v1/stockx/catalog | Search the StockX catalog (style code, SKU or words) to pick the product a StockX ask is on. |
 | [**get_stockx_catalog_variant_market_data**](ListingsApi.md#get_stockx_catalog_variant_market_data) | **GET** /v1/stockx/catalog/{productId}/variants/{variantId}/market-data | Lowest ask, highest bid and suggested prices for one StockX size. |
+| [**get_story_analytic**](ListingsApi.md#get_story_analytic) | **GET** /v1/stories/{id}/analytics | One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired. |
+| [**list_calendar**](ListingsApi.md#list_calendar) | **GET** /v1/calendar | Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends. |
 | [**list_event_attendees**](ListingsApi.md#list_event_attendees) | **GET** /v1/events/{id}/attendees | Who RSVPd: display name, avatar, going or interested, and when. No contact details. |
 | [**list_events**](ListingsApi.md#list_events) | **GET** /v1/events | Your events (launches, sales, live shows, drops, meetups, pop-ups, workshops, parties): schedule, status, phase, and going/interested counts. |
 | [**list_listing_ai_detections**](ListingsApi.md#list_listing_ai_detections) | **GET** /v1/listings/{id}/ai-detections | Crossly&#39;s AI-image detections for a listing&#39;s photos. |
+| [**list_listing_change_sets**](ListingsApi.md#list_listing_change_sets) | **GET** /v1/listings/change-sets | List change sets (edits that can be undone). |
+| [**list_listing_delist_outcomes**](ListingsApi.md#list_listing_delist_outcomes) | **GET** /v1/listings/delist-outcomes | List delist outcomes: per sale, what happened on every other marketplace. |
 | [**list_listing_discrepancies**](ListingsApi.md#list_listing_discrepancies) | **GET** /v1/listings/{id}/discrepancies | List detected marketplace-drift discrepancies for a listing. |
 | [**list_listing_ids**](ListingsApi.md#list_listing_ids) | **GET** /v1/listings/ids | Filter listings → return matching id list (no pagination). |
+| [**list_listing_issues**](ListingsApi.md#list_listing_issues) | **GET** /v1/listings/issues | List listing issues: what needs attention across the inventory, each with a one-click fix. |
+| [**list_listing_proposals**](ListingsApi.md#list_listing_proposals) | **GET** /v1/listings/proposals | List proposed listing changes. |
+| [**list_listing_publish_tasks**](ListingsApi.md#list_listing_publish_tasks) | **GET** /v1/listings/publish-tasks | List publish tasks (the Publishing queue). |
+| [**list_listing_revisions**](ListingsApi.md#list_listing_revisions) | **GET** /v1/listings/{id}/revisions | List a listing&#39;s revisions. |
+| [**list_listing_scheduled**](ListingsApi.md#list_listing_scheduled) | **GET** /v1/listings/scheduled | List the scheduled queue: every publish, delist and relist booked in a window, soonest first. |
 | [**list_listing_tag_suggest**](ListingsApi.md#list_listing_tag_suggest) | **GET** /v1/listings/tags/suggest | Deterministic tag suggestions for one listing (brand, category, size, condition, colors, style tags, era words in the title); &#x60;known&#x60; &#x3D; you already use the tag. |
 | [**list_listing_tags**](ListingsApi.md#list_listing_tags) | **GET** /v1/listings/tags | Your listing tags with how many listings carry each, most used first (case-insensitive; &#x60;q&#x60; filters). |
 | [**list_listings**](ListingsApi.md#list_listings) | **GET** /v1/listings | List active platform listings. |
+| [**list_live_stream_clips**](ListingsApi.md#list_live_stream_clips) | **GET** /v1/live-streams/{id}/clips | The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells. |
 | [**list_live_streams**](ListingsApi.md#list_live_streams) | **GET** /v1/live-streams | Your live shows, newest scheduled first: status, cover, category, connection method and peak viewers. |
 | [**list_passport_events**](ListingsApi.md#list_passport_events) | **GET** /v1/passports/{id}/events | A passport’s event history, newest first (never a buyer or a price). |
 | [**list_passport_print_targets**](ListingsApi.md#list_passport_print_targets) | **GET** /v1/passports/print-targets | Your printer agents (online, printers, default) and the passport label templates each can print. |
@@ -87,20 +146,30 @@ All URIs are relative to *https://crossly.net/api*
 | [**list_rental_offers**](ListingsApi.md#list_rental_offers) | **GET** /v1/rentals/offers | What you offer for rent. Each offer carries &#x60;policy&#x60;: the return and payment policies it inherits from Settings › Policies, resolved (preset ids and names, the level they came from, protections, claim window, deposit, accepted methods, and editPath), with &#x60;returnPolicyOverride&#x60; when the offer writes its own return text. |
 | [**list_stockx_catalog_variants**](ListingsApi.md#list_stockx_catalog_variants) | **GET** /v1/stockx/catalog/{productId}/variants | List the sizes (variants) of a StockX catalog product. |
 | [**list_stories**](ListingsApi.md#list_stories) | **GET** /v1/stories | Your active story slides (newest run first, each run in play order), with their overlays: text, listing stickers, @mentions, links, emoji and drawing. |
+| [**list_story_auto**](ListingsApi.md#list_story_auto) | **GET** /v1/stories/auto | Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it. |
 | [**update_event**](ListingsApi.md#update_event) | **PATCH** /v1/events/{id} | Edit an event. Omitted fields are unchanged; null clears. |
 | [**update_hotspot**](ListingsApi.md#update_hotspot) | **PUT** /v1/hotspots | Tag your listings at points on a story or lookbook photo (shop the look). Replaces that photo’s tags; at most 12. |
 | [**update_listing**](ListingsApi.md#update_listing) | **PATCH** /v1/listings/{id} | Edit a listing and fan out update jobs to existing platform listings. |
 | [**update_listing_assignee**](ListingsApi.md#update_listing_assignee) | **PATCH** /v1/listings/assignee | Assign many listings to a teammate, round robin across several, or unassign them (null). |
 | [**update_listing_assignee_by_id**](ListingsApi.md#update_listing_assignee_by_id) | **PATCH** /v1/listings/{id}/assignee | Assign one listing to a teammate, or unassign it (null). |
+| [**update_listing_csv_preset**](ListingsApi.md#update_listing_csv_preset) | **PUT** /v1/listings/csv/presets | Replace the store&#39;s saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }). |
 | [**update_listing_custom**](ListingsApi.md#update_listing_custom) | **PUT** /v1/listings/{id}/customs | Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears. |
+| [**update_listing_default**](ListingsApi.md#update_listing_default) | **PUT** /v1/listing-defaults | Update the store&#39;s listing defaults. |
 | [**update_listing_platform_listing**](ListingsApi.md#update_listing_platform_listing) | **PATCH** /v1/listings/{id}/platform-listings/{plId} | Set one marketplace copy&#39;s price (e.g. the ebay.com copy of a listing also live on ebay.co.uk), in that copy&#39;s own currency. |
+| [**update_listing_word_rule**](ListingsApi.md#update_listing_word_rule) | **PATCH** /v1/listing-word-rules/{id} | Change a word alert. |
+| [**update_live_destination**](ListingsApi.md#update_live_destination) | **PATCH** /v1/live/destinations/{id} | Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows). |
+| [**update_live_setting**](ListingsApi.md#update_live_setting) | **PUT** /v1/live-settings | Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }. |
 | [**update_live_stream**](ListingsApi.md#update_live_stream) | **PATCH** /v1/live-streams/{id} | Edit a show that has not ended: title, description, cover, category, start time (not once live) or connection method (browser | phone | encoder). |
-| [**update_live_stream_lineup**](ListingsApi.md#update_live_stream_lineup) | **PUT** /v1/live-streams/{id}/lineup | Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. |
+| [**update_live_stream_destination**](ListingsApi.md#update_live_stream_destination) | **PUT** /v1/live-streams/{id}/destinations | Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended. |
+| [**update_live_stream_lineup**](ListingsApi.md#update_live_stream_lineup) | **PUT** /v1/live-streams/{id}/lineup | Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. &#x60;fromVault&#x60; names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted &#x3D; every item keeps its source): when one sells the vault ships it, you never pack it. |
+| [**update_live_stream_promote**](ListingsApi.md#update_live_stream_promote) | **PUT** /v1/live-streams/{id}/promote | Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended. |
+| [**update_live_stream_promote_setting**](ListingsApi.md#update_live_stream_promote_setting) | **PUT** /v1/live-streams/promote-settings | Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress. |
 | [**update_passport**](ListingsApi.md#update_passport) | **PATCH** /v1/passports/{id} | Change what a passport says (title, condition, maker, year, materials, notes) or add photo URLs (photos append: a passport keeps the ones it was registered with). |
 | [**update_passport_draft**](ListingsApi.md#update_passport_draft) | **PATCH** /v1/passports/drafts/{id} | Move a draft to a step, pick its label template, add items or remove draft passports. |
 | [**update_pricing_setting**](ListingsApi.md#update_pricing_setting) | **PUT** /v1/pricing/settings | Turn own-price match and/or layaway on or off for every one of your stores. One store: PUT /v1/storefronts/{id}/settings. |
 | [**update_rental_offer**](ListingsApi.md#update_rental_offer) | **PUT** /v1/rentals/offers/{platformListingId} | Offer a Crossly listing for rent: day rate, optional week rate, deposit, min/max days, turnaround buffer, rent-only (off sale while offered), seller approval, unavailable date ranges (blackoutRanges, inclusive YYYY-MM-DD) and a return policy. Keeps the listing’s own rental terms in step. Needs a ship-from address. |
 | [**update_rental_setting**](ListingsApi.md#update_rental_setting) | **PUT** /v1/rentals/settings | Set the store’s rental defaults and payout timing (on_start needs 3 rentals that came back). |
+| [**update_story_auto**](ListingsApi.md#update_story_auto) | **PUT** /v1/stories/auto/{kind} | Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits. |
 | [**update_variation_group**](ListingsApi.md#update_variation_group) | **PATCH** /v1/variation-groups/{id} | Retitle a group, rename its axis, or change a group&#39;s purchase rule (written into every member&#39;s description). |
 
 
@@ -443,6 +512,202 @@ end
 - **Accept**: application/json
 
 
+## create_listing_bulk_attach_show
+
+> <CreateListingBulkAttachShowResponse> create_listing_bulk_attach_show
+
+Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+  result = api_instance.create_listing_bulk_attach_show
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_bulk_attach_show: #{e}"
+end
+```
+
+#### Using the create_listing_bulk_attach_show_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingBulkAttachShowResponse>, Integer, Hash)> create_listing_bulk_attach_show_with_http_info
+
+```ruby
+begin
+  # Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+  data, status_code, headers = api_instance.create_listing_bulk_attach_show_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingBulkAttachShowResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_bulk_attach_show_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateListingBulkAttachShowResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## create_listing_bulk_automation
+
+> <CreateListingBulkAutomationResponse> create_listing_bulk_automation
+
+Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+
+Body `{ verb, listingIds, params, filters? }`. `verb`: `offer_likers` (params `{ percent | amountCents, base?: \"current\" | \"original\", shippingDiscount?, message?, platforms? }`: a private offer to likers, and to eBay watchers; each marketplace's minimum discount, cooldown and per-listing count apply, and no offer goes below the seller's offer floor or break-even), `share` (`{ platforms? }`), `relist` (`{ platforms?, minAgeDays? }`) or `price_drop` (`{ percent | amountCents, floorCents?, platforms? }`). Up to 500 listings. Each listing comes back with `eligible`, the `platforms` it runs on and why any copy was `skipped`; `skippedWhy` counts the reasons. Starts one workflow run per kind of step (listed in `runs`, visible in the seller's Automation run history); the automation guardrails and plan limits apply to every step.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+  result = api_instance.create_listing_bulk_automation
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_bulk_automation: #{e}"
+end
+```
+
+#### Using the create_listing_bulk_automation_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingBulkAutomationResponse>, Integer, Hash)> create_listing_bulk_automation_with_http_info
+
+```ruby
+begin
+  # Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+  data, status_code, headers = api_instance.create_listing_bulk_automation_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingBulkAutomationResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_bulk_automation_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateListingBulkAutomationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## create_listing_bulk_automation_preview
+
+> <CreateAiExtractReceiptResponse> create_listing_bulk_automation_preview
+
+Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
+
+Body `{ verb, listingIds, params, filters? }`. `verb`: `offer_likers` (params `{ percent | amountCents, base?: \"current\" | \"original\", shippingDiscount?, message?, platforms? }`: a private offer to likers, and to eBay watchers; each marketplace's minimum discount, cooldown and per-listing count apply, and no offer goes below the seller's offer floor or break-even), `share` (`{ platforms? }`), `relist` (`{ platforms?, minAgeDays? }`) or `price_drop` (`{ percent | amountCents, floorCents?, platforms? }`). Up to 500 listings. Each listing comes back with `eligible`, the `platforms` it runs on and why any copy was `skipped`; `skippedWhy` counts the reasons. Changes nothing.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
+  result = api_instance.create_listing_bulk_automation_preview
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_bulk_automation_preview: #{e}"
+end
+```
+
+#### Using the create_listing_bulk_automation_preview_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateAiExtractReceiptResponse>, Integer, Hash)> create_listing_bulk_automation_preview_with_http_info
+
+```ruby
+begin
+  # Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
+  data, status_code, headers = api_instance.create_listing_bulk_automation_preview_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateAiExtractReceiptResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_bulk_automation_preview_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateAiExtractReceiptResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## create_listing_bulk_check_status
 
 > <CreateListingBulkDeleteResponse> create_listing_bulk_check_status(create_listing_bulk_delete_request)
@@ -512,7 +777,7 @@ end
 
 ## create_listing_bulk_crosspost
 
-> <CreateListingBulkDeleteResponse> create_listing_bulk_crosspost(create_listing_bulk_relist_request)
+> <CreateListingBulkCrosspostResponse> create_listing_bulk_crosspost(create_listing_bulk_crosspost_request)
 
 Bulk crosspost (no delist phase)
 
@@ -528,11 +793,11 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::ListingsApi.new
-create_listing_bulk_relist_request = Crossly::CreateListingBulkRelistRequest.new({listing_ids: ['listing_ids_example']}) # CreateListingBulkRelistRequest | 
+create_listing_bulk_crosspost_request = Crossly::CreateListingBulkCrosspostRequest.new({listing_ids: ['listing_ids_example']}) # CreateListingBulkCrosspostRequest | 
 
 begin
   # Bulk crosspost (no delist phase)
-  result = api_instance.create_listing_bulk_crosspost(create_listing_bulk_relist_request)
+  result = api_instance.create_listing_bulk_crosspost(create_listing_bulk_crosspost_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling ListingsApi->create_listing_bulk_crosspost: #{e}"
@@ -543,15 +808,15 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateListingBulkDeleteResponse>, Integer, Hash)> create_listing_bulk_crosspost_with_http_info(create_listing_bulk_relist_request)
+> <Array(<CreateListingBulkCrosspostResponse>, Integer, Hash)> create_listing_bulk_crosspost_with_http_info(create_listing_bulk_crosspost_request)
 
 ```ruby
 begin
   # Bulk crosspost (no delist phase)
-  data, status_code, headers = api_instance.create_listing_bulk_crosspost_with_http_info(create_listing_bulk_relist_request)
+  data, status_code, headers = api_instance.create_listing_bulk_crosspost_with_http_info(create_listing_bulk_crosspost_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <CreateListingBulkDeleteResponse>
+  p data # => <CreateListingBulkCrosspostResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling ListingsApi->create_listing_bulk_crosspost_with_http_info: #{e}"
 end
@@ -561,11 +826,78 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **create_listing_bulk_relist_request** | **CreateListingBulkRelistRequest** |  |  |
+| **create_listing_bulk_crosspost_request** | **CreateListingBulkCrosspostRequest** |  |  |
 
 ### Return type
 
-**CreateListingBulkDeleteResponse**
+**CreateListingBulkCrosspostResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_bulk_crosspost_preflight
+
+> <CreateListingBulkCrosspostPreflightResponse> create_listing_bulk_crosspost_preflight(create_listing_bulk_crosspost_preflight_request)
+
+Preflight a bulk crosspost: which marketplaces can take the selection
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+create_listing_bulk_crosspost_preflight_request = Crossly::CreateListingBulkCrosspostPreflightRequest.new({listing_ids: ['listing_ids_example']}) # CreateListingBulkCrosspostPreflightRequest | 
+
+begin
+  # Preflight a bulk crosspost: which marketplaces can take the selection
+  result = api_instance.create_listing_bulk_crosspost_preflight(create_listing_bulk_crosspost_preflight_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_bulk_crosspost_preflight: #{e}"
+end
+```
+
+#### Using the create_listing_bulk_crosspost_preflight_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingBulkCrosspostPreflightResponse>, Integer, Hash)> create_listing_bulk_crosspost_preflight_with_http_info(create_listing_bulk_crosspost_preflight_request)
+
+```ruby
+begin
+  # Preflight a bulk crosspost: which marketplaces can take the selection
+  data, status_code, headers = api_instance.create_listing_bulk_crosspost_preflight_with_http_info(create_listing_bulk_crosspost_preflight_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingBulkCrosspostPreflightResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_bulk_crosspost_preflight_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_listing_bulk_crosspost_preflight_request** | **CreateListingBulkCrosspostPreflightRequest** |  |  |
+
+### Return type
+
+**CreateListingBulkCrosspostPreflightResponse**
 
 ### Authorization
 
@@ -778,6 +1110,73 @@ end
 - **Accept**: application/json
 
 
+## create_listing_bulk_duplicate
+
+> <CreateListingBulkDuplicateResponse> create_listing_bulk_duplicate(create_listing_bulk_duplicate_request)
+
+One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+create_listing_bulk_duplicate_request = Crossly::CreateListingBulkDuplicateRequest.new({ids: ['ids_example']}) # CreateListingBulkDuplicateRequest | 
+
+begin
+  # One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
+  result = api_instance.create_listing_bulk_duplicate(create_listing_bulk_duplicate_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_bulk_duplicate: #{e}"
+end
+```
+
+#### Using the create_listing_bulk_duplicate_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingBulkDuplicateResponse>, Integer, Hash)> create_listing_bulk_duplicate_with_http_info(create_listing_bulk_duplicate_request)
+
+```ruby
+begin
+  # One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
+  data, status_code, headers = api_instance.create_listing_bulk_duplicate_with_http_info(create_listing_bulk_duplicate_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingBulkDuplicateResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_bulk_duplicate_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_listing_bulk_duplicate_request** | **CreateListingBulkDuplicateRequest** |  |  |
+
+### Return type
+
+**CreateListingBulkDuplicateResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## create_listing_bulk_hard_delete
 
 > <CreateListingBulkHardDeleteResponse> create_listing_bulk_hard_delete(create_listing_bulk_delete_request)
@@ -930,7 +1329,7 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::ListingsApi.new
-create_listing_bulk_update_request = Crossly::CreateListingBulkUpdateRequest.new({listing_ids: ['listing_ids_example'], updates: Crossly::CreateListingBulkUpdateRequestUpdates.new}) # CreateListingBulkUpdateRequest | 
+create_listing_bulk_update_request = Crossly::CreateListingBulkUpdateRequest.new({rows: [Crossly::CreateListingBulkUpdateRequestRows.new({id: 'id_example', fields: Crossly::CreateListingBulkUpdateRequestRowsFields.new})]}) # CreateListingBulkUpdateRequest | 
 
 begin
   # Bulk update listing fields
@@ -968,6 +1367,73 @@ end
 ### Return type
 
 **CreateListingBulkUpdateResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_bulk_update_preview
+
+> <CreateListingBulkUpdatePreviewResponse> create_listing_bulk_update_preview(create_listing_bulk_update_preview_request)
+
+Preview a bulk listing field update
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+create_listing_bulk_update_preview_request = Crossly::CreateListingBulkUpdatePreviewRequest.new({listing_ids: ['listing_ids_example'], updates: Crossly::CreateListingBulkUpdatePreviewRequestUpdates.new}) # CreateListingBulkUpdatePreviewRequest | 
+
+begin
+  # Preview a bulk listing field update
+  result = api_instance.create_listing_bulk_update_preview(create_listing_bulk_update_preview_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_bulk_update_preview: #{e}"
+end
+```
+
+#### Using the create_listing_bulk_update_preview_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingBulkUpdatePreviewResponse>, Integer, Hash)> create_listing_bulk_update_preview_with_http_info(create_listing_bulk_update_preview_request)
+
+```ruby
+begin
+  # Preview a bulk listing field update
+  data, status_code, headers = api_instance.create_listing_bulk_update_preview_with_http_info(create_listing_bulk_update_preview_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingBulkUpdatePreviewResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_bulk_update_preview_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_listing_bulk_update_preview_request** | **CreateListingBulkUpdatePreviewRequest** |  |  |
+
+### Return type
+
+**CreateListingBulkUpdatePreviewResponse**
 
 ### Authorization
 
@@ -1043,6 +1509,75 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_change_set_revert
+
+> <CreateListingChangeSetRevertResponse> create_listing_change_set_revert(id)
+
+Undo a change set.
+
+Puts every listing of the change set back to its old values and pushes them to the marketplaces. Returns `changeSetId` (the undo, itself undoable), `reverted`, `skipped` ([{ listingId, field }]) and `bulkJobId`. 409 `change_set_already_reverted` when it was undone already; 400 `change_set_nothing_to_revert` when every field was edited again since, `change_set_revert_too_large` over 100 listings for fields other than title / description / price.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # Undo a change set.
+  result = api_instance.create_listing_change_set_revert(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_change_set_revert: #{e}"
+end
+```
+
+#### Using the create_listing_change_set_revert_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingChangeSetRevertResponse>, Integer, Hash)> create_listing_change_set_revert_with_http_info(id)
+
+```ruby
+begin
+  # Undo a change set.
+  data, status_code, headers = api_instance.create_listing_change_set_revert_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingChangeSetRevertResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_change_set_revert_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**CreateListingChangeSetRevertResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
@@ -1182,6 +1717,275 @@ end
 - **Accept**: application/json
 
 
+## create_listing_csv_export
+
+> String create_listing_csv_export
+
+Export listings as CSV: the listings list query as `filter`, or `listingIds`, with `columns` [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # Export listings as CSV: the listings list query as `filter`, or `listingIds`, with `columns` [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+  result = api_instance.create_listing_csv_export
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_csv_export: #{e}"
+end
+```
+
+#### Using the create_listing_csv_export_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(String, Integer, Hash)> create_listing_csv_export_with_http_info
+
+```ruby
+begin
+  # Export listings as CSV: the listings list query as `filter`, or `listingIds`, with `columns` [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+  data, status_code, headers = api_instance.create_listing_csv_export_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => String
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_csv_export_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**String**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/csv, application/json
+
+
+## create_listing_csv_import_commit
+
+> <CreateListingCsvImportCommitResponse> create_listing_csv_import_commit(create_listing_csv_import_commit_request)
+
+Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+create_listing_csv_import_commit_request = Crossly::CreateListingCsvImportCommitRequest.new({csv: 'csv_example'}) # CreateListingCsvImportCommitRequest | 
+
+begin
+  # Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+  result = api_instance.create_listing_csv_import_commit(create_listing_csv_import_commit_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_csv_import_commit: #{e}"
+end
+```
+
+#### Using the create_listing_csv_import_commit_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingCsvImportCommitResponse>, Integer, Hash)> create_listing_csv_import_commit_with_http_info(create_listing_csv_import_commit_request)
+
+```ruby
+begin
+  # Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+  data, status_code, headers = api_instance.create_listing_csv_import_commit_with_http_info(create_listing_csv_import_commit_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingCsvImportCommitResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_csv_import_commit_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_listing_csv_import_commit_request** | **CreateListingCsvImportCommitRequest** |  |  |
+
+### Return type
+
+**CreateListingCsvImportCommitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_csv_import_validate
+
+> <CreateListingCsvImportValidateResponse> create_listing_csv_import_validate(create_listing_csv_import_commit_request)
+
+Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+create_listing_csv_import_commit_request = Crossly::CreateListingCsvImportCommitRequest.new({csv: 'csv_example'}) # CreateListingCsvImportCommitRequest | 
+
+begin
+  # Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+  result = api_instance.create_listing_csv_import_validate(create_listing_csv_import_commit_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_csv_import_validate: #{e}"
+end
+```
+
+#### Using the create_listing_csv_import_validate_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingCsvImportValidateResponse>, Integer, Hash)> create_listing_csv_import_validate_with_http_info(create_listing_csv_import_commit_request)
+
+```ruby
+begin
+  # Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+  data, status_code, headers = api_instance.create_listing_csv_import_validate_with_http_info(create_listing_csv_import_commit_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingCsvImportValidateResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_csv_import_validate_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_listing_csv_import_commit_request** | **CreateListingCsvImportCommitRequest** |  |  |
+
+### Return type
+
+**CreateListingCsvImportValidateResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_delist_outcome_retry
+
+> <CreateListingDelistOutcomeRetryResponse> create_listing_delist_outcome_retry(id, create_listing_delist_outcome_retry_request)
+
+Retry a sale's failed delist on one marketplace.
+
+Returns { saleId, platform, code, message }: `pending` when the delist was sent again, `already_delisted` when the listing is no longer live there. 404 `not_found` without that outcome; 409 `conflict` when it did not fail.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+create_listing_delist_outcome_retry_request = Crossly::CreateListingDelistOutcomeRetryRequest.new({platform: 'platform_example'}) # CreateListingDelistOutcomeRetryRequest | 
+
+begin
+  # Retry a sale's failed delist on one marketplace.
+  result = api_instance.create_listing_delist_outcome_retry(id, create_listing_delist_outcome_retry_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_delist_outcome_retry: #{e}"
+end
+```
+
+#### Using the create_listing_delist_outcome_retry_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingDelistOutcomeRetryResponse>, Integer, Hash)> create_listing_delist_outcome_retry_with_http_info(id, create_listing_delist_outcome_retry_request)
+
+```ruby
+begin
+  # Retry a sale's failed delist on one marketplace.
+  data, status_code, headers = api_instance.create_listing_delist_outcome_retry_with_http_info(id, create_listing_delist_outcome_retry_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingDelistOutcomeRetryResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_delist_outcome_retry_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **create_listing_delist_outcome_retry_request** | **CreateListingDelistOutcomeRetryRequest** |  |  |
+
+### Return type
+
+**CreateListingDelistOutcomeRetryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## create_listing_discrepancy_resolve
 
 > <CreateListingDiscrepancyResolveResponse> create_listing_discrepancy_resolve(id, discrepancy_id, create_listing_discrepancy_resolve_request)
@@ -1242,6 +2046,75 @@ end
 ### Return type
 
 **CreateListingDiscrepancyResolveResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_duplicate
+
+> <CreateListingDuplicateResponse> create_listing_duplicate(id, create_listing_duplicate_request)
+
+Copy a listing into 1-50 new drafts titled like the original (no \"[COPY]\" suffix; `duplicatedFromId` links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+create_listing_duplicate_request = Crossly::CreateListingDuplicateRequest.new # CreateListingDuplicateRequest | 
+
+begin
+  # Copy a listing into 1-50 new drafts titled like the original (no \"[COPY]\" suffix; `duplicatedFromId` links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
+  result = api_instance.create_listing_duplicate(id, create_listing_duplicate_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_duplicate: #{e}"
+end
+```
+
+#### Using the create_listing_duplicate_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingDuplicateResponse>, Integer, Hash)> create_listing_duplicate_with_http_info(id, create_listing_duplicate_request)
+
+```ruby
+begin
+  # Copy a listing into 1-50 new drafts titled like the original (no \"[COPY]\" suffix; `duplicatedFromId` links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
+  data, status_code, headers = api_instance.create_listing_duplicate_with_http_info(id, create_listing_duplicate_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingDuplicateResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_duplicate_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **create_listing_duplicate_request** | **CreateListingDuplicateRequest** |  |  |
+
+### Return type
+
+**CreateListingDuplicateResponse**
 
 ### Authorization
 
@@ -1322,6 +2195,146 @@ end
 - **Accept**: application/json
 
 
+## create_listing_issue_dismiss
+
+> <CreateListingIssueDismissResponse> create_listing_issue_dismiss(key, create_listing_issue_dismiss_request)
+
+Dismiss a listing issue for 7 or 30 days, or for good.
+
+Returns { key, until } (until null = for good). The issue leaves the queue while it lasts.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+key = 'key_example' # String | The issue key (from GET /api/v1/listings/issues).
+create_listing_issue_dismiss_request = Crossly::CreateListingIssueDismissRequest.new({days: Crossly::CreateListingIssueDismissRequestDaysOneOf::N7}) # CreateListingIssueDismissRequest | 
+
+begin
+  # Dismiss a listing issue for 7 or 30 days, or for good.
+  result = api_instance.create_listing_issue_dismiss(key, create_listing_issue_dismiss_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_issue_dismiss: #{e}"
+end
+```
+
+#### Using the create_listing_issue_dismiss_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingIssueDismissResponse>, Integer, Hash)> create_listing_issue_dismiss_with_http_info(key, create_listing_issue_dismiss_request)
+
+```ruby
+begin
+  # Dismiss a listing issue for 7 or 30 days, or for good.
+  data, status_code, headers = api_instance.create_listing_issue_dismiss_with_http_info(key, create_listing_issue_dismiss_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingIssueDismissResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_issue_dismiss_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **key** | **String** | The issue key (from GET /api/v1/listings/issues). |  |
+| **create_listing_issue_dismiss_request** | **CreateListingIssueDismissRequest** |  |  |
+
+### Return type
+
+**CreateListingIssueDismissResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_issue_fix
+
+> <CreateListingIssueFixResponse> create_listing_issue_fix(key)
+
+Run a listing issue's one-click fix.
+
+delist (sold_but_live, partially_delisted), push_quantity, apply_price (the suggested price), retry_publish, check_status or link_inventory. Returns { key, verb, status, message, bulkJobId }: status `queued` (sent to the marketplace), `done` or `cleared` (nothing left to fix). 400 `manual_fix` for add_sku.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+key = 'key_example' # String | The issue key (from GET /api/v1/listings/issues).
+
+begin
+  # Run a listing issue's one-click fix.
+  result = api_instance.create_listing_issue_fix(key)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_issue_fix: #{e}"
+end
+```
+
+#### Using the create_listing_issue_fix_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingIssueFixResponse>, Integer, Hash)> create_listing_issue_fix_with_http_info(key)
+
+```ruby
+begin
+  # Run a listing issue's one-click fix.
+  data, status_code, headers = api_instance.create_listing_issue_fix_with_http_info(key)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingIssueFixResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_issue_fix_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **key** | **String** | The issue key (from GET /api/v1/listings/issues). |  |
+
+### Return type
+
+**CreateListingIssueFixResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## create_listing_magic_fill
 
 > <CreateListingMagicFillResponse> create_listing_magic_fill(id, create_listing_magic_fill_request)
@@ -1391,6 +2404,75 @@ end
 - **Accept**: application/json
 
 
+## create_listing_marketplace_fit
+
+> <CreateListingMarketplaceFitResponse> create_listing_marketplace_fit(create_listing_marketplace_fit_request)
+
+Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
+
+Pass `listingIds` (up to 200), or describe the item with `categoryId` (master category), `brand` and `price` (major units); `platforms` narrows the marketplaces (default: every one you are connected to). Each row: `listPriceCents` (per-platform override, else your price rules), `feeCents` and `feeSource` (schedule | history | flat), `estNetCents`, your `medianDaysToSell` and 30-day `sellThrough` there over the last 365 days for that category/brand, `sampleSize`, `estimated` (the segment had fewer than 5 sales there, so your overall figures were used), `score`, `recommended` (top 3) and a plain-words `reason`. Best first. A listingIds set with none of yours is a 404.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+create_listing_marketplace_fit_request = Crossly::CreateListingMarketplaceFitRequest.new # CreateListingMarketplaceFitRequest | 
+
+begin
+  # Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
+  result = api_instance.create_listing_marketplace_fit(create_listing_marketplace_fit_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_marketplace_fit: #{e}"
+end
+```
+
+#### Using the create_listing_marketplace_fit_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingMarketplaceFitResponse>, Integer, Hash)> create_listing_marketplace_fit_with_http_info(create_listing_marketplace_fit_request)
+
+```ruby
+begin
+  # Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
+  data, status_code, headers = api_instance.create_listing_marketplace_fit_with_http_info(create_listing_marketplace_fit_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingMarketplaceFitResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_marketplace_fit_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_listing_marketplace_fit_request** | **CreateListingMarketplaceFitRequest** |  |  |
+
+### Return type
+
+**CreateListingMarketplaceFitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## create_listing_merge
 
 > <CreateListingMergeResponse> create_listing_merge(create_listing_merge_request)
@@ -1447,6 +2529,775 @@ end
 ### Return type
 
 **CreateListingMergeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_photo_cleanup
+
+> <CreateListingPhotoCleanupResponse> create_listing_photo_cleanup(create_listing_photo_cleanup_request)
+
+Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan's monthly photo edits (failed photos are free). Returns a jobId to poll.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+create_listing_photo_cleanup_request = Crossly::CreateListingPhotoCleanupRequest.new({ops: ['ops_example']}) # CreateListingPhotoCleanupRequest | 
+
+begin
+  # Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan's monthly photo edits (failed photos are free). Returns a jobId to poll.
+  result = api_instance.create_listing_photo_cleanup(create_listing_photo_cleanup_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_photo_cleanup: #{e}"
+end
+```
+
+#### Using the create_listing_photo_cleanup_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingPhotoCleanupResponse>, Integer, Hash)> create_listing_photo_cleanup_with_http_info(create_listing_photo_cleanup_request)
+
+```ruby
+begin
+  # Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan's monthly photo edits (failed photos are free). Returns a jobId to poll.
+  data, status_code, headers = api_instance.create_listing_photo_cleanup_with_http_info(create_listing_photo_cleanup_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingPhotoCleanupResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_photo_cleanup_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_listing_photo_cleanup_request** | **CreateListingPhotoCleanupRequest** |  |  |
+
+### Return type
+
+**CreateListingPhotoCleanupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_photo_variant_revert
+
+> <CreateListingPhotoVariantRevertResponse> create_listing_photo_variant_revert(variant_id)
+
+Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+variant_id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+
+begin
+  # Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+  result = api_instance.create_listing_photo_variant_revert(variant_id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_photo_variant_revert: #{e}"
+end
+```
+
+#### Using the create_listing_photo_variant_revert_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingPhotoVariantRevertResponse>, Integer, Hash)> create_listing_photo_variant_revert_with_http_info(variant_id)
+
+```ruby
+begin
+  # Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+  data, status_code, headers = api_instance.create_listing_photo_variant_revert_with_http_info(variant_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingPhotoVariantRevertResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_photo_variant_revert_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **variant_id** | **String** |  |  |
+
+### Return type
+
+**CreateListingPhotoVariantRevertResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## create_listing_proposal
+
+> <ListingProposalResponse> create_listing_proposal(opts)
+
+Propose listing changes for review.
+
+Exactly one of: `{ listingIds, generate: { fields: [title, description, specifics, tags], instructions? } }` (the AI writes each listing in the background: 202 with `status: generating`, poll GET /:id), `{ items: [{ listingId, field, after }] }` (fields: title, description, price, condition, brand, size, colors, tags) or `{ rows }` (a bulk-update rows body with \"set\" ops only). Values equal to the listing's are dropped; ones the store's automation guardrails stop are `blocked` with a `reason`. 400 `ai_key_required` without a usable AI key, `proposal_not_stageable` for an op that is not a \"set\".
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+opts = {
+  create_listing_proposal_request: Crossly::CreateListingProposalRequest.new # CreateListingProposalRequest | 
+}
+
+begin
+  # Propose listing changes for review.
+  result = api_instance.create_listing_proposal(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_proposal: #{e}"
+end
+```
+
+#### Using the create_listing_proposal_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListingProposalResponse>, Integer, Hash)> create_listing_proposal_with_http_info(opts)
+
+```ruby
+begin
+  # Propose listing changes for review.
+  data, status_code, headers = api_instance.create_listing_proposal_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListingProposalResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_proposal_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_listing_proposal_request** | **CreateListingProposalRequest** |  | [optional] |
+
+### Return type
+
+**ListingProposalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_proposal_apply
+
+> <CreateListingProposalApplyResponse> create_listing_proposal_apply(id, opts)
+
+Approve proposed changes.
+
+Writes the chosen pending items (`itemIds`, or `all: true`) to the listings and pushes them to the marketplaces. An item whose listing changed since it was proposed, or that the guardrails stop, is `blocked` instead. Returns `proposal`, `applied`, `blocked`, `failed` and `changeSetId` (undo it with POST /v1/listings/change-sets/:id/revert). 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+opts = {
+  create_listing_proposal_apply_request: Crossly::CreateListingProposalApplyRequest.new # CreateListingProposalApplyRequest | 
+}
+
+begin
+  # Approve proposed changes.
+  result = api_instance.create_listing_proposal_apply(id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_proposal_apply: #{e}"
+end
+```
+
+#### Using the create_listing_proposal_apply_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingProposalApplyResponse>, Integer, Hash)> create_listing_proposal_apply_with_http_info(id, opts)
+
+```ruby
+begin
+  # Approve proposed changes.
+  data, status_code, headers = api_instance.create_listing_proposal_apply_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingProposalApplyResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_proposal_apply_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **create_listing_proposal_apply_request** | **CreateListingProposalApplyRequest** |  | [optional] |
+
+### Return type
+
+**CreateListingProposalApplyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_proposal_regenerate
+
+> <ListingProposalResponse> create_listing_proposal_regenerate(id, opts)
+
+Rewrite proposed changes with a new instruction.
+
+The AI writes the chosen pending items (`itemIds`; none = every pending one, at most 25 listings) again following `instructions`. Each counts as one AI enhancement. 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+opts = {
+  create_listing_proposal_regenerate_request: Crossly::CreateListingProposalRegenerateRequest.new({instructions: 'instructions_example'}) # CreateListingProposalRegenerateRequest | 
+}
+
+begin
+  # Rewrite proposed changes with a new instruction.
+  result = api_instance.create_listing_proposal_regenerate(id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_proposal_regenerate: #{e}"
+end
+```
+
+#### Using the create_listing_proposal_regenerate_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListingProposalResponse>, Integer, Hash)> create_listing_proposal_regenerate_with_http_info(id, opts)
+
+```ruby
+begin
+  # Rewrite proposed changes with a new instruction.
+  data, status_code, headers = api_instance.create_listing_proposal_regenerate_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListingProposalResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_proposal_regenerate_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **create_listing_proposal_regenerate_request** | **CreateListingProposalRegenerateRequest** |  | [optional] |
+
+### Return type
+
+**ListingProposalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_proposal_reject
+
+> <ListingProposalResponse> create_listing_proposal_reject(id, opts)
+
+Reject proposed changes.
+
+Rejects the chosen pending items (`itemIds`; none = every pending item). Nothing is written. 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+opts = {
+  create_inventory_csv_export_request: Crossly::CreateInventoryCsvExportRequest.new # CreateInventoryCsvExportRequest | 
+}
+
+begin
+  # Reject proposed changes.
+  result = api_instance.create_listing_proposal_reject(id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_proposal_reject: #{e}"
+end
+```
+
+#### Using the create_listing_proposal_reject_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListingProposalResponse>, Integer, Hash)> create_listing_proposal_reject_with_http_info(id, opts)
+
+```ruby
+begin
+  # Reject proposed changes.
+  data, status_code, headers = api_instance.create_listing_proposal_reject_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListingProposalResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_proposal_reject_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **create_inventory_csv_export_request** | **CreateInventoryCsvExportRequest** |  | [optional] |
+
+### Return type
+
+**ListingProposalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_publish_task_discard
+
+> <CreateListingPublishTaskDiscardResponse> create_listing_publish_task_discard(id)
+
+Discard a failed publish task.
+
+Moves a failed task to `done` as `discarded`; nothing is sent to the marketplace. 404 for a task that is not yours; 409 for one that is not failed or was already retried or discarded.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # Discard a failed publish task.
+  result = api_instance.create_listing_publish_task_discard(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_publish_task_discard: #{e}"
+end
+```
+
+#### Using the create_listing_publish_task_discard_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingPublishTaskDiscardResponse>, Integer, Hash)> create_listing_publish_task_discard_with_http_info(id)
+
+```ruby
+begin
+  # Discard a failed publish task.
+  data, status_code, headers = api_instance.create_listing_publish_task_discard_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingPublishTaskDiscardResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_publish_task_discard_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**CreateListingPublishTaskDiscardResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## create_listing_publish_task_retry
+
+> <CreateListingPublishTaskRetryResponse> create_listing_publish_task_retry(create_listing_publish_task_retry_request)
+
+Retry failed publish tasks.
+
+Body `{ taskIds: uuid[] (1-200), confirmOverFreeQuota? }`. Returns `{ retried: [{ taskId, bulkJobId }], skipped: [{ taskId, reason }] }`: a task that is not failed, already live on the marketplace, or refused by a plan or marketplace limit is skipped with the reason, never an error for the whole call.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+create_listing_publish_task_retry_request = Crossly::CreateListingPublishTaskRetryRequest.new({task_ids: ['task_ids_example']}) # CreateListingPublishTaskRetryRequest | 
+
+begin
+  # Retry failed publish tasks.
+  result = api_instance.create_listing_publish_task_retry(create_listing_publish_task_retry_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_publish_task_retry: #{e}"
+end
+```
+
+#### Using the create_listing_publish_task_retry_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingPublishTaskRetryResponse>, Integer, Hash)> create_listing_publish_task_retry_with_http_info(create_listing_publish_task_retry_request)
+
+```ruby
+begin
+  # Retry failed publish tasks.
+  data, status_code, headers = api_instance.create_listing_publish_task_retry_with_http_info(create_listing_publish_task_retry_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingPublishTaskRetryResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_publish_task_retry_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_listing_publish_task_retry_request** | **CreateListingPublishTaskRetryRequest** |  |  |
+
+### Return type
+
+**CreateListingPublishTaskRetryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_revision_restore
+
+> <CreateListingChangeSetRevertResponse> create_listing_revision_restore(id, revision_id)
+
+Restore a listing to an earlier version.
+
+Puts the listing back to how it was before that revision: every field it or a later revision changed. 400 `revision_nothing_to_restore` when the listing already matches.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+revision_id = 'revision_id_example' # String | 
+
+begin
+  # Restore a listing to an earlier version.
+  result = api_instance.create_listing_revision_restore(id, revision_id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_revision_restore: #{e}"
+end
+```
+
+#### Using the create_listing_revision_restore_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingChangeSetRevertResponse>, Integer, Hash)> create_listing_revision_restore_with_http_info(id, revision_id)
+
+```ruby
+begin
+  # Restore a listing to an earlier version.
+  data, status_code, headers = api_instance.create_listing_revision_restore_with_http_info(id, revision_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingChangeSetRevertResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_revision_restore_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **revision_id** | **String** |  |  |
+
+### Return type
+
+**CreateListingChangeSetRevertResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## create_listing_schedule
+
+> <CreateListingScheduleResponse> create_listing_schedule(create_listing_schedule_request)
+
+Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+
+`verb` publish (default), delist or relist. mode `at`: every listing at `at`. mode `drip`: `perDay` a day from `startAt`, or spread across `times` (\"HH:MM\" in `tz`) each day. publish: `platforms` = where to publish (omitted = keep the ones booked); new marketplaces pass the plan, the monthly crosspost cap and the fee check (`confirmOverFreeQuota`). delist / relist: `platforms` omitted = every marketplace it is live on. Booking a listing again moves it. Returns { verb, scheduled, skipped[], firstAt, lastAt, days, message }.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+create_listing_schedule_request = Crossly::CreateListingScheduleRequest.new({ids: ['ids_example'], mode: 'at'}) # CreateListingScheduleRequest | 
+
+begin
+  # Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+  result = api_instance.create_listing_schedule(create_listing_schedule_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_schedule: #{e}"
+end
+```
+
+#### Using the create_listing_schedule_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingScheduleResponse>, Integer, Hash)> create_listing_schedule_with_http_info(create_listing_schedule_request)
+
+```ruby
+begin
+  # Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+  data, status_code, headers = api_instance.create_listing_schedule_with_http_info(create_listing_schedule_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingScheduleResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_schedule_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_listing_schedule_request** | **CreateListingScheduleRequest** |  |  |
+
+### Return type
+
+**CreateListingScheduleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_search_parse
+
+> <CreateListingSearchParseResponse> create_listing_search_parse(create_listing_search_parse_request)
+
+Turn a request in words (\"sold Nike over $50 this month\") into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in `dropped`.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+create_listing_search_parse_request = Crossly::CreateListingSearchParseRequest.new({q: 'q_example'}) # CreateListingSearchParseRequest | 
+
+begin
+  # Turn a request in words (\"sold Nike over $50 this month\") into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in `dropped`.
+  result = api_instance.create_listing_search_parse(create_listing_search_parse_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_search_parse: #{e}"
+end
+```
+
+#### Using the create_listing_search_parse_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingSearchParseResponse>, Integer, Hash)> create_listing_search_parse_with_http_info(create_listing_search_parse_request)
+
+```ruby
+begin
+  # Turn a request in words (\"sold Nike over $50 this month\") into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in `dropped`.
+  data, status_code, headers = api_instance.create_listing_search_parse_with_http_info(create_listing_search_parse_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingSearchParseResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_search_parse_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_listing_search_parse_request** | **CreateListingSearchParseRequest** |  |  |
+
+### Return type
+
+**CreateListingSearchParseResponse**
 
 ### Authorization
 
@@ -1592,11 +3443,350 @@ end
 - **Accept**: application/json
 
 
+## create_listing_unschedule
+
+> <CreateListingUnscheduleResponse> create_listing_unschedule(id, create_listing_unschedule_request)
+
+Take a listing off the scheduled queue.
+
+Clears its scheduled publish (a draft stays a draft) and cancels its pending delist / relist. `verb` or `actionId` clears only that booking. Returns { listingId, cleared, message }.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+create_listing_unschedule_request = Crossly::CreateListingUnscheduleRequest.new # CreateListingUnscheduleRequest | 
+
+begin
+  # Take a listing off the scheduled queue.
+  result = api_instance.create_listing_unschedule(id, create_listing_unschedule_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_unschedule: #{e}"
+end
+```
+
+#### Using the create_listing_unschedule_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingUnscheduleResponse>, Integer, Hash)> create_listing_unschedule_with_http_info(id, create_listing_unschedule_request)
+
+```ruby
+begin
+  # Take a listing off the scheduled queue.
+  data, status_code, headers = api_instance.create_listing_unschedule_with_http_info(id, create_listing_unschedule_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingUnscheduleResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_unschedule_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **create_listing_unschedule_request** | **CreateListingUnscheduleRequest** |  |  |
+
+### Return type
+
+**CreateListingUnscheduleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_listing_word_check
+
+> <CreateListingWordCheckResponse> create_listing_word_check
+
+Check a listing's words against the store's word alerts.
+
+Body: { title?, description?, tags?, brand?, platforms? (marketplace ids; omitted = only the rules that apply everywhere, reported as \"all\"), overrides? ({ <platform>: { title?, description?, tags?, brand? } }, checked instead for that marketplace) }. Returns `blocked` (marketplaces a block hit stops) and `results` [{ platform, blocked, reason, hits: [{ ruleId, pattern, match, field, tagIndex?, start, end, severity, note }] }]. Nothing is saved.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # Check a listing's words against the store's word alerts.
+  result = api_instance.create_listing_word_check
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_word_check: #{e}"
+end
+```
+
+#### Using the create_listing_word_check_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingWordCheckResponse>, Integer, Hash)> create_listing_word_check_with_http_info
+
+```ruby
+begin
+  # Check a listing's words against the store's word alerts.
+  data, status_code, headers = api_instance.create_listing_word_check_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingWordCheckResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_word_check_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateListingWordCheckResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## create_listing_word_rule
+
+> <CreateListingWordRuleResponse> create_listing_word_rule
+
+Add a word alert to the store.
+
+Body: { platform? (a marketplace id or \"all\", default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] = all), severity? (warn | block: a block hit stops that marketplace's publish), note?, enabled? }. A regex that matches empty text or nests repeats is a 400. Returns the rule.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # Add a word alert to the store.
+  result = api_instance.create_listing_word_rule
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_word_rule: #{e}"
+end
+```
+
+#### Using the create_listing_word_rule_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingWordRuleResponse>, Integer, Hash)> create_listing_word_rule_with_http_info
+
+```ruby
+begin
+  # Add a word alert to the store.
+  data, status_code, headers = api_instance.create_listing_word_rule_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingWordRuleResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_listing_word_rule_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateListingWordRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## create_live_destination
+
+> <LiveDestinationResponse> create_live_destination(opts)
+
+Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+opts = {
+  create_live_destination_request: Crossly::CreateLiveDestinationRequest.new({platform: 'custom', stream_key: 'stream_key_example'}) # CreateLiveDestinationRequest | 
+}
+
+begin
+  # Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+  result = api_instance.create_live_destination(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_live_destination: #{e}"
+end
+```
+
+#### Using the create_live_destination_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<LiveDestinationResponse>, Integer, Hash)> create_live_destination_with_http_info(opts)
+
+```ruby
+begin
+  # Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+  data, status_code, headers = api_instance.create_live_destination_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <LiveDestinationResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_live_destination_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_live_destination_request** | **CreateLiveDestinationRequest** |  | [optional] |
+
+### Return type
+
+**LiveDestinationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_live_destination_test
+
+> <LiveDestinationResponse> create_live_destination_test(id)
+
+Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+  result = api_instance.create_live_destination_test(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_live_destination_test: #{e}"
+end
+```
+
+#### Using the create_live_destination_test_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<LiveDestinationResponse>, Integer, Hash)> create_live_destination_test_with_http_info(id)
+
+```ruby
+begin
+  # Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+  data, status_code, headers = api_instance.create_live_destination_test_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <LiveDestinationResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_live_destination_test_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**LiveDestinationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## create_live_stream
 
 > <LiveStreamResponse> create_live_stream(create_live_stream_request)
 
-Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); `fromVault` names those that ship from your Crossly vault.
 
 ### Examples
 
@@ -1613,7 +3803,7 @@ api_instance = Crossly::ListingsApi.new
 create_live_stream_request = Crossly::CreateLiveStreamRequest.new({title: 'title_example', scheduled_at: 'scheduled_at_example'}) # CreateLiveStreamRequest | 
 
 begin
-  # Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+  # Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); `fromVault` names those that ship from your Crossly vault.
   result = api_instance.create_live_stream(create_live_stream_request)
   p result
 rescue Crossly::ApiError => e
@@ -1629,7 +3819,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+  # Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); `fromVault` names those that ship from your Crossly vault.
   data, status_code, headers = api_instance.create_live_stream_with_http_info(create_live_stream_request)
   p status_code # => 2xx
   p headers # => { ... }
@@ -1648,6 +3838,77 @@ end
 ### Return type
 
 **LiveStreamResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_live_stream_clip
+
+> <CreateLiveStreamClipResponse> create_live_stream_clip(id, opts)
+
+Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+opts = {
+  create_live_stream_clip_request: Crossly::CreateLiveStreamClipRequest.new({start_sec: 3.56, end_sec: 3.56}) # CreateLiveStreamClipRequest | 
+}
+
+begin
+  # Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
+  result = api_instance.create_live_stream_clip(id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_live_stream_clip: #{e}"
+end
+```
+
+#### Using the create_live_stream_clip_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateLiveStreamClipResponse>, Integer, Hash)> create_live_stream_clip_with_http_info(id, opts)
+
+```ruby
+begin
+  # Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
+  data, status_code, headers = api_instance.create_live_stream_clip_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateLiveStreamClipResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_live_stream_clip_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **create_live_stream_clip_request** | **CreateLiveStreamClipRequest** |  | [optional] |
+
+### Return type
+
+**CreateLiveStreamClipResponse**
 
 ### Authorization
 
@@ -1857,6 +4118,73 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## create_live_stream_next_lineup
+
+> <CreateLiveStreamNextLineupResponse> create_live_stream_next_lineup(create_live_stream_next_lineup_request)
+
+Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+create_live_stream_next_lineup_request = Crossly::CreateLiveStreamNextLineupRequest.new({vault_item_id: 'vault_item_id_example'}) # CreateLiveStreamNextLineupRequest | 
+
+begin
+  # Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
+  result = api_instance.create_live_stream_next_lineup(create_live_stream_next_lineup_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_live_stream_next_lineup: #{e}"
+end
+```
+
+#### Using the create_live_stream_next_lineup_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateLiveStreamNextLineupResponse>, Integer, Hash)> create_live_stream_next_lineup_with_http_info(create_live_stream_next_lineup_request)
+
+```ruby
+begin
+  # Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
+  data, status_code, headers = api_instance.create_live_stream_next_lineup_with_http_info(create_live_stream_next_lineup_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateLiveStreamNextLineupResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->create_live_stream_next_lineup_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_live_stream_next_lineup_request** | **CreateLiveStreamNextLineupRequest** |  |  |
+
+### Return type
+
+**CreateLiveStreamNextLineupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
@@ -2609,7 +4937,7 @@ end
 
 > <CreateStoryResponse> create_story(create_story_request)
 
-Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
 
 ### Examples
 
@@ -2626,7 +4954,7 @@ api_instance = Crossly::ListingsApi.new
 create_story_request = Crossly::CreateStoryRequest.new({slides: [Crossly::CreateStoryRequestSlides.new({media_url: 'media_url_example'})]}) # CreateStoryRequest | 
 
 begin
-  # Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+  # Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
   result = api_instance.create_story(create_story_request)
   p result
 rescue Crossly::ApiError => e
@@ -2642,7 +4970,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+  # Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
   data, status_code, headers = api_instance.create_story_with_http_info(create_story_request)
   p status_code # => 2xx
   p headers # => { ... }
@@ -3282,6 +5610,209 @@ end
 - **Accept**: application/json
 
 
+## delete_listing_word_rule
+
+> <DeleteListingWordRuleResponse> delete_listing_word_rule(id)
+
+Remove a word alert.
+
+Removes the store's own rule (`deleted: true`). For a built-in it removes the store's changes, so Crossly's version applies again (`deleted: false`, `rule`).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # Remove a word alert.
+  result = api_instance.delete_listing_word_rule(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->delete_listing_word_rule: #{e}"
+end
+```
+
+#### Using the delete_listing_word_rule_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DeleteListingWordRuleResponse>, Integer, Hash)> delete_listing_word_rule_with_http_info(id)
+
+```ruby
+begin
+  # Remove a word alert.
+  data, status_code, headers = api_instance.delete_listing_word_rule_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DeleteListingWordRuleResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->delete_listing_word_rule_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**DeleteListingWordRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## delete_live_clip
+
+> <DeleteLiveClipResponse> delete_live_clip(clip_id)
+
+Take a clip down.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+clip_id = 'clip_id_example' # String | 
+
+begin
+  # Take a clip down.
+  result = api_instance.delete_live_clip(clip_id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->delete_live_clip: #{e}"
+end
+```
+
+#### Using the delete_live_clip_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> delete_live_clip_with_http_info(clip_id)
+
+```ruby
+begin
+  # Take a clip down.
+  data, status_code, headers = api_instance.delete_live_clip_with_http_info(clip_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DeleteLiveClipResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->delete_live_clip_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **clip_id** | **String** |  |  |
+
+### Return type
+
+**DeleteLiveClipResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## delete_live_destination
+
+> <DeleteStoryResponse> delete_live_destination(id)
+
+Remove a simulcast destination. Refused while a live show is sending to it.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # Remove a simulcast destination. Refused while a live show is sending to it.
+  result = api_instance.delete_live_destination(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->delete_live_destination: #{e}"
+end
+```
+
+#### Using the delete_live_destination_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DeleteStoryResponse>, Integer, Hash)> delete_live_destination_with_http_info(id)
+
+```ruby
+begin
+  # Remove a simulcast destination. Refused while a live show is sending to it.
+  data, status_code, headers = api_instance.delete_live_destination_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DeleteStoryResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->delete_live_destination_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**DeleteStoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## delete_live_stream_pin_launch
 
 > <OkResponse> delete_live_stream_pin_launch(id)
@@ -3351,7 +5882,7 @@ end
 
 ## delete_rental_offer
 
-> <UpdateGroupBuyResponse> delete_rental_offer(platform_listing_id)
+> <DeleteLiveClipResponse> delete_rental_offer(platform_listing_id)
 
 Stop offering a listing for rent (existing bookings stand).
 
@@ -3382,7 +5913,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> delete_rental_offer_with_http_info(platform_listing_id)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> delete_rental_offer_with_http_info(platform_listing_id)
 
 ```ruby
 begin
@@ -3390,7 +5921,7 @@ begin
   data, status_code, headers = api_instance.delete_rental_offer_with_http_info(platform_listing_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling ListingsApi->delete_rental_offer_with_http_info: #{e}"
 end
@@ -3404,7 +5935,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3485,7 +6016,7 @@ end
 
 ## delete_variation_group
 
-> <UpdateGroupBuyResponse> delete_variation_group(id)
+> <DeleteLiveClipResponse> delete_variation_group(id)
 
 Dissolve a group. Its options stay as ordinary listings.
 
@@ -3516,7 +6047,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> delete_variation_group_with_http_info(id)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> delete_variation_group_with_http_info(id)
 
 ```ruby
 begin
@@ -3524,7 +6055,7 @@ begin
   data, status_code, headers = api_instance.delete_variation_group_with_http_info(id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling ListingsApi->delete_variation_group_with_http_info: #{e}"
 end
@@ -3538,7 +6069,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3751,6 +6282,205 @@ end
 - **Accept**: application/json
 
 
+## get_listing_change_set
+
+> <GetListingChangeSetResponse> get_listing_change_set(id)
+
+Get a change set with its revisions.
+
+The change set and up to 200 of its revisions, each with its field `diff` ({ field: { from, to } }).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # Get a change set with its revisions.
+  result = api_instance.get_listing_change_set(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_change_set: #{e}"
+end
+```
+
+#### Using the get_listing_change_set_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetListingChangeSetResponse>, Integer, Hash)> get_listing_change_set_with_http_info(id)
+
+```ruby
+begin
+  # Get a change set with its revisions.
+  data, status_code, headers = api_instance.get_listing_change_set_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetListingChangeSetResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_change_set_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**GetListingChangeSetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_listing_csv_column
+
+> <GetListingCsvColumnResponse> get_listing_csv_column
+
+The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+  result = api_instance.get_listing_csv_column
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_csv_column: #{e}"
+end
+```
+
+#### Using the get_listing_csv_column_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetListingCsvColumnResponse>, Integer, Hash)> get_listing_csv_column_with_http_info
+
+```ruby
+begin
+  # The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+  data, status_code, headers = api_instance.get_listing_csv_column_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetListingCsvColumnResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_csv_column_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetListingCsvColumnResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_listing_default
+
+> <GetListingDefaultResponse> get_listing_default
+
+Get the store's listing defaults.
+
+`ai` ({ tone: neutral | friendly | professional | humorous, length: standard | concise, `fillOptionalFields`, `instructions` { title, description, condition }, `templates` [{ id, name, prompt }] }), `descriptionFooter` (appended to every published description), `marketplaceFooters` (a marketplace's own footer, instead of the store's), `defaultMarketplaces` (where a new listing starts; [] = every listable one), `photoFit` (marketplace id → crop | pad_white | pad_black: how its photos are fitted to its frame on publish; absent = as uploaded), `staleAfterDays`, `requireSku` and `version`.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # Get the store's listing defaults.
+  result = api_instance.get_listing_default
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_default: #{e}"
+end
+```
+
+#### Using the get_listing_default_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetListingDefaultResponse>, Integer, Hash)> get_listing_default_with_http_info
+
+```ruby
+begin
+  # Get the store's listing defaults.
+  data, status_code, headers = api_instance.get_listing_default_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetListingDefaultResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_default_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetListingDefaultResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_listing_facet
 
 > <GetListingFacetResponse> get_listing_facet
@@ -3804,6 +6534,142 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetListingFacetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_listing_photo_cleanup
+
+> <GetListingPhotoCleanupResponse> get_listing_photo_cleanup(job_id)
+
+A photo cleanup's progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+job_id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+
+begin
+  # A photo cleanup's progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+  result = api_instance.get_listing_photo_cleanup(job_id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_photo_cleanup: #{e}"
+end
+```
+
+#### Using the get_listing_photo_cleanup_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetListingPhotoCleanupResponse>, Integer, Hash)> get_listing_photo_cleanup_with_http_info(job_id)
+
+```ruby
+begin
+  # A photo cleanup's progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+  data, status_code, headers = api_instance.get_listing_photo_cleanup_with_http_info(job_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetListingPhotoCleanupResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_photo_cleanup_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **job_id** | **String** |  |  |
+
+### Return type
+
+**GetListingPhotoCleanupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_listing_proposal
+
+> <ListingProposalResponse> get_listing_proposal(id)
+
+Get a proposal with its items.
+
+Every item: the listing, the `field`, `before` (its value when proposed) and `after` (the proposed value), `status` and, when blocked or failed, the `reason`. Poll it while `status` is `generating`.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # Get a proposal with its items.
+  result = api_instance.get_listing_proposal(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_proposal: #{e}"
+end
+```
+
+#### Using the get_listing_proposal_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListingProposalResponse>, Integer, Hash)> get_listing_proposal_with_http_info(id)
+
+```ruby
+begin
+  # Get a proposal with its items.
+  data, status_code, headers = api_instance.get_listing_proposal_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListingProposalResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_proposal_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**ListingProposalResponse**
 
 ### Authorization
 
@@ -3942,6 +6808,534 @@ end
 ### Return type
 
 **GetListingSkuExistResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_listing_word_rule
+
+> <GetListingWordRuleResponse> get_listing_word_rule
+
+List the store's word alerts.
+
+`rules`: [{ id, platform (a marketplace id or \"all\"), pattern, match (word | regex), fields ([] = title, description, tags and brand), severity (warn | block), note, enabled, builtIn }]. Crossly's built-ins come first with id `default:<key>`; a block-severity hit stops that marketplace's publish.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # List the store's word alerts.
+  result = api_instance.get_listing_word_rule
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_word_rule: #{e}"
+end
+```
+
+#### Using the get_listing_word_rule_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetListingWordRuleResponse>, Integer, Hash)> get_listing_word_rule_with_http_info
+
+```ruby
+begin
+  # List the store's word alerts.
+  data, status_code, headers = api_instance.get_listing_word_rule_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetListingWordRuleResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_listing_word_rule_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetListingWordRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_live_destination
+
+> <GetLiveDestinationResponse> get_live_destination
+
+The store's simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported=false when this deployment's video provider cannot re-broadcast.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # The store's simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported=false when this deployment's video provider cannot re-broadcast.
+  result = api_instance.get_live_destination
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_destination: #{e}"
+end
+```
+
+#### Using the get_live_destination_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetLiveDestinationResponse>, Integer, Hash)> get_live_destination_with_http_info
+
+```ruby
+begin
+  # The store's simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported=false when this deployment's video provider cannot re-broadcast.
+  data, status_code, headers = api_instance.get_live_destination_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetLiveDestinationResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_destination_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetLiveDestinationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_live_setting
+
+> <GetLiveSettingResponse> get_live_setting
+
+The store's live-show defaults: the control room's preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool's starting entry rule (follow | comment + keyword | tip) and winner count.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # The store's live-show defaults: the control room's preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool's starting entry rule (follow | comment + keyword | tip) and winner count.
+  result = api_instance.get_live_setting
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_setting: #{e}"
+end
+```
+
+#### Using the get_live_setting_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetLiveSettingResponse>, Integer, Hash)> get_live_setting_with_http_info
+
+```ruby
+begin
+  # The store's live-show defaults: the control room's preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool's starting entry rule (follow | comment + keyword | tip) and winner count.
+  data, status_code, headers = api_instance.get_live_setting_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetLiveSettingResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_setting_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetLiveSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_live_show_upcoming
+
+> <GetLiveShowUpcomingResponse> get_live_show_upcoming(opts)
+
+Your shows that can still take listings (scheduled or live), soonest first. include=whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+opts = {
+  include: 'include_example' # String | 
+}
+
+begin
+  # Your shows that can still take listings (scheduled or live), soonest first. include=whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+  result = api_instance.get_live_show_upcoming(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_show_upcoming: #{e}"
+end
+```
+
+#### Using the get_live_show_upcoming_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetLiveShowUpcomingResponse>, Integer, Hash)> get_live_show_upcoming_with_http_info(opts)
+
+```ruby
+begin
+  # Your shows that can still take listings (scheduled or live), soonest first. include=whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+  data, status_code, headers = api_instance.get_live_show_upcoming_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetLiveShowUpcomingResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_show_upcoming_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **include** | **String** |  | [optional] |
+
+### Return type
+
+**GetLiveShowUpcomingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_live_stream_analytic
+
+> <GetLiveStreamAnalyticResponse> get_live_stream_analytic(id)
+
+A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+  result = api_instance.get_live_stream_analytic(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_stream_analytic: #{e}"
+end
+```
+
+#### Using the get_live_stream_analytic_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetLiveStreamAnalyticResponse>, Integer, Hash)> get_live_stream_analytic_with_http_info(id)
+
+```ruby
+begin
+  # A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+  data, status_code, headers = api_instance.get_live_stream_analytic_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetLiveStreamAnalyticResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_stream_analytic_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**GetLiveStreamAnalyticResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_live_stream_destination
+
+> <GetLiveStreamDestinationResponse> get_live_stream_destination(id)
+
+Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly's chat and checkout.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly's chat and checkout.
+  result = api_instance.get_live_stream_destination(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_stream_destination: #{e}"
+end
+```
+
+#### Using the get_live_stream_destination_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetLiveStreamDestinationResponse>, Integer, Hash)> get_live_stream_destination_with_http_info(id)
+
+```ruby
+begin
+  # Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly's chat and checkout.
+  data, status_code, headers = api_instance.get_live_stream_destination_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetLiveStreamDestinationResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_stream_destination_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**GetLiveStreamDestinationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_live_stream_promote
+
+> <GetLiveStreamPromoteResponse> get_live_stream_promote(id)
+
+A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+  result = api_instance.get_live_stream_promote(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_stream_promote: #{e}"
+end
+```
+
+#### Using the get_live_stream_promote_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetLiveStreamPromoteResponse>, Integer, Hash)> get_live_stream_promote_with_http_info(id)
+
+```ruby
+begin
+  # A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+  data, status_code, headers = api_instance.get_live_stream_promote_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetLiveStreamPromoteResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_stream_promote_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**GetLiveStreamPromoteResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_live_stream_promote_setting
+
+> <GetLiveStreamPromoteSettingResponse> get_live_stream_promote_setting
+
+Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
+  result = api_instance.get_live_stream_promote_setting
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_stream_promote_setting: #{e}"
+end
+```
+
+#### Using the get_live_stream_promote_setting_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetLiveStreamPromoteSettingResponse>, Integer, Hash)> get_live_stream_promote_setting_with_http_info
+
+```ruby
+begin
+  # Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
+  data, status_code, headers = api_instance.get_live_stream_promote_setting_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetLiveStreamPromoteSettingResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_live_stream_promote_setting_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetLiveStreamPromoteSettingResponse**
 
 ### Authorization
 
@@ -4703,6 +8097,148 @@ end
 - **Accept**: application/json
 
 
+## get_story_analytic
+
+> <GetStoryAnalyticResponse> get_story_analytic(id)
+
+One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+  result = api_instance.get_story_analytic(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_story_analytic: #{e}"
+end
+```
+
+#### Using the get_story_analytic_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetStoryAnalyticResponse>, Integer, Hash)> get_story_analytic_with_http_info(id)
+
+```ruby
+begin
+  # One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+  data, status_code, headers = api_instance.get_story_analytic_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetStoryAnalyticResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->get_story_analytic_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**GetStoryAnalyticResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_calendar
+
+> <ListCalendarResponse> list_calendar(opts)
+
+Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
+
+Soonest first. Each entry: `kind`, `source` (the exact feature, e.g. brand_drop or auction), `title`, `startsAt` / `endsAt` (ISO 8601; an all-day entry runs 00:00Z to 00:00Z the day after its last), `href` (the dashboard page that manages it) and `conflict` with `conflicts[]` ({ id, reason }) when it clashes with another entry: a drop during a live show, a timed sale while you are on vacation. Default window: a week back to 60 days ahead; at most 186 days. `meta.partial` is true when a source could not be read.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+opts = {
+  from: 'from_example', # String | Start: YYYY-MM-DD or an ISO 8601 date-time.
+  to: 'to_example', # String | End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time.
+  kinds: 'kinds_example' # String | Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind.
+}
+
+begin
+  # Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
+  result = api_instance.list_calendar(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_calendar: #{e}"
+end
+```
+
+#### Using the list_calendar_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListCalendarResponse>, Integer, Hash)> list_calendar_with_http_info(opts)
+
+```ruby
+begin
+  # Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
+  data, status_code, headers = api_instance.list_calendar_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListCalendarResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_calendar_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **from** | **String** | Start: YYYY-MM-DD or an ISO 8601 date-time. | [optional] |
+| **to** | **String** | End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. | [optional] |
+| **kinds** | **String** | Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. | [optional] |
+
+### Return type
+
+**ListCalendarResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## list_event_attendees
 
 > <ListEventAttendeesResponse> list_event_attendees(id)
@@ -4901,6 +8437,160 @@ end
 - **Accept**: application/json
 
 
+## list_listing_change_sets
+
+> <ListListingChangeSetsResponse> list_listing_change_sets(opts)
+
+List change sets (edits that can be undone).
+
+Every action that changed listings: `source` (editor, bulk_edit, grid, ai_improve, repricer, workflow, api, mcp, restore, revert), `rowCount` listings, the `fields` it touched, who made it (`actor.kind`: user, member, workflow, ai, api, mcp, system), `revertedAt` once undone and a `sample` of its listings. Filter with `source`. Kept 90 days. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page; absent on the last page.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+opts = {
+  limit: 8.14, # Float | 
+  before: 'before_example', # String | 
+  source: 'api' # String | 
+}
+
+begin
+  # List change sets (edits that can be undone).
+  result = api_instance.list_listing_change_sets(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_change_sets: #{e}"
+end
+```
+
+#### Using the list_listing_change_sets_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListListingChangeSetsResponse>, Integer, Hash)> list_listing_change_sets_with_http_info(opts)
+
+```ruby
+begin
+  # List change sets (edits that can be undone).
+  data, status_code, headers = api_instance.list_listing_change_sets_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListListingChangeSetsResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_change_sets_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **limit** | **Float** |  | [optional] |
+| **before** | **String** |  | [optional] |
+| **source** | **String** |  | [optional] |
+
+### Return type
+
+**ListListingChangeSetsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_listing_delist_outcomes
+
+> <ListListingDelistOutcomesResponse> list_listing_delist_outcomes(opts)
+
+List delist outcomes: per sale, what happened on every other marketplace.
+
+Sales newest first, the last 60 days by default (`from` reaches further, up to 90). Each row: `saleId`, `listingId`, `listingTitle`, `soldOn`, `detectedAt`, `qtySold`, `qtyRemaining` and `outcomes[]` ({ platform, accountSlot, code, at, error, attempt }), code one of delisted, delisted_after_offer_cancel, qty_decremented, not_listed, already_delisted, disabled_by_policy, failed_connection, failed_unexpected, pending. `status` narrows to sales with a failed outcome, one still pending, or all settled (done). Retry a failed one with POST /api/v1/listings/delist-outcomes/:saleId/retry.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+opts = {
+  from: 'from_example', # String | Only sales from this time on (ISO date or date-time).
+  status: 'all', # String | 
+  listing_id: '38400000-8cf0-11bd-b23e-10b96e4ef00d', # String | Only this listing's sales.
+  page: 56, # Integer | 
+  limit: 56 # Integer | 
+}
+
+begin
+  # List delist outcomes: per sale, what happened on every other marketplace.
+  result = api_instance.list_listing_delist_outcomes(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_delist_outcomes: #{e}"
+end
+```
+
+#### Using the list_listing_delist_outcomes_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListListingDelistOutcomesResponse>, Integer, Hash)> list_listing_delist_outcomes_with_http_info(opts)
+
+```ruby
+begin
+  # List delist outcomes: per sale, what happened on every other marketplace.
+  data, status_code, headers = api_instance.list_listing_delist_outcomes_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListListingDelistOutcomesResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_delist_outcomes_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **from** | **String** | Only sales from this time on (ISO date or date-time). | [optional] |
+| **status** | **String** |  | [optional] |
+| **listing_id** | **String** | Only this listing&#39;s sales. | [optional] |
+| **page** | **Integer** |  | [optional] |
+| **limit** | **Integer** |  | [optional] |
+
+### Return type
+
+**ListListingDelistOutcomesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## list_listing_discrepancies
 
 > <ListListingDiscrepanciesResponse> list_listing_discrepancies(id)
@@ -5021,6 +8711,389 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListListingIdsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_listing_issues
+
+> <ListListingIssuesResponse> list_listing_issues(opts)
+
+List listing issues: what needs attention across the inventory, each with a one-click fix.
+
+Open (not dismissed) issues, most severe first. Each: `key`, `type` (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), `severity`, `listingId`, `listingTitle`, `platform`, `accountSlot`, `reason`, `fix` ({ verb, label }), and for qty_mismatch `listedQuantity` / `expectedQuantity`, for price_drift `listedPrice` / `suggestedPrice` / `currency`. `meta.counts` holds the open issues per type whatever `type` filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+opts = {
+  type: 'all', # String | 
+  listing_id: '38400000-8cf0-11bd-b23e-10b96e4ef00d', # String | Only this listing's issues.
+  page: 56, # Integer | 
+  limit: 56 # Integer | 
+}
+
+begin
+  # List listing issues: what needs attention across the inventory, each with a one-click fix.
+  result = api_instance.list_listing_issues(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_issues: #{e}"
+end
+```
+
+#### Using the list_listing_issues_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListListingIssuesResponse>, Integer, Hash)> list_listing_issues_with_http_info(opts)
+
+```ruby
+begin
+  # List listing issues: what needs attention across the inventory, each with a one-click fix.
+  data, status_code, headers = api_instance.list_listing_issues_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListListingIssuesResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_issues_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **type** | **String** |  | [optional] |
+| **listing_id** | **String** | Only this listing&#39;s issues. | [optional] |
+| **page** | **Integer** |  | [optional] |
+| **limit** | **Integer** |  | [optional] |
+
+### Return type
+
+**ListListingIssuesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_listing_proposals
+
+> <ListListingProposalsResponse> list_listing_proposals(opts)
+
+List proposed listing changes.
+
+Proposals waiting for review or already reviewed: `source` (ai_bulk, mcp, workflow, manual, api), `status` (generating, open, closed, failed), item `counts` by status (pending, applied, rejected, blocked, failed) and `listingCount`. Filter with `status` (open, closed, all) and `source`. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+opts = {
+  status: 'all', # String | 
+  source: 'api', # String | 
+  limit: 8.14, # Float | 
+  before: 'before_example' # String | 
+}
+
+begin
+  # List proposed listing changes.
+  result = api_instance.list_listing_proposals(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_proposals: #{e}"
+end
+```
+
+#### Using the list_listing_proposals_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListListingProposalsResponse>, Integer, Hash)> list_listing_proposals_with_http_info(opts)
+
+```ruby
+begin
+  # List proposed listing changes.
+  data, status_code, headers = api_instance.list_listing_proposals_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListListingProposalsResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_proposals_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **status** | **String** |  | [optional] |
+| **source** | **String** |  | [optional] |
+| **limit** | **Float** |  | [optional] |
+| **before** | **String** |  | [optional] |
+
+### Return type
+
+**ListListingProposalsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_listing_publish_tasks
+
+> <ListListingPublishTasksResponse> list_listing_publish_tasks(opts)
+
+List publish tasks (the Publishing queue).
+
+One row per listing × marketplace of a crosspost, update, delist or relist job in the last 30 days, newest first. `state`: `active` (default), `failed` or `done`. Optional `platform`, `listingId`. Keyset paging: pass `meta.nextCursor` back as `cursor`. `meta.counts` holds the total per state. Retry failed tasks with POST /v1/listings/publish-tasks/retry.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+opts = {
+  state: 'active', # String | 
+  limit: 8.14, # Float | 
+  cursor: 'cursor_example', # String | 
+  platform: 'platform_example', # String | 
+  listing_id: 'listing_id_example' # String | 
+}
+
+begin
+  # List publish tasks (the Publishing queue).
+  result = api_instance.list_listing_publish_tasks(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_publish_tasks: #{e}"
+end
+```
+
+#### Using the list_listing_publish_tasks_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListListingPublishTasksResponse>, Integer, Hash)> list_listing_publish_tasks_with_http_info(opts)
+
+```ruby
+begin
+  # List publish tasks (the Publishing queue).
+  data, status_code, headers = api_instance.list_listing_publish_tasks_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListListingPublishTasksResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_publish_tasks_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **state** | **String** |  | [optional] |
+| **limit** | **Float** |  | [optional] |
+| **cursor** | **String** |  | [optional] |
+| **platform** | **String** |  | [optional] |
+| **listing_id** | **String** |  | [optional] |
+
+### Return type
+
+**ListListingPublishTasksResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_listing_revisions
+
+> <ListListingRevisionsResponse> list_listing_revisions(id, opts)
+
+List a listing's revisions.
+
+Each revision: `diff` ({ field: { from, to } } over title, description, price, quantity, condition, brand, size, color, tags, sku, images, category), the change set it belongs to (`changeSetId`, `source`, `label`), who made it (`actor`) and `revertedAt` when that change set was undone. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page; absent on the last page.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+opts = {
+  limit: 8.14, # Float | 
+  before: 'before_example' # String | 
+}
+
+begin
+  # List a listing's revisions.
+  result = api_instance.list_listing_revisions(id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_revisions: #{e}"
+end
+```
+
+#### Using the list_listing_revisions_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListListingRevisionsResponse>, Integer, Hash)> list_listing_revisions_with_http_info(id, opts)
+
+```ruby
+begin
+  # List a listing's revisions.
+  data, status_code, headers = api_instance.list_listing_revisions_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListListingRevisionsResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_revisions_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **limit** | **Float** |  | [optional] |
+| **before** | **String** |  | [optional] |
+
+### Return type
+
+**ListListingRevisionsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_listing_scheduled
+
+> <ListListingScheduledResponse> list_listing_scheduled(opts)
+
+List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
+
+Each entry: `key`, `listingId`, `title`, `imageUrl`, `listingStatus`, `verb` (publish, delist or relist), `platforms` (null = every marketplace the listing is live on when it fires), `runAt` and `actionId` (the delist / relist booking; null for a publish). Default window: now to 31 days on, at most 62 days. `meta` holds the window. Book or move with POST /api/v1/listings/schedule, clear with POST /api/v1/listings/:id/unschedule.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+opts = {
+  from: Time.parse('2013-10-20T19:20:30+01:00'), # Time | 
+  to: Time.parse('2013-10-20T19:20:30+01:00'), # Time | 
+  verb: 'publish' # String | 
+}
+
+begin
+  # List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
+  result = api_instance.list_listing_scheduled(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_scheduled: #{e}"
+end
+```
+
+#### Using the list_listing_scheduled_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListListingScheduledResponse>, Integer, Hash)> list_listing_scheduled_with_http_info(opts)
+
+```ruby
+begin
+  # List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
+  data, status_code, headers = api_instance.list_listing_scheduled_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListListingScheduledResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_listing_scheduled_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **from** | **Time** |  | [optional] |
+| **to** | **Time** |  | [optional] |
+| **verb** | **String** |  | [optional] |
+
+### Return type
+
+**ListListingScheduledResponse**
 
 ### Authorization
 
@@ -5200,7 +9273,13 @@ opts = {
   kind: 'physical', # String | Physical goods or Web3 assets (NFT listings). Omit for both.
   tag: ['inner_example'], # Array<String> | Only listings carrying ANY of these tags (case-insensitive): repeat `tag` or comma-separate.
   still_live: true, # Boolean | Only listings still active on at least one marketplace. With status=sold: sold items still buyable somewhere (a delist failed, is pending or never ran).
-  assignee: 'assignee_example' # String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+  assignee: 'assignee_example', # String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+  sort_by: 'created_at', # String | Order (default created_at). health = quality score (asc = worst first); days_listed = days since first listed (desc = stalest first); last_price_change = when the price last changed (asc = longest unchanged); likes / watchers / views = current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first).
+  sort_order: 'asc', # String | Default desc.
+  listed_days_min: 56, # Integer | Listed at least this many days.
+  listed_days_max: 56, # Integer | Listed at most this many days.
+  no_price_change_days: 56, # Integer | The price has not changed for at least this many days.
+  engagement_min: 56 # Integer | At least this many likes + watchers across the listing's marketplaces.
 }
 
 begin
@@ -5244,10 +9323,83 @@ end
 | **tag** | **Array&lt;String&gt;** | Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate. | [optional] |
 | **still_live** | **Boolean** | Only listings still active on at least one marketplace. With status&#x3D;sold: sold items still buyable somewhere (a delist failed, is pending or never ran). | [optional] |
 | **assignee** | **String** | Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional] |
+| **sort_by** | **String** | Order (default created_at). health &#x3D; quality score (asc &#x3D; worst first); days_listed &#x3D; days since first listed (desc &#x3D; stalest first); last_price_change &#x3D; when the price last changed (asc &#x3D; longest unchanged); likes / watchers / views &#x3D; current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first). | [optional] |
+| **sort_order** | **String** | Default desc. | [optional] |
+| **listed_days_min** | **Integer** | Listed at least this many days. | [optional] |
+| **listed_days_max** | **Integer** | Listed at most this many days. | [optional] |
+| **no_price_change_days** | **Integer** | The price has not changed for at least this many days. | [optional] |
+| **engagement_min** | **Integer** | At least this many likes + watchers across the listing&#39;s marketplaces. | [optional] |
 
 ### Return type
 
 **ListListingsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_live_stream_clips
+
+> <ListLiveStreamClipsResponse> list_live_stream_clips(id)
+
+The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
+  result = api_instance.list_live_stream_clips(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_live_stream_clips: #{e}"
+end
+```
+
+#### Using the list_live_stream_clips_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListLiveStreamClipsResponse>, Integer, Hash)> list_live_stream_clips_with_http_info(id)
+
+```ruby
+begin
+  # The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
+  data, status_code, headers = api_instance.list_live_stream_clips_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListLiveStreamClipsResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_live_stream_clips_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**ListLiveStreamClipsResponse**
 
 ### Authorization
 
@@ -5734,6 +9886,70 @@ This endpoint does not need any parameter.
 - **Accept**: application/json
 
 
+## list_story_auto
+
+> <ListStoryAutoResponse> list_story_auto
+
+Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
+  result = api_instance.list_story_auto
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_story_auto: #{e}"
+end
+```
+
+#### Using the list_story_auto_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListStoryAutoResponse>, Integer, Hash)> list_story_auto_with_http_info
+
+```ruby
+begin
+  # Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
+  data, status_code, headers = api_instance.list_story_auto_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListStoryAutoResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->list_story_auto_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListStoryAutoResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## update_event
 
 > <EventResponse> update_event(id, update_event_request)
@@ -5872,7 +10088,7 @@ end
 
 ## update_listing
 
-> <UpdateListingResponse> update_listing(id)
+> <UpdateListingResponse> update_listing(id, update_listing_request)
 
 Edit a listing and fan out update jobs to existing platform listings.
 
@@ -5891,10 +10107,11 @@ end
 
 api_instance = Crossly::ListingsApi.new
 id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+update_listing_request = Crossly::UpdateListingRequest.new # UpdateListingRequest | 
 
 begin
   # Edit a listing and fan out update jobs to existing platform listings.
-  result = api_instance.update_listing(id)
+  result = api_instance.update_listing(id, update_listing_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling ListingsApi->update_listing: #{e}"
@@ -5905,12 +10122,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateListingResponse>, Integer, Hash)> update_listing_with_http_info(id)
+> <Array(<UpdateListingResponse>, Integer, Hash)> update_listing_with_http_info(id, update_listing_request)
 
 ```ruby
 begin
   # Edit a listing and fan out update jobs to existing platform listings.
-  data, status_code, headers = api_instance.update_listing_with_http_info(id)
+  data, status_code, headers = api_instance.update_listing_with_http_info(id, update_listing_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <UpdateListingResponse>
@@ -5924,6 +10141,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  |  |
+| **update_listing_request** | **UpdateListingRequest** |  |  |
 
 ### Return type
 
@@ -5935,7 +10153,7 @@ end
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
@@ -6070,6 +10288,70 @@ end
 - **Accept**: application/json
 
 
+## update_listing_csv_preset
+
+> <UpdateListingCsvPresetResponse> update_listing_csv_preset
+
+Replace the store's saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # Replace the store's saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
+  result = api_instance.update_listing_csv_preset
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_listing_csv_preset: #{e}"
+end
+```
+
+#### Using the update_listing_csv_preset_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdateListingCsvPresetResponse>, Integer, Hash)> update_listing_csv_preset_with_http_info
+
+```ruby
+begin
+  # Replace the store's saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
+  data, status_code, headers = api_instance.update_listing_csv_preset_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdateListingCsvPresetResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_listing_csv_preset_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**UpdateListingCsvPresetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## update_listing_custom
 
 > <UpdateListingCustomResponse> update_listing_custom(id, update_listing_custom_request)
@@ -6139,6 +10421,72 @@ end
 - **Accept**: application/json
 
 
+## update_listing_default
+
+> <UpdateListingDefaultResponse> update_listing_default
+
+Update the store's listing defaults.
+
+Only the fields sent change. `ai` merges one level deep (`{ ai: { tone: \"friendly\" } }` keeps the rest); `ai.templates` (at most 10, each { id?, name, prompt }; a template without an id gets one), `marketplaceFooters`, `defaultMarketplaces` and `photoFit` (marketplace id → none | crop | pad_white | pad_black) replace the whole list or map. Unknown keys are a 400. Send `expectedVersion` to refuse a save over a newer one (409). Returns the listing defaults.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+
+begin
+  # Update the store's listing defaults.
+  result = api_instance.update_listing_default
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_listing_default: #{e}"
+end
+```
+
+#### Using the update_listing_default_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdateListingDefaultResponse>, Integer, Hash)> update_listing_default_with_http_info
+
+```ruby
+begin
+  # Update the store's listing defaults.
+  data, status_code, headers = api_instance.update_listing_default_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdateListingDefaultResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_listing_default_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**UpdateListingDefaultResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## update_listing_platform_listing
 
 > <UpdateListingPlatformListingResponse> update_listing_platform_listing(id, pl_id, update_listing_platform_listing_request)
@@ -6199,6 +10547,215 @@ end
 ### Return type
 
 **UpdateListingPlatformListingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_listing_word_rule
+
+> <CreateListingWordRuleResponse> update_listing_word_rule(id)
+
+Change a word alert.
+
+Only the fields sent change ({ platform? (a marketplace id or \"all\", default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] = all), severity? (warn | block: a block hit stops that marketplace's publish), note?, enabled? }). A built-in (`default:<key>`) takes only `enabled` and `severity`. Returns the rule.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+
+begin
+  # Change a word alert.
+  result = api_instance.update_listing_word_rule(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_listing_word_rule: #{e}"
+end
+```
+
+#### Using the update_listing_word_rule_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateListingWordRuleResponse>, Integer, Hash)> update_listing_word_rule_with_http_info(id)
+
+```ruby
+begin
+  # Change a word alert.
+  data, status_code, headers = api_instance.update_listing_word_rule_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateListingWordRuleResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_listing_word_rule_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**CreateListingWordRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## update_live_destination
+
+> <LiveDestinationResponse> update_live_destination(id, opts)
+
+Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+opts = {
+  update_live_destination_request: Crossly::UpdateLiveDestinationRequest.new # UpdateLiveDestinationRequest | 
+}
+
+begin
+  # Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+  result = api_instance.update_live_destination(id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_live_destination: #{e}"
+end
+```
+
+#### Using the update_live_destination_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<LiveDestinationResponse>, Integer, Hash)> update_live_destination_with_http_info(id, opts)
+
+```ruby
+begin
+  # Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+  data, status_code, headers = api_instance.update_live_destination_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <LiveDestinationResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_live_destination_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **update_live_destination_request** | **UpdateLiveDestinationRequest** |  | [optional] |
+
+### Return type
+
+**LiveDestinationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_live_setting
+
+> <GetLiveSettingResponse> update_live_setting(opts)
+
+Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+opts = {
+  update_live_setting_request: Crossly::UpdateLiveSettingRequest.new # UpdateLiveSettingRequest | 
+}
+
+begin
+  # Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
+  result = api_instance.update_live_setting(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_live_setting: #{e}"
+end
+```
+
+#### Using the update_live_setting_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetLiveSettingResponse>, Integer, Hash)> update_live_setting_with_http_info(opts)
+
+```ruby
+begin
+  # Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
+  data, status_code, headers = api_instance.update_live_setting_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetLiveSettingResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_live_setting_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **update_live_setting_request** | **UpdateLiveSettingRequest** |  | [optional] |
+
+### Return type
+
+**GetLiveSettingResponse**
 
 ### Authorization
 
@@ -6281,11 +10838,82 @@ end
 - **Accept**: application/json
 
 
+## update_live_stream_destination
+
+> <GetLiveStreamDestinationResponse> update_live_stream_destination(id, opts)
+
+Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+opts = {
+  update_live_stream_destination_request: Crossly::UpdateLiveStreamDestinationRequest.new({destination_ids: ['destination_ids_example']}) # UpdateLiveStreamDestinationRequest | 
+}
+
+begin
+  # Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
+  result = api_instance.update_live_stream_destination(id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_live_stream_destination: #{e}"
+end
+```
+
+#### Using the update_live_stream_destination_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetLiveStreamDestinationResponse>, Integer, Hash)> update_live_stream_destination_with_http_info(id, opts)
+
+```ruby
+begin
+  # Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
+  data, status_code, headers = api_instance.update_live_stream_destination_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetLiveStreamDestinationResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_live_stream_destination_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **update_live_stream_destination_request** | **UpdateLiveStreamDestinationRequest** |  | [optional] |
+
+### Return type
+
+**GetLiveStreamDestinationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## update_live_stream_lineup
 
 > <UpdateLiveStreamLineupResponse> update_live_stream_lineup(id, update_live_stream_lineup_request)
 
-Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. `fromVault` names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted = every item keeps its source): when one sells the vault ships it, you never pack it.
 
 ### Examples
 
@@ -6303,7 +10931,7 @@ id = 'id_example' # String |
 update_live_stream_lineup_request = Crossly::UpdateLiveStreamLineupRequest.new({platform_listing_ids: ['platform_listing_ids_example']}) # UpdateLiveStreamLineupRequest | 
 
 begin
-  # Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+  # Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. `fromVault` names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted = every item keeps its source): when one sells the vault ships it, you never pack it.
   result = api_instance.update_live_stream_lineup(id, update_live_stream_lineup_request)
   p result
 rescue Crossly::ApiError => e
@@ -6319,7 +10947,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+  # Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. `fromVault` names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted = every item keeps its source): when one sells the vault ships it, you never pack it.
   data, status_code, headers = api_instance.update_live_stream_lineup_with_http_info(id, update_live_stream_lineup_request)
   p status_code # => 2xx
   p headers # => { ... }
@@ -6339,6 +10967,146 @@ end
 ### Return type
 
 **UpdateLiveStreamLineupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_live_stream_promote
+
+> <GetLiveStreamPromoteResponse> update_live_stream_promote(id, opts)
+
+Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+id = 'id_example' # String | 
+opts = {
+  update_live_stream_promote_request: Crossly::UpdateLiveStreamPromoteRequest.new # UpdateLiveStreamPromoteRequest | 
+}
+
+begin
+  # Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+  result = api_instance.update_live_stream_promote(id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_live_stream_promote: #{e}"
+end
+```
+
+#### Using the update_live_stream_promote_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetLiveStreamPromoteResponse>, Integer, Hash)> update_live_stream_promote_with_http_info(id, opts)
+
+```ruby
+begin
+  # Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+  data, status_code, headers = api_instance.update_live_stream_promote_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetLiveStreamPromoteResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_live_stream_promote_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **update_live_stream_promote_request** | **UpdateLiveStreamPromoteRequest** |  | [optional] |
+
+### Return type
+
+**GetLiveStreamPromoteResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_live_stream_promote_setting
+
+> <GetLiveStreamPromoteSettingResponse> update_live_stream_promote_setting(opts)
+
+Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+opts = {
+  update_live_stream_promote_setting_request: Crossly::UpdateLiveStreamPromoteSettingRequest.new # UpdateLiveStreamPromoteSettingRequest | 
+}
+
+begin
+  # Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
+  result = api_instance.update_live_stream_promote_setting(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_live_stream_promote_setting: #{e}"
+end
+```
+
+#### Using the update_live_stream_promote_setting_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetLiveStreamPromoteSettingResponse>, Integer, Hash)> update_live_stream_promote_setting_with_http_info(opts)
+
+```ruby
+begin
+  # Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
+  data, status_code, headers = api_instance.update_live_stream_promote_setting_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetLiveStreamPromoteSettingResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_live_stream_promote_setting_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **update_live_stream_promote_setting_request** | **UpdateLiveStreamPromoteSettingRequest** |  | [optional] |
+
+### Return type
+
+**GetLiveStreamPromoteSettingResponse**
 
 ### Authorization
 
@@ -6686,6 +11454,75 @@ end
 ### Return type
 
 **GetRentalSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_story_auto
+
+> <UpdateStoryAutoResponse> update_story_auto(kind, enabled_request)
+
+Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ListingsApi.new
+kind = 'kind_example' # String | 
+enabled_request = Crossly::EnabledRequest.new({enabled: false}) # EnabledRequest | 
+
+begin
+  # Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
+  result = api_instance.update_story_auto(kind, enabled_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_story_auto: #{e}"
+end
+```
+
+#### Using the update_story_auto_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdateStoryAutoResponse>, Integer, Hash)> update_story_auto_with_http_info(kind, enabled_request)
+
+```ruby
+begin
+  # Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
+  data, status_code, headers = api_instance.update_story_auto_with_http_info(kind, enabled_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdateStoryAutoResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ListingsApi->update_story_auto_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **kind** | **String** |  |  |
+| **enabled_request** | **EnabledRequest** |  |  |
+
+### Return type
+
+**UpdateStoryAutoResponse**
 
 ### Authorization
 

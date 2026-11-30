@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -42,6 +42,9 @@ module Crossly
     # True when nothing was written — a preview pass.
     attr_accessor :dry_run
 
+    # Per-row outcome, in file order — only when the caller asked (`withRows`).
+    attr_accessor :rows
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -55,7 +58,8 @@ module Crossly
         :'listings_created' => :'listingsCreated',
         :'skipped_over_limit' => :'skippedOverLimit',
         :'capacity' => :'capacity',
-        :'dry_run' => :'dryRun'
+        :'dry_run' => :'dryRun',
+        :'rows' => :'rows'
       }
     end
 
@@ -76,14 +80,16 @@ module Crossly
         :'total_rows' => :'Float',
         :'listings_created' => :'Float',
         :'skipped_over_limit' => :'Float',
-        :'capacity' => :'CreateInventoryCsvImportResponseCapacity',
-        :'dry_run' => :'Boolean'
+        :'capacity' => :'CreateImportCompetitorResponseCapacity',
+        :'dry_run' => :'Boolean',
+        :'rows' => :'Array<CreateInventoryCsvImportResponseRows>'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'rows'
       ])
     end
 
@@ -146,6 +152,12 @@ module Crossly
 
       if attributes.key?(:'dry_run')
         self.dry_run = attributes[:'dry_run']
+      end
+
+      if attributes.key?(:'rows')
+        if (value = attributes[:'rows']).is_a?(Array)
+          self.rows = value
+        end
       end
     end
 
@@ -232,7 +244,8 @@ module Crossly
           listings_created == o.listings_created &&
           skipped_over_limit == o.skipped_over_limit &&
           capacity == o.capacity &&
-          dry_run == o.dry_run
+          dry_run == o.dry_run &&
+          rows == o.rows
     end
 
     # @see the `==` method
@@ -244,7 +257,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [problems, problem_count, max_rows, created, updated, usable, total_rows, listings_created, skipped_over_limit, capacity, dry_run].hash
+      [problems, problem_count, max_rows, created, updated, usable, total_rows, listings_created, skipped_over_limit, capacity, dry_run, rows].hash
     end
 
     # Builds the object from hash

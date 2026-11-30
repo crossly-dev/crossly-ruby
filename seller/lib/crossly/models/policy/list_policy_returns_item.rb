@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -31,15 +31,15 @@ module Crossly
 
     attr_accessor :note
 
+    attr_accessor :seller_user_id
+
+    attr_accessor :received_at
+
     attr_accessor :buyer_user_id
 
     attr_accessor :reason
 
-    attr_accessor :received_at
-
     attr_accessor :label_url
-
-    attr_accessor :seller_user_id
 
     attr_accessor :refund_stripe_id
 
@@ -55,6 +55,8 @@ module Crossly
 
     attr_accessor :prepaid_label
 
+    attr_accessor :refund_store_credit_cents
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -66,18 +68,19 @@ module Crossly
         :'shipped_at' => :'shippedAt',
         :'refunded_at' => :'refundedAt',
         :'note' => :'note',
+        :'seller_user_id' => :'sellerUserId',
+        :'received_at' => :'receivedAt',
         :'buyer_user_id' => :'buyerUserId',
         :'reason' => :'reason',
-        :'received_at' => :'receivedAt',
         :'label_url' => :'labelUrl',
-        :'seller_user_id' => :'sellerUserId',
         :'refund_stripe_id' => :'refundStripeId',
         :'purchase_id' => :'purchaseId',
         :'fee_cents' => :'feeCents',
         :'tracking_code' => :'trackingCode',
         :'fit' => :'fit',
         :'refund_cents' => :'refundCents',
-        :'prepaid_label' => :'prepaidLabel'
+        :'prepaid_label' => :'prepaidLabel',
+        :'refund_store_credit_cents' => :'refundStoreCreditCents'
       }
     end
 
@@ -97,18 +100,19 @@ module Crossly
         :'shipped_at' => :'Time',
         :'refunded_at' => :'Time',
         :'note' => :'String',
+        :'seller_user_id' => :'String',
+        :'received_at' => :'Time',
         :'buyer_user_id' => :'String',
         :'reason' => :'String',
-        :'received_at' => :'Time',
         :'label_url' => :'String',
-        :'seller_user_id' => :'String',
         :'refund_stripe_id' => :'String',
         :'purchase_id' => :'String',
         :'fee_cents' => :'Float',
         :'tracking_code' => :'String',
         :'fit' => :'String',
         :'refund_cents' => :'Float',
-        :'prepaid_label' => :'Boolean'
+        :'prepaid_label' => :'Boolean',
+        :'refund_store_credit_cents' => :'Float'
       }
     end
 
@@ -125,6 +129,7 @@ module Crossly
         :'refund_stripe_id',
         :'tracking_code',
         :'fit',
+        :'refund_store_credit_cents'
       ])
     end
 
@@ -175,6 +180,14 @@ module Crossly
         self.note = attributes[:'note']
       end
 
+      if attributes.key?(:'seller_user_id')
+        self.seller_user_id = attributes[:'seller_user_id']
+      end
+
+      if attributes.key?(:'received_at')
+        self.received_at = attributes[:'received_at']
+      end
+
       if attributes.key?(:'buyer_user_id')
         self.buyer_user_id = attributes[:'buyer_user_id']
       end
@@ -183,16 +196,8 @@ module Crossly
         self.reason = attributes[:'reason']
       end
 
-      if attributes.key?(:'received_at')
-        self.received_at = attributes[:'received_at']
-      end
-
       if attributes.key?(:'label_url')
         self.label_url = attributes[:'label_url']
-      end
-
-      if attributes.key?(:'seller_user_id')
-        self.seller_user_id = attributes[:'seller_user_id']
       end
 
       if attributes.key?(:'refund_stripe_id')
@@ -222,6 +227,10 @@ module Crossly
       if attributes.key?(:'prepaid_label')
         self.prepaid_label = attributes[:'prepaid_label']
       end
+
+      if attributes.key?(:'refund_store_credit_cents')
+        self.refund_store_credit_cents = attributes[:'refund_store_credit_cents']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -240,16 +249,16 @@ module Crossly
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
+      if @seller_user_id.nil?
+        invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
+      end
+
       if @buyer_user_id.nil?
         invalid_properties.push('invalid value for "buyer_user_id", buyer_user_id cannot be nil.')
       end
 
       if @reason.nil?
         invalid_properties.push('invalid value for "reason", reason cannot be nil.')
-      end
-
-      if @seller_user_id.nil?
-        invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
       end
 
       if @purchase_id.nil?
@@ -277,9 +286,9 @@ module Crossly
       return false if @id.nil?
       return false if @created_at.nil?
       return false if @status.nil?
+      return false if @seller_user_id.nil?
       return false if @buyer_user_id.nil?
       return false if @reason.nil?
-      return false if @seller_user_id.nil?
       return false if @purchase_id.nil?
       return false if @fee_cents.nil?
       return false if @refund_cents.nil?
@@ -300,18 +309,19 @@ module Crossly
           shipped_at == o.shipped_at &&
           refunded_at == o.refunded_at &&
           note == o.note &&
+          seller_user_id == o.seller_user_id &&
+          received_at == o.received_at &&
           buyer_user_id == o.buyer_user_id &&
           reason == o.reason &&
-          received_at == o.received_at &&
           label_url == o.label_url &&
-          seller_user_id == o.seller_user_id &&
           refund_stripe_id == o.refund_stripe_id &&
           purchase_id == o.purchase_id &&
           fee_cents == o.fee_cents &&
           tracking_code == o.tracking_code &&
           fit == o.fit &&
           refund_cents == o.refund_cents &&
-          prepaid_label == o.prepaid_label
+          prepaid_label == o.prepaid_label &&
+          refund_store_credit_cents == o.refund_store_credit_cents
     end
 
     # @see the `==` method
@@ -323,7 +333,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [order_id, id, created_at, status, carrier, shipped_at, refunded_at, note, buyer_user_id, reason, received_at, label_url, seller_user_id, refund_stripe_id, purchase_id, fee_cents, tracking_code, fit, refund_cents, prepaid_label].hash
+      [order_id, id, created_at, status, carrier, shipped_at, refunded_at, note, seller_user_id, received_at, buyer_user_id, reason, label_url, refund_stripe_id, purchase_id, fee_cents, tracking_code, fit, refund_cents, prepaid_label, refund_store_credit_cents].hash
     end
 
     # Builds the object from hash

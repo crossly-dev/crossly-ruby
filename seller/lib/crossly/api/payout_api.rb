@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -281,25 +281,56 @@ module Crossly
     end
 
     # What one platform nets at a given price, after fees and shipping.
+    # @param platform [String] The platform id (e.g. ebay, poshmark).
+    # @param price_cents [Float] The sale price, in cents.
     # @param [Hash] opts the optional parameters
+    # @option opts [Float] :shipping_cents Shipping charged or paid, in cents.
+    # @option opts [String] :shipping_paid_by 
+    # @option opts [Float] :weight_oz Package weight in ounces, for platforms whose label cost depends on it.
     # @return [GetPayoutEstimateResponse]
-    def get_payout_estimate(opts = {})
-      data, _status_code, _headers = get_payout_estimate_with_http_info(opts)
+    def get_payout_estimate(platform, price_cents, opts = {})
+      data, _status_code, _headers = get_payout_estimate_with_http_info(platform, price_cents, opts)
       data
     end
 
     # What one platform nets at a given price, after fees and shipping.
+    # @param platform [String] The platform id (e.g. ebay, poshmark).
+    # @param price_cents [Float] The sale price, in cents.
     # @param [Hash] opts the optional parameters
+    # @option opts [Float] :shipping_cents Shipping charged or paid, in cents.
+    # @option opts [String] :shipping_paid_by 
+    # @option opts [Float] :weight_oz Package weight in ounces, for platforms whose label cost depends on it.
     # @return [Array<(GetPayoutEstimateResponse, Integer, Hash)>] GetPayoutEstimateResponse data, response status code and response headers
-    def get_payout_estimate_with_http_info(opts = {})
+    def get_payout_estimate_with_http_info(platform, price_cents, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: PayoutApi.get_payout_estimate ...'
+      end
+      # verify the required parameter 'platform' is set
+      if @api_client.config.client_side_validation && platform.nil?
+        fail ArgumentError, "Missing the required parameter 'platform' when calling PayoutApi.get_payout_estimate"
+      end
+      # verify the required parameter 'price_cents' is set
+      if @api_client.config.client_side_validation && price_cents.nil?
+        fail ArgumentError, "Missing the required parameter 'price_cents' when calling PayoutApi.get_payout_estimate"
+      end
+      if @api_client.config.client_side_validation && price_cents < 0
+        fail ArgumentError, 'invalid value for "price_cents" when calling PayoutApi.get_payout_estimate, must be greater than or equal to 0.'
+      end
+
+      allowable_values = ["buyer", "seller"]
+      if @api_client.config.client_side_validation && opts[:'shipping_paid_by'] && !allowable_values.include?(opts[:'shipping_paid_by'])
+        fail ArgumentError, "invalid value for \"shipping_paid_by\", must be one of #{allowable_values}"
       end
       # resource path
       local_var_path = '/v1/payout/estimate'
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'platform'] = platform
+      query_params[:'priceCents'] = price_cents
+      query_params[:'shippingCents'] = opts[:'shipping_cents'] if !opts[:'shipping_cents'].nil?
+      query_params[:'shippingPaidBy'] = opts[:'shipping_paid_by'] if !opts[:'shipping_paid_by'].nil?
+      query_params[:'weightOz'] = opts[:'weight_oz'] if !opts[:'weight_oz'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

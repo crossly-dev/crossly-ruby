@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,6 +19,476 @@ module Crossly
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
+    # Add a consignor and their first agreement (the store’s default terms unless `agreement` is sent). A Stripe Connect payout method needs their `stripeAccountId`.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontConsignmentConsignorRequest] :create_storefront_consignment_consignor_request 
+    # @return [CreateStorefrontConsignmentConsignorResponse]
+    def create_storefront_consignment_consignor(opts = {})
+      data, _status_code, _headers = create_storefront_consignment_consignor_with_http_info(opts)
+      data
+    end
+
+    # Add a consignor and their first agreement (the store’s default terms unless &#x60;agreement&#x60; is sent). A Stripe Connect payout method needs their &#x60;stripeAccountId&#x60;.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontConsignmentConsignorRequest] :create_storefront_consignment_consignor_request 
+    # @return [Array<(CreateStorefrontConsignmentConsignorResponse, Integer, Hash)>] CreateStorefrontConsignmentConsignorResponse data, response status code and response headers
+    def create_storefront_consignment_consignor_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_consignment_consignor ...'
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/consignors'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_storefront_consignment_consignor_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateStorefrontConsignmentConsignorResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_consignment_consignor",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_consignment_consignor\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A new agreement for a consignor (new terms, or their signature: `signed` + `signatureName`). Items taken in from now on use it; items already in keep the split they came in on.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontConsignmentConsignorAgreementRequest] :create_storefront_consignment_consignor_agreement_request 
+    # @return [CreateStorefrontConsignmentConsignorAgreementResponse]
+    def create_storefront_consignment_consignor_agreement(id, opts = {})
+      data, _status_code, _headers = create_storefront_consignment_consignor_agreement_with_http_info(id, opts)
+      data
+    end
+
+    # A new agreement for a consignor (new terms, or their signature: &#x60;signed&#x60; + &#x60;signatureName&#x60;). Items taken in from now on use it; items already in keep the split they came in on.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontConsignmentConsignorAgreementRequest] :create_storefront_consignment_consignor_agreement_request 
+    # @return [Array<(CreateStorefrontConsignmentConsignorAgreementResponse, Integer, Hash)>] CreateStorefrontConsignmentConsignorAgreementResponse data, response status code and response headers
+    def create_storefront_consignment_consignor_agreement_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_consignment_consignor_agreement ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.create_storefront_consignment_consignor_agreement"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/consignors/{id}/agreements'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_storefront_consignment_consignor_agreement_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateStorefrontConsignmentConsignorAgreementResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_consignment_consignor_agreement",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_consignment_consignor_agreement\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Make one of your inventory items this consignor’s, on their current agreement (its sales then book their share as cost of goods).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [ListVaultMarketSupplyDeclaredValuesItem] :list_vault_market_supply_declared_values_item 
+    # @return [DeleteLiveClipResponse]
+    def create_storefront_consignment_consignor_item(id, opts = {})
+      data, _status_code, _headers = create_storefront_consignment_consignor_item_with_http_info(id, opts)
+      data
+    end
+
+    # Make one of your inventory items this consignor’s, on their current agreement (its sales then book their share as cost of goods).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [ListVaultMarketSupplyDeclaredValuesItem] :list_vault_market_supply_declared_values_item 
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
+    def create_storefront_consignment_consignor_item_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_consignment_consignor_item ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.create_storefront_consignment_consignor_item"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/consignors/{id}/items'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'list_vault_market_supply_declared_values_item'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_consignment_consignor_item",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_consignment_consignor_item\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Mark money paid to a consignor (`amountCents`, at most what is owed). `method` manual (default) or stripe_connect_transfer with the `stripeTransferId` you made.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontConsignmentConsignorPayoutRequest] :create_storefront_consignment_consignor_payout_request 
+    # @return [CreateStorefrontConsignmentConsignorPayoutResponse]
+    def create_storefront_consignment_consignor_payout(id, opts = {})
+      data, _status_code, _headers = create_storefront_consignment_consignor_payout_with_http_info(id, opts)
+      data
+    end
+
+    # Mark money paid to a consignor (&#x60;amountCents&#x60;, at most what is owed). &#x60;method&#x60; manual (default) or stripe_connect_transfer with the &#x60;stripeTransferId&#x60; you made.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontConsignmentConsignorPayoutRequest] :create_storefront_consignment_consignor_payout_request 
+    # @return [Array<(CreateStorefrontConsignmentConsignorPayoutResponse, Integer, Hash)>] CreateStorefrontConsignmentConsignorPayoutResponse data, response status code and response headers
+    def create_storefront_consignment_consignor_payout_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_consignment_consignor_payout ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.create_storefront_consignment_consignor_payout"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/consignors/{id}/payouts'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_storefront_consignment_consignor_payout_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateStorefrontConsignmentConsignorPayoutResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_consignment_consignor_payout",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_consignment_consignor_payout\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Accept a lot into inventory: one item per `items` entry (else `itemCount` items from the description), for `consignorId` or a new consignor from the sender. Items with photos get a Magic List AI draft (`magicDraft`, default true); nothing is published.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontConsignmentIntakeAcceptRequest] :create_storefront_consignment_intake_accept_request 
+    # @return [CreateStorefrontConsignmentIntakeAcceptResponse]
+    def create_storefront_consignment_intake_accept(id, opts = {})
+      data, _status_code, _headers = create_storefront_consignment_intake_accept_with_http_info(id, opts)
+      data
+    end
+
+    # Accept a lot into inventory: one item per &#x60;items&#x60; entry (else &#x60;itemCount&#x60; items from the description), for &#x60;consignorId&#x60; or a new consignor from the sender. Items with photos get a Magic List AI draft (&#x60;magicDraft&#x60;, default true); nothing is published.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontConsignmentIntakeAcceptRequest] :create_storefront_consignment_intake_accept_request 
+    # @return [Array<(CreateStorefrontConsignmentIntakeAcceptResponse, Integer, Hash)>] CreateStorefrontConsignmentIntakeAcceptResponse data, response status code and response headers
+    def create_storefront_consignment_intake_accept_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_consignment_intake_accept ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.create_storefront_consignment_intake_accept"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/intakes/{id}/accept'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_storefront_consignment_intake_accept_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateStorefrontConsignmentIntakeAcceptResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_consignment_intake_accept",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_consignment_intake_accept\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Decline a lot, with an optional `reason`.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontConsignmentIntakeDeclineRequest] :create_storefront_consignment_intake_decline_request 
+    # @return [CreateStorefrontConsignmentIntakeDeclineResponse]
+    def create_storefront_consignment_intake_decline(id, opts = {})
+      data, _status_code, _headers = create_storefront_consignment_intake_decline_with_http_info(id, opts)
+      data
+    end
+
+    # Decline a lot, with an optional &#x60;reason&#x60;.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontConsignmentIntakeDeclineRequest] :create_storefront_consignment_intake_decline_request 
+    # @return [Array<(CreateStorefrontConsignmentIntakeDeclineResponse, Integer, Hash)>] CreateStorefrontConsignmentIntakeDeclineResponse data, response status code and response headers
+    def create_storefront_consignment_intake_decline_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_consignment_intake_decline ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.create_storefront_consignment_intake_decline"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/intakes/{id}/decline'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_storefront_consignment_intake_decline_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateStorefrontConsignmentIntakeDeclineResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_consignment_intake_decline",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_consignment_intake_decline\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Settle a consigned item (by inventory item id): returned or donated (archives it), bought_out (you buy it at the floor price: their share is owed), reduced or extended (due again in 30 days).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontConsignmentItemResolveRequest] :create_storefront_consignment_item_resolve_request 
+    # @return [CreateStorefrontConsignmentItemResolveResponse]
+    def create_storefront_consignment_item_resolve(id, opts = {})
+      data, _status_code, _headers = create_storefront_consignment_item_resolve_with_http_info(id, opts)
+      data
+    end
+
+    # Settle a consigned item (by inventory item id): returned or donated (archives it), bought_out (you buy it at the floor price: their share is owed), reduced or extended (due again in 30 days).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontConsignmentItemResolveRequest] :create_storefront_consignment_item_resolve_request 
+    # @return [Array<(CreateStorefrontConsignmentItemResolveResponse, Integer, Hash)>] CreateStorefrontConsignmentItemResolveResponse data, response status code and response headers
+    def create_storefront_consignment_item_resolve_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_consignment_item_resolve ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.create_storefront_consignment_item_resolve"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/items/{id}/resolve'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_storefront_consignment_item_resolve_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateStorefrontConsignmentItemResolveResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_consignment_item_resolve",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_consignment_item_resolve\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
     # @param [Hash] opts the optional parameters
     # @option opts [CreateStorefrontHighlightRequest] :create_storefront_highlight_request 
@@ -204,6 +674,204 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Copy new feedback from eBay and Etsy now (or just `platform`). Each result says how many were added and updated, or why it did not run (not connected, already running).
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontReviewImportRequest] :create_storefront_review_import_request 
+    # @return [CreateStorefrontReviewImportResponse]
+    def create_storefront_review_import(opts = {})
+      data, _status_code, _headers = create_storefront_review_import_with_http_info(opts)
+      data
+    end
+
+    # Copy new feedback from eBay and Etsy now (or just &#x60;platform&#x60;). Each result says how many were added and updated, or why it did not run (not connected, already running).
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontReviewImportRequest] :create_storefront_review_import_request 
+    # @return [Array<(CreateStorefrontReviewImportResponse, Integer, Hash)>] CreateStorefrontReviewImportResponse data, response status code and response headers
+    def create_storefront_review_import_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_review_import ...'
+      end
+      # resource path
+      local_var_path = '/v1/storefront/reviews/import'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_storefront_review_import_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateStorefrontReviewImportResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_review_import",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_review_import\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Reply to a review in public (2-1000 characters). A Crossly buyer is told about your first reply; posting again edits it. A reply to imported feedback shows on Crossly only.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [BodyRequest] :body_request 
+    # @return [UpdateStorefrontReviewResponse]
+    def create_storefront_review_reply(id, opts = {})
+      data, _status_code, _headers = create_storefront_review_reply_with_http_info(id, opts)
+      data
+    end
+
+    # Reply to a review in public (2-1000 characters). A Crossly buyer is told about your first reply; posting again edits it. A reply to imported feedback shows on Crossly only.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [BodyRequest] :body_request 
+    # @return [Array<(UpdateStorefrontReviewResponse, Integer, Hash)>] UpdateStorefrontReviewResponse data, response status code and response headers
+    def create_storefront_review_reply_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_review_reply ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.create_storefront_review_reply"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/reviews/{id}/reply'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'body_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpdateStorefrontReviewResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_review_reply",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_review_reply\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Up to three AI drafts of a reply to a review, on your store’s AI routing (scope review-reply). Nothing is posted.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontReviewSuggestReplyRequest] :create_storefront_review_suggest_reply_request 
+    # @return [CreateStorefrontReviewSuggestReplyResponse]
+    def create_storefront_review_suggest_reply(id, opts = {})
+      data, _status_code, _headers = create_storefront_review_suggest_reply_with_http_info(id, opts)
+      data
+    end
+
+    # Up to three AI drafts of a reply to a review, on your store’s AI routing (scope review-reply). Nothing is posted.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontReviewSuggestReplyRequest] :create_storefront_review_suggest_reply_request 
+    # @return [Array<(CreateStorefrontReviewSuggestReplyResponse, Integer, Hash)>] CreateStorefrontReviewSuggestReplyResponse data, response status code and response headers
+    def create_storefront_review_suggest_reply_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_review_suggest_reply ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.create_storefront_review_suggest_reply"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/reviews/{id}/suggest-reply'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_storefront_review_suggest_reply_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateStorefrontReviewSuggestReplyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_review_suggest_reply",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_review_suggest_reply\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
     # @param [Hash] opts the optional parameters
     # @option opts [CreateStorefrontSectionRequest] :create_storefront_section_request 
@@ -262,6 +930,190 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_section\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Create a Journal post as a draft: {slug?, content?: {title, excerpt, coverImageUrl, tags, seo, sections}}. The slug comes from the title when omitted.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontSitePostRequest] :create_storefront_site_post_request 
+    # @return [StorefrontSitePostResponse]
+    def create_storefront_site_post(opts = {})
+      data, _status_code, _headers = create_storefront_site_post_with_http_info(opts)
+      data
+    end
+
+    # Create a Journal post as a draft: {slug?, content?: {title, excerpt, coverImageUrl, tags, seo, sections}}. The slug comes from the title when omitted.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontSitePostRequest] :create_storefront_site_post_request 
+    # @return [Array<(StorefrontSitePostResponse, Integer, Hash)>] StorefrontSitePostResponse data, response status code and response headers
+    def create_storefront_site_post_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_site_post ...'
+      end
+      # resource path
+      local_var_path = '/v1/storefront/site/posts'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_storefront_site_post_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'StorefrontSitePostResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_site_post",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_site_post\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Publish a Journal post: its draft goes live at /journal/:slug, in the RSS feed and the sitemap.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [StorefrontSitePostResponse]
+    def create_storefront_site_post_publish(id, opts = {})
+      data, _status_code, _headers = create_storefront_site_post_publish_with_http_info(id, opts)
+      data
+    end
+
+    # Publish a Journal post: its draft goes live at /journal/:slug, in the RSS feed and the sitemap.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(StorefrontSitePostResponse, Integer, Hash)>] StorefrontSitePostResponse data, response status code and response headers
+    def create_storefront_site_post_publish_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_site_post_publish ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.create_storefront_site_post_publish"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/site/posts/{id}/publish'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'StorefrontSitePostResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_site_post_publish",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_site_post_publish\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Take a Journal post down (its draft is kept).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [StorefrontSitePostResponse]
+    def create_storefront_site_post_unpublish(id, opts = {})
+      data, _status_code, _headers = create_storefront_site_post_unpublish_with_http_info(id, opts)
+      data
+    end
+
+    # Take a Journal post down (its draft is kept).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(StorefrontSitePostResponse, Integer, Hash)>] StorefrontSitePostResponse data, response status code and response headers
+    def create_storefront_site_post_unpublish_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.create_storefront_site_post_unpublish ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.create_storefront_site_post_unpublish"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/site/posts/{id}/unpublish'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'StorefrontSitePostResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.create_storefront_site_post_unpublish",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#create_storefront_site_post_unpublish\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -974,7 +1826,7 @@ module Crossly
     # Remove a section. Listings on a removed shelf stay live.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_storefront_section(id, opts = {})
       data, _status_code, _headers = delete_storefront_section_with_http_info(id, opts)
       data
@@ -983,7 +1835,7 @@ module Crossly
     # Remove a section. Listings on a removed shelf stay live.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_storefront_section_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: StorefrontApi.delete_storefront_section ...'
@@ -1010,7 +1862,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -1028,6 +1880,67 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: StorefrontApi#delete_storefront_section\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a Journal post.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteLiveClipResponse]
+    def delete_storefront_site_post(id, opts = {})
+      data, _status_code, _headers = delete_storefront_site_post_with_http_info(id, opts)
+      data
+    end
+
+    # Delete a Journal post.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
+    def delete_storefront_site_post_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.delete_storefront_site_post ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.delete_storefront_site_post"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/site/posts/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.delete_storefront_site_post",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#delete_storefront_site_post\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1083,6 +1996,248 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: StorefrontApi#get_storefront\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # One consignor: their agreements (newest = current), items (active, sold, ended, with share and due date) and payouts.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetStorefrontConsignmentConsignorResponse]
+    def get_storefront_consignment_consignor(id, opts = {})
+      data, _status_code, _headers = get_storefront_consignment_consignor_with_http_info(id, opts)
+      data
+    end
+
+    # One consignor: their agreements (newest &#x3D; current), items (active, sold, ended, with share and due date) and payouts.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetStorefrontConsignmentConsignorResponse, Integer, Hash)>] GetStorefrontConsignmentConsignorResponse data, response status code and response headers
+    def get_storefront_consignment_consignor_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.get_storefront_consignment_consignor ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.get_storefront_consignment_consignor"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/consignors/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStorefrontConsignmentConsignorResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.get_storefront_consignment_consignor",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#get_storefront_consignment_consignor\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A consignor’s statement for `month` (YYYY-MM): opening owed, the month’s sales (gross and their share), buyouts and payouts, closing owed.
+    # @param id [String] 
+    # @param month [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetStorefrontConsignmentConsignorStatementResponse]
+    def get_storefront_consignment_consignor_statement(id, month, opts = {})
+      data, _status_code, _headers = get_storefront_consignment_consignor_statement_with_http_info(id, month, opts)
+      data
+    end
+
+    # A consignor’s statement for &#x60;month&#x60; (YYYY-MM): opening owed, the month’s sales (gross and their share), buyouts and payouts, closing owed.
+    # @param id [String] 
+    # @param month [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetStorefrontConsignmentConsignorStatementResponse, Integer, Hash)>] GetStorefrontConsignmentConsignorStatementResponse data, response status code and response headers
+    def get_storefront_consignment_consignor_statement_with_http_info(id, month, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.get_storefront_consignment_consignor_statement ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.get_storefront_consignment_consignor_statement"
+      end
+      # verify the required parameter 'month' is set
+      if @api_client.config.client_side_validation && month.nil?
+        fail ArgumentError, "Missing the required parameter 'month' when calling StorefrontApi.get_storefront_consignment_consignor_statement"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/consignors/{id}/statement'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'month'] = month
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStorefrontConsignmentConsignorStatementResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.get_storefront_consignment_consignor_statement",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#get_storefront_consignment_consignor_statement\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # What waits on you: intakes to review and consigned items unsold past their agreement’s duration (each with the action the agreement names).
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :limit 
+    # @return [GetStorefrontConsignmentNeedsYouResponse]
+    def get_storefront_consignment_needs_you(opts = {})
+      data, _status_code, _headers = get_storefront_consignment_needs_you_with_http_info(opts)
+      data
+    end
+
+    # What waits on you: intakes to review and consigned items unsold past their agreement’s duration (each with the action the agreement names).
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :limit 
+    # @return [Array<(GetStorefrontConsignmentNeedsYouResponse, Integer, Hash)>] GetStorefrontConsignmentNeedsYouResponse data, response status code and response headers
+    def get_storefront_consignment_needs_you_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.get_storefront_consignment_needs_you ...'
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/needs-you'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStorefrontConsignmentNeedsYouResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.get_storefront_consignment_needs_you",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#get_storefront_consignment_needs_you\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Your store’s consignment settings: whether the public Consign with us page takes lots, whether the shop profile shows its block, the intro, and the default terms (consignor split in basis points, floor price, days kept, what happens when unsold).
+    # @param [Hash] opts the optional parameters
+    # @return [GetStorefrontConsignmentSettingResponse]
+    def get_storefront_consignment_setting(opts = {})
+      data, _status_code, _headers = get_storefront_consignment_setting_with_http_info(opts)
+      data
+    end
+
+    # Your store’s consignment settings: whether the public Consign with us page takes lots, whether the shop profile shows its block, the intro, and the default terms (consignor split in basis points, floor price, days kept, what happens when unsold).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetStorefrontConsignmentSettingResponse, Integer, Hash)>] GetStorefrontConsignmentSettingResponse data, response status code and response headers
+    def get_storefront_consignment_setting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.get_storefront_consignment_setting ...'
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStorefrontConsignmentSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.get_storefront_consignment_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#get_storefront_consignment_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1197,6 +2352,61 @@ module Crossly
       return data, status_code, headers
     end
 
+    # The store’s rating across every source (average, count, per source) and, for eBay and Etsy, whether the store can import their feedback, how many reviews were copied and when.
+    # @param [Hash] opts the optional parameters
+    # @return [GetStorefrontReviewSummaryResponse]
+    def get_storefront_review_summary(opts = {})
+      data, _status_code, _headers = get_storefront_review_summary_with_http_info(opts)
+      data
+    end
+
+    # The store’s rating across every source (average, count, per source) and, for eBay and Etsy, whether the store can import their feedback, how many reviews were copied and when.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetStorefrontReviewSummaryResponse, Integer, Hash)>] GetStorefrontReviewSummaryResponse data, response status code and response headers
+    def get_storefront_review_summary_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.get_storefront_review_summary ...'
+      end
+      # resource path
+      local_var_path = '/v1/storefront/reviews/summary'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStorefrontReviewSummaryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.get_storefront_review_summary",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#get_storefront_review_summary\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
     # @param [Hash] opts the optional parameters
     # @return [GetStorefrontShippingResponse]
@@ -1307,6 +2517,67 @@ module Crossly
       return data, status_code, headers
     end
 
+    # One Journal post: its draft, what is live, status and dates.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [StorefrontSitePostResponse]
+    def get_storefront_site_post(id, opts = {})
+      data, _status_code, _headers = get_storefront_site_post_with_http_info(id, opts)
+      data
+    end
+
+    # One Journal post: its draft, what is live, status and dates.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(StorefrontSitePostResponse, Integer, Hash)>] StorefrontSitePostResponse data, response status code and response headers
+    def get_storefront_site_post_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.get_storefront_site_post ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.get_storefront_site_post"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/site/posts/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'StorefrontSitePostResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.get_storefront_site_post",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#get_storefront_site_post\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Your store's trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only).
     # @param [Hash] opts the optional parameters
     # @return [StorefrontResponse3]
@@ -1358,6 +2629,152 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: StorefrontApi#get_storefront_trade_site\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Your consignors with items, sold and owed (cents). Filters: `q` (name, email, phone), `status` (active | archived | all), `owed` (owed | all), `page`, `pageSize` (≤ 100).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :status 
+    # @option opts [String] :owed owed &#x3D; something is owed to them right now.
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [ListStorefrontConsignmentConsignorsResponse]
+    def list_storefront_consignment_consignors(opts = {})
+      data, _status_code, _headers = list_storefront_consignment_consignors_with_http_info(opts)
+      data
+    end
+
+    # Your consignors with items, sold and owed (cents). Filters: &#x60;q&#x60; (name, email, phone), &#x60;status&#x60; (active | archived | all), &#x60;owed&#x60; (owed | all), &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :status 
+    # @option opts [String] :owed owed &#x3D; something is owed to them right now.
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [Array<(ListStorefrontConsignmentConsignorsResponse, Integer, Hash)>] ListStorefrontConsignmentConsignorsResponse data, response status code and response headers
+    def list_storefront_consignment_consignors_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.list_storefront_consignment_consignors ...'
+      end
+      allowable_values = ["active", "all", "archived"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["all", "owed"]
+      if @api_client.config.client_side_validation && opts[:'owed'] && !allowable_values.include?(opts[:'owed'])
+        fail ArgumentError, "invalid value for \"owed\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/consignors'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'owed'] = opts[:'owed'] if !opts[:'owed'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'pageSize'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListStorefrontConsignmentConsignorsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.list_storefront_consignment_consignors",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#list_storefront_consignment_consignors\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Lots sent through your public Consign with us page. `status` pending (default) | accepted | declined | all, `page`, `pageSize`.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :status 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [ListStorefrontConsignmentIntakesResponse]
+    def list_storefront_consignment_intakes(opts = {})
+      data, _status_code, _headers = list_storefront_consignment_intakes_with_http_info(opts)
+      data
+    end
+
+    # Lots sent through your public Consign with us page. &#x60;status&#x60; pending (default) | accepted | declined | all, &#x60;page&#x60;, &#x60;pageSize&#x60;.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :status 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [Array<(ListStorefrontConsignmentIntakesResponse, Integer, Hash)>] ListStorefrontConsignmentIntakesResponse data, response status code and response headers
+    def list_storefront_consignment_intakes_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.list_storefront_consignment_intakes ...'
+      end
+      allowable_values = ["all", "pending", "accepted", "declined"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/intakes'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'pageSize'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListStorefrontConsignmentIntakesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.list_storefront_consignment_intakes",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#list_storefront_consignment_intakes\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1417,6 +2834,105 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Your store’s reviews, Crossly and imported (eBay, Etsy), newest first. Filters: `q` (text or item), `source` (crossly | ebay | etsy | all), `rating` (1-5 | all), `reply` (needs | replied | all), `visibility` (shown | hidden | featured | all), `sort` (newest | oldest | lowest | highest), `page`, `pageSize` (≤ 100).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :source REVIEW_SOURCES, or all.
+    # @option opts [String] :rating 
+    # @option opts [String] :reply needs &#x3D; no reply yet; replied &#x3D; has one.
+    # @option opts [String] :visibility shown &#x3D; on the showcase; hidden &#x3D; taken off it; featured &#x3D; pinned.
+    # @option opts [String] :sort 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [ListStorefrontReviewsResponse]
+    def list_storefront_reviews(opts = {})
+      data, _status_code, _headers = list_storefront_reviews_with_http_info(opts)
+      data
+    end
+
+    # Your store’s reviews, Crossly and imported (eBay, Etsy), newest first. Filters: &#x60;q&#x60; (text or item), &#x60;source&#x60; (crossly | ebay | etsy | all), &#x60;rating&#x60; (1-5 | all), &#x60;reply&#x60; (needs | replied | all), &#x60;visibility&#x60; (shown | hidden | featured | all), &#x60;sort&#x60; (newest | oldest | lowest | highest), &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :source REVIEW_SOURCES, or all.
+    # @option opts [String] :rating 
+    # @option opts [String] :reply needs &#x3D; no reply yet; replied &#x3D; has one.
+    # @option opts [String] :visibility shown &#x3D; on the showcase; hidden &#x3D; taken off it; featured &#x3D; pinned.
+    # @option opts [String] :sort 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [Array<(ListStorefrontReviewsResponse, Integer, Hash)>] ListStorefrontReviewsResponse data, response status code and response headers
+    def list_storefront_reviews_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.list_storefront_reviews ...'
+      end
+      allowable_values = ["all", "ebay", "etsy", "crossly"]
+      if @api_client.config.client_side_validation && opts[:'source'] && !allowable_values.include?(opts[:'source'])
+        fail ArgumentError, "invalid value for \"source\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["all", "1", "2", "3", "4", "5"]
+      if @api_client.config.client_side_validation && opts[:'rating'] && !allowable_values.include?(opts[:'rating'])
+        fail ArgumentError, "invalid value for \"rating\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["all", "replied", "needs"]
+      if @api_client.config.client_side_validation && opts[:'reply'] && !allowable_values.include?(opts[:'reply'])
+        fail ArgumentError, "invalid value for \"reply\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["all", "featured", "hidden", "shown"]
+      if @api_client.config.client_side_validation && opts[:'visibility'] && !allowable_values.include?(opts[:'visibility'])
+        fail ArgumentError, "invalid value for \"visibility\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["newest", "oldest", "lowest", "highest"]
+      if @api_client.config.client_side_validation && opts[:'sort'] && !allowable_values.include?(opts[:'sort'])
+        fail ArgumentError, "invalid value for \"sort\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/reviews'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'source'] = opts[:'source'] if !opts[:'source'].nil?
+      query_params[:'rating'] = opts[:'rating'] if !opts[:'rating'].nil?
+      query_params[:'reply'] = opts[:'reply'] if !opts[:'reply'].nil?
+      query_params[:'visibility'] = opts[:'visibility'] if !opts[:'visibility'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'pageSize'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListStorefrontReviewsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.list_storefront_reviews",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#list_storefront_reviews\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Your storefront sections in display order: kind, title, visible, config, and listing ids for listings shelves.
     # @param [Hash] opts the optional parameters
     # @return [StorefrontResponse4]
@@ -1468,6 +2984,61 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: StorefrontApi#list_storefront_sections\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Your website's Journal posts (drafts and published), newest change first.
+    # @param [Hash] opts the optional parameters
+    # @return [ListStorefrontSitePostsResponse]
+    def list_storefront_site_posts(opts = {})
+      data, _status_code, _headers = list_storefront_site_posts_with_http_info(opts)
+      data
+    end
+
+    # Your website&#39;s Journal posts (drafts and published), newest change first.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListStorefrontSitePostsResponse, Integer, Hash)>] ListStorefrontSitePostsResponse data, response status code and response headers
+    def list_storefront_site_posts_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.list_storefront_site_posts ...'
+      end
+      # resource path
+      local_var_path = '/v1/storefront/site/posts'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListStorefrontSitePostsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.list_storefront_site_posts",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#list_storefront_site_posts\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1650,6 +3221,136 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Change a consignor’s contact, payout method, notes or default split, or archive them (`archived: true`).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateStorefrontConsignmentConsignorRequest] :update_storefront_consignment_consignor_request 
+    # @return [CreateStorefrontConsignmentConsignorResponse]
+    def update_storefront_consignment_consignor(id, opts = {})
+      data, _status_code, _headers = update_storefront_consignment_consignor_with_http_info(id, opts)
+      data
+    end
+
+    # Change a consignor’s contact, payout method, notes or default split, or archive them (&#x60;archived: true&#x60;).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateStorefrontConsignmentConsignorRequest] :update_storefront_consignment_consignor_request 
+    # @return [Array<(CreateStorefrontConsignmentConsignorResponse, Integer, Hash)>] CreateStorefrontConsignmentConsignorResponse data, response status code and response headers
+    def update_storefront_consignment_consignor_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.update_storefront_consignment_consignor ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.update_storefront_consignment_consignor"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/consignors/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_storefront_consignment_consignor_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateStorefrontConsignmentConsignorResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.update_storefront_consignment_consignor",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#update_storefront_consignment_consignor\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Change the consignment settings: `accepting`, `showOnProfile`, `intro`, `terms` { splitBps, minPriceCents, durationDays, unsoldAction }.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateStorefrontConsignmentSettingRequest] :update_storefront_consignment_setting_request 
+    # @return [GetStorefrontConsignmentSettingResponse]
+    def update_storefront_consignment_setting(opts = {})
+      data, _status_code, _headers = update_storefront_consignment_setting_with_http_info(opts)
+      data
+    end
+
+    # Change the consignment settings: &#x60;accepting&#x60;, &#x60;showOnProfile&#x60;, &#x60;intro&#x60;, &#x60;terms&#x60; { splitBps, minPriceCents, durationDays, unsoldAction }.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateStorefrontConsignmentSettingRequest] :update_storefront_consignment_setting_request 
+    # @return [Array<(GetStorefrontConsignmentSettingResponse, Integer, Hash)>] GetStorefrontConsignmentSettingResponse data, response status code and response headers
+    def update_storefront_consignment_setting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.update_storefront_consignment_setting ...'
+      end
+      # resource path
+      local_var_path = '/v1/storefront/consignment/settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_storefront_consignment_setting_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStorefrontConsignmentSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.update_storefront_consignment_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#update_storefront_consignment_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Rename a highlight or change its cover (coverUrl null = use the first story).
     # @param id [String] 
     # @param [Hash] opts the optional parameters
@@ -1721,7 +3422,7 @@ module Crossly
     # Set the order of a highlight’s saved stories: every item id, first to last.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @option opts [CreateListingByIdRequest] :create_listing_by_id_request 
+    # @option opts [CreateSaleBulkDeleteRequest] :create_sale_bulk_delete_request 
     # @return [StorefrontHighlightResponse]
     def update_storefront_highlight_item_order(id, opts = {})
       data, _status_code, _headers = update_storefront_highlight_item_order_with_http_info(id, opts)
@@ -1731,7 +3432,7 @@ module Crossly
     # Set the order of a highlight’s saved stories: every item id, first to last.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @option opts [CreateListingByIdRequest] :create_listing_by_id_request 
+    # @option opts [CreateSaleBulkDeleteRequest] :create_sale_bulk_delete_request 
     # @return [Array<(StorefrontHighlightResponse, Integer, Hash)>] StorefrontHighlightResponse data, response status code and response headers
     def update_storefront_highlight_item_order_with_http_info(id, opts = {})
       if @api_client.config.debugging
@@ -1761,7 +3462,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_listing_by_id_request'])
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_sale_bulk_delete_request'])
 
       # return_type
       return_type = opts[:debug_return_type] || 'StorefrontHighlightResponse'
@@ -1788,7 +3489,7 @@ module Crossly
 
     # Set the highlight order in one call: every highlight id, first to last.
     # @param [Hash] opts the optional parameters
-    # @option opts [CreateListingByIdRequest] :create_listing_by_id_request 
+    # @option opts [CreateSaleBulkDeleteRequest] :create_sale_bulk_delete_request 
     # @return [ListStorefrontHighlightsResponse]
     def update_storefront_highlight_order(opts = {})
       data, _status_code, _headers = update_storefront_highlight_order_with_http_info(opts)
@@ -1797,7 +3498,7 @@ module Crossly
 
     # Set the highlight order in one call: every highlight id, first to last.
     # @param [Hash] opts the optional parameters
-    # @option opts [CreateListingByIdRequest] :create_listing_by_id_request 
+    # @option opts [CreateSaleBulkDeleteRequest] :create_sale_bulk_delete_request 
     # @return [Array<(ListStorefrontHighlightsResponse, Integer, Hash)>] ListStorefrontHighlightsResponse data, response status code and response headers
     def update_storefront_highlight_order_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -1823,7 +3524,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_listing_by_id_request'])
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_sale_bulk_delete_request'])
 
       # return_type
       return_type = opts[:debug_return_type] || 'ListStorefrontHighlightsResponse'
@@ -1903,6 +3604,74 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Take a review off your showcase (`hidden`) or pin it to its front (`featured`). Hiding never removes a review from your public list or your rating.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateStorefrontReviewRequest] :update_storefront_review_request 
+    # @return [UpdateStorefrontReviewResponse]
+    def update_storefront_review(id, opts = {})
+      data, _status_code, _headers = update_storefront_review_with_http_info(id, opts)
+      data
+    end
+
+    # Take a review off your showcase (&#x60;hidden&#x60;) or pin it to its front (&#x60;featured&#x60;). Hiding never removes a review from your public list or your rating.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateStorefrontReviewRequest] :update_storefront_review_request 
+    # @return [Array<(UpdateStorefrontReviewResponse, Integer, Hash)>] UpdateStorefrontReviewResponse data, response status code and response headers
+    def update_storefront_review_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.update_storefront_review ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.update_storefront_review"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/reviews/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_storefront_review_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpdateStorefrontReviewResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.update_storefront_review",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#update_storefront_review\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Rename, show/hide, refill (listings shelves) or reconfigure a section.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
@@ -1972,25 +3741,25 @@ module Crossly
     end
 
     # Set the section order in one atomic call: every section id, top to bottom.
-    # @param create_listing_by_id_request [CreateListingByIdRequest] 
+    # @param create_sale_bulk_delete_request [CreateSaleBulkDeleteRequest] 
     # @param [Hash] opts the optional parameters
     # @return [StorefrontResponse4]
-    def update_storefront_section_reorder(create_listing_by_id_request, opts = {})
-      data, _status_code, _headers = update_storefront_section_reorder_with_http_info(create_listing_by_id_request, opts)
+    def update_storefront_section_reorder(create_sale_bulk_delete_request, opts = {})
+      data, _status_code, _headers = update_storefront_section_reorder_with_http_info(create_sale_bulk_delete_request, opts)
       data
     end
 
     # Set the section order in one atomic call: every section id, top to bottom.
-    # @param create_listing_by_id_request [CreateListingByIdRequest] 
+    # @param create_sale_bulk_delete_request [CreateSaleBulkDeleteRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(StorefrontResponse4, Integer, Hash)>] StorefrontResponse4 data, response status code and response headers
-    def update_storefront_section_reorder_with_http_info(create_listing_by_id_request, opts = {})
+    def update_storefront_section_reorder_with_http_info(create_sale_bulk_delete_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: StorefrontApi.update_storefront_section_reorder ...'
       end
-      # verify the required parameter 'create_listing_by_id_request' is set
-      if @api_client.config.client_side_validation && create_listing_by_id_request.nil?
-        fail ArgumentError, "Missing the required parameter 'create_listing_by_id_request' when calling StorefrontApi.update_storefront_section_reorder"
+      # verify the required parameter 'create_sale_bulk_delete_request' is set
+      if @api_client.config.client_side_validation && create_sale_bulk_delete_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_sale_bulk_delete_request' when calling StorefrontApi.update_storefront_section_reorder"
       end
       # resource path
       local_var_path = '/v1/storefront/sections/reorder'
@@ -2012,7 +3781,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_by_id_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_sale_bulk_delete_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'StorefrontResponse4'
@@ -2209,6 +3978,74 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: StorefrontApi#update_storefront_site_enabled\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Save a Journal post's draft (complete content) and/or change its slug. Validated strictly and sanitized; buyers see nothing until you publish.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontSitePostRequest] :create_storefront_site_post_request 
+    # @return [StorefrontSitePostResponse]
+    def update_storefront_site_post(id, opts = {})
+      data, _status_code, _headers = update_storefront_site_post_with_http_info(id, opts)
+      data
+    end
+
+    # Save a Journal post&#39;s draft (complete content) and/or change its slug. Validated strictly and sanitized; buyers see nothing until you publish.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateStorefrontSitePostRequest] :create_storefront_site_post_request 
+    # @return [Array<(StorefrontSitePostResponse, Integer, Hash)>] StorefrontSitePostResponse data, response status code and response headers
+    def update_storefront_site_post_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontApi.update_storefront_site_post ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontApi.update_storefront_site_post"
+      end
+      # resource path
+      local_var_path = '/v1/storefront/site/posts/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_storefront_site_post_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'StorefrontSitePostResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontApi.update_storefront_site_post",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontApi#update_storefront_site_post\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

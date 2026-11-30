@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -232,7 +232,7 @@ module Crossly
     def valid?
       return false if @period.nil?
       return false if @dim.nil?
-      dim_validator = EnumAttributeValidator.new('String', ["brand", "category", "source", "condition", "size", "department", "subcategory", "priceBand", "ageBand"])
+      dim_validator = EnumAttributeValidator.new('String', ["brand", "label", "category", "source", "condition", "size", "department", "subcategory", "priceBand", "ageBand", "tag", "buyer_region"])
       return false unless dim_validator.valid?(@dim)
       return false if @key.nil?
       return false if @label.nil?
@@ -249,7 +249,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] dim Object to be assigned
     def dim=(dim)
-      validator = EnumAttributeValidator.new('String', ["brand", "category", "source", "condition", "size", "department", "subcategory", "priceBand", "ageBand"])
+      validator = EnumAttributeValidator.new('String', ["brand", "label", "category", "source", "condition", "size", "department", "subcategory", "priceBand", "ageBand", "tag", "buyer_region"])
       unless validator.valid?(dim)
         fail ArgumentError, "invalid value for \"dim\", must be one of #{validator.allowable_values}."
       end

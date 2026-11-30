@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -410,11 +410,77 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Save a custom team role: a name and the store permissions it holds.
+    # @param create_team_role_request [CreateTeamRoleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateTeamRoleResponse]
+    def create_team_role(create_team_role_request, opts = {})
+      data, _status_code, _headers = create_team_role_with_http_info(create_team_role_request, opts)
+      data
+    end
+
+    # Save a custom team role: a name and the store permissions it holds.
+    # @param create_team_role_request [CreateTeamRoleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateTeamRoleResponse, Integer, Hash)>] CreateTeamRoleResponse data, response status code and response headers
+    def create_team_role_with_http_info(create_team_role_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamApi.create_team_role ...'
+      end
+      # verify the required parameter 'create_team_role_request' is set
+      if @api_client.config.client_side_validation && create_team_role_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_team_role_request' when calling TeamApi.create_team_role"
+      end
+      # resource path
+      local_var_path = '/v1/team/roles'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_team_role_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateTeamRoleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TeamApi.create_team_role",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamApi#create_team_role\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Remove a team member from one store (their other stores stay).
     # @param id [String] 
     # @param store [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_team_member_store(id, store, opts = {})
       data, _status_code, _headers = delete_team_member_store_with_http_info(id, store, opts)
       data
@@ -424,7 +490,7 @@ module Crossly
     # @param id [String] 
     # @param store [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_team_member_store_with_http_info(id, store, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: TeamApi.delete_team_member_store ...'
@@ -455,7 +521,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -473,6 +539,67 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: TeamApi#delete_team_member_store\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a saved team role; grants following it keep what they hold, as custom grants.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteTeamRoleResponse]
+    def delete_team_role(id, opts = {})
+      data, _status_code, _headers = delete_team_role_with_http_info(id, opts)
+      data
+    end
+
+    # Delete a saved team role; grants following it keep what they hold, as custom grants.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteTeamRoleResponse, Integer, Hash)>] DeleteTeamRoleResponse data, response status code and response headers
+    def delete_team_role_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamApi.delete_team_role ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling TeamApi.delete_team_role"
+      end
+      # resource path
+      local_var_path = '/v1/team/roles/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteTeamRoleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TeamApi.delete_team_role",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamApi#delete_team_role\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -587,6 +714,64 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Who gets each alert group of a store: the owner, routed teammates, and the teammates' channels.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :storefront_id 
+    # @return [GetTeamAlertRoutingResponse]
+    def get_team_alert_routing(opts = {})
+      data, _status_code, _headers = get_team_alert_routing_with_http_info(opts)
+      data
+    end
+
+    # Who gets each alert group of a store: the owner, routed teammates, and the teammates&#39; channels.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :storefront_id 
+    # @return [Array<(GetTeamAlertRoutingResponse, Integer, Hash)>] GetTeamAlertRoutingResponse data, response status code and response headers
+    def get_team_alert_routing_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamApi.get_team_alert_routing ...'
+      end
+      # resource path
+      local_var_path = '/v1/team/alert-routing'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'storefrontId'] = opts[:'storefront_id'] if !opts[:'storefront_id'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetTeamAlertRoutingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TeamApi.get_team_alert_routing",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamApi#get_team_alert_routing\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # One team member: added, last active and the stores they staff.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
@@ -644,6 +829,67 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: TeamApi#get_team_member\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A teammate's access window (end date) and working hours.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetTeamMemberGovernanceResponse]
+    def get_team_member_governance(id, opts = {})
+      data, _status_code, _headers = get_team_member_governance_with_http_info(id, opts)
+      data
+    end
+
+    # A teammate&#39;s access window (end date) and working hours.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetTeamMemberGovernanceResponse, Integer, Hash)>] GetTeamMemberGovernanceResponse data, response status code and response headers
+    def get_team_member_governance_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamApi.get_team_member_governance ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling TeamApi.get_team_member_governance"
+      end
+      # resource path
+      local_var_path = '/v1/team/members/{id}/governance'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetTeamMemberGovernanceResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TeamApi.get_team_member_governance",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamApi#get_team_member_governance\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -711,6 +957,122 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: TeamApi#get_team_member_store\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # One saved team role with the store grants following it.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetTeamRoleResponse]
+    def get_team_role(id, opts = {})
+      data, _status_code, _headers = get_team_role_with_http_info(id, opts)
+      data
+    end
+
+    # One saved team role with the store grants following it.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetTeamRoleResponse, Integer, Hash)>] GetTeamRoleResponse data, response status code and response headers
+    def get_team_role_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamApi.get_team_role ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling TeamApi.get_team_role"
+      end
+      # resource path
+      local_var_path = '/v1/team/roles/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetTeamRoleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TeamApi.get_team_role",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamApi#get_team_role\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The team's two-step sign-in rule, with which teammates have a second factor.
+    # @param [Hash] opts the optional parameters
+    # @return [GetTeamSecurityResponse]
+    def get_team_security(opts = {})
+      data, _status_code, _headers = get_team_security_with_http_info(opts)
+      data
+    end
+
+    # The team&#39;s two-step sign-in rule, with which teammates have a second factor.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetTeamSecurityResponse, Integer, Hash)>] GetTeamSecurityResponse data, response status code and response headers
+    def get_team_security_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamApi.get_team_security ...'
+      end
+      # resource path
+      local_var_path = '/v1/team/security'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetTeamSecurityResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TeamApi.get_team_security",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamApi#get_team_security\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -799,7 +1161,7 @@ module Crossly
     # List team members with the stores each staffs (search, store, preset, permission, status, last active).
     # @param [Hash] opts the optional parameters
     # @option opts [String] :store A store id, or &#39;all&#39; (members holding the all-stores entry).
-    # @option opts [String] :role A preset id (viewer…admin), &#39;custom&#39;, or the account role &#39;account_admin&#39;.
+    # @option opts [String] :role A preset id (viewer…admin), &#39;custom&#39;, the account role &#39;account_admin&#39;, or &#x60;role:&lt;id&gt;&#x60; (a saved team role&#39;s followers).
     # @option opts [String] :permission 
     # @option opts [String] :status active &#x3D; reaches at least one store; no_stores &#x3D; a seat with no store yet.
     # @option opts [String] :last_active 
@@ -816,7 +1178,7 @@ module Crossly
     # List team members with the stores each staffs (search, store, preset, permission, status, last active).
     # @param [Hash] opts the optional parameters
     # @option opts [String] :store A store id, or &#39;all&#39; (members holding the all-stores entry).
-    # @option opts [String] :role A preset id (viewer…admin), &#39;custom&#39;, or the account role &#39;account_admin&#39;.
+    # @option opts [String] :role A preset id (viewer…admin), &#39;custom&#39;, the account role &#39;account_admin&#39;, or &#x60;role:&lt;id&gt;&#x60; (a saved team role&#39;s followers).
     # @option opts [String] :permission 
     # @option opts [String] :status active &#x3D; reaches at least one store; no_stores &#x3D; a seat with no store yet.
     # @option opts [String] :last_active 
@@ -886,6 +1248,67 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: TeamApi#list_team_members\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List the saved custom team roles, each with how many store grants follow it.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [ListTeamRolesResponse]
+    def list_team_roles(opts = {})
+      data, _status_code, _headers = list_team_roles_with_http_info(opts)
+      data
+    end
+
+    # List the saved custom team roles, each with how many store grants follow it.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [Array<(ListTeamRolesResponse, Integer, Hash)>] ListTeamRolesResponse data, response status code and response headers
+    def list_team_roles_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamApi.list_team_roles ...'
+      end
+      # resource path
+      local_var_path = '/v1/team/roles'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'pageSize'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListTeamRolesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TeamApi.list_team_roles",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamApi#list_team_roles\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1017,6 +1440,144 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Set who gets one alert group's alerts in a store (teammates, the owner, channels).
+    # @param update_team_alert_routing_request [UpdateTeamAlertRoutingRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [UpdateTeamAlertRoutingResponse]
+    def update_team_alert_routing(update_team_alert_routing_request, opts = {})
+      data, _status_code, _headers = update_team_alert_routing_with_http_info(update_team_alert_routing_request, opts)
+      data
+    end
+
+    # Set who gets one alert group&#39;s alerts in a store (teammates, the owner, channels).
+    # @param update_team_alert_routing_request [UpdateTeamAlertRoutingRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(UpdateTeamAlertRoutingResponse, Integer, Hash)>] UpdateTeamAlertRoutingResponse data, response status code and response headers
+    def update_team_alert_routing_with_http_info(update_team_alert_routing_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamApi.update_team_alert_routing ...'
+      end
+      # verify the required parameter 'update_team_alert_routing_request' is set
+      if @api_client.config.client_side_validation && update_team_alert_routing_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_team_alert_routing_request' when calling TeamApi.update_team_alert_routing"
+      end
+      # resource path
+      local_var_path = '/v1/team/alert-routing'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_team_alert_routing_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpdateTeamAlertRoutingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TeamApi.update_team_alert_routing",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamApi#update_team_alert_routing\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set or clear a teammate's access window (end date) and working hours.
+    # @param id [String] 
+    # @param update_team_member_governance_request [UpdateTeamMemberGovernanceRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetTeamMemberGovernanceResponse]
+    def update_team_member_governance(id, update_team_member_governance_request, opts = {})
+      data, _status_code, _headers = update_team_member_governance_with_http_info(id, update_team_member_governance_request, opts)
+      data
+    end
+
+    # Set or clear a teammate&#39;s access window (end date) and working hours.
+    # @param id [String] 
+    # @param update_team_member_governance_request [UpdateTeamMemberGovernanceRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetTeamMemberGovernanceResponse, Integer, Hash)>] GetTeamMemberGovernanceResponse data, response status code and response headers
+    def update_team_member_governance_with_http_info(id, update_team_member_governance_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamApi.update_team_member_governance ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling TeamApi.update_team_member_governance"
+      end
+      # verify the required parameter 'update_team_member_governance_request' is set
+      if @api_client.config.client_side_validation && update_team_member_governance_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_team_member_governance_request' when calling TeamApi.update_team_member_governance"
+      end
+      # resource path
+      local_var_path = '/v1/team/members/{id}/governance'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_team_member_governance_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetTeamMemberGovernanceResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TeamApi.update_team_member_governance",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamApi#update_team_member_governance\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Set a member's permissions and limits in one store.
     # @param id [String] 
     # @param store [String] 
@@ -1091,6 +1652,144 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: TeamApi#update_team_member_store\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Change a saved team role; a permission change reaches every store grant following it.
+    # @param id [String] 
+    # @param update_team_role_request [UpdateTeamRoleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateTeamRoleResponse]
+    def update_team_role(id, update_team_role_request, opts = {})
+      data, _status_code, _headers = update_team_role_with_http_info(id, update_team_role_request, opts)
+      data
+    end
+
+    # Change a saved team role; a permission change reaches every store grant following it.
+    # @param id [String] 
+    # @param update_team_role_request [UpdateTeamRoleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateTeamRoleResponse, Integer, Hash)>] CreateTeamRoleResponse data, response status code and response headers
+    def update_team_role_with_http_info(id, update_team_role_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamApi.update_team_role ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling TeamApi.update_team_role"
+      end
+      # verify the required parameter 'update_team_role_request' is set
+      if @api_client.config.client_side_validation && update_team_role_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_team_role_request' when calling TeamApi.update_team_role"
+      end
+      # resource path
+      local_var_path = '/v1/team/roles/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_team_role_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateTeamRoleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TeamApi.update_team_role",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamApi#update_team_role\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Require (or stop requiring) two-step sign-in of every teammate.
+    # @param update_team_security_request [UpdateTeamSecurityRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetTeamSecurityResponse]
+    def update_team_security(update_team_security_request, opts = {})
+      data, _status_code, _headers = update_team_security_with_http_info(update_team_security_request, opts)
+      data
+    end
+
+    # Require (or stop requiring) two-step sign-in of every teammate.
+    # @param update_team_security_request [UpdateTeamSecurityRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetTeamSecurityResponse, Integer, Hash)>] GetTeamSecurityResponse data, response status code and response headers
+    def update_team_security_with_http_info(update_team_security_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TeamApi.update_team_security ...'
+      end
+      # verify the required parameter 'update_team_security_request' is set
+      if @api_client.config.client_side_validation && update_team_security_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_team_security_request' when calling TeamApi.update_team_security"
+      end
+      # resource path
+      local_var_path = '/v1/team/security'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_team_security_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetTeamSecurityResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TeamApi.update_team_security",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TeamApi#update_team_security\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

@@ -225,7 +225,7 @@ end
 api_instance = Crossly::WorldsApi.new
 experience_id = 'experience_id_example' # String | 
 opts = {
-  create_world_experience_access_request: Crossly::CreateWorldExperienceAccessRequest.new({visibility: 'unlisted'}) # CreateWorldExperienceAccessRequest | 
+  create_world_experience_access_request: Crossly::CreateWorldExperienceAccessRequest.new({visibility: 'private'}) # CreateWorldExperienceAccessRequest | 
 }
 
 begin
@@ -4512,7 +4512,7 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: text/csv, application/json
 
 
 ## get_world_experience_maturity
@@ -6571,7 +6571,7 @@ end
 api_instance = Crossly::WorldsApi.new
 experience_id = 'experience_id_example' # String | 
 opts = {
-  include_ended: 'true' # String | 
+  include_ended: true # Boolean | 
 }
 
 begin
@@ -6606,7 +6606,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **experience_id** | **String** |  |  |
-| **include_ended** | **String** |  | [optional] |
+| **include_ended** | **Boolean** |  | [optional] |
 
 ### Return type
 

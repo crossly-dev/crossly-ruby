@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -32,6 +32,9 @@ module Crossly
 
     attr_accessor :source
 
+    # The item's location code, for `{location.code}`.
+    attr_accessor :location_code
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -42,7 +45,8 @@ module Crossly
         :'color' => :'color',
         :'size' => :'size',
         :'price' => :'price',
-        :'source' => :'source'
+        :'source' => :'source',
+        :'location_code' => :'location_code'
       }
     end
 
@@ -61,7 +65,8 @@ module Crossly
         :'color' => :'String',
         :'size' => :'String',
         :'price' => :'Object',
-        :'source' => :'String'
+        :'source' => :'String',
+        :'location_code' => :'String'
       }
     end
 
@@ -75,7 +80,8 @@ module Crossly
         :'color',
         :'size',
         :'price',
-        :'source'
+        :'source',
+        :'location_code'
       ])
     end
 
@@ -125,6 +131,10 @@ module Crossly
       if attributes.key?(:'source')
         self.source = attributes[:'source']
       end
+
+      if attributes.key?(:'location_code')
+        self.location_code = attributes[:'location_code']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -152,7 +162,8 @@ module Crossly
           color == o.color &&
           size == o.size &&
           price == o.price &&
-          source == o.source
+          source == o.source &&
+          location_code == o.location_code
     end
 
     # @see the `==` method
@@ -164,7 +175,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [item_name, brand, category, condition, color, size, price, source].hash
+      [item_name, brand, category, condition, color, size, price, source, location_code].hash
     end
 
     # Builds the object from hash

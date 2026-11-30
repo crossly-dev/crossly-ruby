@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -17,11 +17,11 @@ module Crossly
   class GetWorldAvatarBasicResponseDataWornSlot
     attr_accessor :top
 
+    attr_accessor :bottom
+
     attr_accessor :shoes
 
     attr_accessor :outer
-
-    attr_accessor :bottom
 
     attr_accessor :hat
 
@@ -51,9 +51,9 @@ module Crossly
     def self.attribute_map
       {
         :'top' => :'top',
+        :'bottom' => :'bottom',
         :'shoes' => :'shoes',
         :'outer' => :'outer',
-        :'bottom' => :'bottom',
         :'hat' => :'hat'
       }
     end
@@ -67,9 +67,9 @@ module Crossly
     def self.openapi_types
       {
         :'top' => :'String',
+        :'bottom' => :'String',
         :'shoes' => :'String',
         :'outer' => :'String',
-        :'bottom' => :'String',
         :'hat' => :'String'
       }
     end
@@ -99,16 +99,16 @@ module Crossly
         self.top = attributes[:'top']
       end
 
+      if attributes.key?(:'bottom')
+        self.bottom = attributes[:'bottom']
+      end
+
       if attributes.key?(:'shoes')
         self.shoes = attributes[:'shoes']
       end
 
       if attributes.key?(:'outer')
         self.outer = attributes[:'outer']
-      end
-
-      if attributes.key?(:'bottom')
-        self.bottom = attributes[:'bottom']
       end
 
       if attributes.key?(:'hat')
@@ -124,16 +124,16 @@ module Crossly
         invalid_properties.push('invalid value for "top", top cannot be nil.')
       end
 
+      if @bottom.nil?
+        invalid_properties.push('invalid value for "bottom", bottom cannot be nil.')
+      end
+
       if @shoes.nil?
         invalid_properties.push('invalid value for "shoes", shoes cannot be nil.')
       end
 
       if @outer.nil?
         invalid_properties.push('invalid value for "outer", outer cannot be nil.')
-      end
-
-      if @bottom.nil?
-        invalid_properties.push('invalid value for "bottom", bottom cannot be nil.')
       end
 
       if @hat.nil?
@@ -149,15 +149,15 @@ module Crossly
       return false if @top.nil?
       top_validator = EnumAttributeValidator.new('String', ["avatar_head", "avatar_body", "avatar_outer", "avatar_legs", "avatar_feet", "avatar_back"])
       return false unless top_validator.valid?(@top)
+      return false if @bottom.nil?
+      bottom_validator = EnumAttributeValidator.new('String', ["avatar_head", "avatar_body", "avatar_outer", "avatar_legs", "avatar_feet", "avatar_back"])
+      return false unless bottom_validator.valid?(@bottom)
       return false if @shoes.nil?
       shoes_validator = EnumAttributeValidator.new('String', ["avatar_head", "avatar_body", "avatar_outer", "avatar_legs", "avatar_feet", "avatar_back"])
       return false unless shoes_validator.valid?(@shoes)
       return false if @outer.nil?
       outer_validator = EnumAttributeValidator.new('String', ["avatar_head", "avatar_body", "avatar_outer", "avatar_legs", "avatar_feet", "avatar_back"])
       return false unless outer_validator.valid?(@outer)
-      return false if @bottom.nil?
-      bottom_validator = EnumAttributeValidator.new('String', ["avatar_head", "avatar_body", "avatar_outer", "avatar_legs", "avatar_feet", "avatar_back"])
-      return false unless bottom_validator.valid?(@bottom)
       return false if @hat.nil?
       hat_validator = EnumAttributeValidator.new('String', ["avatar_head", "avatar_body", "avatar_outer", "avatar_legs", "avatar_feet", "avatar_back"])
       return false unless hat_validator.valid?(@hat)
@@ -172,6 +172,16 @@ module Crossly
         fail ArgumentError, "invalid value for \"top\", must be one of #{validator.allowable_values}."
       end
       @top = top
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] bottom Object to be assigned
+    def bottom=(bottom)
+      validator = EnumAttributeValidator.new('String', ["avatar_head", "avatar_body", "avatar_outer", "avatar_legs", "avatar_feet", "avatar_back"])
+      unless validator.valid?(bottom)
+        fail ArgumentError, "invalid value for \"bottom\", must be one of #{validator.allowable_values}."
+      end
+      @bottom = bottom
     end
 
     # Custom attribute writer method checking allowed values (enum).
@@ -195,16 +205,6 @@ module Crossly
     end
 
     # Custom attribute writer method checking allowed values (enum).
-    # @param [Object] bottom Object to be assigned
-    def bottom=(bottom)
-      validator = EnumAttributeValidator.new('String', ["avatar_head", "avatar_body", "avatar_outer", "avatar_legs", "avatar_feet", "avatar_back"])
-      unless validator.valid?(bottom)
-        fail ArgumentError, "invalid value for \"bottom\", must be one of #{validator.allowable_values}."
-      end
-      @bottom = bottom
-    end
-
-    # Custom attribute writer method checking allowed values (enum).
     # @param [Object] hat Object to be assigned
     def hat=(hat)
       validator = EnumAttributeValidator.new('String', ["avatar_head", "avatar_body", "avatar_outer", "avatar_legs", "avatar_feet", "avatar_back"])
@@ -220,9 +220,9 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           top == o.top &&
+          bottom == o.bottom &&
           shoes == o.shoes &&
           outer == o.outer &&
-          bottom == o.bottom &&
           hat == o.hat
     end
 
@@ -235,7 +235,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [top, shoes, outer, bottom, hat].hash
+      [top, bottom, shoes, outer, hat].hash
     end
 
     # Builds the object from hash

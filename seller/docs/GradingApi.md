@@ -321,7 +321,7 @@ end
 
 api_instance = Crossly::GradingApi.new
 opts = {
-  create_vault_market_grading_order_request: Crossly::CreateVaultMarketGradingOrderRequest.new({grader_slug: 'grader_slug_example', tier_slug: 'tier_slug_example', cards: [Crossly::CreateVaultMarketGradingOrderRequestCards.new({source: 'inventory', declared_value_cents: 3.56})]}) # CreateVaultMarketGradingOrderRequest | 
+  create_vault_market_grading_order_request: Crossly::CreateVaultMarketGradingOrderRequest.new({grader_slug: 'grader_slug_example', tier_slug: 'tier_slug_example', cards: [Crossly::CreateVaultMarketGradingOrderRequestCards.new({source: 'vault', declared_value_cents: 3.56})]}) # CreateVaultMarketGradingOrderRequest | 
 }
 
 begin

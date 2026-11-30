@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -147,6 +147,61 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ChannelInventoryApi#delete_channel_inventory\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get the store's channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+    # @param [Hash] opts the optional parameters
+    # @return [GetChannelAccountDefaultResponse]
+    def get_channel_account_default(opts = {})
+      data, _status_code, _headers = get_channel_account_default_with_http_info(opts)
+      data
+    end
+
+    # Get the store&#39;s channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetChannelAccountDefaultResponse, Integer, Hash)>] GetChannelAccountDefaultResponse data, response status code and response headers
+    def get_channel_account_default_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ChannelInventoryApi.get_channel_account_default ...'
+      end
+      # resource path
+      local_var_path = '/v1/channel-accounts/defaults'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetChannelAccountDefaultResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ChannelInventoryApi.get_channel_account_default",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ChannelInventoryApi#get_channel_account_default\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -393,7 +448,73 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).
+    # Set the store's channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+    # @param update_channel_account_default_request [UpdateChannelAccountDefaultRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetChannelAccountDefaultResponse]
+    def update_channel_account_default(update_channel_account_default_request, opts = {})
+      data, _status_code, _headers = update_channel_account_default_with_http_info(update_channel_account_default_request, opts)
+      data
+    end
+
+    # Set the store&#39;s channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+    # @param update_channel_account_default_request [UpdateChannelAccountDefaultRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetChannelAccountDefaultResponse, Integer, Hash)>] GetChannelAccountDefaultResponse data, response status code and response headers
+    def update_channel_account_default_with_http_info(update_channel_account_default_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ChannelInventoryApi.update_channel_account_default ...'
+      end
+      # verify the required parameter 'update_channel_account_default_request' is set
+      if @api_client.config.client_side_validation && update_channel_account_default_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_channel_account_default_request' when calling ChannelInventoryApi.update_channel_account_default"
+      end
+      # resource path
+      local_var_path = '/v1/channel-accounts/defaults'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_channel_account_default_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetChannelAccountDefaultResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ChannelInventoryApi.update_channel_account_default",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ChannelInventoryApi#update_channel_account_default\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions, restock auto-republish and stockPush (always | ask | never; null = the store default) in the store (merge write).
     # @param account_id [String] 
     # @param update_channel_inventory_request [UpdateChannelInventoryRequest] 
     # @param [Hash] opts the optional parameters
@@ -403,7 +524,7 @@ module Crossly
       data
     end
 
-    # Set a platform account&#39;s quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).
+    # Set a platform account&#39;s quantity cap, buffer, sync toggle, out-of-stock action, exclusions, restock auto-republish and stockPush (always | ask | never; null &#x3D; the store default) in the store (merge write).
     # @param account_id [String] 
     # @param update_channel_inventory_request [UpdateChannelInventoryRequest] 
     # @param [Hash] opts the optional parameters

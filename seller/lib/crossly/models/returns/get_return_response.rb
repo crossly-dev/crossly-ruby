@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -31,9 +31,9 @@ module Crossly
 
     attr_accessor :order_id
 
-    attr_accessor :reason
-
     attr_accessor :received_at
+
+    attr_accessor :reason
 
     attr_accessor :restocked_to_inventory_item_id
 
@@ -51,6 +51,26 @@ module Crossly
 
     attr_accessor :dispute_case_id
 
+    attr_accessor :reason_code
+
+    attr_accessor :restocking_fee_cents
+
+    attr_accessor :refund_on_receipt
+
+    attr_accessor :refund_issued_at
+
+    attr_accessor :return_label_id
+
+    attr_accessor :return_label_url
+
+    attr_accessor :return_tracking_number
+
+    attr_accessor :return_carrier
+
+    attr_accessor :return_label_cost_cents
+
+    attr_accessor :return_label_purchased_at
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -62,8 +82,8 @@ module Crossly
         :'assignee_member_id' => :'assigneeMemberId',
         :'refund_amount' => :'refundAmount',
         :'order_id' => :'orderId',
-        :'reason' => :'reason',
         :'received_at' => :'receivedAt',
+        :'reason' => :'reason',
         :'restocked_to_inventory_item_id' => :'restockedToInventoryItemId',
         :'requested_at' => :'requestedAt',
         :'inspected_at' => :'inspectedAt',
@@ -71,7 +91,17 @@ module Crossly
         :'inspected_identifier' => :'inspectedIdentifier',
         :'identity_check' => :'identityCheck',
         :'restocked_at' => :'restockedAt',
-        :'dispute_case_id' => :'disputeCaseId'
+        :'dispute_case_id' => :'disputeCaseId',
+        :'reason_code' => :'reasonCode',
+        :'restocking_fee_cents' => :'restockingFeeCents',
+        :'refund_on_receipt' => :'refundOnReceipt',
+        :'refund_issued_at' => :'refundIssuedAt',
+        :'return_label_id' => :'returnLabelId',
+        :'return_label_url' => :'returnLabelUrl',
+        :'return_tracking_number' => :'returnTrackingNumber',
+        :'return_carrier' => :'returnCarrier',
+        :'return_label_cost_cents' => :'returnLabelCostCents',
+        :'return_label_purchased_at' => :'returnLabelPurchasedAt'
       }
     end
 
@@ -91,8 +121,8 @@ module Crossly
         :'assignee_member_id' => :'String',
         :'refund_amount' => :'String',
         :'order_id' => :'String',
-        :'reason' => :'String',
         :'received_at' => :'Time',
+        :'reason' => :'String',
         :'restocked_to_inventory_item_id' => :'String',
         :'requested_at' => :'Time',
         :'inspected_at' => :'Time',
@@ -100,7 +130,17 @@ module Crossly
         :'inspected_identifier' => :'String',
         :'identity_check' => :'String',
         :'restocked_at' => :'Time',
-        :'dispute_case_id' => :'String'
+        :'dispute_case_id' => :'String',
+        :'reason_code' => :'String',
+        :'restocking_fee_cents' => :'Float',
+        :'refund_on_receipt' => :'Boolean',
+        :'refund_issued_at' => :'Time',
+        :'return_label_id' => :'String',
+        :'return_label_url' => :'String',
+        :'return_tracking_number' => :'String',
+        :'return_carrier' => :'String',
+        :'return_label_cost_cents' => :'Float',
+        :'return_label_purchased_at' => :'Time'
       }
     end
 
@@ -110,14 +150,23 @@ module Crossly
         :'notes',
         :'assignee_member_id',
         :'refund_amount',
-        :'reason',
         :'received_at',
+        :'reason',
         :'restocked_to_inventory_item_id',
         :'inspected_at',
         :'inspected_unit_id',
         :'inspected_identifier',
         :'restocked_at',
-        :'dispute_case_id'
+        :'dispute_case_id',
+        :'reason_code',
+        :'restocking_fee_cents',
+        :'refund_issued_at',
+        :'return_label_id',
+        :'return_label_url',
+        :'return_tracking_number',
+        :'return_carrier',
+        :'return_label_cost_cents',
+        :'return_label_purchased_at'
       ])
     end
 
@@ -168,12 +217,12 @@ module Crossly
         self.order_id = attributes[:'order_id']
       end
 
-      if attributes.key?(:'reason')
-        self.reason = attributes[:'reason']
-      end
-
       if attributes.key?(:'received_at')
         self.received_at = attributes[:'received_at']
+      end
+
+      if attributes.key?(:'reason')
+        self.reason = attributes[:'reason']
       end
 
       if attributes.key?(:'restocked_to_inventory_item_id')
@@ -206,6 +255,46 @@ module Crossly
 
       if attributes.key?(:'dispute_case_id')
         self.dispute_case_id = attributes[:'dispute_case_id']
+      end
+
+      if attributes.key?(:'reason_code')
+        self.reason_code = attributes[:'reason_code']
+      end
+
+      if attributes.key?(:'restocking_fee_cents')
+        self.restocking_fee_cents = attributes[:'restocking_fee_cents']
+      end
+
+      if attributes.key?(:'refund_on_receipt')
+        self.refund_on_receipt = attributes[:'refund_on_receipt']
+      end
+
+      if attributes.key?(:'refund_issued_at')
+        self.refund_issued_at = attributes[:'refund_issued_at']
+      end
+
+      if attributes.key?(:'return_label_id')
+        self.return_label_id = attributes[:'return_label_id']
+      end
+
+      if attributes.key?(:'return_label_url')
+        self.return_label_url = attributes[:'return_label_url']
+      end
+
+      if attributes.key?(:'return_tracking_number')
+        self.return_tracking_number = attributes[:'return_tracking_number']
+      end
+
+      if attributes.key?(:'return_carrier')
+        self.return_carrier = attributes[:'return_carrier']
+      end
+
+      if attributes.key?(:'return_label_cost_cents')
+        self.return_label_cost_cents = attributes[:'return_label_cost_cents']
+      end
+
+      if attributes.key?(:'return_label_purchased_at')
+        self.return_label_purchased_at = attributes[:'return_label_purchased_at']
       end
     end
 
@@ -241,6 +330,10 @@ module Crossly
         invalid_properties.push('invalid value for "identity_check", identity_check cannot be nil.')
       end
 
+      if @refund_on_receipt.nil?
+        invalid_properties.push('invalid value for "refund_on_receipt", refund_on_receipt cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -254,6 +347,7 @@ module Crossly
       return false if @order_id.nil?
       return false if @requested_at.nil?
       return false if @identity_check.nil?
+      return false if @refund_on_receipt.nil?
       true
     end
 
@@ -270,8 +364,8 @@ module Crossly
           assignee_member_id == o.assignee_member_id &&
           refund_amount == o.refund_amount &&
           order_id == o.order_id &&
-          reason == o.reason &&
           received_at == o.received_at &&
+          reason == o.reason &&
           restocked_to_inventory_item_id == o.restocked_to_inventory_item_id &&
           requested_at == o.requested_at &&
           inspected_at == o.inspected_at &&
@@ -279,7 +373,17 @@ module Crossly
           inspected_identifier == o.inspected_identifier &&
           identity_check == o.identity_check &&
           restocked_at == o.restocked_at &&
-          dispute_case_id == o.dispute_case_id
+          dispute_case_id == o.dispute_case_id &&
+          reason_code == o.reason_code &&
+          restocking_fee_cents == o.restocking_fee_cents &&
+          refund_on_receipt == o.refund_on_receipt &&
+          refund_issued_at == o.refund_issued_at &&
+          return_label_id == o.return_label_id &&
+          return_label_url == o.return_label_url &&
+          return_tracking_number == o.return_tracking_number &&
+          return_carrier == o.return_carrier &&
+          return_label_cost_cents == o.return_label_cost_cents &&
+          return_label_purchased_at == o.return_label_purchased_at
     end
 
     # @see the `==` method
@@ -291,7 +395,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, user_id, status, notes, assignee_member_id, refund_amount, order_id, reason, received_at, restocked_to_inventory_item_id, requested_at, inspected_at, inspected_unit_id, inspected_identifier, identity_check, restocked_at, dispute_case_id].hash
+      [id, created_at, user_id, status, notes, assignee_member_id, refund_amount, order_id, received_at, reason, restocked_to_inventory_item_id, requested_at, inspected_at, inspected_unit_id, inspected_identifier, identity_check, restocked_at, dispute_case_id, reason_code, restocking_fee_cents, refund_on_receipt, refund_issued_at, return_label_id, return_label_url, return_tracking_number, return_carrier, return_label_cost_cents, return_label_purchased_at].hash
     end
 
     # Builds the object from hash

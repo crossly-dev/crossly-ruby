@@ -248,7 +248,7 @@ end
 api_instance = Crossly::WorldsTeamApi.new
 experience_id = 'experience_id_example' # String | 
 opts = {
-  create_world_experience_collaborator_request: Crossly::CreateWorldExperienceCollaboratorRequest.new({handle: 'handle_example', role: 'admin'}) # CreateWorldExperienceCollaboratorRequest | 
+  create_world_experience_collaborator_request: Crossly::CreateWorldExperienceCollaboratorRequest.new({handle: 'handle_example', role: 'editor'}) # CreateWorldExperienceCollaboratorRequest | 
 }
 
 begin
@@ -1159,7 +1159,7 @@ api_instance = Crossly::WorldsTeamApi.new
 experience_id = 'experience_id_example' # String | 
 user_id = 'user_id_example' # String | 
 opts = {
-  update_world_experience_collaborator_request: Crossly::UpdateWorldExperienceCollaboratorRequest.new({role: 'admin'}) # UpdateWorldExperienceCollaboratorRequest | 
+  update_world_experience_collaborator_request: Crossly::UpdateWorldExperienceCollaboratorRequest.new({role: 'editor'}) # UpdateWorldExperienceCollaboratorRequest | 
 }
 
 begin

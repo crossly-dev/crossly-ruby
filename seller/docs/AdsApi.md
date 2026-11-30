@@ -10,15 +10,21 @@ All URIs are relative to *https://crossly.net/api*
 | [**create_listing_ad_campaign**](AdsApi.md#create_listing_ad_campaign) | **POST** /v1/listing-ads/{platform}/campaigns | Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported. |
 | [**create_listing_ad_campaign_listing**](AdsApi.md#create_listing_ad_campaign_listing) | **POST** /v1/listing-ads/{platform}/campaigns/{campaignId}/listings | Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing. |
 | [**create_listing_ad_campaign_listing_remove**](AdsApi.md#create_listing_ad_campaign_listing_remove) | **POST** /v1/listing-ads/{platform}/campaigns/{campaignId}/listings/remove | Stop promoting listings in a marketplace campaign. One result per listing. |
+| [**create_marketplace_ad_campaign_enrol**](AdsApi.md#create_marketplace_ad_campaign_enrol) | **POST** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/enrol | Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change. |
+| [**create_marketplace_ad_rule**](AdsApi.md#create_marketplace_ad_rule) | **POST** /v1/marketplace-ads/rules | Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported. |
+| [**create_marketplace_ad_rule_run**](AdsApi.md#create_marketplace_ad_rule_run) | **POST** /v1/marketplace-ads/rules/{id}/run | Run an auto-enrol rule now. dryRun&#x3D;true returns the plan (create / remove / skip with the reason) and changes nothing. |
 | [**create_sponsored_ad_billing_topup_link**](AdsApi.md#create_sponsored_ad_billing_topup_link) | **POST** /v1/sponsored-ads/billing/topup-link | A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry. |
 | [**create_sponsored_ad_boost_remove**](AdsApi.md#create_sponsored_ad_boost_remove) | **POST** /v1/sponsored-ads/boosts/remove | Stop boosting listings in bulk. |
 | [**create_sponsored_ad_campaign**](AdsApi.md#create_sponsored_ad_campaign) | **POST** /v1/sponsored-ads/campaigns | Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \&quot;auto\&quot;), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \&quot;wholesale_catalog\&quot; + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget. |
 | [**create_sponsored_ad_campaign_duplicate**](AdsApi.md#create_sponsored_ad_campaign_duplicate) | **POST** /v1/sponsored-ads/campaigns/{id}/duplicate | Copy a campaign (settings, listings, keywords) as a new draft. |
 | [**create_sponsored_ad_campaign_status**](AdsApi.md#create_sponsored_ad_campaign_status) | **POST** /v1/sponsored-ads/campaigns/{id}/status | Set a campaign active (launch/resume), paused, or ended (final). Resuming with no ad funds to pay for clicks leaves it out_of_budget until you top up. |
+| [**delete_marketplace_ad_rule**](AdsApi.md#delete_marketplace_ad_rule) | **DELETE** /v1/marketplace-ads/rules/{id} | Delete an auto-enrol rule. Listings it enrolled stay in the campaign. |
 | [**get_ad_offsite**](AdsApi.md#get_ad_offsite) | **GET** /v1/ads/offsite | Your offsite-ads opt-in and its terms. |
 | [**get_ad_offsite_eligibility**](AdsApi.md#get_ad_offsite_eligibility) | **GET** /v1/ads/offsite/eligibility | Whether an item can run offsite, and why not. |
 | [**get_ad_offsite_report**](AdsApi.md#get_ad_offsite_report) | **GET** /v1/ads/offsite/report | What your offsite budget bought — including the misses. |
 | [**get_listing_ad_listing**](AdsApi.md#get_listing_ad_listing) | **GET** /v1/listing-ads/listings/{listingId} | Every promotion of one listing: its Crossly campaigns and Boost, and each marketplace ad with status, campaign, rate and last sync. |
+| [**get_marketplace_ad_campaign**](AdsApi.md#get_marketplace_ad_campaign) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId} | One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days). |
+| [**get_marketplace_ad_rule**](AdsApi.md#get_marketplace_ad_rule) | **GET** /v1/marketplace-ads/rules/{id} | One auto-enrol rule. |
 | [**get_sponsored_ad_billing**](AdsApi.md#get_sponsored_ad_billing) | **GET** /v1/sponsored-ads/billing | What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance. |
 | [**get_sponsored_ad_billing_statement**](AdsApi.md#get_sponsored_ad_billing_statement) | **GET** /v1/sponsored-ads/billing/statements/{month} | One month&#39;s ads statement: opening and closing ad balance, top-ups, click spend by campaign, how clicks were paid, credits, refunds and Boost fees. |
 | [**get_sponsored_ad_billing_statement_pdf**](AdsApi.md#get_sponsored_ad_billing_statement_pdf) | **GET** /v1/sponsored-ads/billing/statements/{month}/pdf | One month&#39;s ads statement as a PDF. |
@@ -29,6 +35,10 @@ All URIs are relative to *https://crossly.net/api*
 | [**get_sponsored_ad_setting**](AdsApi.md#get_sponsored_ad_setting) | **GET** /v1/sponsored-ads/settings | Ads quick settings: adsPaused, accountDailyCapCents and spentTodayCents, defaultBidStrategy, autoTopup. |
 | [**list_listing_ad_campaigns**](AdsApi.md#list_listing_ad_campaigns) | **GET** /v1/listing-ads/{platform}/campaigns | Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now). |
 | [**list_listing_ad_platforms**](AdsApi.md#list_listing_ad_platforms) | **GET** /v1/listing-ads/platforms | The ads registry: each marketplace that sells promotion, its programs (kind, scope, campaign and listing fields), which verbs are wired / need a capture / are unsupported, and whether you are connected there. |
+| [**list_marketplace_ad_campaign_candidates**](AdsApi.md#list_marketplace_ad_campaign_candidates) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/candidates | Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another). |
+| [**list_marketplace_ad_campaign_listings**](AdsApi.md#list_marketplace_ad_campaign_listings) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/listings | A marketplace campaign&#39;s enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged. |
+| [**list_marketplace_ad_rules**](AdsApi.md#list_marketplace_ad_rules) | **GET** /v1/marketplace-ads/rules | The store&#39;s auto-enrol rules for marketplace campaigns, with each one&#39;s last run. |
+| [**list_marketplace_ads**](AdsApi.md#list_marketplace_ads) | **GET** /v1/marketplace-ads | Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over &#x60;days&#x60;. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged. |
 | [**list_sponsored_ad_billing_history**](AdsApi.md#list_sponsored_ad_billing_history) | **GET** /v1/sponsored-ads/billing/history | Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100. |
 | [**list_sponsored_ad_billing_statements**](AdsApi.md#list_sponsored_ad_billing_statements) | **GET** /v1/sponsored-ads/billing/statements | Months (YYYY-MM) with any ad billing activity, newest first. |
 | [**list_sponsored_ad_boosts**](AdsApi.md#list_sponsored_ad_boosts) | **GET** /v1/sponsored-ads/boosts | Boosted (pay-on-sale) listings: the rate, sales and fees taken so far. A boost lifts organic ranking by up to 10% and costs its rate only when the listing sells on Crossly. |
@@ -37,6 +47,7 @@ All URIs are relative to *https://crossly.net/api*
 | [**update_ad_offsite**](AdsApi.md#update_ad_offsite) | **PUT** /v1/ads/offsite | Turn offsite ads on or off. Yours alone to set. |
 | [**update_listing_ad_campaign**](AdsApi.md#update_listing_ad_campaign) | **PATCH** /v1/listing-ads/{platform}/campaigns/{campaignId} | Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended. |
 | [**update_listing_ad_listing_rate**](AdsApi.md#update_listing_ad_listing_rate) | **PUT** /v1/listing-ads/{platform}/listings/{platformListingId}/rate | Change one promoted listing&#39;s ad rate (percent of the sale) in the campaign it is in. |
+| [**update_marketplace_ad_rule**](AdsApi.md#update_marketplace_ad_rule) | **PATCH** /v1/marketplace-ads/rules/{id} | Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled. |
 | [**update_sponsored_ad_billing_auto_topup**](AdsApi.md#update_sponsored_ad_billing_auto_topup) | **PUT** /v1/sponsored-ads/billing/auto-topup | Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it). |
 | [**update_sponsored_ad_boost**](AdsApi.md#update_sponsored_ad_boost) | **PUT** /v1/sponsored-ads/boosts | Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only. |
 | [**update_sponsored_ad_campaign**](AdsApi.md#update_sponsored_ad_campaign) | **PATCH** /v1/sponsored-ads/campaigns/{id} | Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it. |
@@ -264,7 +275,7 @@ end
 
 api_instance = Crossly::AdsApi.new
 platform = 'platform_example' # String | 
-create_listing_ad_campaign_request = Crossly::CreateListingAdCampaignRequest.new({program: 'promoted_listing_rate', name: 'name_example'}) # CreateListingAdCampaignRequest | 
+create_listing_ad_campaign_request = Crossly::CreateListingAdCampaignRequest.new({program: 'bump', name: 'name_example'}) # CreateListingAdCampaignRequest | 
 
 begin
   # Create a campaign on the marketplace: program (promoted_listing_rate = eBay General, a % of the sale; cpc_campaign = eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
@@ -387,7 +398,7 @@ end
 
 ## create_listing_ad_campaign_listing_remove
 
-> <CreateListingAdCampaignListingResponse> create_listing_ad_campaign_listing_remove(platform, campaign_id, update_live_stream_lineup_request)
+> <CreateListingAdCampaignListingResponse> create_listing_ad_campaign_listing_remove(platform, campaign_id, create_sponsored_ad_boost_remove_request)
 
 Stop promoting listings in a marketplace campaign. One result per listing.
 
@@ -405,11 +416,11 @@ end
 api_instance = Crossly::AdsApi.new
 platform = 'platform_example' # String | 
 campaign_id = 'campaign_id_example' # String | 
-update_live_stream_lineup_request = Crossly::UpdateLiveStreamLineupRequest.new({platform_listing_ids: ['platform_listing_ids_example']}) # UpdateLiveStreamLineupRequest | 
+create_sponsored_ad_boost_remove_request = Crossly::CreateSponsoredAdBoostRemoveRequest.new({platform_listing_ids: ['platform_listing_ids_example']}) # CreateSponsoredAdBoostRemoveRequest | 
 
 begin
   # Stop promoting listings in a marketplace campaign. One result per listing.
-  result = api_instance.create_listing_ad_campaign_listing_remove(platform, campaign_id, update_live_stream_lineup_request)
+  result = api_instance.create_listing_ad_campaign_listing_remove(platform, campaign_id, create_sponsored_ad_boost_remove_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling AdsApi->create_listing_ad_campaign_listing_remove: #{e}"
@@ -420,12 +431,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateListingAdCampaignListingResponse>, Integer, Hash)> create_listing_ad_campaign_listing_remove_with_http_info(platform, campaign_id, update_live_stream_lineup_request)
+> <Array(<CreateListingAdCampaignListingResponse>, Integer, Hash)> create_listing_ad_campaign_listing_remove_with_http_info(platform, campaign_id, create_sponsored_ad_boost_remove_request)
 
 ```ruby
 begin
   # Stop promoting listings in a marketplace campaign. One result per listing.
-  data, status_code, headers = api_instance.create_listing_ad_campaign_listing_remove_with_http_info(platform, campaign_id, update_live_stream_lineup_request)
+  data, status_code, headers = api_instance.create_listing_ad_campaign_listing_remove_with_http_info(platform, campaign_id, create_sponsored_ad_boost_remove_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CreateListingAdCampaignListingResponse>
@@ -440,11 +451,220 @@ end
 | ---- | ---- | ----------- | ----- |
 | **platform** | **String** |  |  |
 | **campaign_id** | **String** |  |  |
-| **update_live_stream_lineup_request** | **UpdateLiveStreamLineupRequest** |  |  |
+| **create_sponsored_ad_boost_remove_request** | **CreateSponsoredAdBoostRemoveRequest** |  |  |
 
 ### Return type
 
 **CreateListingAdCampaignListingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_marketplace_ad_campaign_enrol
+
+> <CreateMarketplaceAdCampaignEnrolResponse> create_marketplace_ad_campaign_enrol(platform, campaign_id, create_marketplace_ad_campaign_enrol_request)
+
+Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AdsApi.new
+platform = 'platform_example' # String | 
+campaign_id = 'campaign_id_example' # String | 
+create_marketplace_ad_campaign_enrol_request = Crossly::CreateMarketplaceAdCampaignEnrolRequest.new # CreateMarketplaceAdCampaignEnrolRequest | 
+
+begin
+  # Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+  result = api_instance.create_marketplace_ad_campaign_enrol(platform, campaign_id, create_marketplace_ad_campaign_enrol_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->create_marketplace_ad_campaign_enrol: #{e}"
+end
+```
+
+#### Using the create_marketplace_ad_campaign_enrol_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateMarketplaceAdCampaignEnrolResponse>, Integer, Hash)> create_marketplace_ad_campaign_enrol_with_http_info(platform, campaign_id, create_marketplace_ad_campaign_enrol_request)
+
+```ruby
+begin
+  # Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+  data, status_code, headers = api_instance.create_marketplace_ad_campaign_enrol_with_http_info(platform, campaign_id, create_marketplace_ad_campaign_enrol_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateMarketplaceAdCampaignEnrolResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->create_marketplace_ad_campaign_enrol_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** |  |  |
+| **campaign_id** | **String** |  |  |
+| **create_marketplace_ad_campaign_enrol_request** | **CreateMarketplaceAdCampaignEnrolRequest** |  |  |
+
+### Return type
+
+**CreateMarketplaceAdCampaignEnrolResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_marketplace_ad_rule
+
+> <MarketplaceAdRuleResponse> create_marketplace_ad_rule(create_marketplace_ad_rule_request)
+
+Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AdsApi.new
+create_marketplace_ad_rule_request = Crossly::CreateMarketplaceAdRuleRequest.new({name: 'name_example', platform: 'platform_example', campaign_id: 'campaign_id_example'}) # CreateMarketplaceAdRuleRequest | 
+
+begin
+  # Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+  result = api_instance.create_marketplace_ad_rule(create_marketplace_ad_rule_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->create_marketplace_ad_rule: #{e}"
+end
+```
+
+#### Using the create_marketplace_ad_rule_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<MarketplaceAdRuleResponse>, Integer, Hash)> create_marketplace_ad_rule_with_http_info(create_marketplace_ad_rule_request)
+
+```ruby
+begin
+  # Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+  data, status_code, headers = api_instance.create_marketplace_ad_rule_with_http_info(create_marketplace_ad_rule_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <MarketplaceAdRuleResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->create_marketplace_ad_rule_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_marketplace_ad_rule_request** | **CreateMarketplaceAdRuleRequest** |  |  |
+
+### Return type
+
+**MarketplaceAdRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_marketplace_ad_rule_run
+
+> <CreateMarketplaceAdRuleRunResponse> create_marketplace_ad_rule_run(id, opts)
+
+Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AdsApi.new
+id = 'id_example' # String | 
+opts = {
+  create_marketplace_ad_rule_run_request: Crossly::CreateMarketplaceAdRuleRunRequest.new # CreateMarketplaceAdRuleRunRequest | 
+}
+
+begin
+  # Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
+  result = api_instance.create_marketplace_ad_rule_run(id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->create_marketplace_ad_rule_run: #{e}"
+end
+```
+
+#### Using the create_marketplace_ad_rule_run_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateMarketplaceAdRuleRunResponse>, Integer, Hash)> create_marketplace_ad_rule_run_with_http_info(id, opts)
+
+```ruby
+begin
+  # Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
+  data, status_code, headers = api_instance.create_marketplace_ad_rule_run_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateMarketplaceAdRuleRunResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->create_marketplace_ad_rule_run_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **create_marketplace_ad_rule_run_request** | **CreateMarketplaceAdRuleRunRequest** |  | [optional] |
+
+### Return type
+
+**CreateMarketplaceAdRuleRunResponse**
 
 ### Authorization
 
@@ -525,7 +745,7 @@ end
 
 ## create_sponsored_ad_boost_remove
 
-> <CreateSponsoredAdBoostRemoveResponse> create_sponsored_ad_boost_remove(update_live_stream_lineup_request)
+> <CreateSponsoredAdBoostRemoveResponse> create_sponsored_ad_boost_remove(create_sponsored_ad_boost_remove_request)
 
 Stop boosting listings in bulk.
 
@@ -541,11 +761,11 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::AdsApi.new
-update_live_stream_lineup_request = Crossly::UpdateLiveStreamLineupRequest.new({platform_listing_ids: ['platform_listing_ids_example']}) # UpdateLiveStreamLineupRequest | 
+create_sponsored_ad_boost_remove_request = Crossly::CreateSponsoredAdBoostRemoveRequest.new({platform_listing_ids: ['platform_listing_ids_example']}) # CreateSponsoredAdBoostRemoveRequest | 
 
 begin
   # Stop boosting listings in bulk.
-  result = api_instance.create_sponsored_ad_boost_remove(update_live_stream_lineup_request)
+  result = api_instance.create_sponsored_ad_boost_remove(create_sponsored_ad_boost_remove_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling AdsApi->create_sponsored_ad_boost_remove: #{e}"
@@ -556,12 +776,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateSponsoredAdBoostRemoveResponse>, Integer, Hash)> create_sponsored_ad_boost_remove_with_http_info(update_live_stream_lineup_request)
+> <Array(<CreateSponsoredAdBoostRemoveResponse>, Integer, Hash)> create_sponsored_ad_boost_remove_with_http_info(create_sponsored_ad_boost_remove_request)
 
 ```ruby
 begin
   # Stop boosting listings in bulk.
-  data, status_code, headers = api_instance.create_sponsored_ad_boost_remove_with_http_info(update_live_stream_lineup_request)
+  data, status_code, headers = api_instance.create_sponsored_ad_boost_remove_with_http_info(create_sponsored_ad_boost_remove_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CreateSponsoredAdBoostRemoveResponse>
@@ -574,7 +794,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **update_live_stream_lineup_request** | **UpdateLiveStreamLineupRequest** |  |  |
+| **create_sponsored_ad_boost_remove_request** | **CreateSponsoredAdBoostRemoveRequest** |  |  |
 
 ### Return type
 
@@ -592,7 +812,7 @@ end
 
 ## create_sponsored_ad_campaign
 
-> <SponsoredAdCampaignResponse> create_sponsored_ad_campaign
+> <SponsoredAdCampaignResponse> create_sponsored_ad_campaign(create_sponsored_ad_campaign_request)
 
 Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \"auto\"), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \"wholesale_catalog\" + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
 
@@ -608,10 +828,11 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::AdsApi.new
+create_sponsored_ad_campaign_request = Crossly::CreateSponsoredAdCampaignRequest.new({name: 'name_example', daily_budget_cents: 37, default_bid_cents: 37}) # CreateSponsoredAdCampaignRequest | 
 
 begin
   # Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \"auto\"), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \"wholesale_catalog\" + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
-  result = api_instance.create_sponsored_ad_campaign
+  result = api_instance.create_sponsored_ad_campaign(create_sponsored_ad_campaign_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling AdsApi->create_sponsored_ad_campaign: #{e}"
@@ -622,12 +843,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<SponsoredAdCampaignResponse>, Integer, Hash)> create_sponsored_ad_campaign_with_http_info
+> <Array(<SponsoredAdCampaignResponse>, Integer, Hash)> create_sponsored_ad_campaign_with_http_info(create_sponsored_ad_campaign_request)
 
 ```ruby
 begin
   # Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \"auto\"), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \"wholesale_catalog\" + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
-  data, status_code, headers = api_instance.create_sponsored_ad_campaign_with_http_info
+  data, status_code, headers = api_instance.create_sponsored_ad_campaign_with_http_info(create_sponsored_ad_campaign_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <SponsoredAdCampaignResponse>
@@ -638,7 +859,9 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_sponsored_ad_campaign_request** | **CreateSponsoredAdCampaignRequest** |  |  |
 
 ### Return type
 
@@ -650,7 +873,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
@@ -777,6 +1000,73 @@ end
 ### Return type
 
 **SponsoredAdCampaignResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## delete_marketplace_ad_rule
+
+> <DeleteStoryResponse> delete_marketplace_ad_rule(id)
+
+Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AdsApi.new
+id = 'id_example' # String | 
+
+begin
+  # Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+  result = api_instance.delete_marketplace_ad_rule(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->delete_marketplace_ad_rule: #{e}"
+end
+```
+
+#### Using the delete_marketplace_ad_rule_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DeleteStoryResponse>, Integer, Hash)> delete_marketplace_ad_rule_with_http_info(id)
+
+```ruby
+begin
+  # Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+  data, status_code, headers = api_instance.delete_marketplace_ad_rule_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DeleteStoryResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->delete_marketplace_ad_rule_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**DeleteStoryResponse**
 
 ### Authorization
 
@@ -1058,6 +1348,142 @@ end
 - **Accept**: application/json
 
 
+## get_marketplace_ad_campaign
+
+> <GetMarketplaceAdCampaignResponse> get_marketplace_ad_campaign(platform, campaign_id)
+
+One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AdsApi.new
+platform = 'platform_example' # String | 
+campaign_id = 'campaign_id_example' # String | 
+
+begin
+  # One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+  result = api_instance.get_marketplace_ad_campaign(platform, campaign_id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->get_marketplace_ad_campaign: #{e}"
+end
+```
+
+#### Using the get_marketplace_ad_campaign_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetMarketplaceAdCampaignResponse>, Integer, Hash)> get_marketplace_ad_campaign_with_http_info(platform, campaign_id)
+
+```ruby
+begin
+  # One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+  data, status_code, headers = api_instance.get_marketplace_ad_campaign_with_http_info(platform, campaign_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetMarketplaceAdCampaignResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->get_marketplace_ad_campaign_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** |  |  |
+| **campaign_id** | **String** |  |  |
+
+### Return type
+
+**GetMarketplaceAdCampaignResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_marketplace_ad_rule
+
+> <MarketplaceAdRuleResponse> get_marketplace_ad_rule(id)
+
+One auto-enrol rule.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AdsApi.new
+id = 'id_example' # String | 
+
+begin
+  # One auto-enrol rule.
+  result = api_instance.get_marketplace_ad_rule(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->get_marketplace_ad_rule: #{e}"
+end
+```
+
+#### Using the get_marketplace_ad_rule_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<MarketplaceAdRuleResponse>, Integer, Hash)> get_marketplace_ad_rule_with_http_info(id)
+
+```ruby
+begin
+  # One auto-enrol rule.
+  data, status_code, headers = api_instance.get_marketplace_ad_rule_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <MarketplaceAdRuleResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->get_marketplace_ad_rule_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**MarketplaceAdRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_sponsored_ad_billing
 
 > <GetSponsoredAdBillingResponse> get_sponsored_ad_billing(opts)
@@ -1077,7 +1503,7 @@ end
 
 api_instance = Crossly::AdsApi.new
 opts = {
-  refresh: 'true' # String | 
+  refresh: true # Boolean | 
 }
 
 begin
@@ -1111,7 +1537,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **refresh** | **String** |  | [optional] |
+| **refresh** | **Boolean** |  | [optional] |
 
 ### Return type
 
@@ -1420,7 +1846,7 @@ end
 
 api_instance = Crossly::AdsApi.new
 opts = {
-  refresh: 'true' # String | 
+  refresh: true # Boolean | 
 }
 
 begin
@@ -1454,7 +1880,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **refresh** | **String** |  | [optional] |
+| **refresh** | **Boolean** |  | [optional] |
 
 ### Return type
 
@@ -1740,6 +2166,309 @@ This endpoint does not need any parameter.
 - **Accept**: application/json
 
 
+## list_marketplace_ad_campaign_candidates
+
+> <ListMarketplaceAdCampaignCandidatesResponse> list_marketplace_ad_campaign_candidates(platform, campaign_id, opts)
+
+Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AdsApi.new
+platform = 'platform_example' # String | 
+campaign_id = 'campaign_id_example' # String | 
+opts = {
+  q: 'q_example', # String | 
+  page: 8.14, # Float | 
+  page_size: 8.14 # Float | 
+}
+
+begin
+  # Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+  result = api_instance.list_marketplace_ad_campaign_candidates(platform, campaign_id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->list_marketplace_ad_campaign_candidates: #{e}"
+end
+```
+
+#### Using the list_marketplace_ad_campaign_candidates_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListMarketplaceAdCampaignCandidatesResponse>, Integer, Hash)> list_marketplace_ad_campaign_candidates_with_http_info(platform, campaign_id, opts)
+
+```ruby
+begin
+  # Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+  data, status_code, headers = api_instance.list_marketplace_ad_campaign_candidates_with_http_info(platform, campaign_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListMarketplaceAdCampaignCandidatesResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->list_marketplace_ad_campaign_candidates_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** |  |  |
+| **campaign_id** | **String** |  |  |
+| **q** | **String** |  | [optional] |
+| **page** | **Float** |  | [optional] |
+| **page_size** | **Float** |  | [optional] |
+
+### Return type
+
+**ListMarketplaceAdCampaignCandidatesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_marketplace_ad_campaign_listings
+
+> <ListMarketplaceAdCampaignListingsResponse> list_marketplace_ad_campaign_listings(platform, campaign_id, opts)
+
+A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AdsApi.new
+platform = 'platform_example' # String | 
+campaign_id = 'campaign_id_example' # String | 
+opts = {
+  q: 'q_example', # String | 
+  status: 'live', # String | 
+  page: 8.14, # Float | 
+  page_size: 8.14 # Float | 
+}
+
+begin
+  # A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+  result = api_instance.list_marketplace_ad_campaign_listings(platform, campaign_id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->list_marketplace_ad_campaign_listings: #{e}"
+end
+```
+
+#### Using the list_marketplace_ad_campaign_listings_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListMarketplaceAdCampaignListingsResponse>, Integer, Hash)> list_marketplace_ad_campaign_listings_with_http_info(platform, campaign_id, opts)
+
+```ruby
+begin
+  # A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+  data, status_code, headers = api_instance.list_marketplace_ad_campaign_listings_with_http_info(platform, campaign_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListMarketplaceAdCampaignListingsResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->list_marketplace_ad_campaign_listings_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** |  |  |
+| **campaign_id** | **String** |  |  |
+| **q** | **String** |  | [optional] |
+| **status** | **String** |  | [optional] |
+| **page** | **Float** |  | [optional] |
+| **page_size** | **Float** |  | [optional] |
+
+### Return type
+
+**ListMarketplaceAdCampaignListingsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_marketplace_ad_rules
+
+> <ListMarketplaceAdRulesResponse> list_marketplace_ad_rules
+
+The store's auto-enrol rules for marketplace campaigns, with each one's last run.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AdsApi.new
+
+begin
+  # The store's auto-enrol rules for marketplace campaigns, with each one's last run.
+  result = api_instance.list_marketplace_ad_rules
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->list_marketplace_ad_rules: #{e}"
+end
+```
+
+#### Using the list_marketplace_ad_rules_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListMarketplaceAdRulesResponse>, Integer, Hash)> list_marketplace_ad_rules_with_http_info
+
+```ruby
+begin
+  # The store's auto-enrol rules for marketplace campaigns, with each one's last run.
+  data, status_code, headers = api_instance.list_marketplace_ad_rules_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListMarketplaceAdRulesResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->list_marketplace_ad_rules_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListMarketplaceAdRulesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_marketplace_ads
+
+> <ListMarketplaceAdsResponse> list_marketplace_ads(opts)
+
+Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over `days`. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AdsApi.new
+opts = {
+  q: 'q_example', # String | 
+  platform: 'platform_example', # String | 
+  status: 'paused', # String | 
+  sort: 'name', # String | 
+  days: 8.14, # Float | Attribution window for sales while promoted, in days.
+  refresh: '0', # String | 
+  page: 8.14, # Float | 
+  page_size: 8.14 # Float | 
+}
+
+begin
+  # Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over `days`. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+  result = api_instance.list_marketplace_ads(opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->list_marketplace_ads: #{e}"
+end
+```
+
+#### Using the list_marketplace_ads_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListMarketplaceAdsResponse>, Integer, Hash)> list_marketplace_ads_with_http_info(opts)
+
+```ruby
+begin
+  # Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over `days`. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+  data, status_code, headers = api_instance.list_marketplace_ads_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListMarketplaceAdsResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->list_marketplace_ads_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **q** | **String** |  | [optional] |
+| **platform** | **String** |  | [optional] |
+| **status** | **String** |  | [optional] |
+| **sort** | **String** |  | [optional] |
+| **days** | **Float** | Attribution window for sales while promoted, in days. | [optional] |
+| **refresh** | **String** |  | [optional] |
+| **page** | **Float** |  | [optional] |
+| **page_size** | **Float** |  | [optional] |
+
+### Return type
+
+**ListMarketplaceAdsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## list_sponsored_ad_billing_history
 
 > <ListSponsoredAdBillingHistoryResponse> list_sponsored_ad_billing_history(opts)
@@ -1759,7 +2488,7 @@ end
 
 api_instance = Crossly::AdsApi.new
 opts = {
-  kind: 'topup', # String | 
+  kind: 'refund', # String | 
   before: 'before_example', # String | 
   limit: 8.14 # Float | 
 }
@@ -2294,6 +3023,75 @@ end
 - **Accept**: application/json
 
 
+## update_marketplace_ad_rule
+
+> <MarketplaceAdRuleResponse> update_marketplace_ad_rule(id, update_marketplace_ad_rule_request)
+
+Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AdsApi.new
+id = 'id_example' # String | 
+update_marketplace_ad_rule_request = Crossly::UpdateMarketplaceAdRuleRequest.new # UpdateMarketplaceAdRuleRequest | 
+
+begin
+  # Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+  result = api_instance.update_marketplace_ad_rule(id, update_marketplace_ad_rule_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->update_marketplace_ad_rule: #{e}"
+end
+```
+
+#### Using the update_marketplace_ad_rule_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<MarketplaceAdRuleResponse>, Integer, Hash)> update_marketplace_ad_rule_with_http_info(id, update_marketplace_ad_rule_request)
+
+```ruby
+begin
+  # Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+  data, status_code, headers = api_instance.update_marketplace_ad_rule_with_http_info(id, update_marketplace_ad_rule_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <MarketplaceAdRuleResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AdsApi->update_marketplace_ad_rule_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **update_marketplace_ad_rule_request** | **UpdateMarketplaceAdRuleRequest** |  |  |
+
+### Return type
+
+**MarketplaceAdRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## update_sponsored_ad_billing_auto_topup
 
 > <SponsoredAdResponse> update_sponsored_ad_billing_auto_topup(update_sponsored_ad_billing_auto_topup_request)
@@ -2430,7 +3228,7 @@ end
 
 ## update_sponsored_ad_campaign
 
-> <SponsoredAdCampaignResponse> update_sponsored_ad_campaign(id)
+> <SponsoredAdCampaignResponse> update_sponsored_ad_campaign(id, update_sponsored_ad_campaign_request)
 
 Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
 
@@ -2447,10 +3245,11 @@ end
 
 api_instance = Crossly::AdsApi.new
 id = 'id_example' # String | 
+update_sponsored_ad_campaign_request = Crossly::UpdateSponsoredAdCampaignRequest.new # UpdateSponsoredAdCampaignRequest | 
 
 begin
   # Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
-  result = api_instance.update_sponsored_ad_campaign(id)
+  result = api_instance.update_sponsored_ad_campaign(id, update_sponsored_ad_campaign_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling AdsApi->update_sponsored_ad_campaign: #{e}"
@@ -2461,12 +3260,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<SponsoredAdCampaignResponse>, Integer, Hash)> update_sponsored_ad_campaign_with_http_info(id)
+> <Array(<SponsoredAdCampaignResponse>, Integer, Hash)> update_sponsored_ad_campaign_with_http_info(id, update_sponsored_ad_campaign_request)
 
 ```ruby
 begin
   # Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
-  data, status_code, headers = api_instance.update_sponsored_ad_campaign_with_http_info(id)
+  data, status_code, headers = api_instance.update_sponsored_ad_campaign_with_http_info(id, update_sponsored_ad_campaign_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <SponsoredAdCampaignResponse>
@@ -2480,6 +3279,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  |  |
+| **update_sponsored_ad_campaign_request** | **UpdateSponsoredAdCampaignRequest** |  |  |
 
 ### Return type
 
@@ -2491,7 +3291,7 @@ end
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 

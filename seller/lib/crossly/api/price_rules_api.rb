@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -194,19 +194,25 @@ module Crossly
     end
 
     # Create or replace the price rule for a platform (and optional account / category).
+    # @param update_price_rule_request [UpdatePriceRuleRequest] 
     # @param [Hash] opts the optional parameters
     # @return [ListPriceRulesItem]
-    def update_price_rule(opts = {})
-      data, _status_code, _headers = update_price_rule_with_http_info(opts)
+    def update_price_rule(update_price_rule_request, opts = {})
+      data, _status_code, _headers = update_price_rule_with_http_info(update_price_rule_request, opts)
       data
     end
 
     # Create or replace the price rule for a platform (and optional account / category).
+    # @param update_price_rule_request [UpdatePriceRuleRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ListPriceRulesItem, Integer, Hash)>] ListPriceRulesItem data, response status code and response headers
-    def update_price_rule_with_http_info(opts = {})
+    def update_price_rule_with_http_info(update_price_rule_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: PriceRulesApi.update_price_rule ...'
+      end
+      # verify the required parameter 'update_price_rule_request' is set
+      if @api_client.config.client_side_validation && update_price_rule_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_price_rule_request' when calling PriceRulesApi.update_price_rule"
       end
       # resource path
       local_var_path = '/v1/price-rules'
@@ -218,12 +224,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_price_rule_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'ListPriceRulesItem'
@@ -250,24 +261,30 @@ module Crossly
 
     # Update a price rule.
     # @param id [String] 
+    # @param update_price_rule_by_id_request [UpdatePriceRuleByIdRequest] 
     # @param [Hash] opts the optional parameters
     # @return [ListPriceRulesItem]
-    def update_price_rule_by_id(id, opts = {})
-      data, _status_code, _headers = update_price_rule_by_id_with_http_info(id, opts)
+    def update_price_rule_by_id(id, update_price_rule_by_id_request, opts = {})
+      data, _status_code, _headers = update_price_rule_by_id_with_http_info(id, update_price_rule_by_id_request, opts)
       data
     end
 
     # Update a price rule.
     # @param id [String] 
+    # @param update_price_rule_by_id_request [UpdatePriceRuleByIdRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ListPriceRulesItem, Integer, Hash)>] ListPriceRulesItem data, response status code and response headers
-    def update_price_rule_by_id_with_http_info(id, opts = {})
+    def update_price_rule_by_id_with_http_info(id, update_price_rule_by_id_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: PriceRulesApi.update_price_rule_by_id ...'
       end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling PriceRulesApi.update_price_rule_by_id"
+      end
+      # verify the required parameter 'update_price_rule_by_id_request' is set
+      if @api_client.config.client_side_validation && update_price_rule_by_id_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_price_rule_by_id_request' when calling PriceRulesApi.update_price_rule_by_id"
       end
       # resource path
       local_var_path = '/v1/price-rules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
@@ -279,12 +296,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_price_rule_by_id_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'ListPriceRulesItem'

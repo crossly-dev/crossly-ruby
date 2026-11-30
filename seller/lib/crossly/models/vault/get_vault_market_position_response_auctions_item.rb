@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -29,6 +29,8 @@ module Crossly
 
     attr_accessor :price_cents
 
+    attr_accessor :checked_at
+
     attr_accessor :trade_id
 
     attr_accessor :bid_id
@@ -42,8 +44,6 @@ module Crossly
     attr_accessor :mark_cents
 
     attr_accessor :settled_at
-
-    attr_accessor :checked_at
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -77,14 +77,14 @@ module Crossly
         :'reason' => :'reason',
         :'started_at' => :'startedAt',
         :'price_cents' => :'priceCents',
+        :'checked_at' => :'checkedAt',
         :'trade_id' => :'tradeId',
         :'bid_id' => :'bidId',
         :'ask_id' => :'askId',
         :'vault_item_id' => :'vaultItemId',
         :'position_id' => :'positionId',
         :'mark_cents' => :'markCents',
-        :'settled_at' => :'settledAt',
-        :'checked_at' => :'checkedAt'
+        :'settled_at' => :'settledAt'
       }
     end
 
@@ -103,14 +103,14 @@ module Crossly
         :'reason' => :'String',
         :'started_at' => :'Time',
         :'price_cents' => :'Object',
+        :'checked_at' => :'Time',
         :'trade_id' => :'String',
         :'bid_id' => :'String',
         :'ask_id' => :'String',
         :'vault_item_id' => :'String',
         :'position_id' => :'String',
         :'mark_cents' => :'Object',
-        :'settled_at' => :'Time',
-        :'checked_at' => :'Time'
+        :'settled_at' => :'Time'
       }
     end
 
@@ -118,13 +118,13 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'price_cents',
+        :'checked_at',
         :'trade_id',
         :'bid_id',
         :'ask_id',
         :'vault_item_id',
         :'mark_cents',
-        :'settled_at',
-        :'checked_at'
+        :'settled_at'
       ])
     end
 
@@ -171,6 +171,10 @@ module Crossly
         self.price_cents = attributes[:'price_cents']
       end
 
+      if attributes.key?(:'checked_at')
+        self.checked_at = attributes[:'checked_at']
+      end
+
       if attributes.key?(:'trade_id')
         self.trade_id = attributes[:'trade_id']
       end
@@ -197,10 +201,6 @@ module Crossly
 
       if attributes.key?(:'settled_at')
         self.settled_at = attributes[:'settled_at']
-      end
-
-      if attributes.key?(:'checked_at')
-        self.checked_at = attributes[:'checked_at']
       end
     end
 
@@ -276,14 +276,14 @@ module Crossly
           reason == o.reason &&
           started_at == o.started_at &&
           price_cents == o.price_cents &&
+          checked_at == o.checked_at &&
           trade_id == o.trade_id &&
           bid_id == o.bid_id &&
           ask_id == o.ask_id &&
           vault_item_id == o.vault_item_id &&
           position_id == o.position_id &&
           mark_cents == o.mark_cents &&
-          settled_at == o.settled_at &&
-          checked_at == o.checked_at
+          settled_at == o.settled_at
     end
 
     # @see the `==` method
@@ -295,7 +295,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, status, kind, ends_at, reason, started_at, price_cents, trade_id, bid_id, ask_id, vault_item_id, position_id, mark_cents, settled_at, checked_at].hash
+      [id, status, kind, ends_at, reason, started_at, price_cents, checked_at, trade_id, bid_id, ask_id, vault_item_id, position_id, mark_cents, settled_at].hash
     end
 
     # Builds the object from hash

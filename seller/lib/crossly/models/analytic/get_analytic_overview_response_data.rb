@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -25,6 +25,9 @@ module Crossly
 
     attr_accessor :fees_cents
 
+    # Sales cancelled in the period: with kpis.unitsSold, the cancel rate's inputs (cancelled / (sold + cancelled)).
+    attr_accessor :cancelled_count
+
     attr_accessor :top_categories
 
     attr_accessor :top_brands
@@ -47,6 +50,7 @@ module Crossly
         :'series' => :'series',
         :'by_platform' => :'byPlatform',
         :'fees_cents' => :'feesCents',
+        :'cancelled_count' => :'cancelledCount',
         :'top_categories' => :'topCategories',
         :'top_brands' => :'topBrands',
         :'top_items' => :'topItems',
@@ -70,6 +74,7 @@ module Crossly
         :'series' => :'GetAnalyticOverviewResponseDataSeries',
         :'by_platform' => :'Array<GetAnalyticOverviewResponseDataByPlatform>',
         :'fees_cents' => :'Float',
+        :'cancelled_count' => :'Float',
         :'top_categories' => :'Array<GetAnalyticMarketplaceByPlatformResponseDataCategories>',
         :'top_brands' => :'Array<GetAnalyticMarketplaceByPlatformResponseDataCategories>',
         :'top_items' => :'Array<GetAnalyticMarketplaceByPlatformResponseDataTopItems>',
@@ -122,6 +127,10 @@ module Crossly
 
       if attributes.key?(:'fees_cents')
         self.fees_cents = attributes[:'fees_cents']
+      end
+
+      if attributes.key?(:'cancelled_count')
+        self.cancelled_count = attributes[:'cancelled_count']
       end
 
       if attributes.key?(:'top_categories')
@@ -187,6 +196,10 @@ module Crossly
         invalid_properties.push('invalid value for "fees_cents", fees_cents cannot be nil.')
       end
 
+      if @cancelled_count.nil?
+        invalid_properties.push('invalid value for "cancelled_count", cancelled_count cannot be nil.')
+      end
+
       if @top_categories.nil?
         invalid_properties.push('invalid value for "top_categories", top_categories cannot be nil.')
       end
@@ -222,6 +235,7 @@ module Crossly
       return false if @series.nil?
       return false if @by_platform.nil?
       return false if @fees_cents.nil?
+      return false if @cancelled_count.nil?
       return false if @top_categories.nil?
       return false if @top_brands.nil?
       return false if @top_items.nil?
@@ -241,6 +255,7 @@ module Crossly
           series == o.series &&
           by_platform == o.by_platform &&
           fees_cents == o.fees_cents &&
+          cancelled_count == o.cancelled_count &&
           top_categories == o.top_categories &&
           top_brands == o.top_brands &&
           top_items == o.top_items &&
@@ -259,7 +274,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [period, kpis, series, by_platform, fees_cents, top_categories, top_brands, top_items, by_store, sell_through, health, insights].hash
+      [period, kpis, series, by_platform, fees_cents, cancelled_count, top_categories, top_brands, top_items, by_store, sell_through, health, insights].hash
     end
 
     # Builds the object from hash

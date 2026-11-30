@@ -25,9 +25,9 @@ module CrosslyBuyer
 
     attr_accessor :note
 
-    attr_accessor :amount_cents
-
     attr_accessor :seller_user_id
+
+    attr_accessor :amount_cents
 
     attr_accessor :po_reference
 
@@ -51,8 +51,8 @@ module CrosslyBuyer
         :'expires_at' => :'expiresAt',
         :'status' => :'status',
         :'note' => :'note',
-        :'amount_cents' => :'amountCents',
         :'seller_user_id' => :'sellerUserId',
+        :'amount_cents' => :'amountCents',
         :'po_reference' => :'poReference',
         :'decided_at' => :'decidedAt',
         :'decision_note' => :'decisionNote',
@@ -76,8 +76,8 @@ module CrosslyBuyer
         :'expires_at' => :'Time',
         :'status' => :'String',
         :'note' => :'String',
-        :'amount_cents' => :'Float',
         :'seller_user_id' => :'String',
+        :'amount_cents' => :'Float',
         :'po_reference' => :'String',
         :'decided_at' => :'Time',
         :'decision_note' => :'String',
@@ -136,12 +136,12 @@ module CrosslyBuyer
         self.note = attributes[:'note']
       end
 
-      if attributes.key?(:'amount_cents')
-        self.amount_cents = attributes[:'amount_cents']
-      end
-
       if attributes.key?(:'seller_user_id')
         self.seller_user_id = attributes[:'seller_user_id']
+      end
+
+      if attributes.key?(:'amount_cents')
+        self.amount_cents = attributes[:'amount_cents']
       end
 
       if attributes.key?(:'po_reference')
@@ -189,12 +189,12 @@ module CrosslyBuyer
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
-      if @amount_cents.nil?
-        invalid_properties.push('invalid value for "amount_cents", amount_cents cannot be nil.')
-      end
-
       if @seller_user_id.nil?
         invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
+      end
+
+      if @amount_cents.nil?
+        invalid_properties.push('invalid value for "amount_cents", amount_cents cannot be nil.')
       end
 
       if @requester_user_id.nil?
@@ -214,8 +214,8 @@ module CrosslyBuyer
       return false if @id.nil?
       return false if @created_at.nil?
       return false if @status.nil?
-      return false if @amount_cents.nil?
       return false if @seller_user_id.nil?
+      return false if @amount_cents.nil?
       return false if @requester_user_id.nil?
       return false if @company_id.nil?
       true
@@ -231,8 +231,8 @@ module CrosslyBuyer
           expires_at == o.expires_at &&
           status == o.status &&
           note == o.note &&
-          amount_cents == o.amount_cents &&
           seller_user_id == o.seller_user_id &&
+          amount_cents == o.amount_cents &&
           po_reference == o.po_reference &&
           decided_at == o.decided_at &&
           decision_note == o.decision_note &&
@@ -251,7 +251,7 @@ module CrosslyBuyer
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, expires_at, status, note, amount_cents, seller_user_id, po_reference, decided_at, decision_note, used_at, requester_user_id, company_id, decided_by_user_id].hash
+      [id, created_at, expires_at, status, note, seller_user_id, amount_cents, po_reference, decided_at, decision_note, used_at, requester_user_id, company_id, decided_by_user_id].hash
     end
 
     # Builds the object from hash

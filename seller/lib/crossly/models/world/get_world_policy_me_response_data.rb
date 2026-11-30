@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -368,7 +368,7 @@ module Crossly
       return false if @play_steps.nil?
       return false if @can_chat.nil?
       return false if @chat_level.nil?
-      chat_level_validator = EnumAttributeValidator.new('String', ["verified", "standard", "off", "strict"])
+      chat_level_validator = EnumAttributeValidator.new('String', ["off", "verified", "standard", "strict"])
       return false unless chat_level_validator.valid?(@chat_level)
       return false if @can_use_voice.nil?
       return false if @can_buy.nil?
@@ -388,7 +388,7 @@ module Crossly
       return false if @parental_controls.nil?
       return false if @region.nil?
       return false if @age_band.nil?
-      age_band_validator = EnumAttributeValidator.new('String', ["unknown", "under13", "13to17", "adult"])
+      age_band_validator = EnumAttributeValidator.new('String', ["unknown", "adult", "under13", "13to17"])
       return false unless age_band_validator.valid?(@age_band)
       return false if @reasons.nil?
       true
@@ -397,7 +397,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] chat_level Object to be assigned
     def chat_level=(chat_level)
-      validator = EnumAttributeValidator.new('String', ["verified", "standard", "off", "strict"])
+      validator = EnumAttributeValidator.new('String', ["off", "verified", "standard", "strict"])
       unless validator.valid?(chat_level)
         fail ArgumentError, "invalid value for \"chat_level\", must be one of #{validator.allowable_values}."
       end
@@ -417,7 +417,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] age_band Object to be assigned
     def age_band=(age_band)
-      validator = EnumAttributeValidator.new('String', ["unknown", "under13", "13to17", "adult"])
+      validator = EnumAttributeValidator.new('String', ["unknown", "adult", "under13", "13to17"])
       unless validator.valid?(age_band)
         fail ArgumentError, "invalid value for \"age_band\", must be one of #{validator.allowable_values}."
       end

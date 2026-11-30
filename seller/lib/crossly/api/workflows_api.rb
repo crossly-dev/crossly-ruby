@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,6 +19,89 @@ module Crossly
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
+    # Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+    # @param kind [String] The item kind from GET /v1/approvals.
+    # @param id [String] The item id from GET /v1/approvals.
+    # @param create_approval_decide_request [CreateApprovalDecideRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateApprovalDecideResponse]
+    def create_approval_decide(kind, id, create_approval_decide_request, opts = {})
+      data, _status_code, _headers = create_approval_decide_with_http_info(kind, id, create_approval_decide_request, opts)
+      data
+    end
+
+    # Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+    # @param kind [String] The item kind from GET /v1/approvals.
+    # @param id [String] The item id from GET /v1/approvals.
+    # @param create_approval_decide_request [CreateApprovalDecideRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateApprovalDecideResponse, Integer, Hash)>] CreateApprovalDecideResponse data, response status code and response headers
+    def create_approval_decide_with_http_info(kind, id, create_approval_decide_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: WorkflowsApi.create_approval_decide ...'
+      end
+      # verify the required parameter 'kind' is set
+      if @api_client.config.client_side_validation && kind.nil?
+        fail ArgumentError, "Missing the required parameter 'kind' when calling WorkflowsApi.create_approval_decide"
+      end
+      # verify enum value
+      allowable_values = ["workflow", "reprice", "detected_event"]
+      if @api_client.config.client_side_validation && !allowable_values.include?(kind)
+        fail ArgumentError, "invalid value for \"kind\", must be one of #{allowable_values}"
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling WorkflowsApi.create_approval_decide"
+      end
+      # verify the required parameter 'create_approval_decide_request' is set
+      if @api_client.config.client_side_validation && create_approval_decide_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_approval_decide_request' when calling WorkflowsApi.create_approval_decide"
+      end
+      # resource path
+      local_var_path = '/v1/approvals/{kind}/{id}/decide'.sub('{' + 'kind' + '}', CGI.escape(kind.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_approval_decide_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateApprovalDecideResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"WorkflowsApi.create_approval_decide",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: WorkflowsApi#create_approval_decide\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create a workflow: from blank ({ name, graph? }), from a template ({ from: \"template\", templateId, setup?, activate? }) or from an export document ({ from: \"import\", document }). New workflows start paused; activate one with POST /v1/workflows/{id}/activate. Returns the workflow and its validation issues.
     # @param create_workflow_request [CreateWorkflowRequest] 
     # @param [Hash] opts the optional parameters
@@ -469,6 +552,72 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: WorkflowsApi#create_workflow_deactivate\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+    # @param create_workflow_draft_from_prompt_request [CreateWorkflowDraftFromPromptRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateWorkflowDraftFromPromptResponse]
+    def create_workflow_draft_from_prompt(create_workflow_draft_from_prompt_request, opts = {})
+      data, _status_code, _headers = create_workflow_draft_from_prompt_with_http_info(create_workflow_draft_from_prompt_request, opts)
+      data
+    end
+
+    # Draft a workflow from a plain-language description (\&quot;every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\&quot;), on the store&#39;s AI provider (Settings › Integrations, \&quot;Describe an automation\&quot;). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+    # @param create_workflow_draft_from_prompt_request [CreateWorkflowDraftFromPromptRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateWorkflowDraftFromPromptResponse, Integer, Hash)>] CreateWorkflowDraftFromPromptResponse data, response status code and response headers
+    def create_workflow_draft_from_prompt_with_http_info(create_workflow_draft_from_prompt_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: WorkflowsApi.create_workflow_draft_from_prompt ...'
+      end
+      # verify the required parameter 'create_workflow_draft_from_prompt_request' is set
+      if @api_client.config.client_side_validation && create_workflow_draft_from_prompt_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_workflow_draft_from_prompt_request' when calling WorkflowsApi.create_workflow_draft_from_prompt"
+      end
+      # resource path
+      local_var_path = '/v1/workflows/draft-from-prompt'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_workflow_draft_from_prompt_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateWorkflowDraftFromPromptResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"WorkflowsApi.create_workflow_draft_from_prompt",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: WorkflowsApi#create_workflow_draft_from_prompt\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -936,7 +1085,7 @@ module Crossly
     # End a sale now. A sale that has not started is cancelled; a live one closes and every discounted price is put back now (reverted = how many listings were restored). 404 for a sale that is not yours.
     # @param sale_event_id [String] Sale id from GET /v1/workflows/sales/active.
     # @param [Hash] opts the optional parameters
-    # @return [CreateWorkflowSaleEndResponse]
+    # @return [CreateDiscountSaleEndResponse]
     def create_workflow_sale_end(sale_event_id, opts = {})
       data, _status_code, _headers = create_workflow_sale_end_with_http_info(sale_event_id, opts)
       data
@@ -945,7 +1094,7 @@ module Crossly
     # End a sale now. A sale that has not started is cancelled; a live one closes and every discounted price is put back now (reverted &#x3D; how many listings were restored). 404 for a sale that is not yours.
     # @param sale_event_id [String] Sale id from GET /v1/workflows/sales/active.
     # @param [Hash] opts the optional parameters
-    # @return [Array<(CreateWorkflowSaleEndResponse, Integer, Hash)>] CreateWorkflowSaleEndResponse data, response status code and response headers
+    # @return [Array<(CreateDiscountSaleEndResponse, Integer, Hash)>] CreateDiscountSaleEndResponse data, response status code and response headers
     def create_workflow_sale_end_with_http_info(sale_event_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: WorkflowsApi.create_workflow_sale_end ...'
@@ -972,7 +1121,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'CreateWorkflowSaleEndResponse'
+      return_type = opts[:debug_return_type] || 'CreateDiscountSaleEndResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -1663,7 +1812,7 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+    # Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
     # @param id [String] Workflow id.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :pinned_data Keep the nodes&#39; pinned test data.
@@ -1673,7 +1822,7 @@ module Crossly
       data
     end
 
-    # Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true.
+    # Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true. The document carries \&quot;$schema\&quot;: \&quot;https://crossly.net/schemas/workflow-v1.json\&quot; and downloads as &lt;name&gt;.crossly-workflow.json, so editors validate the saved file.
     # @param id [String] Workflow id.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :pinned_data Keep the nodes&#39; pinned test data.
@@ -1855,6 +2004,89 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: WorkflowsApi#get_workflow_run_node\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :kinds Comma-separated: workflow, reprice, detected_event. Default all.
+    # @option opts [String] :state Waiting or decided. (default to 'pending')
+    # @option opts [Integer] :page 1-indexed page. (default to 1)
+    # @option opts [Integer] :limit Rows per page (1-100). (default to 25)
+    # @return [ListApprovalsResponse]
+    def list_approvals(opts = {})
+      data, _status_code, _headers = list_approvals_with_http_info(opts)
+      data
+    end
+
+    # Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a &#x60;kind&#x60;. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :kinds Comma-separated: workflow, reprice, detected_event. Default all.
+    # @option opts [String] :state Waiting or decided.
+    # @option opts [Integer] :page 1-indexed page.
+    # @option opts [Integer] :limit Rows per page (1-100).
+    # @return [Array<(ListApprovalsResponse, Integer, Hash)>] ListApprovalsResponse data, response status code and response headers
+    def list_approvals_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: WorkflowsApi.list_approvals ...'
+      end
+      allowable_values = ["pending", "decided"]
+      if @api_client.config.client_side_validation && opts[:'state'] && !allowable_values.include?(opts[:'state'])
+        fail ArgumentError, "invalid value for \"state\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling WorkflowsApi.list_approvals, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling WorkflowsApi.list_approvals, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling WorkflowsApi.list_approvals, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/v1/approvals'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'kinds'] = opts[:'kinds'] if !opts[:'kinds'].nil?
+      query_params[:'state'] = opts[:'state'] if !opts[:'state'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListApprovalsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"WorkflowsApi.list_approvals",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: WorkflowsApi#list_approvals\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -2364,6 +2596,7 @@ module Crossly
     # @option opts [String] :active Only active (true) or paused (false) workflows.
     # @option opts [String] :tag Only workflows carrying this tag.
     # @option opts [String] :trigger Only workflows started by this trigger node type, e.g. on.listing.sold.
+    # @option opts [String] :trigger_family Only workflows started by any trigger of this group: inbox &#x3D; a buyer message or offer.
     # @option opts [String] :q Name contains (case-insensitive).
     # @option opts [String] :legacy_ref The workflow an old automation became: rule:&lt;id&gt;, chain:&lt;id&gt; or sale_event:&lt;id&gt;.
     # @return [ListWorkflowsResponse]
@@ -2377,6 +2610,7 @@ module Crossly
     # @option opts [String] :active Only active (true) or paused (false) workflows.
     # @option opts [String] :tag Only workflows carrying this tag.
     # @option opts [String] :trigger Only workflows started by this trigger node type, e.g. on.listing.sold.
+    # @option opts [String] :trigger_family Only workflows started by any trigger of this group: inbox &#x3D; a buyer message or offer.
     # @option opts [String] :q Name contains (case-insensitive).
     # @option opts [String] :legacy_ref The workflow an old automation became: rule:&lt;id&gt;, chain:&lt;id&gt; or sale_event:&lt;id&gt;.
     # @return [Array<(ListWorkflowsResponse, Integer, Hash)>] ListWorkflowsResponse data, response status code and response headers
@@ -2388,6 +2622,10 @@ module Crossly
       if @api_client.config.client_side_validation && opts[:'active'] && !allowable_values.include?(opts[:'active'])
         fail ArgumentError, "invalid value for \"active\", must be one of #{allowable_values}"
       end
+      allowable_values = ["inbox"]
+      if @api_client.config.client_side_validation && opts[:'trigger_family'] && !allowable_values.include?(opts[:'trigger_family'])
+        fail ArgumentError, "invalid value for \"trigger_family\", must be one of #{allowable_values}"
+      end
       # resource path
       local_var_path = '/v1/workflows'
 
@@ -2396,6 +2634,7 @@ module Crossly
       query_params[:'active'] = opts[:'active'] if !opts[:'active'].nil?
       query_params[:'tag'] = opts[:'tag'] if !opts[:'tag'].nil?
       query_params[:'trigger'] = opts[:'trigger'] if !opts[:'trigger'].nil?
+      query_params[:'triggerFamily'] = opts[:'trigger_family'] if !opts[:'trigger_family'].nil?
       query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
       query_params[:'legacyRef'] = opts[:'legacy_ref'] if !opts[:'legacy_ref'].nil?
 

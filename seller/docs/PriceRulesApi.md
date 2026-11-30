@@ -213,7 +213,7 @@ end
 
 ## update_price_rule
 
-> <ListPriceRulesItem> update_price_rule
+> <ListPriceRulesItem> update_price_rule(update_price_rule_request)
 
 Create or replace the price rule for a platform (and optional account / category).
 
@@ -229,10 +229,11 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::PriceRulesApi.new
+update_price_rule_request = Crossly::UpdatePriceRuleRequest.new({platform: 'platform_example'}) # UpdatePriceRuleRequest | 
 
 begin
   # Create or replace the price rule for a platform (and optional account / category).
-  result = api_instance.update_price_rule
+  result = api_instance.update_price_rule(update_price_rule_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling PriceRulesApi->update_price_rule: #{e}"
@@ -243,12 +244,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ListPriceRulesItem>, Integer, Hash)> update_price_rule_with_http_info
+> <Array(<ListPriceRulesItem>, Integer, Hash)> update_price_rule_with_http_info(update_price_rule_request)
 
 ```ruby
 begin
   # Create or replace the price rule for a platform (and optional account / category).
-  data, status_code, headers = api_instance.update_price_rule_with_http_info
+  data, status_code, headers = api_instance.update_price_rule_with_http_info(update_price_rule_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ListPriceRulesItem>
@@ -259,7 +260,9 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **update_price_rule_request** | **UpdatePriceRuleRequest** |  |  |
 
 ### Return type
 
@@ -271,13 +274,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
 ## update_price_rule_by_id
 
-> <ListPriceRulesItem> update_price_rule_by_id(id)
+> <ListPriceRulesItem> update_price_rule_by_id(id, update_price_rule_by_id_request)
 
 Update a price rule.
 
@@ -294,10 +297,11 @@ end
 
 api_instance = Crossly::PriceRulesApi.new
 id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+update_price_rule_by_id_request = Crossly::UpdatePriceRuleByIdRequest.new # UpdatePriceRuleByIdRequest | 
 
 begin
   # Update a price rule.
-  result = api_instance.update_price_rule_by_id(id)
+  result = api_instance.update_price_rule_by_id(id, update_price_rule_by_id_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling PriceRulesApi->update_price_rule_by_id: #{e}"
@@ -308,12 +312,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ListPriceRulesItem>, Integer, Hash)> update_price_rule_by_id_with_http_info(id)
+> <Array(<ListPriceRulesItem>, Integer, Hash)> update_price_rule_by_id_with_http_info(id, update_price_rule_by_id_request)
 
 ```ruby
 begin
   # Update a price rule.
-  data, status_code, headers = api_instance.update_price_rule_by_id_with_http_info(id)
+  data, status_code, headers = api_instance.update_price_rule_by_id_with_http_info(id, update_price_rule_by_id_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ListPriceRulesItem>
@@ -327,6 +331,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  |  |
+| **update_price_rule_by_id_request** | **UpdatePriceRuleByIdRequest** |  |  |
 
 ### Return type
 
@@ -338,6 +343,6 @@ end
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 

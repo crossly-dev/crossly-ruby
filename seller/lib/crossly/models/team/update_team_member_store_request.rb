@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -15,15 +15,20 @@ require 'time'
 
 module Crossly
   class UpdateTeamMemberStoreRequest
+    # The permissions they hold here. Following a role: the role's are always held, these add to them (overrides).
     attr_accessor :permissions
 
     attr_accessor :limits
+
+    # A saved team role to follow (team-custom-roles): its later edits reach this grant. null/absent = custom.
+    attr_accessor :role_id
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'permissions' => :'permissions',
-        :'limits' => :'limits'
+        :'limits' => :'limits',
+        :'role_id' => :'roleId'
       }
     end
 
@@ -36,13 +41,15 @@ module Crossly
     def self.openapi_types
       {
         :'permissions' => :'Array<String>',
-        :'limits' => :'TeamMemberStoreResponseDataAccessLimits'
+        :'limits' => :'TeamMemberStoreResponseDataAccessLimits',
+        :'role_id' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'role_id'
       ])
     end
 
@@ -70,23 +77,22 @@ module Crossly
       if attributes.key?(:'limits')
         self.limits = attributes[:'limits']
       end
+
+      if attributes.key?(:'role_id')
+        self.role_id = attributes[:'role_id']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @permissions.nil?
-        invalid_properties.push('invalid value for "permissions", permissions cannot be nil.')
-      end
-
       invalid_properties
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @permissions.nil?
       true
     end
 
@@ -96,7 +102,8 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           permissions == o.permissions &&
-          limits == o.limits
+          limits == o.limits &&
+          role_id == o.role_id
     end
 
     # @see the `==` method
@@ -108,7 +115,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [permissions, limits].hash
+      [permissions, limits, role_id].hash
     end
 
     # Builds the object from hash

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -16,6 +16,8 @@ require 'time'
 module Crossly
   class CreateMileageResponse
     attr_accessor :miles
+
+    attr_accessor :leg_miles
 
     attr_accessor :date
 
@@ -33,10 +35,25 @@ module Crossly
 
     attr_accessor :end_location
 
+    attr_accessor :client_entry_id
+
+    attr_accessor :round_trip
+
+    attr_accessor :from_place_id
+
+    attr_accessor :to_place_id
+
+    attr_accessor :sourcing_log_ref
+
+    attr_accessor :series_id
+
+    attr_accessor :occurrences
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'miles' => :'miles',
+        :'leg_miles' => :'legMiles',
         :'date' => :'date',
         :'id' => :'id',
         :'created_at' => :'createdAt',
@@ -44,7 +61,14 @@ module Crossly
         :'notes' => :'notes',
         :'purpose' => :'purpose',
         :'start_location' => :'startLocation',
-        :'end_location' => :'endLocation'
+        :'end_location' => :'endLocation',
+        :'client_entry_id' => :'clientEntryId',
+        :'round_trip' => :'roundTrip',
+        :'from_place_id' => :'fromPlaceId',
+        :'to_place_id' => :'toPlaceId',
+        :'sourcing_log_ref' => :'sourcingLogRef',
+        :'series_id' => :'seriesId',
+        :'occurrences' => :'occurrences'
       }
     end
 
@@ -57,6 +81,7 @@ module Crossly
     def self.openapi_types
       {
         :'miles' => :'Float',
+        :'leg_miles' => :'Float',
         :'date' => :'String',
         :'id' => :'String',
         :'created_at' => :'Time',
@@ -64,7 +89,14 @@ module Crossly
         :'notes' => :'String',
         :'purpose' => :'String',
         :'start_location' => :'String',
-        :'end_location' => :'String'
+        :'end_location' => :'String',
+        :'client_entry_id' => :'String',
+        :'round_trip' => :'Boolean',
+        :'from_place_id' => :'String',
+        :'to_place_id' => :'String',
+        :'sourcing_log_ref' => :'String',
+        :'series_id' => :'String',
+        :'occurrences' => :'Float'
       }
     end
 
@@ -73,7 +105,12 @@ module Crossly
       Set.new([
         :'notes',
         :'start_location',
-        :'end_location'
+        :'end_location',
+        :'client_entry_id',
+        :'from_place_id',
+        :'to_place_id',
+        :'sourcing_log_ref',
+        :'series_id',
       ])
     end
 
@@ -94,6 +131,10 @@ module Crossly
 
       if attributes.key?(:'miles')
         self.miles = attributes[:'miles']
+      end
+
+      if attributes.key?(:'leg_miles')
+        self.leg_miles = attributes[:'leg_miles']
       end
 
       if attributes.key?(:'date')
@@ -127,6 +168,34 @@ module Crossly
       if attributes.key?(:'end_location')
         self.end_location = attributes[:'end_location']
       end
+
+      if attributes.key?(:'client_entry_id')
+        self.client_entry_id = attributes[:'client_entry_id']
+      end
+
+      if attributes.key?(:'round_trip')
+        self.round_trip = attributes[:'round_trip']
+      end
+
+      if attributes.key?(:'from_place_id')
+        self.from_place_id = attributes[:'from_place_id']
+      end
+
+      if attributes.key?(:'to_place_id')
+        self.to_place_id = attributes[:'to_place_id']
+      end
+
+      if attributes.key?(:'sourcing_log_ref')
+        self.sourcing_log_ref = attributes[:'sourcing_log_ref']
+      end
+
+      if attributes.key?(:'series_id')
+        self.series_id = attributes[:'series_id']
+      end
+
+      if attributes.key?(:'occurrences')
+        self.occurrences = attributes[:'occurrences']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -135,6 +204,10 @@ module Crossly
       invalid_properties = Array.new
       if @miles.nil?
         invalid_properties.push('invalid value for "miles", miles cannot be nil.')
+      end
+
+      if @leg_miles.nil?
+        invalid_properties.push('invalid value for "leg_miles", leg_miles cannot be nil.')
       end
 
       if @date.nil?
@@ -157,6 +230,14 @@ module Crossly
         invalid_properties.push('invalid value for "purpose", purpose cannot be nil.')
       end
 
+      if @round_trip.nil?
+        invalid_properties.push('invalid value for "round_trip", round_trip cannot be nil.')
+      end
+
+      if @occurrences.nil?
+        invalid_properties.push('invalid value for "occurrences", occurrences cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -164,11 +245,14 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @miles.nil?
+      return false if @leg_miles.nil?
       return false if @date.nil?
       return false if @id.nil?
       return false if @created_at.nil?
       return false if @user_id.nil?
       return false if @purpose.nil?
+      return false if @round_trip.nil?
+      return false if @occurrences.nil?
       true
     end
 
@@ -178,6 +262,7 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           miles == o.miles &&
+          leg_miles == o.leg_miles &&
           date == o.date &&
           id == o.id &&
           created_at == o.created_at &&
@@ -185,7 +270,14 @@ module Crossly
           notes == o.notes &&
           purpose == o.purpose &&
           start_location == o.start_location &&
-          end_location == o.end_location
+          end_location == o.end_location &&
+          client_entry_id == o.client_entry_id &&
+          round_trip == o.round_trip &&
+          from_place_id == o.from_place_id &&
+          to_place_id == o.to_place_id &&
+          sourcing_log_ref == o.sourcing_log_ref &&
+          series_id == o.series_id &&
+          occurrences == o.occurrences
     end
 
     # @see the `==` method
@@ -197,7 +289,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [miles, date, id, created_at, user_id, notes, purpose, start_location, end_location].hash
+      [miles, leg_miles, date, id, created_at, user_id, notes, purpose, start_location, end_location, client_entry_id, round_trip, from_place_id, to_place_id, sourcing_log_ref, series_id, occurrences].hash
     end
 
     # Builds the object from hash

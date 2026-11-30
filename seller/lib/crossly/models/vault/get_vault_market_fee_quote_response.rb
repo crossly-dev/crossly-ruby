@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -15,9 +15,7 @@ require 'time'
 
 module Crossly
   class GetVaultMarketFeeQuoteResponse
-    attr_accessor :paid_on_top
-
-    attr_accessor :programs
+    attr_accessor :book_key
 
     attr_accessor :side
 
@@ -31,7 +29,10 @@ module Crossly
 
     attr_accessor :floor_bps
 
-    attr_accessor :book_key
+    # True for a buyer: the fee is added to the price. A seller's comes out of the proceeds.
+    attr_accessor :paid_on_top
+
+    attr_accessor :programs
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -58,15 +59,15 @@ module Crossly
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'paid_on_top' => :'paidOnTop',
-        :'programs' => :'programs',
+        :'book_key' => :'bookKey',
         :'side' => :'side',
         :'price_cents' => :'priceCents',
         :'quantity' => :'quantity',
         :'maker' => :'maker',
         :'taker' => :'taker',
         :'floor_bps' => :'floorBps',
-        :'book_key' => :'bookKey'
+        :'paid_on_top' => :'paidOnTop',
+        :'programs' => :'programs'
       }
     end
 
@@ -78,15 +79,15 @@ module Crossly
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'paid_on_top' => :'Boolean',
-        :'programs' => :'GetVaultMarketFeeQuoteResponsePrograms',
+        :'book_key' => :'String',
         :'side' => :'String',
         :'price_cents' => :'Float',
         :'quantity' => :'Float',
         :'maker' => :'GetVaultMarketFeeQuoteResponseMaker',
         :'taker' => :'GetVaultMarketFeeQuoteResponseMaker',
         :'floor_bps' => :'Float',
-        :'book_key' => :'String'
+        :'paid_on_top' => :'Boolean',
+        :'programs' => :'GetVaultMarketFeeQuoteResponsePrograms'
       }
     end
 
@@ -111,12 +112,8 @@ module Crossly
         h[k.to_sym] = v
       }
 
-      if attributes.key?(:'paid_on_top')
-        self.paid_on_top = attributes[:'paid_on_top']
-      end
-
-      if attributes.key?(:'programs')
-        self.programs = attributes[:'programs']
+      if attributes.key?(:'book_key')
+        self.book_key = attributes[:'book_key']
       end
 
       if attributes.key?(:'side')
@@ -143,8 +140,12 @@ module Crossly
         self.floor_bps = attributes[:'floor_bps']
       end
 
-      if attributes.key?(:'book_key')
-        self.book_key = attributes[:'book_key']
+      if attributes.key?(:'paid_on_top')
+        self.paid_on_top = attributes[:'paid_on_top']
+      end
+
+      if attributes.key?(:'programs')
+        self.programs = attributes[:'programs']
       end
     end
 
@@ -152,12 +153,8 @@ module Crossly
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @paid_on_top.nil?
-        invalid_properties.push('invalid value for "paid_on_top", paid_on_top cannot be nil.')
-      end
-
-      if @programs.nil?
-        invalid_properties.push('invalid value for "programs", programs cannot be nil.')
+      if @book_key.nil?
+        invalid_properties.push('invalid value for "book_key", book_key cannot be nil.')
       end
 
       if @side.nil?
@@ -184,8 +181,12 @@ module Crossly
         invalid_properties.push('invalid value for "floor_bps", floor_bps cannot be nil.')
       end
 
-      if @book_key.nil?
-        invalid_properties.push('invalid value for "book_key", book_key cannot be nil.')
+      if @paid_on_top.nil?
+        invalid_properties.push('invalid value for "paid_on_top", paid_on_top cannot be nil.')
+      end
+
+      if @programs.nil?
+        invalid_properties.push('invalid value for "programs", programs cannot be nil.')
       end
 
       invalid_properties
@@ -194,8 +195,7 @@ module Crossly
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @paid_on_top.nil?
-      return false if @programs.nil?
+      return false if @book_key.nil?
       return false if @side.nil?
       side_validator = EnumAttributeValidator.new('String', ["buy", "sell"])
       return false unless side_validator.valid?(@side)
@@ -204,7 +204,8 @@ module Crossly
       return false if @maker.nil?
       return false if @taker.nil?
       return false if @floor_bps.nil?
-      return false if @book_key.nil?
+      return false if @paid_on_top.nil?
+      return false if @programs.nil?
       true
     end
 
@@ -223,15 +224,15 @@ module Crossly
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          paid_on_top == o.paid_on_top &&
-          programs == o.programs &&
+          book_key == o.book_key &&
           side == o.side &&
           price_cents == o.price_cents &&
           quantity == o.quantity &&
           maker == o.maker &&
           taker == o.taker &&
           floor_bps == o.floor_bps &&
-          book_key == o.book_key
+          paid_on_top == o.paid_on_top &&
+          programs == o.programs
     end
 
     # @see the `==` method
@@ -243,7 +244,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [paid_on_top, programs, side, price_cents, quantity, maker, taker, floor_bps, book_key].hash
+      [book_key, side, price_cents, quantity, maker, taker, floor_bps, paid_on_top, programs].hash
     end
 
     # Builds the object from hash

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -23,9 +23,9 @@ module Crossly
 
     attr_accessor :inventory_item_id
 
-    attr_accessor :node_id
-
     attr_accessor :pinned
+
+    attr_accessor :node_id
 
     attr_accessor :scene_id
 
@@ -40,8 +40,8 @@ module Crossly
         :'created_at' => :'createdAt',
         :'updated_at' => :'updatedAt',
         :'inventory_item_id' => :'inventoryItemId',
-        :'node_id' => :'nodeId',
         :'pinned' => :'pinned',
+        :'node_id' => :'nodeId',
         :'scene_id' => :'sceneId',
         :'inventory_unit_id' => :'inventoryUnitId',
         :'slot_index' => :'slotIndex'
@@ -60,8 +60,8 @@ module Crossly
         :'created_at' => :'Time',
         :'updated_at' => :'Time',
         :'inventory_item_id' => :'String',
-        :'node_id' => :'String',
         :'pinned' => :'Boolean',
+        :'node_id' => :'String',
         :'scene_id' => :'String',
         :'inventory_unit_id' => :'String',
         :'slot_index' => :'Float'
@@ -106,12 +106,12 @@ module Crossly
         self.inventory_item_id = attributes[:'inventory_item_id']
       end
 
-      if attributes.key?(:'node_id')
-        self.node_id = attributes[:'node_id']
-      end
-
       if attributes.key?(:'pinned')
         self.pinned = attributes[:'pinned']
+      end
+
+      if attributes.key?(:'node_id')
+        self.node_id = attributes[:'node_id']
       end
 
       if attributes.key?(:'scene_id')
@@ -147,12 +147,12 @@ module Crossly
         invalid_properties.push('invalid value for "inventory_item_id", inventory_item_id cannot be nil.')
       end
 
-      if @node_id.nil?
-        invalid_properties.push('invalid value for "node_id", node_id cannot be nil.')
-      end
-
       if @pinned.nil?
         invalid_properties.push('invalid value for "pinned", pinned cannot be nil.')
+      end
+
+      if @node_id.nil?
+        invalid_properties.push('invalid value for "node_id", node_id cannot be nil.')
       end
 
       if @scene_id.nil?
@@ -173,8 +173,8 @@ module Crossly
       return false if @created_at.nil?
       return false if @updated_at.nil?
       return false if @inventory_item_id.nil?
-      return false if @node_id.nil?
       return false if @pinned.nil?
+      return false if @node_id.nil?
       return false if @scene_id.nil?
       return false if @slot_index.nil?
       true
@@ -189,8 +189,8 @@ module Crossly
           created_at == o.created_at &&
           updated_at == o.updated_at &&
           inventory_item_id == o.inventory_item_id &&
-          node_id == o.node_id &&
           pinned == o.pinned &&
+          node_id == o.node_id &&
           scene_id == o.scene_id &&
           inventory_unit_id == o.inventory_unit_id &&
           slot_index == o.slot_index
@@ -205,7 +205,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, updated_at, inventory_item_id, node_id, pinned, scene_id, inventory_unit_id, slot_index].hash
+      [id, created_at, updated_at, inventory_item_id, pinned, node_id, scene_id, inventory_unit_id, slot_index].hash
     end
 
     # Builds the object from hash

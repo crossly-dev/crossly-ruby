@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -25,11 +25,11 @@ module Crossly
 
     attr_accessor :order_id
 
+    attr_accessor :detail
+
     attr_accessor :price_cents
 
     attr_accessor :trade_id
-
-    attr_accessor :detail
 
     attr_accessor :seq
 
@@ -41,9 +41,9 @@ module Crossly
         :'kind' => :'kind',
         :'quantity' => :'quantity',
         :'order_id' => :'orderId',
+        :'detail' => :'detail',
         :'price_cents' => :'priceCents',
         :'trade_id' => :'tradeId',
-        :'detail' => :'detail',
         :'seq' => :'seq'
       }
     end
@@ -61,9 +61,9 @@ module Crossly
         :'kind' => :'String',
         :'quantity' => :'Float',
         :'order_id' => :'String',
+        :'detail' => :'Hash<String, Object>',
         :'price_cents' => :'Float',
         :'trade_id' => :'String',
-        :'detail' => :'Hash<String, Object>',
         :'seq' => :'Float'
       }
     end
@@ -72,9 +72,9 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'quantity',
+        :'detail',
         :'price_cents',
         :'trade_id',
-        :'detail',
       ])
     end
 
@@ -113,18 +113,18 @@ module Crossly
         self.order_id = attributes[:'order_id']
       end
 
+      if attributes.key?(:'detail')
+        if (value = attributes[:'detail']).is_a?(Hash)
+          self.detail = value
+        end
+      end
+
       if attributes.key?(:'price_cents')
         self.price_cents = attributes[:'price_cents']
       end
 
       if attributes.key?(:'trade_id')
         self.trade_id = attributes[:'trade_id']
-      end
-
-      if attributes.key?(:'detail')
-        if (value = attributes[:'detail']).is_a?(Hash)
-          self.detail = value
-        end
       end
 
       if attributes.key?(:'seq')
@@ -180,9 +180,9 @@ module Crossly
           kind == o.kind &&
           quantity == o.quantity &&
           order_id == o.order_id &&
+          detail == o.detail &&
           price_cents == o.price_cents &&
           trade_id == o.trade_id &&
-          detail == o.detail &&
           seq == o.seq
     end
 
@@ -195,7 +195,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [created_at, user_id, kind, quantity, order_id, price_cents, trade_id, detail, seq].hash
+      [created_at, user_id, kind, quantity, order_id, detail, price_cents, trade_id, seq].hash
     end
 
     # Builds the object from hash

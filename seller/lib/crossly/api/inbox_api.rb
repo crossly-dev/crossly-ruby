@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -151,7 +151,7 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Bulk mark read / mark unread / soft-delete conversations.
+    # Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
     # @param create_inbox_conversation_bulk_request [CreateInboxConversationBulkRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateInboxConversationBulkResponse]
@@ -160,7 +160,7 @@ module Crossly
       data
     end
 
-    # Bulk mark read / mark unread / soft-delete conversations.
+    # Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
     # @param create_inbox_conversation_bulk_request [CreateInboxConversationBulkRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateInboxConversationBulkResponse, Integer, Hash)>] CreateInboxConversationBulkResponse data, response status code and response headers
@@ -960,6 +960,61 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Who a conversation can be assigned to: the account owner and every active teammate.
+    # @param [Hash] opts the optional parameters
+    # @return [GetInboxAssigneeResponse]
+    def get_inbox_assignee(opts = {})
+      data, _status_code, _headers = get_inbox_assignee_with_http_info(opts)
+      data
+    end
+
+    # Who a conversation can be assigned to: the account owner and every active teammate.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetInboxAssigneeResponse, Integer, Hash)>] GetInboxAssigneeResponse data, response status code and response headers
+    def get_inbox_assignee_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InboxApi.get_inbox_assignee ...'
+      end
+      # resource path
+      local_var_path = '/v1/inbox/assignees'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetInboxAssigneeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InboxApi.get_inbox_assignee",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InboxApi#get_inbox_assignee\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List canned responses in the seller's order.
     # @param [Hash] opts the optional parameters
     # @return [GetInboxCannedResponseResponse]
@@ -1186,22 +1241,81 @@ module Crossly
       return data, status_code, headers
     end
 
-    # List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
+    # Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+    # @param [Hash] opts the optional parameters
+    # @return [GetInboxSettingResponse]
+    def get_inbox_setting(opts = {})
+      data, _status_code, _headers = get_inbox_setting_with_http_info(opts)
+      data
+    end
+
+    # Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetInboxSettingResponse, Integer, Hash)>] GetInboxSettingResponse data, response status code and response headers
+    def get_inbox_setting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InboxApi.get_inbox_setting ...'
+      end
+      # resource path
+      local_var_path = '/v1/inbox/settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetInboxSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InboxApi.get_inbox_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InboxApi#get_inbox_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts; `assignee` (me | none | a user id) and `snoozed` to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page  (default to 1)
     # @option opts [Integer] :limit  (default to 25)
     # @option opts [String] :filter unread | needs_reply (services/inbox/attention.ts). Omit for all.
+    # @option opts [String] :assignee me (the caller) | none (unassigned) | a user id.
+    # @option opts [Boolean] :snoozed true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake.
     # @return [ListInboxResponse]
     def list_inbox(opts = {})
       data, _status_code, _headers = list_inbox_with_http_info(opts)
       data
     end
 
-    # List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts.
+    # List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts; &#x60;assignee&#x60; (me | none | a user id) and &#x60;snoozed&#x60; to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page 
     # @option opts [Integer] :limit 
     # @option opts [String] :filter unread | needs_reply (services/inbox/attention.ts). Omit for all.
+    # @option opts [String] :assignee me (the caller) | none (unassigned) | a user id.
+    # @option opts [Boolean] :snoozed true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake.
     # @return [Array<(ListInboxResponse, Integer, Hash)>] ListInboxResponse data, response status code and response headers
     def list_inbox_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -1231,6 +1345,8 @@ module Crossly
       query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
       query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
       query_params[:'filter'] = opts[:'filter'] if !opts[:'filter'].nil?
+      query_params[:'assignee'] = opts[:'assignee'] if !opts[:'assignee'].nil?
+      query_params[:'snoozed'] = opts[:'snoozed'] if !opts[:'snoozed'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -1468,7 +1584,7 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Mark read / change status / close conversation.
+    # Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null = unassign) or snooze it (snoozedUntil ISO, null = bring it back).
     # @param id [String] 
     # @param update_inbox_conversation_request [UpdateInboxConversationRequest] 
     # @param [Hash] opts the optional parameters
@@ -1478,7 +1594,7 @@ module Crossly
       data
     end
 
-    # Mark read / change status / close conversation.
+    # Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null &#x3D; unassign) or snooze it (snoozedUntil ISO, null &#x3D; bring it back).
     # @param id [String] 
     # @param update_inbox_conversation_request [UpdateInboxConversationRequest] 
     # @param [Hash] opts the optional parameters
@@ -1536,6 +1652,72 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: InboxApi#update_inbox_conversation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+    # @param update_inbox_setting_request [UpdateInboxSettingRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetInboxSettingResponse]
+    def update_inbox_setting(update_inbox_setting_request, opts = {})
+      data, _status_code, _headers = update_inbox_setting_with_http_info(update_inbox_setting_request, opts)
+      data
+    end
+
+    # Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+    # @param update_inbox_setting_request [UpdateInboxSettingRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetInboxSettingResponse, Integer, Hash)>] GetInboxSettingResponse data, response status code and response headers
+    def update_inbox_setting_with_http_info(update_inbox_setting_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InboxApi.update_inbox_setting ...'
+      end
+      # verify the required parameter 'update_inbox_setting_request' is set
+      if @api_client.config.client_side_validation && update_inbox_setting_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_inbox_setting_request' when calling InboxApi.update_inbox_setting"
+      end
+      # resource path
+      local_var_path = '/v1/inbox/settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_inbox_setting_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetInboxSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InboxApi.update_inbox_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InboxApi#update_inbox_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

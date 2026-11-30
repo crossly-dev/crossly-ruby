@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -27,9 +27,9 @@ module Crossly
 
     attr_accessor :sort
 
-    attr_accessor :scene_id
-
     attr_accessor :parent_id
+
+    attr_accessor :scene_id
 
     attr_accessor :unit_key
 
@@ -44,8 +44,8 @@ module Crossly
         :'updated_at' => :'updatedAt',
         :'label' => :'label',
         :'sort' => :'sort',
-        :'scene_id' => :'sceneId',
         :'parent_id' => :'parentId',
+        :'scene_id' => :'sceneId',
         :'unit_key' => :'unitKey',
         :'segment' => :'segment'
       }
@@ -65,8 +65,8 @@ module Crossly
         :'updated_at' => :'Time',
         :'label' => :'String',
         :'sort' => :'Float',
-        :'scene_id' => :'String',
         :'parent_id' => :'String',
+        :'scene_id' => :'String',
         :'unit_key' => :'String',
         :'segment' => :'String'
       }
@@ -120,12 +120,12 @@ module Crossly
         self.sort = attributes[:'sort']
       end
 
-      if attributes.key?(:'scene_id')
-        self.scene_id = attributes[:'scene_id']
-      end
-
       if attributes.key?(:'parent_id')
         self.parent_id = attributes[:'parent_id']
+      end
+
+      if attributes.key?(:'scene_id')
+        self.scene_id = attributes[:'scene_id']
       end
 
       if attributes.key?(:'unit_key')
@@ -196,8 +196,8 @@ module Crossly
           updated_at == o.updated_at &&
           label == o.label &&
           sort == o.sort &&
-          scene_id == o.scene_id &&
           parent_id == o.parent_id &&
+          scene_id == o.scene_id &&
           unit_key == o.unit_key &&
           segment == o.segment
     end
@@ -211,7 +211,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [transform, id, created_at, updated_at, label, sort, scene_id, parent_id, unit_key, segment].hash
+      [transform, id, created_at, updated_at, label, sort, parent_id, scene_id, unit_key, segment].hash
     end
 
     # Builds the object from hash

@@ -7006,11 +7006,11 @@ end
 
 api_instance = Crossly::Web3Api.new
 opts = {
+  page: 8.14, # Float | 
+  limit: 8.14, # Float | 
   chain: 'ethereum', # String | 
   contract: 'contract_example', # String | 
-  sort: 'price_asc', # String | 
-  page: 8.14, # Float | 
-  limit: 8.14 # Float | 
+  sort: 'price_asc' # String | 
 }
 
 begin
@@ -7044,11 +7044,11 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **page** | **Float** |  | [optional] |
+| **limit** | **Float** |  | [optional] |
 | **chain** | **String** |  | [optional] |
 | **contract** | **String** |  | [optional] |
 | **sort** | **String** |  | [optional] |
-| **page** | **Float** |  | [optional] |
-| **limit** | **Float** |  | [optional] |
 
 ### Return type
 
@@ -7350,7 +7350,7 @@ end
 
 api_instance = Crossly::Web3Api.new
 opts = {
-  window: '7d', # String | 
+  window: '24h', # String | 
   chain: 'ethereum', # String | 
   category: 'pfps', # String | 
   limit: 8.14 # Float | 

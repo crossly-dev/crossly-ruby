@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -41,8 +41,12 @@ module Crossly
 
     attr_accessor :avg_discount_from_ask_rate
 
+    # Average seller shipping cost per completed sale (the label), null with no sales.
+    attr_accessor :avg_shipping_cost_cents
+
     attr_accessor :share
 
+    # n < minN: shown greyed, excluded from \"best\" insights. n = the cohort, or units sold on a sale-only dim (buyer_region: it has no listings, so no cohort).
     attr_accessor :low_sample
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -61,6 +65,7 @@ module Crossly
         :'roi' => :'roi',
         :'asp_cents' => :'aspCents',
         :'avg_discount_from_ask_rate' => :'avgDiscountFromAskRate',
+        :'avg_shipping_cost_cents' => :'avgShippingCostCents',
         :'share' => :'share',
         :'low_sample' => :'lowSample'
       }
@@ -87,6 +92,7 @@ module Crossly
         :'roi' => :'Float',
         :'asp_cents' => :'Float',
         :'avg_discount_from_ask_rate' => :'Float',
+        :'avg_shipping_cost_cents' => :'Float',
         :'share' => :'Float',
         :'low_sample' => :'Boolean'
       }
@@ -101,6 +107,7 @@ module Crossly
         :'roi',
         :'asp_cents',
         :'avg_discount_from_ask_rate',
+        :'avg_shipping_cost_cents',
       ])
     end
 
@@ -169,6 +176,10 @@ module Crossly
 
       if attributes.key?(:'avg_discount_from_ask_rate')
         self.avg_discount_from_ask_rate = attributes[:'avg_discount_from_ask_rate']
+      end
+
+      if attributes.key?(:'avg_shipping_cost_cents')
+        self.avg_shipping_cost_cents = attributes[:'avg_shipping_cost_cents']
       end
 
       if attributes.key?(:'share')
@@ -256,6 +267,7 @@ module Crossly
           roi == o.roi &&
           asp_cents == o.asp_cents &&
           avg_discount_from_ask_rate == o.avg_discount_from_ask_rate &&
+          avg_shipping_cost_cents == o.avg_shipping_cost_cents &&
           share == o.share &&
           low_sample == o.low_sample
     end
@@ -269,7 +281,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [key, label, listed_count, active_count, units_sold, sell_through, median_days_to_sell, net_sales_cents, net_profit_cents, margin_rate, roi, asp_cents, avg_discount_from_ask_rate, share, low_sample].hash
+      [key, label, listed_count, active_count, units_sold, sell_through, median_days_to_sell, net_sales_cents, net_profit_cents, margin_rate, roi, asp_cents, avg_discount_from_ask_rate, avg_shipping_cost_cents, share, low_sample].hash
     end
 
     # Builds the object from hash

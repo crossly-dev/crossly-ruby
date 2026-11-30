@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -15,9 +15,9 @@ require 'time'
 
 module Crossly
   class GetVaultMarketFollowSharingResponseSharing
-    attr_accessor :orders
-
     attr_accessor :sales
+
+    attr_accessor :orders
 
     attr_accessor :leaderboard
 
@@ -28,8 +28,8 @@ module Crossly
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'orders' => :'orders',
         :'sales' => :'sales',
+        :'orders' => :'orders',
         :'leaderboard' => :'leaderboard',
         :'deposits' => :'deposits',
         :'hall_loans' => :'hallLoans'
@@ -44,8 +44,8 @@ module Crossly
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'orders' => :'Boolean',
         :'sales' => :'Boolean',
+        :'orders' => :'Boolean',
         :'leaderboard' => :'Boolean',
         :'deposits' => :'Boolean',
         :'hall_loans' => :'Boolean'
@@ -73,12 +73,12 @@ module Crossly
         h[k.to_sym] = v
       }
 
-      if attributes.key?(:'orders')
-        self.orders = attributes[:'orders']
-      end
-
       if attributes.key?(:'sales')
         self.sales = attributes[:'sales']
+      end
+
+      if attributes.key?(:'orders')
+        self.orders = attributes[:'orders']
       end
 
       if attributes.key?(:'leaderboard')
@@ -98,12 +98,12 @@ module Crossly
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @orders.nil?
-        invalid_properties.push('invalid value for "orders", orders cannot be nil.')
-      end
-
       if @sales.nil?
         invalid_properties.push('invalid value for "sales", sales cannot be nil.')
+      end
+
+      if @orders.nil?
+        invalid_properties.push('invalid value for "orders", orders cannot be nil.')
       end
 
       if @leaderboard.nil?
@@ -124,8 +124,8 @@ module Crossly
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @orders.nil?
       return false if @sales.nil?
+      return false if @orders.nil?
       return false if @leaderboard.nil?
       return false if @deposits.nil?
       return false if @hall_loans.nil?
@@ -137,8 +137,8 @@ module Crossly
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          orders == o.orders &&
           sales == o.sales &&
+          orders == o.orders &&
           leaderboard == o.leaderboard &&
           deposits == o.deposits &&
           hall_loans == o.hall_loans
@@ -153,7 +153,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [orders, sales, leaderboard, deposits, hall_loans].hash
+      [sales, orders, leaderboard, deposits, hall_loans].hash
     end
 
     # Builds the object from hash

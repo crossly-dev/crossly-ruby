@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -17,46 +17,52 @@ module Crossly
   class ListWebhookDeliveriesItem
     attr_accessor :id
 
-    attr_accessor :created_at
+    attr_accessor :webhook_id
 
     attr_accessor :user_id
 
-    attr_accessor :status
-
-    attr_accessor :delivered_at
-
-    attr_accessor :last_error
-
-    attr_accessor :attempts
-
-    attr_accessor :last_attempt_at
+    attr_accessor :event_name
 
     attr_accessor :event_id
 
-    attr_accessor :webhook_id
+    # pending (retrying) | succeeded | failed (attempts exhausted, or a refused URL).
+    attr_accessor :status
 
-    attr_accessor :event_name
+    attr_accessor :attempts
 
     attr_accessor :last_status_code
 
+    attr_accessor :last_error
+
+    # How long the last attempt took, request to answer or timeout (migration 1616).
+    attr_accessor :duration_ms
+
+    # The delivery this one re-sends, when it is a redelivery.
     attr_accessor :redelivery_of
+
+    attr_accessor :created_at
+
+    attr_accessor :last_attempt_at
+
+    attr_accessor :delivered_at
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'id' => :'id',
-        :'created_at' => :'createdAt',
-        :'user_id' => :'userId',
-        :'status' => :'status',
-        :'delivered_at' => :'deliveredAt',
-        :'last_error' => :'lastError',
-        :'attempts' => :'attempts',
-        :'last_attempt_at' => :'lastAttemptAt',
-        :'event_id' => :'eventId',
         :'webhook_id' => :'webhookId',
+        :'user_id' => :'userId',
         :'event_name' => :'eventName',
+        :'event_id' => :'eventId',
+        :'status' => :'status',
+        :'attempts' => :'attempts',
         :'last_status_code' => :'lastStatusCode',
-        :'redelivery_of' => :'redeliveryOf'
+        :'last_error' => :'lastError',
+        :'duration_ms' => :'durationMs',
+        :'redelivery_of' => :'redeliveryOf',
+        :'created_at' => :'createdAt',
+        :'last_attempt_at' => :'lastAttemptAt',
+        :'delivered_at' => :'deliveredAt'
       }
     end
 
@@ -69,29 +75,31 @@ module Crossly
     def self.openapi_types
       {
         :'id' => :'String',
-        :'created_at' => :'Time',
-        :'user_id' => :'String',
-        :'status' => :'String',
-        :'delivered_at' => :'Time',
-        :'last_error' => :'String',
-        :'attempts' => :'Float',
-        :'last_attempt_at' => :'Time',
-        :'event_id' => :'String',
         :'webhook_id' => :'String',
+        :'user_id' => :'String',
         :'event_name' => :'String',
+        :'event_id' => :'String',
+        :'status' => :'String',
+        :'attempts' => :'Float',
         :'last_status_code' => :'Float',
-        :'redelivery_of' => :'String'
+        :'last_error' => :'String',
+        :'duration_ms' => :'Float',
+        :'redelivery_of' => :'String',
+        :'created_at' => :'Time',
+        :'last_attempt_at' => :'Time',
+        :'delivered_at' => :'Time'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'delivered_at',
-        :'last_error',
-        :'last_attempt_at',
         :'last_status_code',
-        :'redelivery_of'
+        :'last_error',
+        :'duration_ms',
+        :'redelivery_of',
+        :'last_attempt_at',
+        :'delivered_at'
       ])
     end
 
@@ -114,52 +122,56 @@ module Crossly
         self.id = attributes[:'id']
       end
 
-      if attributes.key?(:'created_at')
-        self.created_at = attributes[:'created_at']
+      if attributes.key?(:'webhook_id')
+        self.webhook_id = attributes[:'webhook_id']
       end
 
       if attributes.key?(:'user_id')
         self.user_id = attributes[:'user_id']
       end
 
-      if attributes.key?(:'status')
-        self.status = attributes[:'status']
-      end
-
-      if attributes.key?(:'delivered_at')
-        self.delivered_at = attributes[:'delivered_at']
-      end
-
-      if attributes.key?(:'last_error')
-        self.last_error = attributes[:'last_error']
-      end
-
-      if attributes.key?(:'attempts')
-        self.attempts = attributes[:'attempts']
-      end
-
-      if attributes.key?(:'last_attempt_at')
-        self.last_attempt_at = attributes[:'last_attempt_at']
+      if attributes.key?(:'event_name')
+        self.event_name = attributes[:'event_name']
       end
 
       if attributes.key?(:'event_id')
         self.event_id = attributes[:'event_id']
       end
 
-      if attributes.key?(:'webhook_id')
-        self.webhook_id = attributes[:'webhook_id']
+      if attributes.key?(:'status')
+        self.status = attributes[:'status']
       end
 
-      if attributes.key?(:'event_name')
-        self.event_name = attributes[:'event_name']
+      if attributes.key?(:'attempts')
+        self.attempts = attributes[:'attempts']
       end
 
       if attributes.key?(:'last_status_code')
         self.last_status_code = attributes[:'last_status_code']
       end
 
+      if attributes.key?(:'last_error')
+        self.last_error = attributes[:'last_error']
+      end
+
+      if attributes.key?(:'duration_ms')
+        self.duration_ms = attributes[:'duration_ms']
+      end
+
       if attributes.key?(:'redelivery_of')
         self.redelivery_of = attributes[:'redelivery_of']
+      end
+
+      if attributes.key?(:'created_at')
+        self.created_at = attributes[:'created_at']
+      end
+
+      if attributes.key?(:'last_attempt_at')
+        self.last_attempt_at = attributes[:'last_attempt_at']
+      end
+
+      if attributes.key?(:'delivered_at')
+        self.delivered_at = attributes[:'delivered_at']
       end
     end
 
@@ -171,12 +183,20 @@ module Crossly
         invalid_properties.push('invalid value for "id", id cannot be nil.')
       end
 
-      if @created_at.nil?
-        invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
+      if @webhook_id.nil?
+        invalid_properties.push('invalid value for "webhook_id", webhook_id cannot be nil.')
       end
 
       if @user_id.nil?
         invalid_properties.push('invalid value for "user_id", user_id cannot be nil.')
+      end
+
+      if @event_name.nil?
+        invalid_properties.push('invalid value for "event_name", event_name cannot be nil.')
+      end
+
+      if @event_id.nil?
+        invalid_properties.push('invalid value for "event_id", event_id cannot be nil.')
       end
 
       if @status.nil?
@@ -187,16 +207,8 @@ module Crossly
         invalid_properties.push('invalid value for "attempts", attempts cannot be nil.')
       end
 
-      if @event_id.nil?
-        invalid_properties.push('invalid value for "event_id", event_id cannot be nil.')
-      end
-
-      if @webhook_id.nil?
-        invalid_properties.push('invalid value for "webhook_id", webhook_id cannot be nil.')
-      end
-
-      if @event_name.nil?
-        invalid_properties.push('invalid value for "event_name", event_name cannot be nil.')
+      if @created_at.nil?
+        invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
       end
 
       invalid_properties
@@ -206,13 +218,13 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @id.nil?
-      return false if @created_at.nil?
+      return false if @webhook_id.nil?
       return false if @user_id.nil?
+      return false if @event_name.nil?
+      return false if @event_id.nil?
       return false if @status.nil?
       return false if @attempts.nil?
-      return false if @event_id.nil?
-      return false if @webhook_id.nil?
-      return false if @event_name.nil?
+      return false if @created_at.nil?
       true
     end
 
@@ -222,18 +234,19 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           id == o.id &&
-          created_at == o.created_at &&
-          user_id == o.user_id &&
-          status == o.status &&
-          delivered_at == o.delivered_at &&
-          last_error == o.last_error &&
-          attempts == o.attempts &&
-          last_attempt_at == o.last_attempt_at &&
-          event_id == o.event_id &&
           webhook_id == o.webhook_id &&
+          user_id == o.user_id &&
           event_name == o.event_name &&
+          event_id == o.event_id &&
+          status == o.status &&
+          attempts == o.attempts &&
           last_status_code == o.last_status_code &&
-          redelivery_of == o.redelivery_of
+          last_error == o.last_error &&
+          duration_ms == o.duration_ms &&
+          redelivery_of == o.redelivery_of &&
+          created_at == o.created_at &&
+          last_attempt_at == o.last_attempt_at &&
+          delivered_at == o.delivered_at
     end
 
     # @see the `==` method
@@ -245,7 +258,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, user_id, status, delivered_at, last_error, attempts, last_attempt_at, event_id, webhook_id, event_name, last_status_code, redelivery_of].hash
+      [id, webhook_id, user_id, event_name, event_id, status, attempts, last_status_code, last_error, duration_ms, redelivery_of, created_at, last_attempt_at, delivered_at].hash
     end
 
     # Builds the object from hash

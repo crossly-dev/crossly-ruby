@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -25,6 +25,10 @@ module Crossly
 
     attr_accessor :retail_price_cents
 
+    attr_accessor :merchant_id
+
+    attr_accessor :unit_cost_cents
+
     attr_accessor :accepted_at
 
     attr_accessor :completed_at
@@ -33,13 +37,9 @@ module Crossly
 
     attr_accessor :cosmetic_id
 
-    attr_accessor :merchant_id
-
     attr_accessor :creator_subject_id
 
     attr_accessor :edition_size
-
-    attr_accessor :unit_cost_cents
 
     attr_accessor :run_cost_cents
 
@@ -71,14 +71,14 @@ module Crossly
         :'updated_at' => :'updatedAt',
         :'status' => :'status',
         :'retail_price_cents' => :'retailPriceCents',
+        :'merchant_id' => :'merchantId',
+        :'unit_cost_cents' => :'unitCostCents',
         :'accepted_at' => :'acceptedAt',
         :'completed_at' => :'completedAt',
         :'creator_user_id' => :'creatorUserId',
         :'cosmetic_id' => :'cosmeticId',
-        :'merchant_id' => :'merchantId',
         :'creator_subject_id' => :'creatorSubjectId',
         :'edition_size' => :'editionSize',
-        :'unit_cost_cents' => :'unitCostCents',
         :'run_cost_cents' => :'runCostCents',
         :'designer_royalty_bps' => :'designerRoyaltyBps',
         :'funding_at_eligible_cents' => :'fundingAtEligibleCents',
@@ -106,14 +106,14 @@ module Crossly
         :'updated_at' => :'Time',
         :'status' => :'String',
         :'retail_price_cents' => :'Float',
+        :'merchant_id' => :'String',
+        :'unit_cost_cents' => :'Float',
         :'accepted_at' => :'Time',
         :'completed_at' => :'Time',
         :'creator_user_id' => :'String',
         :'cosmetic_id' => :'String',
-        :'merchant_id' => :'String',
         :'creator_subject_id' => :'String',
         :'edition_size' => :'Float',
-        :'unit_cost_cents' => :'Float',
         :'run_cost_cents' => :'Float',
         :'designer_royalty_bps' => :'Float',
         :'funding_at_eligible_cents' => :'Float',
@@ -132,11 +132,11 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'retail_price_cents',
+        :'unit_cost_cents',
         :'accepted_at',
         :'completed_at',
         :'creator_user_id',
         :'edition_size',
-        :'unit_cost_cents',
         :'run_cost_cents',
         :'holder_price_cents',
         :'design_brief',
@@ -182,6 +182,14 @@ module Crossly
         self.retail_price_cents = attributes[:'retail_price_cents']
       end
 
+      if attributes.key?(:'merchant_id')
+        self.merchant_id = attributes[:'merchant_id']
+      end
+
+      if attributes.key?(:'unit_cost_cents')
+        self.unit_cost_cents = attributes[:'unit_cost_cents']
+      end
+
       if attributes.key?(:'accepted_at')
         self.accepted_at = attributes[:'accepted_at']
       end
@@ -198,20 +206,12 @@ module Crossly
         self.cosmetic_id = attributes[:'cosmetic_id']
       end
 
-      if attributes.key?(:'merchant_id')
-        self.merchant_id = attributes[:'merchant_id']
-      end
-
       if attributes.key?(:'creator_subject_id')
         self.creator_subject_id = attributes[:'creator_subject_id']
       end
 
       if attributes.key?(:'edition_size')
         self.edition_size = attributes[:'edition_size']
-      end
-
-      if attributes.key?(:'unit_cost_cents')
-        self.unit_cost_cents = attributes[:'unit_cost_cents']
       end
 
       if attributes.key?(:'run_cost_cents')
@@ -279,12 +279,12 @@ module Crossly
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
-      if @cosmetic_id.nil?
-        invalid_properties.push('invalid value for "cosmetic_id", cosmetic_id cannot be nil.')
-      end
-
       if @merchant_id.nil?
         invalid_properties.push('invalid value for "merchant_id", merchant_id cannot be nil.')
+      end
+
+      if @cosmetic_id.nil?
+        invalid_properties.push('invalid value for "cosmetic_id", cosmetic_id cannot be nil.')
       end
 
       if @creator_subject_id.nil?
@@ -317,8 +317,8 @@ module Crossly
       return false if @created_at.nil?
       return false if @updated_at.nil?
       return false if @status.nil?
-      return false if @cosmetic_id.nil?
       return false if @merchant_id.nil?
+      return false if @cosmetic_id.nil?
       return false if @creator_subject_id.nil?
       return false if @designer_royalty_bps.nil?
       return false if @funding_at_eligible_cents.nil?
@@ -337,14 +337,14 @@ module Crossly
           updated_at == o.updated_at &&
           status == o.status &&
           retail_price_cents == o.retail_price_cents &&
+          merchant_id == o.merchant_id &&
+          unit_cost_cents == o.unit_cost_cents &&
           accepted_at == o.accepted_at &&
           completed_at == o.completed_at &&
           creator_user_id == o.creator_user_id &&
           cosmetic_id == o.cosmetic_id &&
-          merchant_id == o.merchant_id &&
           creator_subject_id == o.creator_subject_id &&
           edition_size == o.edition_size &&
-          unit_cost_cents == o.unit_cost_cents &&
           run_cost_cents == o.run_cost_cents &&
           designer_royalty_bps == o.designer_royalty_bps &&
           funding_at_eligible_cents == o.funding_at_eligible_cents &&
@@ -367,7 +367,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, updated_at, status, retail_price_cents, accepted_at, completed_at, creator_user_id, cosmetic_id, merchant_id, creator_subject_id, edition_size, unit_cost_cents, run_cost_cents, designer_royalty_bps, funding_at_eligible_cents, distinct_holders_at_eligible, holder_priority, holder_price_cents, design_brief, spec, ip_cleared_at, greenlit_at, decline_reason].hash
+      [id, created_at, updated_at, status, retail_price_cents, merchant_id, unit_cost_cents, accepted_at, completed_at, creator_user_id, cosmetic_id, creator_subject_id, edition_size, run_cost_cents, designer_royalty_bps, funding_at_eligible_cents, distinct_holders_at_eligible, holder_priority, holder_price_cents, design_brief, spec, ip_cleared_at, greenlit_at, decline_reason].hash
     end
 
     # Builds the object from hash

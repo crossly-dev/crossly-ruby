@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -31,15 +31,19 @@ module Crossly
 
     attr_accessor :kind
 
+    attr_accessor :capacity
+
     attr_accessor :title
 
     attr_accessor :ends_at
 
     attr_accessor :cancelled_at
 
-    attr_accessor :config
-
     attr_accessor :seller_user_id
+
+    attr_accessor :series_id
+
+    attr_accessor :config
 
     attr_accessor :cover_image_url
 
@@ -47,21 +51,17 @@ module Crossly
 
     attr_accessor :starts_at
 
+    attr_accessor :listing_ids
+
     attr_accessor :live_stream_id
 
     attr_accessor :timezone
-
-    attr_accessor :listing_ids
 
     attr_accessor :notified_at
 
     attr_accessor :discount_code_id
 
     attr_accessor :cancel_reason
-
-    attr_accessor :series_id
-
-    attr_accessor :capacity
 
     attr_accessor :location_type
 
@@ -100,22 +100,22 @@ module Crossly
         :'slug' => :'slug',
         :'storefront_id' => :'storefrontId',
         :'kind' => :'kind',
+        :'capacity' => :'capacity',
         :'title' => :'title',
         :'ends_at' => :'endsAt',
         :'cancelled_at' => :'cancelledAt',
-        :'config' => :'config',
         :'seller_user_id' => :'sellerUserId',
+        :'series_id' => :'seriesId',
+        :'config' => :'config',
         :'cover_image_url' => :'coverImageUrl',
         :'view_count' => :'viewCount',
         :'starts_at' => :'startsAt',
+        :'listing_ids' => :'listingIds',
         :'live_stream_id' => :'liveStreamId',
         :'timezone' => :'timezone',
-        :'listing_ids' => :'listingIds',
         :'notified_at' => :'notifiedAt',
         :'discount_code_id' => :'discountCodeId',
         :'cancel_reason' => :'cancelReason',
-        :'series_id' => :'seriesId',
-        :'capacity' => :'capacity',
         :'location_type' => :'locationType',
         :'location_text' => :'locationText',
         :'location_url' => :'locationUrl',
@@ -148,22 +148,22 @@ module Crossly
         :'slug' => :'String',
         :'storefront_id' => :'String',
         :'kind' => :'String',
+        :'capacity' => :'Float',
         :'title' => :'String',
         :'ends_at' => :'Time',
         :'cancelled_at' => :'Time',
-        :'config' => :'Hash<String, Object>',
         :'seller_user_id' => :'String',
+        :'series_id' => :'String',
+        :'config' => :'Hash<String, Object>',
         :'cover_image_url' => :'String',
         :'view_count' => :'Float',
         :'starts_at' => :'Time',
+        :'listing_ids' => :'Array<String>',
         :'live_stream_id' => :'String',
         :'timezone' => :'String',
-        :'listing_ids' => :'Array<String>',
         :'notified_at' => :'Time',
         :'discount_code_id' => :'String',
         :'cancel_reason' => :'String',
-        :'series_id' => :'String',
-        :'capacity' => :'Float',
         :'location_type' => :'String',
         :'location_text' => :'String',
         :'location_url' => :'String',
@@ -185,16 +185,16 @@ module Crossly
       Set.new([
         :'description',
         :'storefront_id',
+        :'capacity',
         :'ends_at',
         :'cancelled_at',
+        :'series_id',
         :'cover_image_url',
         :'live_stream_id',
         :'timezone',
         :'notified_at',
         :'discount_code_id',
         :'cancel_reason',
-        :'series_id',
-        :'capacity',
         :'location_text',
         :'location_url',
         :'recurrence',
@@ -250,6 +250,10 @@ module Crossly
         self.kind = attributes[:'kind']
       end
 
+      if attributes.key?(:'capacity')
+        self.capacity = attributes[:'capacity']
+      end
+
       if attributes.key?(:'title')
         self.title = attributes[:'title']
       end
@@ -262,14 +266,18 @@ module Crossly
         self.cancelled_at = attributes[:'cancelled_at']
       end
 
+      if attributes.key?(:'seller_user_id')
+        self.seller_user_id = attributes[:'seller_user_id']
+      end
+
+      if attributes.key?(:'series_id')
+        self.series_id = attributes[:'series_id']
+      end
+
       if attributes.key?(:'config')
         if (value = attributes[:'config']).is_a?(Hash)
           self.config = value
         end
-      end
-
-      if attributes.key?(:'seller_user_id')
-        self.seller_user_id = attributes[:'seller_user_id']
       end
 
       if attributes.key?(:'cover_image_url')
@@ -284,18 +292,18 @@ module Crossly
         self.starts_at = attributes[:'starts_at']
       end
 
+      if attributes.key?(:'listing_ids')
+        if (value = attributes[:'listing_ids']).is_a?(Array)
+          self.listing_ids = value
+        end
+      end
+
       if attributes.key?(:'live_stream_id')
         self.live_stream_id = attributes[:'live_stream_id']
       end
 
       if attributes.key?(:'timezone')
         self.timezone = attributes[:'timezone']
-      end
-
-      if attributes.key?(:'listing_ids')
-        if (value = attributes[:'listing_ids']).is_a?(Array)
-          self.listing_ids = value
-        end
       end
 
       if attributes.key?(:'notified_at')
@@ -308,14 +316,6 @@ module Crossly
 
       if attributes.key?(:'cancel_reason')
         self.cancel_reason = attributes[:'cancel_reason']
-      end
-
-      if attributes.key?(:'series_id')
-        self.series_id = attributes[:'series_id']
-      end
-
-      if attributes.key?(:'capacity')
-        self.capacity = attributes[:'capacity']
       end
 
       if attributes.key?(:'location_type')
@@ -411,12 +411,12 @@ module Crossly
         invalid_properties.push('invalid value for "title", title cannot be nil.')
       end
 
-      if @config.nil?
-        invalid_properties.push('invalid value for "config", config cannot be nil.')
-      end
-
       if @seller_user_id.nil?
         invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
+      end
+
+      if @config.nil?
+        invalid_properties.push('invalid value for "config", config cannot be nil.')
       end
 
       if @view_count.nil?
@@ -476,8 +476,8 @@ module Crossly
       return false if @slug.nil?
       return false if @kind.nil?
       return false if @title.nil?
-      return false if @config.nil?
       return false if @seller_user_id.nil?
+      return false if @config.nil?
       return false if @view_count.nil?
       return false if @starts_at.nil?
       return false if @listing_ids.nil?
@@ -505,22 +505,22 @@ module Crossly
           slug == o.slug &&
           storefront_id == o.storefront_id &&
           kind == o.kind &&
+          capacity == o.capacity &&
           title == o.title &&
           ends_at == o.ends_at &&
           cancelled_at == o.cancelled_at &&
-          config == o.config &&
           seller_user_id == o.seller_user_id &&
+          series_id == o.series_id &&
+          config == o.config &&
           cover_image_url == o.cover_image_url &&
           view_count == o.view_count &&
           starts_at == o.starts_at &&
+          listing_ids == o.listing_ids &&
           live_stream_id == o.live_stream_id &&
           timezone == o.timezone &&
-          listing_ids == o.listing_ids &&
           notified_at == o.notified_at &&
           discount_code_id == o.discount_code_id &&
           cancel_reason == o.cancel_reason &&
-          series_id == o.series_id &&
-          capacity == o.capacity &&
           location_type == o.location_type &&
           location_text == o.location_text &&
           location_url == o.location_url &&
@@ -545,7 +545,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, updated_at, description, status, slug, storefront_id, kind, title, ends_at, cancelled_at, config, seller_user_id, cover_image_url, view_count, starts_at, live_stream_id, timezone, listing_ids, notified_at, discount_code_id, cancel_reason, series_id, capacity, location_type, location_text, location_url, rsvp_enabled, feature_on_storefront, notify_followers, recurrence, cohost_user_ids, ticketing_enabled, check_in_enabled, world_config, world_ref, reminders_sent].hash
+      [id, created_at, updated_at, description, status, slug, storefront_id, kind, capacity, title, ends_at, cancelled_at, seller_user_id, series_id, config, cover_image_url, view_count, starts_at, listing_ids, live_stream_id, timezone, notified_at, discount_code_id, cancel_reason, location_type, location_text, location_url, rsvp_enabled, feature_on_storefront, notify_followers, recurrence, cohost_user_ids, ticketing_enabled, check_in_enabled, world_config, world_ref, reminders_sent].hash
     end
 
     # Builds the object from hash

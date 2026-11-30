@@ -695,7 +695,7 @@ This endpoint does not need any parameter.
 
 ## update_magic_auto_setting
 
-> <GetMagicAutoSettingResponse> update_magic_auto_setting(update_magic_auto_setting_request)
+> <GetMagicAutoSettingResponse> update_magic_auto_setting(get_magic_auto_setting_response)
 
 Set the Magic List automated-matching mode (off | auto | review_all).
 
@@ -711,11 +711,11 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::MagicApi.new
-update_magic_auto_setting_request = Crossly::UpdateMagicAutoSettingRequest.new({mode: 'off'}) # UpdateMagicAutoSettingRequest | 
+get_magic_auto_setting_response = Crossly::GetMagicAutoSettingResponse.new({mode: 'off'}) # GetMagicAutoSettingResponse | 
 
 begin
   # Set the Magic List automated-matching mode (off | auto | review_all).
-  result = api_instance.update_magic_auto_setting(update_magic_auto_setting_request)
+  result = api_instance.update_magic_auto_setting(get_magic_auto_setting_response)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling MagicApi->update_magic_auto_setting: #{e}"
@@ -726,12 +726,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<GetMagicAutoSettingResponse>, Integer, Hash)> update_magic_auto_setting_with_http_info(update_magic_auto_setting_request)
+> <Array(<GetMagicAutoSettingResponse>, Integer, Hash)> update_magic_auto_setting_with_http_info(get_magic_auto_setting_response)
 
 ```ruby
 begin
   # Set the Magic List automated-matching mode (off | auto | review_all).
-  data, status_code, headers = api_instance.update_magic_auto_setting_with_http_info(update_magic_auto_setting_request)
+  data, status_code, headers = api_instance.update_magic_auto_setting_with_http_info(get_magic_auto_setting_response)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <GetMagicAutoSettingResponse>
@@ -744,7 +744,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **update_magic_auto_setting_request** | **UpdateMagicAutoSettingRequest** |  |  |
+| **get_magic_auto_setting_response** | **GetMagicAutoSettingResponse** |  |  |
 
 ### Return type
 

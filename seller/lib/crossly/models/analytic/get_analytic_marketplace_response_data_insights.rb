@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -26,6 +26,8 @@ module Crossly
     attr_accessor :metric_id
 
     attr_accessor :action
+
+    attr_accessor :subject
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -57,7 +59,8 @@ module Crossly
         :'title' => :'title',
         :'body' => :'body',
         :'metric_id' => :'metricId',
-        :'action' => :'action'
+        :'action' => :'action',
+        :'subject' => :'subject'
       }
     end
 
@@ -74,7 +77,8 @@ module Crossly
         :'title' => :'String',
         :'body' => :'String',
         :'metric_id' => :'String',
-        :'action' => :'GetAnalyticMarketplaceResponseDataInsightsAction'
+        :'action' => :'GetAnalyticMarketplaceResponseDataInsightsAction',
+        :'subject' => :'GetAnalyticMarketplaceResponseDataInsightsSubject'
       }
     end
 
@@ -82,7 +86,8 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'metric_id',
-        :'action'
+        :'action',
+        :'subject'
       ])
     end
 
@@ -124,6 +129,10 @@ module Crossly
       if attributes.key?(:'action')
         self.action = attributes[:'action']
       end
+
+      if attributes.key?(:'subject')
+        self.subject = attributes[:'subject']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -158,7 +167,7 @@ module Crossly
       return false unless severity_validator.valid?(@severity)
       return false if @title.nil?
       return false if @body.nil?
-      metric_id_validator = EnumAttributeValidator.new('String', ["orders", "netSales", "netProfit", "unitsSold", "asp", "marginRate", "sellThroughRate", "medianDaysToSell", "activeListings", "takeRate", "grossSales", "refunds", "fees", "shippingCost", "shippingCharged", "shippingSubsidy", "cogs", "roi", "listedCount", "p75DaysToSell", "cancelRate", "returnRate", "offers", "offerAcceptRate", "avgOfferPctOfAsk", "views", "favorites", "favoriteRate", "viewToOfferRate", "viewsPerListingDay", "crosspostCoverage", "staleShare", "costCoverage"])
+      metric_id_validator = EnumAttributeValidator.new('String', ["orders", "netSales", "netProfit", "unitsSold", "asp", "marginRate", "sellThroughRate", "medianDaysToSell", "activeListings", "takeRate", "grossSales", "refunds", "fees", "shippingCost", "shippingCharged", "shippingSubsidy", "cogs", "roi", "listedCount", "p75DaysToSell", "cancelRate", "returnRate", "offers", "offerAcceptRate", "avgOfferPctOfAsk", "offersSent", "offerConvertRate", "offerGrossSales", "offerNetProfit", "offerDiscountGiven", "views", "favorites", "favoriteRate", "viewToOfferRate", "viewsPerListingDay", "crosspostCoverage", "staleShare", "costCoverage"])
       return false unless metric_id_validator.valid?(@metric_id)
       true
     end
@@ -176,7 +185,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] metric_id Object to be assigned
     def metric_id=(metric_id)
-      validator = EnumAttributeValidator.new('String', ["orders", "netSales", "netProfit", "unitsSold", "asp", "marginRate", "sellThroughRate", "medianDaysToSell", "activeListings", "takeRate", "grossSales", "refunds", "fees", "shippingCost", "shippingCharged", "shippingSubsidy", "cogs", "roi", "listedCount", "p75DaysToSell", "cancelRate", "returnRate", "offers", "offerAcceptRate", "avgOfferPctOfAsk", "views", "favorites", "favoriteRate", "viewToOfferRate", "viewsPerListingDay", "crosspostCoverage", "staleShare", "costCoverage"])
+      validator = EnumAttributeValidator.new('String', ["orders", "netSales", "netProfit", "unitsSold", "asp", "marginRate", "sellThroughRate", "medianDaysToSell", "activeListings", "takeRate", "grossSales", "refunds", "fees", "shippingCost", "shippingCharged", "shippingSubsidy", "cogs", "roi", "listedCount", "p75DaysToSell", "cancelRate", "returnRate", "offers", "offerAcceptRate", "avgOfferPctOfAsk", "offersSent", "offerConvertRate", "offerGrossSales", "offerNetProfit", "offerDiscountGiven", "views", "favorites", "favoriteRate", "viewToOfferRate", "viewsPerListingDay", "crosspostCoverage", "staleShare", "costCoverage"])
       unless validator.valid?(metric_id)
         fail ArgumentError, "invalid value for \"metric_id\", must be one of #{validator.allowable_values}."
       end
@@ -193,7 +202,8 @@ module Crossly
           title == o.title &&
           body == o.body &&
           metric_id == o.metric_id &&
-          action == o.action
+          action == o.action &&
+          subject == o.subject
     end
 
     # @see the `==` method
@@ -205,7 +215,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, severity, title, body, metric_id, action].hash
+      [id, severity, title, body, metric_id, action, subject].hash
     end
 
     # Builds the object from hash

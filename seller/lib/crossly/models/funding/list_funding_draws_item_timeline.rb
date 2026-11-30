@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -132,11 +132,11 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @stage.nil?
-      stage_validator = EnumAttributeValidator.new('String', ["requested", "rejected", "reversed", "approved", "disbursed", "spent", "repaid"])
+      stage_validator = EnumAttributeValidator.new('String', ["disbursed", "requested", "rejected", "reversed", "approved", "spent", "repaid"])
       return false unless stage_validator.valid?(@stage)
       return false if @label.nil?
       return false if @state.nil?
-      state_validator = EnumAttributeValidator.new('String', ["skipped", "current", "done", "upcoming"])
+      state_validator = EnumAttributeValidator.new('String', ["skipped", "current", "upcoming", "done"])
       return false unless state_validator.valid?(@state)
       true
     end
@@ -144,7 +144,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] stage Object to be assigned
     def stage=(stage)
-      validator = EnumAttributeValidator.new('String', ["requested", "rejected", "reversed", "approved", "disbursed", "spent", "repaid"])
+      validator = EnumAttributeValidator.new('String', ["disbursed", "requested", "rejected", "reversed", "approved", "spent", "repaid"])
       unless validator.valid?(stage)
         fail ArgumentError, "invalid value for \"stage\", must be one of #{validator.allowable_values}."
       end
@@ -154,7 +154,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] state Object to be assigned
     def state=(state)
-      validator = EnumAttributeValidator.new('String', ["skipped", "current", "done", "upcoming"])
+      validator = EnumAttributeValidator.new('String', ["skipped", "current", "upcoming", "done"])
       unless validator.valid?(state)
         fail ArgumentError, "invalid value for \"state\", must be one of #{validator.allowable_values}."
       end

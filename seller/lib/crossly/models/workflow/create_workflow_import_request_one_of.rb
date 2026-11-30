@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -17,9 +17,13 @@ module Crossly
   class CreateWorkflowImportRequestOneOf
     attr_accessor :graph
 
+    attr_accessor :schema
+
     attr_accessor :format
 
     attr_accessor :export_version
+
+    attr_accessor :exported_at
 
     attr_accessor :name
 
@@ -28,6 +32,8 @@ module Crossly
     attr_accessor :tags
 
     attr_accessor :template_id
+
+    attr_accessor :stripped
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -55,12 +61,15 @@ module Crossly
     def self.attribute_map
       {
         :'graph' => :'graph',
+        :'schema' => :'$schema',
         :'format' => :'format',
         :'export_version' => :'exportVersion',
+        :'exported_at' => :'exportedAt',
         :'name' => :'name',
         :'description' => :'description',
         :'tags' => :'tags',
-        :'template_id' => :'templateId'
+        :'template_id' => :'templateId',
+        :'stripped' => :'stripped'
       }
     end
 
@@ -73,12 +82,15 @@ module Crossly
     def self.openapi_types
       {
         :'graph' => :'Object',
+        :'schema' => :'String',
         :'format' => :'String',
         :'export_version' => :'Float',
+        :'exported_at' => :'String',
         :'name' => :'String',
         :'description' => :'String',
         :'tags' => :'Array<String>',
-        :'template_id' => :'String'
+        :'template_id' => :'String',
+        :'stripped' => :'Array<String>'
       }
     end
 
@@ -87,7 +99,7 @@ module Crossly
       Set.new([
         :'graph',
         :'description',
-        :'template_id'
+        :'template_id',
       ])
     end
 
@@ -110,12 +122,20 @@ module Crossly
         self.graph = attributes[:'graph']
       end
 
+      if attributes.key?(:'schema')
+        self.schema = attributes[:'schema']
+      end
+
       if attributes.key?(:'format')
         self.format = attributes[:'format']
       end
 
       if attributes.key?(:'export_version')
         self.export_version = attributes[:'export_version']
+      end
+
+      if attributes.key?(:'exported_at')
+        self.exported_at = attributes[:'exported_at']
       end
 
       if attributes.key?(:'name')
@@ -134,6 +154,12 @@ module Crossly
 
       if attributes.key?(:'template_id')
         self.template_id = attributes[:'template_id']
+      end
+
+      if attributes.key?(:'stripped')
+        if (value = attributes[:'stripped']).is_a?(Array)
+          self.stripped = value
+        end
       end
     end
 
@@ -168,12 +194,15 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           graph == o.graph &&
+          schema == o.schema &&
           format == o.format &&
           export_version == o.export_version &&
+          exported_at == o.exported_at &&
           name == o.name &&
           description == o.description &&
           tags == o.tags &&
-          template_id == o.template_id
+          template_id == o.template_id &&
+          stripped == o.stripped
     end
 
     # @see the `==` method
@@ -185,7 +214,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [graph, format, export_version, name, description, tags, template_id].hash
+      [graph, schema, format, export_version, exported_at, name, description, tags, template_id, stripped].hash
     end
 
     # Builds the object from hash

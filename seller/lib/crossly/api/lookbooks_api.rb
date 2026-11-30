@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -644,9 +644,9 @@ module Crossly
     # Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :status 
     # @option opts [Float] :page 
     # @option opts [Float] :limit 
+    # @option opts [String] :status 
     # @return [ListLookbookCampaignRecipientsResponse]
     def list_lookbook_campaign_recipients(id, opts = {})
       data, _status_code, _headers = list_lookbook_campaign_recipients_with_http_info(id, opts)
@@ -656,9 +656,9 @@ module Crossly
     # Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :status 
     # @option opts [Float] :page 
     # @option opts [Float] :limit 
+    # @option opts [String] :status 
     # @return [Array<(ListLookbookCampaignRecipientsResponse, Integer, Hash)>] ListLookbookCampaignRecipientsResponse data, response status code and response headers
     def list_lookbook_campaign_recipients_with_http_info(id, opts = {})
       if @api_client.config.debugging
@@ -677,9 +677,9 @@ module Crossly
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
       query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
       query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

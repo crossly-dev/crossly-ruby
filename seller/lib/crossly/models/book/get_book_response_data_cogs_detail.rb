@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -17,6 +17,7 @@ module Crossly
   class GetBookResponseDataCogsDetail
     attr_accessor :beginning_inventory_cents
 
+    # Line 36: items that entered inventory in the window at their cost, plus Inventory purchases expenses.
     attr_accessor :purchases_cents
 
     attr_accessor :ending_inventory_cents
@@ -24,6 +25,12 @@ module Crossly
     attr_accessor :derived_cogs_cents
 
     attr_accessor :sold_cogs_cents
+
+    # Lost / written-off stock at its cost (the \"Inventory written off\" line 4 cost); 0 with none.
+    attr_accessor :write_off_cents
+
+    # How many write-off adjustments make it up.
+    attr_accessor :write_offs
 
     attr_accessor :sold_without_cost
 
@@ -37,6 +44,8 @@ module Crossly
         :'ending_inventory_cents' => :'endingInventoryCents',
         :'derived_cogs_cents' => :'derivedCogsCents',
         :'sold_cogs_cents' => :'soldCogsCents',
+        :'write_off_cents' => :'writeOffCents',
+        :'write_offs' => :'writeOffs',
         :'sold_without_cost' => :'soldWithoutCost',
         :'snapshot_coverage' => :'snapshotCoverage'
       }
@@ -55,6 +64,8 @@ module Crossly
         :'ending_inventory_cents' => :'Float',
         :'derived_cogs_cents' => :'Float',
         :'sold_cogs_cents' => :'Float',
+        :'write_off_cents' => :'Float',
+        :'write_offs' => :'Float',
         :'sold_without_cost' => :'Float',
         :'snapshot_coverage' => :'GetBookResponseDataCogsDetailSnapshotCoverage'
       }
@@ -66,6 +77,8 @@ module Crossly
         :'beginning_inventory_cents',
         :'ending_inventory_cents',
         :'derived_cogs_cents',
+        :'write_off_cents',
+        :'write_offs',
       ])
     end
 
@@ -102,6 +115,14 @@ module Crossly
 
       if attributes.key?(:'sold_cogs_cents')
         self.sold_cogs_cents = attributes[:'sold_cogs_cents']
+      end
+
+      if attributes.key?(:'write_off_cents')
+        self.write_off_cents = attributes[:'write_off_cents']
+      end
+
+      if attributes.key?(:'write_offs')
+        self.write_offs = attributes[:'write_offs']
       end
 
       if attributes.key?(:'sold_without_cost')
@@ -156,6 +177,8 @@ module Crossly
           ending_inventory_cents == o.ending_inventory_cents &&
           derived_cogs_cents == o.derived_cogs_cents &&
           sold_cogs_cents == o.sold_cogs_cents &&
+          write_off_cents == o.write_off_cents &&
+          write_offs == o.write_offs &&
           sold_without_cost == o.sold_without_cost &&
           snapshot_coverage == o.snapshot_coverage
     end
@@ -169,7 +192,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [beginning_inventory_cents, purchases_cents, ending_inventory_cents, derived_cogs_cents, sold_cogs_cents, sold_without_cost, snapshot_coverage].hash
+      [beginning_inventory_cents, purchases_cents, ending_inventory_cents, derived_cogs_cents, sold_cogs_cents, write_off_cents, write_offs, sold_without_cost, snapshot_coverage].hash
     end
 
     # Builds the object from hash

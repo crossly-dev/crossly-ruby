@@ -766,6 +766,8 @@ lib/crossly_buyer/models/list_buyer_size_memory_prompts_item.rb
 lib/crossly_buyer/models/list_buyer_size_memory_prompts_response.rb
 lib/crossly_buyer/models/list_buyer_size_memory_sizes_item.rb
 lib/crossly_buyer/models/list_buyer_size_memory_sizes_response.rb
+lib/crossly_buyer/models/list_buyer_store_credit_item.rb
+lib/crossly_buyer/models/list_buyer_store_credit_response.rb
 lib/crossly_buyer/models/list_buyer_store_listings_item.rb
 lib/crossly_buyer/models/list_buyer_store_listings_response.rb
 lib/crossly_buyer/models/list_buyer_subscriptions_item.rb

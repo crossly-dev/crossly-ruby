@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -25,6 +25,9 @@ module Crossly
 
     attr_accessor :expected_quantity
 
+    attr_accessor :unit
+
+    # wrong_item         the scan is another item (a SKU, or a unit of another item) no_item            the order has no inventory item to check against unit_unavailable   the unit is already on another order, or not available (sold, reserved, returned) order_complete     the order already has every unit it needs
     attr_accessor :reason
 
     attr_accessor :expected
@@ -59,6 +62,7 @@ module Crossly
         :'matched_by' => :'matchedBy',
         :'title' => :'title',
         :'expected_quantity' => :'expectedQuantity',
+        :'unit' => :'unit',
         :'reason' => :'reason',
         :'expected' => :'expected'
       }
@@ -77,6 +81,7 @@ module Crossly
         :'matched_by' => :'String',
         :'title' => :'String',
         :'expected_quantity' => :'Float',
+        :'unit' => :'CreateOrderPackScanResponseOneOfUnit',
         :'reason' => :'String',
         :'expected' => :'CreateOrderPackScanResponseOneOf1Expected'
       }
@@ -85,6 +90,7 @@ module Crossly
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'unit',
         :'expected'
       ])
     end
@@ -124,6 +130,10 @@ module Crossly
         self.expected_quantity = attributes[:'expected_quantity']
       end
 
+      if attributes.key?(:'unit')
+        self.unit = attributes[:'unit']
+      end
+
       if attributes.key?(:'reason')
         self.reason = attributes[:'reason']
       end
@@ -153,9 +163,9 @@ module Crossly
     def valid?
       return false if @ok.nil?
       return false if @order_id.nil?
-      matched_by_validator = EnumAttributeValidator.new('String', ["sku", "custom_label", "item_id"])
+      matched_by_validator = EnumAttributeValidator.new('String', ["sku", "custom_label", "passport", "item_id", "serial"])
       return false unless matched_by_validator.valid?(@matched_by)
-      reason_validator = EnumAttributeValidator.new('String', ["wrong_item", "no_item"])
+      reason_validator = EnumAttributeValidator.new('String', ["wrong_item", "no_item", "unit_unavailable", "order_complete"])
       return false unless reason_validator.valid?(@reason)
       true
     end
@@ -163,7 +173,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] matched_by Object to be assigned
     def matched_by=(matched_by)
-      validator = EnumAttributeValidator.new('String', ["sku", "custom_label", "item_id"])
+      validator = EnumAttributeValidator.new('String', ["sku", "custom_label", "passport", "item_id", "serial"])
       unless validator.valid?(matched_by)
         fail ArgumentError, "invalid value for \"matched_by\", must be one of #{validator.allowable_values}."
       end
@@ -173,7 +183,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] reason Object to be assigned
     def reason=(reason)
-      validator = EnumAttributeValidator.new('String', ["wrong_item", "no_item"])
+      validator = EnumAttributeValidator.new('String', ["wrong_item", "no_item", "unit_unavailable", "order_complete"])
       unless validator.valid?(reason)
         fail ArgumentError, "invalid value for \"reason\", must be one of #{validator.allowable_values}."
       end
@@ -190,6 +200,7 @@ module Crossly
           matched_by == o.matched_by &&
           title == o.title &&
           expected_quantity == o.expected_quantity &&
+          unit == o.unit &&
           reason == o.reason &&
           expected == o.expected
     end
@@ -203,7 +214,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [ok, order_id, matched_by, title, expected_quantity, reason, expected].hash
+      [ok, order_id, matched_by, title, expected_quantity, unit, reason, expected].hash
     end
 
     # Builds the object from hash

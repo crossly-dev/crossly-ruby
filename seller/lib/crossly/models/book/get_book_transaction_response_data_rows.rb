@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -17,7 +17,13 @@ module Crossly
   class GetBookTransactionResponseDataRows
     attr_accessor :id
 
+    # The day this entry is booked on (the method's recognition date).
     attr_accessor :date
+
+    # The day the sale happened (local), whatever the method.
+    attr_accessor :sale_date
+
+    attr_accessor :entry
 
     attr_accessor :platform
 
@@ -59,6 +65,9 @@ module Crossly
 
     attr_accessor :net_cents
 
+    # The store it sold in; null/absent = the default store (books/stores.ts storeIdOfSale).
+    attr_accessor :store_id
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -86,6 +95,8 @@ module Crossly
       {
         :'id' => :'id',
         :'date' => :'date',
+        :'sale_date' => :'saleDate',
+        :'entry' => :'entry',
         :'platform' => :'platform',
         :'order_id' => :'orderId',
         :'title' => :'title',
@@ -104,7 +115,8 @@ module Crossly
         :'app_share_cents' => :'appShareCents',
         :'tax_collected_cents' => :'taxCollectedCents',
         :'currency' => :'currency',
-        :'net_cents' => :'netCents'
+        :'net_cents' => :'netCents',
+        :'store_id' => :'storeId'
       }
     end
 
@@ -118,6 +130,8 @@ module Crossly
       {
         :'id' => :'String',
         :'date' => :'String',
+        :'sale_date' => :'String',
+        :'entry' => :'String',
         :'platform' => :'String',
         :'order_id' => :'String',
         :'title' => :'String',
@@ -136,7 +150,8 @@ module Crossly
         :'app_share_cents' => :'Float',
         :'tax_collected_cents' => :'Float',
         :'currency' => :'String',
-        :'net_cents' => :'Float'
+        :'net_cents' => :'Float',
+        :'store_id' => :'String'
       }
     end
 
@@ -146,6 +161,7 @@ module Crossly
         :'order_id',
         :'title',
         :'fee_source',
+        :'store_id'
       ])
     end
 
@@ -170,6 +186,14 @@ module Crossly
 
       if attributes.key?(:'date')
         self.date = attributes[:'date']
+      end
+
+      if attributes.key?(:'sale_date')
+        self.sale_date = attributes[:'sale_date']
+      end
+
+      if attributes.key?(:'entry')
+        self.entry = attributes[:'entry']
       end
 
       if attributes.key?(:'platform')
@@ -247,6 +271,10 @@ module Crossly
       if attributes.key?(:'net_cents')
         self.net_cents = attributes[:'net_cents']
       end
+
+      if attributes.key?(:'store_id')
+        self.store_id = attributes[:'store_id']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -259,6 +287,14 @@ module Crossly
 
       if @date.nil?
         invalid_properties.push('invalid value for "date", date cannot be nil.')
+      end
+
+      if @sale_date.nil?
+        invalid_properties.push('invalid value for "sale_date", sale_date cannot be nil.')
+      end
+
+      if @entry.nil?
+        invalid_properties.push('invalid value for "entry", entry cannot be nil.')
       end
 
       if @platform.nil?
@@ -333,6 +369,10 @@ module Crossly
     def valid?
       return false if @id.nil?
       return false if @date.nil?
+      return false if @sale_date.nil?
+      return false if @entry.nil?
+      entry_validator = EnumAttributeValidator.new('String', ["sale", "refund"])
+      return false unless entry_validator.valid?(@entry)
       return false if @platform.nil?
       return false if @status.nil?
       status_validator = EnumAttributeValidator.new('String', ["pending", "completed", "cancelled", "refunded"])
@@ -355,6 +395,16 @@ module Crossly
     end
 
     # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] entry Object to be assigned
+    def entry=(entry)
+      validator = EnumAttributeValidator.new('String', ["sale", "refund"])
+      unless validator.valid?(entry)
+        fail ArgumentError, "invalid value for \"entry\", must be one of #{validator.allowable_values}."
+      end
+      @entry = entry
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
     # @param [Object] status Object to be assigned
     def status=(status)
       validator = EnumAttributeValidator.new('String', ["pending", "completed", "cancelled", "refunded"])
@@ -371,6 +421,8 @@ module Crossly
       self.class == o.class &&
           id == o.id &&
           date == o.date &&
+          sale_date == o.sale_date &&
+          entry == o.entry &&
           platform == o.platform &&
           order_id == o.order_id &&
           title == o.title &&
@@ -389,7 +441,8 @@ module Crossly
           app_share_cents == o.app_share_cents &&
           tax_collected_cents == o.tax_collected_cents &&
           currency == o.currency &&
-          net_cents == o.net_cents
+          net_cents == o.net_cents &&
+          store_id == o.store_id
     end
 
     # @see the `==` method
@@ -401,7 +454,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, date, platform, order_id, title, status, money, gross_cents, refunded_cents, kept_cents, fee_cents, fee_source, shipping_cost_cents, shipping_charged_cents, cogs_cents, cogs_known, fully_refunded, app_share_cents, tax_collected_cents, currency, net_cents].hash
+      [id, date, sale_date, entry, platform, order_id, title, status, money, gross_cents, refunded_cents, kept_cents, fee_cents, fee_source, shipping_cost_cents, shipping_charged_cents, cogs_cents, cogs_known, fully_refunded, app_share_cents, tax_collected_cents, currency, net_cents, store_id].hash
     end
 
     # Builds the object from hash

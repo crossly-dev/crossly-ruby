@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -20,25 +20,25 @@ module Crossly
       @api_client = api_client
     end
     # Bulk soft-delete sales rows.
-    # @param create_listing_by_id_request [CreateListingByIdRequest] 
+    # @param create_sale_bulk_delete_request [CreateSaleBulkDeleteRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateSaleBulkDeleteResponse]
-    def create_sale_bulk_delete(create_listing_by_id_request, opts = {})
-      data, _status_code, _headers = create_sale_bulk_delete_with_http_info(create_listing_by_id_request, opts)
+    def create_sale_bulk_delete(create_sale_bulk_delete_request, opts = {})
+      data, _status_code, _headers = create_sale_bulk_delete_with_http_info(create_sale_bulk_delete_request, opts)
       data
     end
 
     # Bulk soft-delete sales rows.
-    # @param create_listing_by_id_request [CreateListingByIdRequest] 
+    # @param create_sale_bulk_delete_request [CreateSaleBulkDeleteRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateSaleBulkDeleteResponse, Integer, Hash)>] CreateSaleBulkDeleteResponse data, response status code and response headers
-    def create_sale_bulk_delete_with_http_info(create_listing_by_id_request, opts = {})
+    def create_sale_bulk_delete_with_http_info(create_sale_bulk_delete_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: SalesApi.create_sale_bulk_delete ...'
       end
-      # verify the required parameter 'create_listing_by_id_request' is set
-      if @api_client.config.client_side_validation && create_listing_by_id_request.nil?
-        fail ArgumentError, "Missing the required parameter 'create_listing_by_id_request' when calling SalesApi.create_sale_bulk_delete"
+      # verify the required parameter 'create_sale_bulk_delete_request' is set
+      if @api_client.config.client_side_validation && create_sale_bulk_delete_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_sale_bulk_delete_request' when calling SalesApi.create_sale_bulk_delete"
       end
       # resource path
       local_var_path = '/v1/sales/bulk-delete'
@@ -60,7 +60,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_by_id_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_sale_bulk_delete_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'CreateSaleBulkDeleteResponse'

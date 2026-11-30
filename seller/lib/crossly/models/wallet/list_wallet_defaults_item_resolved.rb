@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -20,9 +20,9 @@ module Crossly
 
     attr_accessor :label
 
-    attr_accessor :family
-
     attr_accessor :address
+
+    attr_accessor :family
 
     attr_accessor :wallet_id
 
@@ -55,8 +55,8 @@ module Crossly
       {
         :'source' => :'source',
         :'label' => :'label',
-        :'family' => :'family',
         :'address' => :'address',
+        :'family' => :'family',
         :'wallet_id' => :'walletId',
         :'is_crossly_wallet' => :'isCrosslyWallet'
       }
@@ -72,8 +72,8 @@ module Crossly
       {
         :'source' => :'String',
         :'label' => :'String',
-        :'family' => :'String',
         :'address' => :'String',
+        :'family' => :'String',
         :'wallet_id' => :'String',
         :'is_crossly_wallet' => :'Boolean'
       }
@@ -109,12 +109,12 @@ module Crossly
         self.label = attributes[:'label']
       end
 
-      if attributes.key?(:'family')
-        self.family = attributes[:'family']
-      end
-
       if attributes.key?(:'address')
         self.address = attributes[:'address']
+      end
+
+      if attributes.key?(:'family')
+        self.family = attributes[:'family']
       end
 
       if attributes.key?(:'wallet_id')
@@ -134,12 +134,12 @@ module Crossly
         invalid_properties.push('invalid value for "source", source cannot be nil.')
       end
 
-      if @family.nil?
-        invalid_properties.push('invalid value for "family", family cannot be nil.')
-      end
-
       if @address.nil?
         invalid_properties.push('invalid value for "address", address cannot be nil.')
+      end
+
+      if @family.nil?
+        invalid_properties.push('invalid value for "family", family cannot be nil.')
       end
 
       if @wallet_id.nil?
@@ -159,10 +159,10 @@ module Crossly
       return false if @source.nil?
       source_validator = EnumAttributeValidator.new('String', ["default", "override", "store_default", "store_oldest", "only_wallet", "crossly_wallet", "cbx_subject"])
       return false unless source_validator.valid?(@source)
+      return false if @address.nil?
       return false if @family.nil?
       family_validator = EnumAttributeValidator.new('String', ["solana", "evm"])
       return false unless family_validator.valid?(@family)
-      return false if @address.nil?
       return false if @wallet_id.nil?
       return false if @is_crossly_wallet.nil?
       true
@@ -195,8 +195,8 @@ module Crossly
       self.class == o.class &&
           source == o.source &&
           label == o.label &&
-          family == o.family &&
           address == o.address &&
+          family == o.family &&
           wallet_id == o.wallet_id &&
           is_crossly_wallet == o.is_crossly_wallet
     end
@@ -210,7 +210,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [source, label, family, address, wallet_id, is_crossly_wallet].hash
+      [source, label, address, family, wallet_id, is_crossly_wallet].hash
     end
 
     # Builds the object from hash

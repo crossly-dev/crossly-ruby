@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -1251,7 +1251,7 @@ module Crossly
     # @param [Hash] opts the optional parameters
     # @option opts [String] :path 
     # @option opts [String] :view 
-    # @option opts [String] :labels 
+    # @option opts [Boolean] :labels 
     # @return [GetWorldExperiencePlaceStudioSnapshotResponse]
     def get_world_experience_place_studio_snapshot(experience_id, place_id, opts = {})
       data, _status_code, _headers = get_world_experience_place_studio_snapshot_with_http_info(experience_id, place_id, opts)
@@ -1264,7 +1264,7 @@ module Crossly
     # @param [Hash] opts the optional parameters
     # @option opts [String] :path 
     # @option opts [String] :view 
-    # @option opts [String] :labels 
+    # @option opts [Boolean] :labels 
     # @return [Array<(GetWorldExperiencePlaceStudioSnapshotResponse, Integer, Hash)>] GetWorldExperiencePlaceStudioSnapshotResponse data, response status code and response headers
     def get_world_experience_place_studio_snapshot_with_http_info(experience_id, place_id, opts = {})
       if @api_client.config.debugging
@@ -1281,10 +1281,6 @@ module Crossly
       allowable_values = ["top", "front"]
       if @api_client.config.client_side_validation && opts[:'view'] && !allowable_values.include?(opts[:'view'])
         fail ArgumentError, "invalid value for \"view\", must be one of #{allowable_values}"
-      end
-      allowable_values = ["true", "false"]
-      if @api_client.config.client_side_validation && opts[:'labels'] && !allowable_values.include?(opts[:'labels'])
-        fail ArgumentError, "invalid value for \"labels\", must be one of #{allowable_values}"
       end
       # resource path
       local_var_path = '/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/snapshot'.sub('{' + 'experienceId' + '}', CGI.escape(experience_id.to_s)).sub('{' + 'placeId' + '}', CGI.escape(place_id.to_s))

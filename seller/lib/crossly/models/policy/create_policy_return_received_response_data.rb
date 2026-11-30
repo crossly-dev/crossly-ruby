@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -17,10 +17,13 @@ module Crossly
   class CreatePolicyReturnReceivedResponseData
     attr_accessor :refund_cents
 
+    attr_accessor :store_credit_cents
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'refund_cents' => :'refundCents'
+        :'refund_cents' => :'refundCents',
+        :'store_credit_cents' => :'storeCreditCents'
       }
     end
 
@@ -32,13 +35,15 @@ module Crossly
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'refund_cents' => :'Float'
+        :'refund_cents' => :'Float',
+        :'store_credit_cents' => :'Float'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'store_credit_cents'
       ])
     end
 
@@ -59,6 +64,10 @@ module Crossly
 
       if attributes.key?(:'refund_cents')
         self.refund_cents = attributes[:'refund_cents']
+      end
+
+      if attributes.key?(:'store_credit_cents')
+        self.store_credit_cents = attributes[:'store_credit_cents']
       end
     end
 
@@ -85,7 +94,8 @@ module Crossly
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          refund_cents == o.refund_cents
+          refund_cents == o.refund_cents &&
+          store_credit_cents == o.store_credit_cents
     end
 
     # @see the `==` method
@@ -97,7 +107,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [refund_cents].hash
+      [refund_cents, store_credit_cents].hash
     end
 
     # Builds the object from hash

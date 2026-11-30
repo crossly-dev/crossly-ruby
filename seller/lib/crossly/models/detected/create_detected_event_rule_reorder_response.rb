@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,11 +19,14 @@ module Crossly
 
     attr_accessor :pagination
 
+    attr_accessor :meta
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'data' => :'data',
-        :'pagination' => :'pagination'
+        :'pagination' => :'pagination',
+        :'meta' => :'meta'
       }
     end
 
@@ -36,13 +39,15 @@ module Crossly
     def self.openapi_types
       {
         :'data' => :'Array<CreateDetectedEventRuleReorderResponseData>',
-        :'pagination' => :'CreateDetectedEventRuleReorderResponsePagination'
+        :'pagination' => :'CreateDetectedEventRuleReorderResponsePagination',
+        :'meta' => :'Hash<String, Object>'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'meta'
       ])
     end
 
@@ -69,6 +74,12 @@ module Crossly
 
       if attributes.key?(:'pagination')
         self.pagination = attributes[:'pagination']
+      end
+
+      if attributes.key?(:'meta')
+        if (value = attributes[:'meta']).is_a?(Hash)
+          self.meta = value
+        end
       end
     end
 
@@ -101,7 +112,8 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           data == o.data &&
-          pagination == o.pagination
+          pagination == o.pagination &&
+          meta == o.meta
     end
 
     # @see the `==` method
@@ -113,7 +125,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [data, pagination].hash
+      [data, pagination, meta].hash
     end
 
     # Builds the object from hash

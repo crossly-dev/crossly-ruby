@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -35,23 +35,23 @@ module Crossly
 
     attr_accessor :order_id
 
-    attr_accessor :inspected_at
+    attr_accessor :shipping_cents
 
     attr_accessor :seller_user_id
+
+    attr_accessor :approved_at
+
+    attr_accessor :closed_at
+
+    attr_accessor :inspected_at
+
+    attr_accessor :return_label_url
 
     attr_accessor :stripe_payment_intent_id
 
     attr_accessor :payout_account_id
 
     attr_accessor :crossly_fee_cents
-
-    attr_accessor :shipping_cents
-
-    attr_accessor :return_label_url
-
-    attr_accessor :closed_at
-
-    attr_accessor :approved_at
 
     attr_accessor :terms
 
@@ -140,15 +140,15 @@ module Crossly
         :'delivered_at' => :'deliveredAt',
         :'cancelled_at' => :'cancelledAt',
         :'order_id' => :'orderId',
-        :'inspected_at' => :'inspectedAt',
+        :'shipping_cents' => :'shippingCents',
         :'seller_user_id' => :'sellerUserId',
+        :'approved_at' => :'approvedAt',
+        :'closed_at' => :'closedAt',
+        :'inspected_at' => :'inspectedAt',
+        :'return_label_url' => :'returnLabelUrl',
         :'stripe_payment_intent_id' => :'stripePaymentIntentId',
         :'payout_account_id' => :'payoutAccountId',
         :'crossly_fee_cents' => :'crosslyFeeCents',
-        :'shipping_cents' => :'shippingCents',
-        :'return_label_url' => :'returnLabelUrl',
-        :'closed_at' => :'closedAt',
-        :'approved_at' => :'approvedAt',
         :'terms' => :'terms',
         :'deposit_cents' => :'depositCents',
         :'outbound_label_url' => :'outboundLabelUrl',
@@ -207,15 +207,15 @@ module Crossly
         :'delivered_at' => :'Time',
         :'cancelled_at' => :'Time',
         :'order_id' => :'String',
-        :'inspected_at' => :'Time',
+        :'shipping_cents' => :'Float',
         :'seller_user_id' => :'String',
+        :'approved_at' => :'Time',
+        :'closed_at' => :'Time',
+        :'inspected_at' => :'Time',
+        :'return_label_url' => :'String',
         :'stripe_payment_intent_id' => :'String',
         :'payout_account_id' => :'String',
         :'crossly_fee_cents' => :'Float',
-        :'shipping_cents' => :'Float',
-        :'return_label_url' => :'String',
-        :'closed_at' => :'Time',
-        :'approved_at' => :'Time',
         :'terms' => :'Hash<String, Object>',
         :'deposit_cents' => :'Float',
         :'outbound_label_url' => :'String',
@@ -264,12 +264,12 @@ module Crossly
         :'delivered_at',
         :'cancelled_at',
         :'order_id',
+        :'approved_at',
+        :'closed_at',
         :'inspected_at',
+        :'return_label_url',
         :'stripe_payment_intent_id',
         :'payout_account_id',
-        :'return_label_url',
-        :'closed_at',
-        :'approved_at',
         :'outbound_label_url',
         :'claimed_at',
         :'ship_from',
@@ -341,12 +341,28 @@ module Crossly
         self.order_id = attributes[:'order_id']
       end
 
-      if attributes.key?(:'inspected_at')
-        self.inspected_at = attributes[:'inspected_at']
+      if attributes.key?(:'shipping_cents')
+        self.shipping_cents = attributes[:'shipping_cents']
       end
 
       if attributes.key?(:'seller_user_id')
         self.seller_user_id = attributes[:'seller_user_id']
+      end
+
+      if attributes.key?(:'approved_at')
+        self.approved_at = attributes[:'approved_at']
+      end
+
+      if attributes.key?(:'closed_at')
+        self.closed_at = attributes[:'closed_at']
+      end
+
+      if attributes.key?(:'inspected_at')
+        self.inspected_at = attributes[:'inspected_at']
+      end
+
+      if attributes.key?(:'return_label_url')
+        self.return_label_url = attributes[:'return_label_url']
       end
 
       if attributes.key?(:'stripe_payment_intent_id')
@@ -359,22 +375,6 @@ module Crossly
 
       if attributes.key?(:'crossly_fee_cents')
         self.crossly_fee_cents = attributes[:'crossly_fee_cents']
-      end
-
-      if attributes.key?(:'shipping_cents')
-        self.shipping_cents = attributes[:'shipping_cents']
-      end
-
-      if attributes.key?(:'return_label_url')
-        self.return_label_url = attributes[:'return_label_url']
-      end
-
-      if attributes.key?(:'closed_at')
-        self.closed_at = attributes[:'closed_at']
-      end
-
-      if attributes.key?(:'approved_at')
-        self.approved_at = attributes[:'approved_at']
       end
 
       if attributes.key?(:'terms')
@@ -568,16 +568,16 @@ module Crossly
         invalid_properties.push('invalid value for "platform_listing_id", platform_listing_id cannot be nil.')
       end
 
+      if @shipping_cents.nil?
+        invalid_properties.push('invalid value for "shipping_cents", shipping_cents cannot be nil.')
+      end
+
       if @seller_user_id.nil?
         invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
       end
 
       if @crossly_fee_cents.nil?
         invalid_properties.push('invalid value for "crossly_fee_cents", crossly_fee_cents cannot be nil.')
-      end
-
-      if @shipping_cents.nil?
-        invalid_properties.push('invalid value for "shipping_cents", shipping_cents cannot be nil.')
       end
 
       if @terms.nil?
@@ -687,9 +687,9 @@ module Crossly
       return false if @status.nil?
       return false if @days.nil?
       return false if @platform_listing_id.nil?
+      return false if @shipping_cents.nil?
       return false if @seller_user_id.nil?
       return false if @crossly_fee_cents.nil?
-      return false if @shipping_cents.nil?
       return false if @terms.nil?
       return false if @deposit_cents.nil?
       return false if @fulfilment.nil?
@@ -732,15 +732,15 @@ module Crossly
           delivered_at == o.delivered_at &&
           cancelled_at == o.cancelled_at &&
           order_id == o.order_id &&
-          inspected_at == o.inspected_at &&
+          shipping_cents == o.shipping_cents &&
           seller_user_id == o.seller_user_id &&
+          approved_at == o.approved_at &&
+          closed_at == o.closed_at &&
+          inspected_at == o.inspected_at &&
+          return_label_url == o.return_label_url &&
           stripe_payment_intent_id == o.stripe_payment_intent_id &&
           payout_account_id == o.payout_account_id &&
           crossly_fee_cents == o.crossly_fee_cents &&
-          shipping_cents == o.shipping_cents &&
-          return_label_url == o.return_label_url &&
-          closed_at == o.closed_at &&
-          approved_at == o.approved_at &&
           terms == o.terms &&
           deposit_cents == o.deposit_cents &&
           outbound_label_url == o.outbound_label_url &&
@@ -789,7 +789,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, status, storefront_id, days, platform_listing_id, shipped_at, delivered_at, cancelled_at, order_id, inspected_at, seller_user_id, stripe_payment_intent_id, payout_account_id, crossly_fee_cents, shipping_cents, return_label_url, closed_at, approved_at, terms, deposit_cents, outbound_label_url, claimed_at, fulfilment, ship_to, renter_user_id, start_date, end_date, rent_cents, ship_from, outbound_tracking, return_tracking, returned_at, claim_cents, claim_note, claim_photos, claim_disputed, deposit_refunded_cents, approval_due_at, condition_photos_out, condition_photos_in, unit_index, charges, damage_waiver, cleaning_fee_cents, damage_waiver_cents, late_fee_cents, rent_refunded_cents, payout_timing, payout_released_at, return_shipped_at, condition_photos_return, inspection, bought_out_at, buyout_cents, not_returned_at].hash
+      [id, created_at, status, storefront_id, days, platform_listing_id, shipped_at, delivered_at, cancelled_at, order_id, shipping_cents, seller_user_id, approved_at, closed_at, inspected_at, return_label_url, stripe_payment_intent_id, payout_account_id, crossly_fee_cents, terms, deposit_cents, outbound_label_url, claimed_at, fulfilment, ship_to, renter_user_id, start_date, end_date, rent_cents, ship_from, outbound_tracking, return_tracking, returned_at, claim_cents, claim_note, claim_photos, claim_disputed, deposit_refunded_cents, approval_due_at, condition_photos_out, condition_photos_in, unit_index, charges, damage_waiver, cleaning_fee_cents, damage_waiver_cents, late_fee_cents, rent_refunded_cents, payout_timing, payout_released_at, return_shipped_at, condition_photos_return, inspection, bought_out_at, buyout_cents, not_returned_at].hash
     end
 
     # Builds the object from hash

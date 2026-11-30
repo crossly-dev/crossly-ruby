@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -20,19 +20,25 @@ module Crossly
       @api_client = api_client
     end
     # Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
+    # @param create_analytic_experiment_request [CreateAnalyticExperimentRequest] 
     # @param [Hash] opts the optional parameters
     # @return [AnalyticExperimentResponse]
-    def create_analytic_experiment(opts = {})
-      data, _status_code, _headers = create_analytic_experiment_with_http_info(opts)
+    def create_analytic_experiment(create_analytic_experiment_request, opts = {})
+      data, _status_code, _headers = create_analytic_experiment_with_http_info(create_analytic_experiment_request, opts)
       data
     end
 
     # Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
+    # @param create_analytic_experiment_request [CreateAnalyticExperimentRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(AnalyticExperimentResponse, Integer, Hash)>] AnalyticExperimentResponse data, response status code and response headers
-    def create_analytic_experiment_with_http_info(opts = {})
+    def create_analytic_experiment_with_http_info(create_analytic_experiment_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AnalyticsApi.create_analytic_experiment ...'
+      end
+      # verify the required parameter 'create_analytic_experiment_request' is set
+      if @api_client.config.client_side_validation && create_analytic_experiment_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_analytic_experiment_request' when calling AnalyticsApi.create_analytic_experiment"
       end
       # resource path
       local_var_path = '/v1/analytics/experiments'
@@ -44,12 +50,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_analytic_experiment_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'AnalyticExperimentResponse'
@@ -76,24 +87,30 @@ module Crossly
 
     # Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
     # @param id [String] The experiment id (a uuid; any other id is a 404).
+    # @param create_analytic_experiment_declare_request [CreateAnalyticExperimentDeclareRequest] 
     # @param [Hash] opts the optional parameters
     # @return [AnalyticExperimentResponse]
-    def create_analytic_experiment_declare(id, opts = {})
-      data, _status_code, _headers = create_analytic_experiment_declare_with_http_info(id, opts)
+    def create_analytic_experiment_declare(id, create_analytic_experiment_declare_request, opts = {})
+      data, _status_code, _headers = create_analytic_experiment_declare_with_http_info(id, create_analytic_experiment_declare_request, opts)
       data
     end
 
     # Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
     # @param id [String] The experiment id (a uuid; any other id is a 404).
+    # @param create_analytic_experiment_declare_request [CreateAnalyticExperimentDeclareRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(AnalyticExperimentResponse, Integer, Hash)>] AnalyticExperimentResponse data, response status code and response headers
-    def create_analytic_experiment_declare_with_http_info(id, opts = {})
+    def create_analytic_experiment_declare_with_http_info(id, create_analytic_experiment_declare_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AnalyticsApi.create_analytic_experiment_declare ...'
       end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling AnalyticsApi.create_analytic_experiment_declare"
+      end
+      # verify the required parameter 'create_analytic_experiment_declare_request' is set
+      if @api_client.config.client_side_validation && create_analytic_experiment_declare_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_analytic_experiment_declare_request' when calling AnalyticsApi.create_analytic_experiment_declare"
       end
       # resource path
       local_var_path = '/v1/analytics/experiments/{id}/declare'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
@@ -105,12 +122,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_analytic_experiment_declare_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'AnalyticExperimentResponse'
@@ -196,6 +218,61 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+    # @param [Hash] opts the optional parameters
+    # @return [CreateAnalyticGoalResponse]
+    def create_analytic_goal(opts = {})
+      data, _status_code, _headers = create_analytic_goal_with_http_info(opts)
+      data
+    end
+
+    # Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateAnalyticGoalResponse, Integer, Hash)>] CreateAnalyticGoalResponse data, response status code and response headers
+    def create_analytic_goal_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AnalyticsApi.create_analytic_goal ...'
+      end
+      # resource path
+      local_var_path = '/v1/analytics/goals'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateAnalyticGoalResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AnalyticsApi.create_analytic_goal",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AnalyticsApi#create_analytic_goal\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete an experiment. The listings are untouched.
     # @param id [String] The experiment id (a uuid; any other id is a 404).
     # @param [Hash] opts the optional parameters
@@ -253,6 +330,293 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AnalyticsApi#delete_analytic_experiment\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a goal.
+    # @param id [String] The goal id (a uuid; any other id is a 404).
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteStoryResponse]
+    def delete_analytic_goal(id, opts = {})
+      data, _status_code, _headers = delete_analytic_goal_with_http_info(id, opts)
+      data
+    end
+
+    # Delete a goal.
+    # @param id [String] The goal id (a uuid; any other id is a 404).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteStoryResponse, Integer, Hash)>] DeleteStoryResponse data, response status code and response headers
+    def delete_analytic_goal_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AnalyticsApi.delete_analytic_goal ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AnalyticsApi.delete_analytic_goal"
+      end
+      # resource path
+      local_var_path = '/v1/analytics/goals/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteStoryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AnalyticsApi.delete_analytic_goal",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AnalyticsApi#delete_analytic_goal\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+    # @param [Hash] opts the optional parameters
+    # @return [GetAnalyticAutomationResponse]
+    def get_analytic_automation(opts = {})
+      data, _status_code, _headers = get_analytic_automation_with_http_info(opts)
+      data
+    end
+
+    # Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetAnalyticAutomationResponse, Integer, Hash)>] GetAnalyticAutomationResponse data, response status code and response headers
+    def get_analytic_automation_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AnalyticsApi.get_analytic_automation ...'
+      end
+      # resource path
+      local_var_path = '/v1/analytics/automation'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAnalyticAutomationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AnalyticsApi.get_analytic_automation",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AnalyticsApi#get_analytic_automation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # One workflow's automation impact with a daily series.
+    # @param workflow_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetAnalyticAutomationByWorkflowIdResponse]
+    def get_analytic_automation_by_workflow_id(workflow_id, opts = {})
+      data, _status_code, _headers = get_analytic_automation_by_workflow_id_with_http_info(workflow_id, opts)
+      data
+    end
+
+    # One workflow&#39;s automation impact with a daily series.
+    # @param workflow_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetAnalyticAutomationByWorkflowIdResponse, Integer, Hash)>] GetAnalyticAutomationByWorkflowIdResponse data, response status code and response headers
+    def get_analytic_automation_by_workflow_id_with_http_info(workflow_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AnalyticsApi.get_analytic_automation_by_workflow_id ...'
+      end
+      # verify the required parameter 'workflow_id' is set
+      if @api_client.config.client_side_validation && workflow_id.nil?
+        fail ArgumentError, "Missing the required parameter 'workflow_id' when calling AnalyticsApi.get_analytic_automation_by_workflow_id"
+      end
+      # resource path
+      local_var_path = '/v1/analytics/automation/{workflowId}'.sub('{' + 'workflowId' + '}', CGI.escape(workflow_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAnalyticAutomationByWorkflowIdResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AnalyticsApi.get_analytic_automation_by_workflow_id",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AnalyticsApi#get_analytic_automation_by_workflow_id\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+    # @param [Hash] opts the optional parameters
+    # @return [GetAnalyticBenchmarkResponse]
+    def get_analytic_benchmark(opts = {})
+      data, _status_code, _headers = get_analytic_benchmark_with_http_info(opts)
+      data
+    end
+
+    # How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetAnalyticBenchmarkResponse, Integer, Hash)>] GetAnalyticBenchmarkResponse data, response status code and response headers
+    def get_analytic_benchmark_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AnalyticsApi.get_analytic_benchmark ...'
+      end
+      # resource path
+      local_var_path = '/v1/analytics/benchmarks'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAnalyticBenchmarkResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AnalyticsApi.get_analytic_benchmark",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AnalyticsApi#get_analytic_benchmark\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+    # @param [Hash] opts the optional parameters
+    # @return [GetAnalyticBenchmarkSharingResponse]
+    def get_analytic_benchmark_sharing(opts = {})
+      data, _status_code, _headers = get_analytic_benchmark_sharing_with_http_info(opts)
+      data
+    end
+
+    # Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetAnalyticBenchmarkSharingResponse, Integer, Hash)>] GetAnalyticBenchmarkSharingResponse data, response status code and response headers
+    def get_analytic_benchmark_sharing_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AnalyticsApi.get_analytic_benchmark_sharing ...'
+      end
+      # resource path
+      local_var_path = '/v1/analytics/benchmarks/sharing'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAnalyticBenchmarkSharingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AnalyticsApi.get_analytic_benchmark_sharing",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AnalyticsApi#get_analytic_benchmark_sharing\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -666,6 +1030,130 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AnalyticsApi#get_analytic_experiment_by_id\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Your store's goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :scope &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+    # @return [GetAnalyticGoalResponse]
+    def get_analytic_goal(opts = {})
+      data, _status_code, _headers = get_analytic_goal_with_http_info(opts)
+      data
+    end
+
+    # Your store&#39;s goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :scope &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+    # @return [Array<(GetAnalyticGoalResponse, Integer, Hash)>] GetAnalyticGoalResponse data, response status code and response headers
+    def get_analytic_goal_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AnalyticsApi.get_analytic_goal ...'
+      end
+      allowable_values = ["store", "all"]
+      if @api_client.config.client_side_validation && opts[:'scope'] && !allowable_values.include?(opts[:'scope'])
+        fail ArgumentError, "invalid value for \"scope\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/analytics/goals'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'scope'] = opts[:'scope'] if !opts[:'scope'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAnalyticGoalResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AnalyticsApi.get_analytic_goal",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AnalyticsApi#get_analytic_goal\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :scope &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+    # @return [GetAnalyticGoalProgressResponse]
+    def get_analytic_goal_progress(opts = {})
+      data, _status_code, _headers = get_analytic_goal_progress_with_http_info(opts)
+      data
+    end
+
+    # Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :scope &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+    # @return [Array<(GetAnalyticGoalProgressResponse, Integer, Hash)>] GetAnalyticGoalProgressResponse data, response status code and response headers
+    def get_analytic_goal_progress_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AnalyticsApi.get_analytic_goal_progress ...'
+      end
+      allowable_values = ["store", "all"]
+      if @api_client.config.client_side_validation && opts[:'scope'] && !allowable_values.include?(opts[:'scope'])
+        fail ArgumentError, "invalid value for \"scope\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/analytics/goals/progress'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'scope'] = opts[:'scope'] if !opts[:'scope'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAnalyticGoalProgressResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AnalyticsApi.get_analytic_goal_progress",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AnalyticsApi#get_analytic_goal_progress\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1134,6 +1622,105 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :range Reporting window. Default 30d. custom needs from and to.
+    # @option opts [String] :from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom.
+    # @option opts [String] :to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom.
+    # @option opts [String] :compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+    # @option opts [String] :cmp_from YYYY-MM-DD. Only with compare&#x3D;custom.
+    # @option opts [String] :cmp_to YYYY-MM-DD. Only with compare&#x3D;custom.
+    # @option opts [String] :labels Comma-separated inventory labels (any of them).
+    # @option opts [String] :platforms Comma-separated platform ids.
+    # @option opts [String] :category Canonical main-category key.
+    # @option opts [String] :brand Brand name.
+    # @option opts [String] :tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+    # @option opts [String] :platform Only this marketplace (a platform id, e.g. ebay, poshmark).
+    # @return [GetAnalyticOfferResponse]
+    def get_analytic_offer(opts = {})
+      data, _status_code, _headers = get_analytic_offer_with_http_info(opts)
+      data
+    end
+
+    # Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :range Reporting window. Default 30d. custom needs from and to.
+    # @option opts [String] :from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom.
+    # @option opts [String] :to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom.
+    # @option opts [String] :compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+    # @option opts [String] :cmp_from YYYY-MM-DD. Only with compare&#x3D;custom.
+    # @option opts [String] :cmp_to YYYY-MM-DD. Only with compare&#x3D;custom.
+    # @option opts [String] :labels Comma-separated inventory labels (any of them).
+    # @option opts [String] :platforms Comma-separated platform ids.
+    # @option opts [String] :category Canonical main-category key.
+    # @option opts [String] :brand Brand name.
+    # @option opts [String] :tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+    # @option opts [String] :platform Only this marketplace (a platform id, e.g. ebay, poshmark).
+    # @return [Array<(GetAnalyticOfferResponse, Integer, Hash)>] GetAnalyticOfferResponse data, response status code and response headers
+    def get_analytic_offer_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AnalyticsApi.get_analytic_offer ...'
+      end
+      allowable_values = ["7d", "30d", "90d", "1y", "ytd", "all", "custom"]
+      if @api_client.config.client_side_validation && opts[:'range'] && !allowable_values.include?(opts[:'range'])
+        fail ArgumentError, "invalid value for \"range\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["prev", "yoy", "none", "custom"]
+      if @api_client.config.client_side_validation && opts[:'compare'] && !allowable_values.include?(opts[:'compare'])
+        fail ArgumentError, "invalid value for \"compare\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/analytics/offers'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'range'] = opts[:'range'] if !opts[:'range'].nil?
+      query_params[:'from'] = opts[:'from'] if !opts[:'from'].nil?
+      query_params[:'to'] = opts[:'to'] if !opts[:'to'].nil?
+      query_params[:'compare'] = opts[:'compare'] if !opts[:'compare'].nil?
+      query_params[:'cmpFrom'] = opts[:'cmp_from'] if !opts[:'cmp_from'].nil?
+      query_params[:'cmpTo'] = opts[:'cmp_to'] if !opts[:'cmp_to'].nil?
+      query_params[:'labels'] = opts[:'labels'] if !opts[:'labels'].nil?
+      query_params[:'platforms'] = opts[:'platforms'] if !opts[:'platforms'].nil?
+      query_params[:'category'] = opts[:'category'] if !opts[:'category'].nil?
+      query_params[:'brand'] = opts[:'brand'] if !opts[:'brand'].nil?
+      query_params[:'tz'] = opts[:'tz'] if !opts[:'tz'].nil?
+      query_params[:'platform'] = opts[:'platform'] if !opts[:'platform'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAnalyticOfferResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AnalyticsApi.get_analytic_offer",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AnalyticsApi#get_analytic_offer\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # KPIs with deltas (net sales, net profit, units, ASP, margin, sell-through, median days to sell, active listings, take rate), the trend series, by-marketplace split, top categories, brands and items, sell-through cohort, data health and insights.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :range Reporting window. Default 30d. custom needs from and to.
@@ -1402,7 +1989,7 @@ module Crossly
         fail ArgumentError, "Missing the required parameter 'program' when calling AnalyticsApi.get_analytic_program"
       end
       # verify enum value
-      allowable_values = ["wholesale", "ads", "rentals", "branding", "events", "drops", "discounts", "market", "worlds", "funding", "vault", "team", "referrals", "developer-apps"]
+      allowable_values = ["wholesale", "ads", "rentals", "branding", "events", "drops", "discounts", "market", "worlds", "funding", "marketing", "live", "vault", "team", "referrals", "developer-apps"]
       if @api_client.config.client_side_validation && !allowable_values.include?(program)
         fail ArgumentError, "invalid value for \"program\", must be one of #{allowable_values}"
       end
@@ -1462,7 +2049,7 @@ module Crossly
     # @option opts [String] :category Canonical main-category key.
     # @option opts [String] :brand Brand name.
     # @option opts [String] :tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-    # @option opts [String] :dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+).
+    # @option opts [String] :dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
     # @option opts [String] :sort Default netSales.
     # @option opts [String] :dir Default desc.
     # @option opts [Integer] :min_n Minimum sample for a row to count as a winner or loser. Default 3.
@@ -1486,7 +2073,7 @@ module Crossly
     # @option opts [String] :category Canonical main-category key.
     # @option opts [String] :brand Brand name.
     # @option opts [String] :tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-    # @option opts [String] :dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+).
+    # @option opts [String] :dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
     # @option opts [String] :sort Default netSales.
     # @option opts [String] :dir Default desc.
     # @option opts [Integer] :min_n Minimum sample for a row to count as a winner or loser. Default 3.
@@ -1504,7 +2091,7 @@ module Crossly
       if @api_client.config.client_side_validation && opts[:'compare'] && !allowable_values.include?(opts[:'compare'])
         fail ArgumentError, "invalid value for \"compare\", must be one of #{allowable_values}"
       end
-      allowable_values = ["category", "subcategory", "brand", "condition", "size", "source", "department", "priceBand", "ageBand"]
+      allowable_values = ["category", "subcategory", "brand", "condition", "size", "source", "department", "priceBand", "ageBand", "label", "tag", "buyer_region"]
       if @api_client.config.client_side_validation && opts[:'dim'] && !allowable_values.include?(opts[:'dim'])
         fail ArgumentError, "invalid value for \"dim\", must be one of #{allowable_values}"
       end
@@ -1577,7 +2164,7 @@ module Crossly
     end
 
     # One niche in depth: its row, series, by-marketplace split, days-to-sell histogram, price bands, top items and the 10 oldest unsold listings in it.
-    # @param dim [String] One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+).
+    # @param dim [String] One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
     # @param key [String] The segment key from a segments row (URL-encoded). A key with no data in scope is a 404.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :range Reporting window. Default 30d. custom needs from and to.
@@ -1598,7 +2185,7 @@ module Crossly
     end
 
     # One niche in depth: its row, series, by-marketplace split, days-to-sell histogram, price bands, top items and the 10 oldest unsold listings in it.
-    # @param dim [String] One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+).
+    # @param dim [String] One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
     # @param key [String] The segment key from a segments row (URL-encoded). A key with no data in scope is a 404.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :range Reporting window. Default 30d. custom needs from and to.
@@ -1927,26 +2514,98 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
+    # @param update_analytic_benchmark_sharing_request [UpdateAnalyticBenchmarkSharingRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetAnalyticBenchmarkSharingResponse]
+    def update_analytic_benchmark_sharing(update_analytic_benchmark_sharing_request, opts = {})
+      data, _status_code, _headers = update_analytic_benchmark_sharing_with_http_info(update_analytic_benchmark_sharing_request, opts)
+      data
+    end
+
+    # Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
+    # @param update_analytic_benchmark_sharing_request [UpdateAnalyticBenchmarkSharingRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetAnalyticBenchmarkSharingResponse, Integer, Hash)>] GetAnalyticBenchmarkSharingResponse data, response status code and response headers
+    def update_analytic_benchmark_sharing_with_http_info(update_analytic_benchmark_sharing_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AnalyticsApi.update_analytic_benchmark_sharing ...'
+      end
+      # verify the required parameter 'update_analytic_benchmark_sharing_request' is set
+      if @api_client.config.client_side_validation && update_analytic_benchmark_sharing_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_analytic_benchmark_sharing_request' when calling AnalyticsApi.update_analytic_benchmark_sharing"
+      end
+      # resource path
+      local_var_path = '/v1/analytics/benchmarks/sharing'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_analytic_benchmark_sharing_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAnalyticBenchmarkSharingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AnalyticsApi.update_analytic_benchmark_sharing",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AnalyticsApi#update_analytic_benchmark_sharing\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Rename an experiment or change its hypothesis, notes or planned end.
     # @param id [String] The experiment id (a uuid; any other id is a 404).
+    # @param update_analytic_experiment_request [UpdateAnalyticExperimentRequest] 
     # @param [Hash] opts the optional parameters
     # @return [AnalyticExperimentResponse]
-    def update_analytic_experiment(id, opts = {})
-      data, _status_code, _headers = update_analytic_experiment_with_http_info(id, opts)
+    def update_analytic_experiment(id, update_analytic_experiment_request, opts = {})
+      data, _status_code, _headers = update_analytic_experiment_with_http_info(id, update_analytic_experiment_request, opts)
       data
     end
 
     # Rename an experiment or change its hypothesis, notes or planned end.
     # @param id [String] The experiment id (a uuid; any other id is a 404).
+    # @param update_analytic_experiment_request [UpdateAnalyticExperimentRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(AnalyticExperimentResponse, Integer, Hash)>] AnalyticExperimentResponse data, response status code and response headers
-    def update_analytic_experiment_with_http_info(id, opts = {})
+    def update_analytic_experiment_with_http_info(id, update_analytic_experiment_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AnalyticsApi.update_analytic_experiment ...'
       end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling AnalyticsApi.update_analytic_experiment"
+      end
+      # verify the required parameter 'update_analytic_experiment_request' is set
+      if @api_client.config.client_side_validation && update_analytic_experiment_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_analytic_experiment_request' when calling AnalyticsApi.update_analytic_experiment"
       end
       # resource path
       local_var_path = '/v1/analytics/experiments/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
@@ -1958,12 +2617,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_analytic_experiment_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'AnalyticExperimentResponse'
@@ -1984,6 +2648,67 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AnalyticsApi#update_analytic_experiment\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Change a goal’s target or start date, pause it (active false) or resume it.
+    # @param id [String] The goal id (a uuid; any other id is a 404).
+    # @param [Hash] opts the optional parameters
+    # @return [CreateAnalyticGoalResponse]
+    def update_analytic_goal(id, opts = {})
+      data, _status_code, _headers = update_analytic_goal_with_http_info(id, opts)
+      data
+    end
+
+    # Change a goal’s target or start date, pause it (active false) or resume it.
+    # @param id [String] The goal id (a uuid; any other id is a 404).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateAnalyticGoalResponse, Integer, Hash)>] CreateAnalyticGoalResponse data, response status code and response headers
+    def update_analytic_goal_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AnalyticsApi.update_analytic_goal ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AnalyticsApi.update_analytic_goal"
+      end
+      # resource path
+      local_var_path = '/v1/analytics/goals/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateAnalyticGoalResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AnalyticsApi.update_analytic_goal",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AnalyticsApi#update_analytic_goal\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

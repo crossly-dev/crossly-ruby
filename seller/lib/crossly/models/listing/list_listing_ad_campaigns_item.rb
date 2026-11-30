@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -210,7 +210,7 @@ module Crossly
       return false if @id.nil?
       return false if @name.nil?
       return false if @program.nil?
-      program_validator = EnumAttributeValidator.new('String', ["none", "promoted_listing_rate", "cpc_campaign", "bump", "boost"])
+      program_validator = EnumAttributeValidator.new('String', ["none", "bump", "boost", "promoted_listing_rate", "cpc_campaign"])
       return false unless program_validator.valid?(@program)
       return false if @funding_model.nil?
       return false if @status.nil?
@@ -221,7 +221,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] program Object to be assigned
     def program=(program)
-      validator = EnumAttributeValidator.new('String', ["none", "promoted_listing_rate", "cpc_campaign", "bump", "boost"])
+      validator = EnumAttributeValidator.new('String', ["none", "bump", "boost", "promoted_listing_rate", "cpc_campaign"])
       unless validator.valid?(program)
         fail ArgumentError, "invalid value for \"program\", must be one of #{validator.allowable_values}."
       end

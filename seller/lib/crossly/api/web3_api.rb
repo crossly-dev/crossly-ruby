@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -6563,11 +6563,11 @@ module Crossly
 
     # Open NFT listings in the Crossly book — the cheapest per token.
     # @param [Hash] opts the optional parameters
+    # @option opts [Float] :page 
+    # @option opts [Float] :limit 
     # @option opts [String] :chain 
     # @option opts [String] :contract 
     # @option opts [String] :sort 
-    # @option opts [Float] :page 
-    # @option opts [Float] :limit 
     # @return [ListWeb3ListingsResponse]
     def list_web3_listings(opts = {})
       data, _status_code, _headers = list_web3_listings_with_http_info(opts)
@@ -6576,11 +6576,11 @@ module Crossly
 
     # Open NFT listings in the Crossly book — the cheapest per token.
     # @param [Hash] opts the optional parameters
+    # @option opts [Float] :page 
+    # @option opts [Float] :limit 
     # @option opts [String] :chain 
     # @option opts [String] :contract 
     # @option opts [String] :sort 
-    # @option opts [Float] :page 
-    # @option opts [Float] :limit 
     # @return [Array<(ListWeb3ListingsResponse, Integer, Hash)>] ListWeb3ListingsResponse data, response status code and response headers
     def list_web3_listings_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -6599,11 +6599,11 @@ module Crossly
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
       query_params[:'chain'] = opts[:'chain'] if !opts[:'chain'].nil?
       query_params[:'contract'] = opts[:'contract'] if !opts[:'contract'].nil?
       query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
-      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
-      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -6910,7 +6910,7 @@ module Crossly
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: Web3Api.list_web3_rankings ...'
       end
-      allowable_values = ["7d", "30d", "24h"]
+      allowable_values = ["24h", "7d", "30d"]
       if @api_client.config.client_side_validation && opts[:'window'] && !allowable_values.include?(opts[:'window'])
         fail ArgumentError, "invalid value for \"window\", must be one of #{allowable_values}"
       end

@@ -82,7 +82,7 @@ end
 
 ## create_break_cancel
 
-> <UpdateGroupBuyResponse> create_break_cancel(id)
+> <DeleteLiveClipResponse> create_break_cancel(id)
 
 Cancel a break before any spot is paid for; after that, refund those orders instead (409).
 
@@ -113,7 +113,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> create_break_cancel_with_http_info(id)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> create_break_cancel_with_http_info(id)
 
 ```ruby
 begin
@@ -121,7 +121,7 @@ begin
   data, status_code, headers = api_instance.create_break_cancel_with_http_info(id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling BreaksApi->create_break_cancel_with_http_info: #{e}"
 end
@@ -135,7 +135,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -216,7 +216,7 @@ end
 
 ## create_break_opened
 
-> <UpdateGroupBuyResponse> create_break_opened(id)
+> <DeleteLiveClipResponse> create_break_opened(id)
 
 Mark the product opened on stream.
 
@@ -247,7 +247,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> create_break_opened_with_http_info(id)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> create_break_opened_with_http_info(id)
 
 ```ruby
 begin
@@ -255,7 +255,7 @@ begin
   data, status_code, headers = api_instance.create_break_opened_with_http_info(id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling BreaksApi->create_break_opened_with_http_info: #{e}"
 end
@@ -269,7 +269,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -283,7 +283,7 @@ end
 
 ## create_break_spot_hit
 
-> <UpdateGroupBuyResponse> create_break_spot_hit(id, spot_id, create_break_spot_hit_request)
+> <DeleteLiveClipResponse> create_break_spot_hit(id, spot_id, create_break_spot_hit_request)
 
 Record what a spot pulled.
 
@@ -316,7 +316,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> create_break_spot_hit_with_http_info(id, spot_id, create_break_spot_hit_request)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> create_break_spot_hit_with_http_info(id, spot_id, create_break_spot_hit_request)
 
 ```ruby
 begin
@@ -324,7 +324,7 @@ begin
   data, status_code, headers = api_instance.create_break_spot_hit_with_http_info(id, spot_id, create_break_spot_hit_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling BreaksApi->create_break_spot_hit_with_http_info: #{e}"
 end
@@ -340,7 +340,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 

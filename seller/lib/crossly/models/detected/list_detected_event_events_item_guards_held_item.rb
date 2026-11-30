@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -15,9 +15,11 @@ require 'time'
 
 module Crossly
   class ListDetectedEventEventsItemGuardsHeldItem
-    IGNORE = "ignore".freeze
+    SHARE = "share".freeze
     RELIST = "relist".freeze
+    IGNORE = "ignore".freeze
     CANCEL_ORDER = "cancel_order".freeze
+    NOTIFY = "notify".freeze
     ASK = "ask".freeze
     RECORD_SALE = "record_sale".freeze
     VOID_SALE = "void_sale".freeze
@@ -41,7 +43,6 @@ module Crossly
     REVERT_REMOTE_CHANGE = "revert_remote_change".freeze
     MARK_ENDED = "mark_ended".freeze
     RECORD_PLATFORM_CHANGE = "record_platform_change".freeze
-    SHARE = "share".freeze
     APPLY_ORDER_EVENT = "apply_order_event".freeze
     ACCEPT_CANCEL_REQUEST = "accept_cancel_request".freeze
     DECLINE_CANCEL_REQUEST = "decline_cancel_request".freeze
@@ -60,7 +61,6 @@ module Crossly
     AWAIT_CONFIRMATION = "await_confirmation".freeze
     FIRE_AUTOMATION = "fire_automation".freeze
     OUTBOUND_WEBHOOK = "outbound_webhook".freeze
-    NOTIFY = "notify".freeze
     CONFIRM_JOB = "confirm_job".freeze
     LOG_ONLY = "log_only".freeze
 

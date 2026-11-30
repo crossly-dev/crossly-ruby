@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,7 +19,7 @@ module Crossly
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
-    # Create a saved view preset.
+    # Create a saved view in the store (private or shared, optionally pinned).
     # @param create_saved_view_request [CreateSavedViewRequest] 
     # @param [Hash] opts the optional parameters
     # @return [ListSavedViewsItem]
@@ -28,7 +28,7 @@ module Crossly
       data
     end
 
-    # Create a saved view preset.
+    # Create a saved view in the store (private or shared, optionally pinned).
     # @param create_saved_view_request [CreateSavedViewRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ListSavedViewsItem, Integer, Hash)>] ListSavedViewsItem data, response status code and response headers
@@ -85,7 +85,7 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Delete a saved view preset.
+    # Delete a saved view.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @return [OkResponse]
@@ -94,7 +94,7 @@ module Crossly
       data
     end
 
-    # Delete a saved view preset.
+    # Delete a saved view.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(OkResponse, Integer, Hash)>] OkResponse data, response status code and response headers
@@ -146,7 +146,7 @@ module Crossly
       return data, status_code, headers
     end
 
-    # List the seller's saved view presets.
+    # List the seller's saved views in the store (private ones of the caller + the store's shared ones).
     # @param [Hash] opts the optional parameters
     # @option opts [String] :resource 
     # @return [ListSavedViewsResponse]
@@ -155,7 +155,7 @@ module Crossly
       data
     end
 
-    # List the seller&#39;s saved view presets.
+    # List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
     # @param [Hash] opts the optional parameters
     # @option opts [String] :resource 
     # @return [Array<(ListSavedViewsResponse, Integer, Hash)>] ListSavedViewsResponse data, response status code and response headers
@@ -204,7 +204,7 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Update a saved view preset.
+    # Update a saved view, or set it as your default.
     # @param id [String] 
     # @param update_saved_view_request [UpdateSavedViewRequest] 
     # @param [Hash] opts the optional parameters
@@ -214,7 +214,7 @@ module Crossly
       data
     end
 
-    # Update a saved view preset.
+    # Update a saved view, or set it as your default.
     # @param id [String] 
     # @param update_saved_view_request [UpdateSavedViewRequest] 
     # @param [Hash] opts the optional parameters

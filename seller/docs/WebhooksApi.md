@@ -4,15 +4,16 @@ All URIs are relative to *https://crossly.net/api*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
-| [**create_webhook**](WebhooksApi.md#create_webhook) | **POST** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json). |
+| [**create_webhook**](WebhooksApi.md#create_webhook) | **POST** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json). |
 | [**create_webhook_delivery_redeliver**](WebhooksApi.md#create_webhook_delivery_redeliver) | **POST** /v1/webhooks/{id}/deliveries/{deliveryId}/redeliver | Redeliver one past delivery: a new delivery (new Crossly-Delivery-Id) of the same event id and payload. |
-| [**create_webhook_rotate_secret**](WebhooksApi.md#create_webhook_rotate_secret) | **POST** /v1/webhooks/{id}/rotate-secret | Rotate the signing secret of a webhook, keeping its id, events and delivery history. |
+| [**create_webhook_rotate_secret**](WebhooksApi.md#create_webhook_rotate_secret) | **POST** /v1/webhooks/{id}/rotate-secret | Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery. |
 | [**create_webhook_test**](WebhooksApi.md#create_webhook_test) | **POST** /v1/webhooks/{id}/test | Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true). |
 | [**delete_webhook**](WebhooksApi.md#delete_webhook) | **DELETE** /v1/webhooks/{id} | Delete a webhook endpoint. |
+| [**get_webhook_delivery**](WebhooksApi.md#get_webhook_delivery) | **GET** /v1/webhooks/{id}/deliveries/{deliveryId} | Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency). |
 | [**get_webhook_stream**](WebhooksApi.md#get_webhook_stream) | **GET** /v1/webhooks/stream | Stream this account&#39;s webhook events as they happen (SSE). |
 | [**list_webhook_deliveries**](WebhooksApi.md#list_webhook_deliveries) | **GET** /v1/webhooks/{id}/deliveries | List deliveries to one webhook (30 days, newest first): event, status, attempts, last HTTP status and error, payload. |
 | [**list_webhook_events**](WebhooksApi.md#list_webhook_events) | **GET** /v1/webhooks/events | List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it. |
-| [**list_webhook_types**](WebhooksApi.md#list_webhook_types) | **GET** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts. |
+| [**list_webhook_types**](WebhooksApi.md#list_webhook_types) | **GET** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts. |
 | [**list_webhooks**](WebhooksApi.md#list_webhooks) | **GET** /v1/webhooks | List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing&#x3D;true, page, pageSize. |
 | [**update_webhook**](WebhooksApi.md#update_webhook) | **PATCH** /v1/webhooks/{id} | Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes. |
 
@@ -21,7 +22,7 @@ All URIs are relative to *https://crossly.net/api*
 
 > <CreateWebhookResponse> create_webhook(create_webhook_request)
 
-Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
+Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
 
 ### Examples
 
@@ -38,7 +39,7 @@ api_instance = Crossly::WebhooksApi.new
 create_webhook_request = Crossly::CreateWebhookRequest.new # CreateWebhookRequest | 
 
 begin
-  # Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
+  # Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
   result = api_instance.create_webhook(create_webhook_request)
   p result
 rescue Crossly::ApiError => e
@@ -54,7 +55,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
+  # Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
   data, status_code, headers = api_instance.create_webhook_with_http_info(create_webhook_request)
   p status_code # => 2xx
   p headers # => { ... }
@@ -157,9 +158,7 @@ end
 
 > <CreateWebhookRotateSecretResponse> create_webhook_rotate_secret(id)
 
-Rotate the signing secret of a webhook, keeping its id, events and delivery history.
-
-Returns the new `secret` once. Every delivery from this moment on, retries of earlier deliveries included, is signed with it: update the receiver as soon as you have it. Only signed (json) webhooks have a secret; other types answer 400.
+Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
 
 ### Examples
 
@@ -176,7 +175,7 @@ api_instance = Crossly::WebhooksApi.new
 id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
 
 begin
-  # Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+  # Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
   result = api_instance.create_webhook_rotate_secret(id)
   p result
 rescue Crossly::ApiError => e
@@ -192,7 +191,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+  # Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
   data, status_code, headers = api_instance.create_webhook_rotate_secret_with_http_info(id)
   p status_code # => 2xx
   p headers # => { ... }
@@ -349,6 +348,75 @@ end
 ### Return type
 
 **OkResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_webhook_delivery
+
+> <GetWebhookDeliveryResponse> get_webhook_delivery(id, delivery_id)
+
+Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::WebhooksApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+delivery_id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+
+begin
+  # Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
+  result = api_instance.get_webhook_delivery(id, delivery_id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling WebhooksApi->get_webhook_delivery: #{e}"
+end
+```
+
+#### Using the get_webhook_delivery_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetWebhookDeliveryResponse>, Integer, Hash)> get_webhook_delivery_with_http_info(id, delivery_id)
+
+```ruby
+begin
+  # Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
+  data, status_code, headers = api_instance.get_webhook_delivery_with_http_info(id, delivery_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetWebhookDeliveryResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling WebhooksApi->get_webhook_delivery_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **delivery_id** | **String** |  |  |
+
+### Return type
+
+**GetWebhookDeliveryResponse**
 
 ### Authorization
 
@@ -567,7 +635,7 @@ This endpoint does not need any parameter.
 
 > <ListWebhookTypesResponse> list_webhook_types
 
-List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
 
 ### Examples
 
@@ -583,7 +651,7 @@ end
 api_instance = Crossly::WebhooksApi.new
 
 begin
-  # List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+  # List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
   result = api_instance.list_webhook_types
   p result
 rescue Crossly::ApiError => e
@@ -599,7 +667,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+  # List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
   data, status_code, headers = api_instance.list_webhook_types_with_http_info
   p status_code # => 2xx
   p headers # => { ... }

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -2451,7 +2451,7 @@ module Crossly
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [CreateWorldConventionPaidRequest] :create_world_convention_paid_request 
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def create_world_convention_paid(id, opts = {})
       data, _status_code, _headers = create_world_convention_paid_with_http_info(id, opts)
       data
@@ -2461,7 +2461,7 @@ module Crossly
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [CreateWorldConventionPaidRequest] :create_world_convention_paid_request 
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def create_world_convention_paid_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: WorldApi.create_world_convention_paid ...'
@@ -2493,7 +2493,7 @@ module Crossly
       post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_world_convention_paid_request'])
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -2655,7 +2655,7 @@ module Crossly
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [CreateWorldConventionWithdrawRequest] :create_world_convention_withdraw_request 
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def create_world_convention_withdraw(id, opts = {})
       data, _status_code, _headers = create_world_convention_withdraw_with_http_info(id, opts)
       data
@@ -2665,7 +2665,7 @@ module Crossly
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [CreateWorldConventionWithdrawRequest] :create_world_convention_withdraw_request 
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def create_world_convention_withdraw_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: WorldApi.create_world_convention_withdraw ...'
@@ -2697,7 +2697,7 @@ module Crossly
       post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_world_convention_withdraw_request'])
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -16762,7 +16762,7 @@ module Crossly
       if @api_client.config.client_side_validation && opts[:'size'] && !allowable_values.include?(opts[:'size'])
         fail ArgumentError, "invalid value for \"size\", must be one of #{allowable_values}"
       end
-      allowable_values = ["quiet", "steady", "busy"]
+      allowable_values = ["busy", "steady", "quiet"]
       if @api_client.config.client_side_validation && opts[:'traffic'] && !allowable_values.include?(opts[:'traffic'])
         fail ArgumentError, "invalid value for \"traffic\", must be one of #{allowable_values}"
       end

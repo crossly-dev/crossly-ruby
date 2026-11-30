@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -267,7 +267,7 @@ module Crossly
 
     # Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :include_revoked 
+    # @option opts [Boolean] :include_revoked 
     # @option opts [String] :experience_id 
     # @return [ListCreatorExperienceKeysResponse]
     def list_creator_experience_keys(opts = {})
@@ -277,16 +277,12 @@ module Crossly
 
     # Your experience API keys, newest first (never the secret). ?includeRevoked&#x3D;true for the history; ?experienceId&#x3D; for the keys that reach one game (a game&#39;s own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :include_revoked 
+    # @option opts [Boolean] :include_revoked 
     # @option opts [String] :experience_id 
     # @return [Array<(ListCreatorExperienceKeysResponse, Integer, Hash)>] ListCreatorExperienceKeysResponse data, response status code and response headers
     def list_creator_experience_keys_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CreatorApi.list_creator_experience_keys ...'
-      end
-      allowable_values = ["true", "false"]
-      if @api_client.config.client_side_validation && opts[:'include_revoked'] && !allowable_values.include?(opts[:'include_revoked'])
-        fail ArgumentError, "invalid value for \"include_revoked\", must be one of #{allowable_values}"
       end
       # resource path
       local_var_path = '/v1/creator/experience-keys'

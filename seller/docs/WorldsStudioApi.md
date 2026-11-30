@@ -1279,7 +1279,7 @@ place_id = 'place_id_example' # String |
 opts = {
   path: 'path_example', # String | 
   view: 'top', # String | 
-  labels: 'true' # String | 
+  labels: true # Boolean | 
 }
 
 begin
@@ -1317,7 +1317,7 @@ end
 | **place_id** | **String** |  |  |
 | **path** | **String** |  | [optional] |
 | **view** | **String** |  | [optional] |
-| **labels** | **String** |  | [optional] |
+| **labels** | **Boolean** |  | [optional] |
 
 ### Return type
 

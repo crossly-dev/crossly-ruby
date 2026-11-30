@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -37,13 +37,13 @@ module Crossly
 
     attr_accessor :seller_user_id
 
+    attr_accessor :visibility
+
     attr_accessor :cover_image_url
 
     attr_accessor :min_order_cents
 
     attr_accessor :listed
-
-    attr_accessor :visibility
 
     attr_accessor :shipping_preset_id
 
@@ -91,10 +91,10 @@ module Crossly
         :'listed_at' => :'listedAt',
         :'min_order_quantity' => :'minOrderQuantity',
         :'seller_user_id' => :'sellerUserId',
+        :'visibility' => :'visibility',
         :'cover_image_url' => :'coverImageUrl',
         :'min_order_cents' => :'minOrderCents',
         :'listed' => :'listed',
-        :'visibility' => :'visibility',
         :'shipping_preset_id' => :'shippingPresetId',
         :'return_preset_id' => :'returnPresetId',
         :'payment_preset_id' => :'paymentPresetId',
@@ -133,10 +133,10 @@ module Crossly
         :'listed_at' => :'Time',
         :'min_order_quantity' => :'Float',
         :'seller_user_id' => :'String',
+        :'visibility' => :'String',
         :'cover_image_url' => :'String',
         :'min_order_cents' => :'Float',
         :'listed' => :'Boolean',
-        :'visibility' => :'String',
         :'shipping_preset_id' => :'String',
         :'return_preset_id' => :'String',
         :'payment_preset_id' => :'String',
@@ -240,6 +240,10 @@ module Crossly
         self.seller_user_id = attributes[:'seller_user_id']
       end
 
+      if attributes.key?(:'visibility')
+        self.visibility = attributes[:'visibility']
+      end
+
       if attributes.key?(:'cover_image_url')
         self.cover_image_url = attributes[:'cover_image_url']
       end
@@ -250,10 +254,6 @@ module Crossly
 
       if attributes.key?(:'listed')
         self.listed = attributes[:'listed']
-      end
-
-      if attributes.key?(:'visibility')
-        self.visibility = attributes[:'visibility']
       end
 
       if attributes.key?(:'shipping_preset_id')
@@ -355,12 +355,12 @@ module Crossly
         invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
       end
 
-      if @listed.nil?
-        invalid_properties.push('invalid value for "listed", listed cannot be nil.')
-      end
-
       if @visibility.nil?
         invalid_properties.push('invalid value for "visibility", visibility cannot be nil.')
+      end
+
+      if @listed.nil?
+        invalid_properties.push('invalid value for "listed", listed cannot be nil.')
       end
 
       if @auto_approve.nil?
@@ -388,8 +388,8 @@ module Crossly
       return false if @updated_at.nil?
       return false if @slug.nil?
       return false if @seller_user_id.nil?
-      return false if @listed.nil?
       return false if @visibility.nil?
+      return false if @listed.nil?
       return false if @auto_approve.nil?
       return false if @requires_business_verification.nil?
       return false if @directory_categories.nil?
@@ -412,10 +412,10 @@ module Crossly
           listed_at == o.listed_at &&
           min_order_quantity == o.min_order_quantity &&
           seller_user_id == o.seller_user_id &&
+          visibility == o.visibility &&
           cover_image_url == o.cover_image_url &&
           min_order_cents == o.min_order_cents &&
           listed == o.listed &&
-          visibility == o.visibility &&
           shipping_preset_id == o.shipping_preset_id &&
           return_preset_id == o.return_preset_id &&
           payment_preset_id == o.payment_preset_id &&
@@ -443,7 +443,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, active, created_at, updated_at, description, slug, storefront_id, listed_at, min_order_quantity, seller_user_id, cover_image_url, min_order_cents, listed, visibility, shipping_preset_id, return_preset_id, payment_preset_id, auto_approve, requires_business_verification, directory_categories, ships_from_region, directory_blurb, boosted_until, case_pack, lead_time_days, verified_only, price_visibility, max_per_order, backorder, restock_eta].hash
+      [id, name, active, created_at, updated_at, description, slug, storefront_id, listed_at, min_order_quantity, seller_user_id, visibility, cover_image_url, min_order_cents, listed, shipping_preset_id, return_preset_id, payment_preset_id, auto_approve, requires_business_verification, directory_categories, ships_from_region, directory_blurb, boosted_until, case_pack, lead_time_days, verified_only, price_visibility, max_per_order, backorder, restock_eta].hash
     end
 
     # Builds the object from hash

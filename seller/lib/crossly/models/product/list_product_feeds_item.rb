@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -370,7 +370,7 @@ module Crossly
     def valid?
       return false if @id.nil?
       return false if @channel.nil?
-      channel_validator = EnumAttributeValidator.new('String', ["json", "google", "tiktok", "meta", "pinterest", "bing", "snapchat", "rss", "csv"])
+      channel_validator = EnumAttributeValidator.new('String', ["json", "google", "csv", "tiktok", "meta", "pinterest", "bing", "snapchat", "rss"])
       return false unless channel_validator.valid?(@channel)
       return false if @channel_label.nil?
       return false if @kind.nil?
@@ -398,7 +398,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] channel Object to be assigned
     def channel=(channel)
-      validator = EnumAttributeValidator.new('String', ["json", "google", "tiktok", "meta", "pinterest", "bing", "snapchat", "rss", "csv"])
+      validator = EnumAttributeValidator.new('String', ["json", "google", "csv", "tiktok", "meta", "pinterest", "bing", "snapchat", "rss"])
       unless validator.valid?(channel)
         fail ArgumentError, "invalid value for \"channel\", must be one of #{validator.allowable_values}."
       end

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -1186,6 +1186,72 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AccountApi#update_account_notification_preference\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+    # @param update_account_notification_preference2_request [UpdateAccountNotificationPreference2Request] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetAccountNotificationPreferenceResponse]
+    def update_account_notification_preference2(update_account_notification_preference2_request, opts = {})
+      data, _status_code, _headers = update_account_notification_preference2_with_http_info(update_account_notification_preference2_request, opts)
+      data
+    end
+
+    # Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+    # @param update_account_notification_preference2_request [UpdateAccountNotificationPreference2Request] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetAccountNotificationPreferenceResponse, Integer, Hash)>] GetAccountNotificationPreferenceResponse data, response status code and response headers
+    def update_account_notification_preference2_with_http_info(update_account_notification_preference2_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AccountApi.update_account_notification_preference2 ...'
+      end
+      # verify the required parameter 'update_account_notification_preference2_request' is set
+      if @api_client.config.client_side_validation && update_account_notification_preference2_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_account_notification_preference2_request' when calling AccountApi.update_account_notification_preference2"
+      end
+      # resource path
+      local_var_path = '/v1/account/notification-preferences'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_account_notification_preference2_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAccountNotificationPreferenceResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AccountApi.update_account_notification_preference2",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AccountApi#update_account_notification_preference2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

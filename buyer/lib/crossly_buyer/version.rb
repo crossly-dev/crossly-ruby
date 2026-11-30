@@ -11,5 +11,5 @@ OpenAPI Generator version: 5.4.0
 =end
 
 module CrosslyBuyer
-  VERSION = '0.3.1'
+  VERSION = '0.4.0'
 end

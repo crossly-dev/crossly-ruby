@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -35,11 +35,11 @@ module Crossly
 
     attr_accessor :listing_id
 
-    attr_accessor :batch_id
+    attr_accessor :position
 
     attr_accessor :error
 
-    attr_accessor :position
+    attr_accessor :batch_id
 
     attr_accessor :identify_route
 
@@ -92,9 +92,9 @@ module Crossly
         :'cost_basis_cents' => :'costBasisCents',
         :'title' => :'title',
         :'listing_id' => :'listingId',
-        :'batch_id' => :'batchId',
-        :'error' => :'error',
         :'position' => :'position',
+        :'error' => :'error',
+        :'batch_id' => :'batchId',
         :'identify_route' => :'identifyRoute',
         :'source_image_url' => :'sourceImageUrl',
         :'image_urls' => :'imageUrls',
@@ -135,9 +135,9 @@ module Crossly
         :'cost_basis_cents' => :'Float',
         :'title' => :'String',
         :'listing_id' => :'String',
-        :'batch_id' => :'String',
-        :'error' => :'String',
         :'position' => :'Float',
+        :'error' => :'String',
+        :'batch_id' => :'String',
         :'identify_route' => :'String',
         :'source_image_url' => :'String',
         :'image_urls' => :'Array<String>',
@@ -245,16 +245,16 @@ module Crossly
         self.listing_id = attributes[:'listing_id']
       end
 
-      if attributes.key?(:'batch_id')
-        self.batch_id = attributes[:'batch_id']
+      if attributes.key?(:'position')
+        self.position = attributes[:'position']
       end
 
       if attributes.key?(:'error')
         self.error = attributes[:'error']
       end
 
-      if attributes.key?(:'position')
-        self.position = attributes[:'position']
+      if attributes.key?(:'batch_id')
+        self.batch_id = attributes[:'batch_id']
       end
 
       if attributes.key?(:'identify_route')
@@ -356,12 +356,12 @@ module Crossly
         invalid_properties.push('invalid value for "quantity", quantity cannot be nil.')
       end
 
-      if @batch_id.nil?
-        invalid_properties.push('invalid value for "batch_id", batch_id cannot be nil.')
-      end
-
       if @position.nil?
         invalid_properties.push('invalid value for "position", position cannot be nil.')
+      end
+
+      if @batch_id.nil?
+        invalid_properties.push('invalid value for "batch_id", batch_id cannot be nil.')
       end
 
       if @source_image_url.nil?
@@ -382,8 +382,8 @@ module Crossly
       return false if @created_at.nil?
       return false if @status.nil?
       return false if @quantity.nil?
-      return false if @batch_id.nil?
       return false if @position.nil?
+      return false if @batch_id.nil?
       return false if @source_image_url.nil?
       return false if @image_urls.nil?
       true
@@ -404,9 +404,9 @@ module Crossly
           cost_basis_cents == o.cost_basis_cents &&
           title == o.title &&
           listing_id == o.listing_id &&
-          batch_id == o.batch_id &&
-          error == o.error &&
           position == o.position &&
+          error == o.error &&
+          batch_id == o.batch_id &&
           identify_route == o.identify_route &&
           source_image_url == o.source_image_url &&
           image_urls == o.image_urls &&
@@ -437,7 +437,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, status, variant_id, quantity, condition, grading, cost_basis_cents, title, listing_id, batch_id, error, position, identify_route, source_image_url, image_urls, cell_region, crop_url, back_image_url, back_crop_url, anchor_kind, anchor_value, sku_id, confidence, price_suggested_cents, price_cents, price_basis, price_sample_size, match_source, magic_run_id, magic_draft_id, scan_capture_id].hash
+      [id, created_at, status, variant_id, quantity, condition, grading, cost_basis_cents, title, listing_id, position, error, batch_id, identify_route, source_image_url, image_urls, cell_region, crop_url, back_image_url, back_crop_url, anchor_kind, anchor_value, sku_id, confidence, price_suggested_cents, price_cents, price_basis, price_sample_size, match_source, magic_run_id, magic_draft_id, scan_capture_id].hash
     end
 
     # Builds the object from hash

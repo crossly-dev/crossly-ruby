@@ -4,11 +4,15 @@ All URIs are relative to *https://crossly.net/api*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
-| [**create_policy_return_received**](ReturnsApi.md#create_policy_return_received) | **POST** /v1/policy-returns/{id}/received | Mark a return received: refunds the buyer, less the restocking or try fee you keep. |
+| [**create_policy_return_received**](ReturnsApi.md#create_policy_return_received) | **POST** /v1/policy-returns/{id}/received | Mark a return received: refunds the buyer, less the restocking or try fee you keep. &#x60;refundAs: \&quot;store_credit\&quot;&#x60; refunds it as store credit at your store (plus your return bonus) instead of to the card. |
 | [**create_return**](ReturnsApi.md#create_return) | **POST** /v1/returns | Open a return record on an order (rejects if another open return exists). |
 | [**create_return_accept**](ReturnsApi.md#create_return_accept) | **POST** /v1/returns/{id}/accept | Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform. |
 | [**create_return_decline**](ReturnsApi.md#create_return_decline) | **POST** /v1/returns/{id}/decline | Decline a Crossly-marketplace return request with a reason (required, 8-2000 chars), posted to the buyer as your response. It does not close the request: the buyer can reply or ask Crossly to decide. Not after the label is issued. |
+| [**create_return_label**](ReturnsApi.md#create_return_label) | **POST** /v1/returns/{id}/label | Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased). |
+| [**create_return_label_send**](ReturnsApi.md#create_return_label_send) | **POST** /v1/returns/{id}/label/send | Send a return record&#39;s label link to the buyer through the order messages. |
 | [**get_return**](ReturnsApi.md#get_return) | **GET** /v1/returns/{id} | Get one return record. |
+| [**get_return_back_to_selling**](ReturnsApi.md#get_return_back_to_selling) | **GET** /v1/returns/{id}/back-to-selling | What an inspected or restocked return can do next (\&quot;Back to selling\&quot;): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth &gt;&#x3D; $100), rentals and wholesale apply. choices lists what applies now. Read-only. |
+| [**get_return_refund_quote**](ReturnsApi.md#get_return_refund_quote) | **GET** /v1/returns/{id}/refund-quote | What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents). |
 | [**list_policy_returns**](ReturnsApi.md#list_policy_returns) | **GET** /v1/policy-returns | Returns Crossly buyers opened under your return policy or try at home; filter by orderId. |
 | [**list_returns**](ReturnsApi.md#list_returns) | **GET** /v1/returns | List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline. |
 | [**update_return**](ReturnsApi.md#update_return) | **PATCH** /v1/returns/{id} | Transition return status (received/inspected/restocked) and bump inventory on restock. |
@@ -18,9 +22,9 @@ All URIs are relative to *https://crossly.net/api*
 
 ## create_policy_return_received
 
-> <CreatePolicyReturnReceivedResponse> create_policy_return_received(id)
+> <CreatePolicyReturnReceivedResponse> create_policy_return_received(id, opts)
 
-Mark a return received: refunds the buyer, less the restocking or try fee you keep.
+Mark a return received: refunds the buyer, less the restocking or try fee you keep. `refundAs: \"store_credit\"` refunds it as store credit at your store (plus your return bonus) instead of to the card.
 
 ### Examples
 
@@ -35,10 +39,13 @@ end
 
 api_instance = Crossly::ReturnsApi.new
 id = 'id_example' # String | 
+opts = {
+  create_policy_return_received_request: Crossly::CreatePolicyReturnReceivedRequest.new # CreatePolicyReturnReceivedRequest | 
+}
 
 begin
-  # Mark a return received: refunds the buyer, less the restocking or try fee you keep.
-  result = api_instance.create_policy_return_received(id)
+  # Mark a return received: refunds the buyer, less the restocking or try fee you keep. `refundAs: \"store_credit\"` refunds it as store credit at your store (plus your return bonus) instead of to the card.
+  result = api_instance.create_policy_return_received(id, opts)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling ReturnsApi->create_policy_return_received: #{e}"
@@ -49,12 +56,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreatePolicyReturnReceivedResponse>, Integer, Hash)> create_policy_return_received_with_http_info(id)
+> <Array(<CreatePolicyReturnReceivedResponse>, Integer, Hash)> create_policy_return_received_with_http_info(id, opts)
 
 ```ruby
 begin
-  # Mark a return received: refunds the buyer, less the restocking or try fee you keep.
-  data, status_code, headers = api_instance.create_policy_return_received_with_http_info(id)
+  # Mark a return received: refunds the buyer, less the restocking or try fee you keep. `refundAs: \"store_credit\"` refunds it as store credit at your store (plus your return bonus) instead of to the card.
+  data, status_code, headers = api_instance.create_policy_return_received_with_http_info(id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CreatePolicyReturnReceivedResponse>
@@ -68,6 +75,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  |  |
+| **create_policy_return_received_request** | **CreatePolicyReturnReceivedRequest** |  | [optional] |
 
 ### Return type
 
@@ -79,13 +87,13 @@ end
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
 ## create_return
 
-> <GetReturnResponse> create_return(order_id_reason_request)
+> <GetReturnResponse> create_return(create_return_request)
 
 Open a return record on an order (rejects if another open return exists).
 
@@ -101,11 +109,11 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::ReturnsApi.new
-order_id_reason_request = Crossly::OrderIdReasonRequest.new({order_id: 'order_id_example'}) # OrderIdReasonRequest | 
+create_return_request = Crossly::CreateReturnRequest.new({order_id: 'order_id_example'}) # CreateReturnRequest | 
 
 begin
   # Open a return record on an order (rejects if another open return exists).
-  result = api_instance.create_return(order_id_reason_request)
+  result = api_instance.create_return(create_return_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling ReturnsApi->create_return: #{e}"
@@ -116,12 +124,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<GetReturnResponse>, Integer, Hash)> create_return_with_http_info(order_id_reason_request)
+> <Array(<GetReturnResponse>, Integer, Hash)> create_return_with_http_info(create_return_request)
 
 ```ruby
 begin
   # Open a return record on an order (rejects if another open return exists).
-  data, status_code, headers = api_instance.create_return_with_http_info(order_id_reason_request)
+  data, status_code, headers = api_instance.create_return_with_http_info(create_return_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <GetReturnResponse>
@@ -134,7 +142,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **order_id_reason_request** | **OrderIdReasonRequest** |  |  |
+| **create_return_request** | **CreateReturnRequest** |  |  |
 
 ### Return type
 
@@ -290,6 +298,144 @@ end
 - **Accept**: application/json
 
 
+## create_return_label
+
+> <CreateReturnLabelResponse> create_return_label(id, opts)
+
+Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ReturnsApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+opts = {
+  create_return_label_request: Crossly::CreateReturnLabelRequest.new # CreateReturnLabelRequest | 
+}
+
+begin
+  # Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased).
+  result = api_instance.create_return_label(id, opts)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ReturnsApi->create_return_label: #{e}"
+end
+```
+
+#### Using the create_return_label_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateReturnLabelResponse>, Integer, Hash)> create_return_label_with_http_info(id, opts)
+
+```ruby
+begin
+  # Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased).
+  data, status_code, headers = api_instance.create_return_label_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateReturnLabelResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ReturnsApi->create_return_label_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **create_return_label_request** | **CreateReturnLabelRequest** |  | [optional] |
+
+### Return type
+
+**CreateReturnLabelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_return_label_send
+
+> <CreateReturnLabelResponse> create_return_label_send(id)
+
+Send a return record's label link to the buyer through the order messages.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ReturnsApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+
+begin
+  # Send a return record's label link to the buyer through the order messages.
+  result = api_instance.create_return_label_send(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ReturnsApi->create_return_label_send: #{e}"
+end
+```
+
+#### Using the create_return_label_send_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateReturnLabelResponse>, Integer, Hash)> create_return_label_send_with_http_info(id)
+
+```ruby
+begin
+  # Send a return record's label link to the buyer through the order messages.
+  data, status_code, headers = api_instance.create_return_label_send_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateReturnLabelResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ReturnsApi->create_return_label_send_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**CreateReturnLabelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_return
 
 > <GetReturnResponse> get_return(id)
@@ -346,6 +492,140 @@ end
 ### Return type
 
 **GetReturnResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_return_back_to_selling
+
+> <GetReturnBackToSellingResponse> get_return_back_to_selling(id)
+
+What an inspected or restocked return can do next (\"Back to selling\"): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth >= $100), rentals and wholesale apply. choices lists what applies now. Read-only.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ReturnsApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+
+begin
+  # What an inspected or restocked return can do next (\"Back to selling\"): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth >= $100), rentals and wholesale apply. choices lists what applies now. Read-only.
+  result = api_instance.get_return_back_to_selling(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ReturnsApi->get_return_back_to_selling: #{e}"
+end
+```
+
+#### Using the get_return_back_to_selling_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetReturnBackToSellingResponse>, Integer, Hash)> get_return_back_to_selling_with_http_info(id)
+
+```ruby
+begin
+  # What an inspected or restocked return can do next (\"Back to selling\"): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth >= $100), rentals and wholesale apply. choices lists what applies now. Read-only.
+  data, status_code, headers = api_instance.get_return_back_to_selling_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetReturnBackToSellingResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ReturnsApi->get_return_back_to_selling_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**GetReturnBackToSellingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_return_refund_quote
+
+> <GetReturnRefundQuoteResponse> get_return_refund_quote(id)
+
+What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::ReturnsApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+
+begin
+  # What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents).
+  result = api_instance.get_return_refund_quote(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling ReturnsApi->get_return_refund_quote: #{e}"
+end
+```
+
+#### Using the get_return_refund_quote_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetReturnRefundQuoteResponse>, Integer, Hash)> get_return_refund_quote_with_http_info(id)
+
+```ruby
+begin
+  # What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents).
+  data, status_code, headers = api_instance.get_return_refund_quote_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetReturnRefundQuoteResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling ReturnsApi->get_return_refund_quote_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**GetReturnRefundQuoteResponse**
 
 ### Authorization
 
@@ -445,6 +725,10 @@ end
 
 api_instance = Crossly::ReturnsApi.new
 opts = {
+  status: 'status_example', # String | 'open' (requested … inspected), 'closed' (restocked, damaged, resold, cancelled) or one exact status.
+  source: 'request', # String | 'request': the open buyer return requests from the Crossly marketplace instead of your return records.
+  page: 56, # Integer | 
+  limit: 56, # Integer | Page size, at most 100.
   assignee: 'assignee_example' # String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
 }
 
@@ -479,6 +763,10 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **status** | **String** | &#39;open&#39; (requested … inspected), &#39;closed&#39; (restocked, damaged, resold, cancelled) or one exact status. | [optional] |
+| **source** | **String** | &#39;request&#39;: the open buyer return requests from the Crossly marketplace instead of your return records. | [optional] |
+| **page** | **Integer** |  | [optional][default to 1] |
+| **limit** | **Integer** | Page size, at most 100. | [optional][default to 25] |
 | **assignee** | **String** | Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional] |
 
 ### Return type

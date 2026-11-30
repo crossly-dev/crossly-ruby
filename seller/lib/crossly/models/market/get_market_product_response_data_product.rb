@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -29,15 +29,17 @@ module Crossly
 
     attr_accessor :retail_cents
 
+    attr_accessor :external_id
+
+    attr_accessor :approved_at
+
     attr_accessor :image_url
+
+    attr_accessor :featured
 
     attr_accessor :category_slug
 
     attr_accessor :approved_by_user_id
-
-    attr_accessor :approved_at
-
-    attr_accessor :external_id
 
     attr_accessor :model
 
@@ -66,8 +68,6 @@ module Crossly
     attr_accessor :allow_pre_bid
 
     attr_accessor :pre_bid_opens_at
-
-    attr_accessor :featured
 
     attr_accessor :external_source
 
@@ -105,11 +105,12 @@ module Crossly
         :'created_at' => :'createdAt',
         :'status' => :'status',
         :'retail_cents' => :'retailCents',
+        :'external_id' => :'externalId',
+        :'approved_at' => :'approvedAt',
         :'image_url' => :'imageUrl',
+        :'featured' => :'featured',
         :'category_slug' => :'categorySlug',
         :'approved_by_user_id' => :'approvedByUserId',
-        :'approved_at' => :'approvedAt',
-        :'external_id' => :'externalId',
         :'model' => :'model',
         :'colorway' => :'colorway',
         :'style_code' => :'styleCode',
@@ -124,7 +125,6 @@ module Crossly
         :'preferred_provider_slug' => :'preferredProviderSlug',
         :'allow_pre_bid' => :'allowPreBid',
         :'pre_bid_opens_at' => :'preBidOpensAt',
-        :'featured' => :'featured',
         :'external_source' => :'externalSource',
         :'external_synced_at' => :'externalSyncedAt',
         :'graded_grade_keys' => :'gradedGradeKeys',
@@ -156,11 +156,12 @@ module Crossly
         :'created_at' => :'Time',
         :'status' => :'String',
         :'retail_cents' => :'Float',
+        :'external_id' => :'String',
+        :'approved_at' => :'Time',
         :'image_url' => :'String',
+        :'featured' => :'Boolean',
         :'category_slug' => :'String',
         :'approved_by_user_id' => :'String',
-        :'approved_at' => :'Time',
-        :'external_id' => :'String',
         :'model' => :'String',
         :'colorway' => :'String',
         :'style_code' => :'String',
@@ -175,7 +176,6 @@ module Crossly
         :'preferred_provider_slug' => :'String',
         :'allow_pre_bid' => :'Boolean',
         :'pre_bid_opens_at' => :'Time',
-        :'featured' => :'Boolean',
         :'external_source' => :'String',
         :'external_synced_at' => :'Time',
         :'graded_grade_keys' => :'Array<String>',
@@ -197,10 +197,10 @@ module Crossly
       Set.new([
         :'brand',
         :'retail_cents',
+        :'external_id',
+        :'approved_at',
         :'image_url',
         :'approved_by_user_id',
-        :'approved_at',
-        :'external_id',
         :'model',
         :'colorway',
         :'style_code',
@@ -267,8 +267,20 @@ module Crossly
         self.retail_cents = attributes[:'retail_cents']
       end
 
+      if attributes.key?(:'external_id')
+        self.external_id = attributes[:'external_id']
+      end
+
+      if attributes.key?(:'approved_at')
+        self.approved_at = attributes[:'approved_at']
+      end
+
       if attributes.key?(:'image_url')
         self.image_url = attributes[:'image_url']
+      end
+
+      if attributes.key?(:'featured')
+        self.featured = attributes[:'featured']
       end
 
       if attributes.key?(:'category_slug')
@@ -277,14 +289,6 @@ module Crossly
 
       if attributes.key?(:'approved_by_user_id')
         self.approved_by_user_id = attributes[:'approved_by_user_id']
-      end
-
-      if attributes.key?(:'approved_at')
-        self.approved_at = attributes[:'approved_at']
-      end
-
-      if attributes.key?(:'external_id')
-        self.external_id = attributes[:'external_id']
       end
 
       if attributes.key?(:'model')
@@ -347,10 +351,6 @@ module Crossly
 
       if attributes.key?(:'pre_bid_opens_at')
         self.pre_bid_opens_at = attributes[:'pre_bid_opens_at']
-      end
-
-      if attributes.key?(:'featured')
-        self.featured = attributes[:'featured']
       end
 
       if attributes.key?(:'external_source')
@@ -434,6 +434,10 @@ module Crossly
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
+      if @featured.nil?
+        invalid_properties.push('invalid value for "featured", featured cannot be nil.')
+      end
+
       if @category_slug.nil?
         invalid_properties.push('invalid value for "category_slug", category_slug cannot be nil.')
       end
@@ -448,10 +452,6 @@ module Crossly
 
       if @allow_pre_bid.nil?
         invalid_properties.push('invalid value for "allow_pre_bid", allow_pre_bid cannot be nil.')
-      end
-
-      if @featured.nil?
-        invalid_properties.push('invalid value for "featured", featured cannot be nil.')
       end
 
       if @graded_grade_keys.nil?
@@ -481,11 +481,11 @@ module Crossly
       return false if @name.nil?
       return false if @created_at.nil?
       return false if @status.nil?
+      return false if @featured.nil?
       return false if @category_slug.nil?
       return false if @proposed_variants.nil?
       return false if @verification.nil?
       return false if @allow_pre_bid.nil?
-      return false if @featured.nil?
       return false if @graded_grade_keys.nil?
       return false if @trades_count.nil?
       return false if @popularity.nil?
@@ -505,11 +505,12 @@ module Crossly
           created_at == o.created_at &&
           status == o.status &&
           retail_cents == o.retail_cents &&
+          external_id == o.external_id &&
+          approved_at == o.approved_at &&
           image_url == o.image_url &&
+          featured == o.featured &&
           category_slug == o.category_slug &&
           approved_by_user_id == o.approved_by_user_id &&
-          approved_at == o.approved_at &&
-          external_id == o.external_id &&
           model == o.model &&
           colorway == o.colorway &&
           style_code == o.style_code &&
@@ -524,7 +525,6 @@ module Crossly
           preferred_provider_slug == o.preferred_provider_slug &&
           allow_pre_bid == o.allow_pre_bid &&
           pre_bid_opens_at == o.pre_bid_opens_at &&
-          featured == o.featured &&
           external_source == o.external_source &&
           external_synced_at == o.external_synced_at &&
           graded_grade_keys == o.graded_grade_keys &&
@@ -549,7 +549,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [images, id, brand, name, created_at, status, retail_cents, image_url, category_slug, approved_by_user_id, approved_at, external_id, model, colorway, style_code, release_date, submitted_by_user_id, rejection_reason, proposed_variants, verification, ai_verdict, submission_source, duplicate_of_sku_id, preferred_provider_slug, allow_pre_bid, pre_bid_opens_at, featured, external_source, external_synced_at, graded_grade_keys, lowest_ask_cents, highest_bid_cents, last_sale_cents, trades_count, popularity, color_family, metal, gross_weight_mg, fineness_ppm, metal_form].hash
+      [images, id, brand, name, created_at, status, retail_cents, external_id, approved_at, image_url, featured, category_slug, approved_by_user_id, model, colorway, style_code, release_date, submitted_by_user_id, rejection_reason, proposed_variants, verification, ai_verdict, submission_source, duplicate_of_sku_id, preferred_provider_slug, allow_pre_bid, pre_bid_opens_at, external_source, external_synced_at, graded_grade_keys, lowest_ask_cents, highest_bid_cents, last_sale_cents, trades_count, popularity, color_family, metal, gross_weight_mg, fineness_ppm, metal_form].hash
     end
 
     # Builds the object from hash

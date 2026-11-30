@@ -1525,7 +1525,7 @@ end
 
 ## delete_wholesale_buyer_term
 
-> <UpdateGroupBuyResponse> delete_wholesale_buyer_term(buyer_user_id)
+> <DeleteLiveClipResponse> delete_wholesale_buyer_term(buyer_user_id)
 
 Switch a buyer's account terms off. Invoices already issued are unaffected.
 
@@ -1556,7 +1556,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> delete_wholesale_buyer_term_with_http_info(buyer_user_id)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> delete_wholesale_buyer_term_with_http_info(buyer_user_id)
 
 ```ruby
 begin
@@ -1564,7 +1564,7 @@ begin
   data, status_code, headers = api_instance.delete_wholesale_buyer_term_with_http_info(buyer_user_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling WholesaleApi->delete_wholesale_buyer_term_with_http_info: #{e}"
 end
@@ -1578,7 +1578,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1592,7 +1592,7 @@ end
 
 ## delete_wholesale_catalog
 
-> <UpdateGroupBuyResponse> delete_wholesale_catalog(id)
+> <DeleteLiveClipResponse> delete_wholesale_catalog(id)
 
 Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
 
@@ -1623,7 +1623,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> delete_wholesale_catalog_with_http_info(id)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> delete_wholesale_catalog_with_http_info(id)
 
 ```ruby
 begin
@@ -1631,7 +1631,7 @@ begin
   data, status_code, headers = api_instance.delete_wholesale_catalog_with_http_info(id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling WholesaleApi->delete_wholesale_catalog_with_http_info: #{e}"
 end
@@ -1645,7 +1645,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1728,7 +1728,7 @@ end
 
 ## delete_wholesale_catalog_item
 
-> <UpdateGroupBuyResponse> delete_wholesale_catalog_item(id, platform_listing_id)
+> <DeleteLiveClipResponse> delete_wholesale_catalog_item(id, platform_listing_id)
 
 Take an item out of a catalog. The listing itself is untouched.
 
@@ -1760,7 +1760,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> delete_wholesale_catalog_item_with_http_info(id, platform_listing_id)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> delete_wholesale_catalog_item_with_http_info(id, platform_listing_id)
 
 ```ruby
 begin
@@ -1768,7 +1768,7 @@ begin
   data, status_code, headers = api_instance.delete_wholesale_catalog_item_with_http_info(id, platform_listing_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling WholesaleApi->delete_wholesale_catalog_item_with_http_info: #{e}"
 end
@@ -1783,7 +1783,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1797,7 +1797,7 @@ end
 
 ## delete_wholesale_group
 
-> <UpdateGroupBuyResponse> delete_wholesale_group(id)
+> <DeleteLiveClipResponse> delete_wholesale_group(id)
 
 Delete a customer group. Its members keep any other group or account rate.
 
@@ -1828,7 +1828,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> delete_wholesale_group_with_http_info(id)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> delete_wholesale_group_with_http_info(id)
 
 ```ruby
 begin
@@ -1836,7 +1836,7 @@ begin
   data, status_code, headers = api_instance.delete_wholesale_group_with_http_info(id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling WholesaleApi->delete_wholesale_group_with_http_info: #{e}"
 end
@@ -1850,7 +1850,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1864,7 +1864,7 @@ end
 
 ## delete_wholesale_group_member
 
-> <UpdateGroupBuyResponse> delete_wholesale_group_member(id, buyer_user_id)
+> <DeleteLiveClipResponse> delete_wholesale_group_member(id, buyer_user_id)
 
 Take a buyer out of a group.
 
@@ -1896,7 +1896,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> delete_wholesale_group_member_with_http_info(id, buyer_user_id)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> delete_wholesale_group_member_with_http_info(id, buyer_user_id)
 
 ```ruby
 begin
@@ -1904,7 +1904,7 @@ begin
   data, status_code, headers = api_instance.delete_wholesale_group_member_with_http_info(id, buyer_user_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling WholesaleApi->delete_wholesale_group_member_with_http_info: #{e}"
 end
@@ -1919,7 +1919,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3539,7 +3539,7 @@ end
 
 ## update_wholesale_catalog_item_by_platform_listing_id
 
-> <UpdateGroupBuyResponse> update_wholesale_catalog_item_by_platform_listing_id(id, platform_listing_id, opts)
+> <DeleteLiveClipResponse> update_wholesale_catalog_item_by_platform_listing_id(id, platform_listing_id, opts)
 
 Change one item's trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears = inherit from the catalog.
 
@@ -3574,7 +3574,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> update_wholesale_catalog_item_by_platform_listing_id_with_http_info(id, platform_listing_id, opts)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> update_wholesale_catalog_item_by_platform_listing_id_with_http_info(id, platform_listing_id, opts)
 
 ```ruby
 begin
@@ -3582,7 +3582,7 @@ begin
   data, status_code, headers = api_instance.update_wholesale_catalog_item_by_platform_listing_id_with_http_info(id, platform_listing_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling WholesaleApi->update_wholesale_catalog_item_by_platform_listing_id_with_http_info: #{e}"
 end
@@ -3598,7 +3598,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3630,7 +3630,7 @@ end
 api_instance = Crossly::WholesaleApi.new
 id = 'id_example' # String | 
 opts = {
-  update_live_stream_lineup_request: Crossly::UpdateLiveStreamLineupRequest.new({platform_listing_ids: ['platform_listing_ids_example']}) # UpdateLiveStreamLineupRequest | 
+  create_sponsored_ad_boost_remove_request: Crossly::CreateSponsoredAdBoostRemoveRequest.new({platform_listing_ids: ['platform_listing_ids_example']}) # CreateSponsoredAdBoostRemoveRequest | 
 }
 
 begin
@@ -3665,7 +3665,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  |  |
-| **update_live_stream_lineup_request** | **UpdateLiveStreamLineupRequest** |  | [optional] |
+| **create_sponsored_ad_boost_remove_request** | **CreateSponsoredAdBoostRemoveRequest** |  | [optional] |
 
 ### Return type
 

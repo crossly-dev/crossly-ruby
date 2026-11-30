@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -27,9 +27,9 @@ module Crossly
 
     attr_accessor :seller_user_id
 
-    attr_accessor :min_order_cents
-
     attr_accessor :contact_email
+
+    attr_accessor :min_order_cents
 
     attr_accessor :tagline
 
@@ -104,8 +104,8 @@ module Crossly
         :'storefront_id' => :'storefrontId',
         :'min_order_quantity' => :'minOrderQuantity',
         :'seller_user_id' => :'sellerUserId',
-        :'min_order_cents' => :'minOrderCents',
         :'contact_email' => :'contactEmail',
+        :'min_order_cents' => :'minOrderCents',
         :'tagline' => :'tagline',
         :'logo_url' => :'logoUrl',
         :'banner_url' => :'bannerUrl',
@@ -155,8 +155,8 @@ module Crossly
         :'storefront_id' => :'String',
         :'min_order_quantity' => :'Float',
         :'seller_user_id' => :'String',
-        :'min_order_cents' => :'Float',
         :'contact_email' => :'String',
+        :'min_order_cents' => :'Float',
         :'tagline' => :'String',
         :'logo_url' => :'String',
         :'banner_url' => :'String',
@@ -197,8 +197,8 @@ module Crossly
       Set.new([
         :'storefront_id',
         :'min_order_quantity',
-        :'min_order_cents',
         :'contact_email',
+        :'min_order_cents',
         :'tagline',
         :'logo_url',
         :'banner_url',
@@ -263,12 +263,12 @@ module Crossly
         self.seller_user_id = attributes[:'seller_user_id']
       end
 
-      if attributes.key?(:'min_order_cents')
-        self.min_order_cents = attributes[:'min_order_cents']
-      end
-
       if attributes.key?(:'contact_email')
         self.contact_email = attributes[:'contact_email']
+      end
+
+      if attributes.key?(:'min_order_cents')
+        self.min_order_cents = attributes[:'min_order_cents']
       end
 
       if attributes.key?(:'tagline')
@@ -500,8 +500,8 @@ module Crossly
           storefront_id == o.storefront_id &&
           min_order_quantity == o.min_order_quantity &&
           seller_user_id == o.seller_user_id &&
-          min_order_cents == o.min_order_cents &&
           contact_email == o.contact_email &&
+          min_order_cents == o.min_order_cents &&
           tagline == o.tagline &&
           logo_url == o.logo_url &&
           banner_url == o.banner_url &&
@@ -545,7 +545,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, updated_at, storefront_id, min_order_quantity, seller_user_id, min_order_cents, contact_email, tagline, logo_url, banner_url, return_policy, shipping_preset_id, return_preset_id, payment_preset_id, requires_business_verification, directory_categories, ships_from_region, directory_blurb, case_pack, lead_time_days, price_visibility, max_per_order, backorder, company_name, ships_from, payment_terms_offered, directory_listed, invoicing_enabled, invoice_settings, brands_carried, year_founded, min_first_order_cents, min_reorder_cents, buyer_requirements, trade_rewards_bps, accepts_funding, saved, legacy_storeless, invoice_settings_resolved].hash
+      [id, created_at, updated_at, storefront_id, min_order_quantity, seller_user_id, contact_email, min_order_cents, tagline, logo_url, banner_url, return_policy, shipping_preset_id, return_preset_id, payment_preset_id, requires_business_verification, directory_categories, ships_from_region, directory_blurb, case_pack, lead_time_days, price_visibility, max_per_order, backorder, company_name, ships_from, payment_terms_offered, directory_listed, invoicing_enabled, invoice_settings, brands_carried, year_founded, min_first_order_cents, min_reorder_cents, buyer_requirements, trade_rewards_bps, accepts_funding, saved, legacy_storeless, invoice_settings_resolved].hash
     end
 
     # Builds the object from hash

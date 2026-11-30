@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -300,16 +300,16 @@ module Crossly
       ownership_validator = EnumAttributeValidator.new('String', ["crossly", "imported", "other_tool", "app_managed", "untracked"])
       return false unless ownership_validator.valid?(@ownership)
       return false if @action.nil?
-      action_validator = EnumAttributeValidator.new('String', ["record", "ignore", "review", "mark_ended", "notify", "record_and_delist", "import_and_record", "mark_ended_and_delist", "import", "apply", "apply_and_restock"])
+      action_validator = EnumAttributeValidator.new('String', ["record", "ignore", "notify", "review", "mark_ended", "import", "record_and_delist", "import_and_record", "mark_ended_and_delist", "apply", "apply_and_restock"])
       return false unless action_validator.valid?(@action)
       return false if @requested_action.nil?
-      requested_action_validator = EnumAttributeValidator.new('String', ["record", "ignore", "review", "mark_ended", "notify", "record_and_delist", "import_and_record", "mark_ended_and_delist", "import", "apply", "apply_and_restock"])
+      requested_action_validator = EnumAttributeValidator.new('String', ["record", "ignore", "notify", "review", "mark_ended", "import", "record_and_delist", "import_and_record", "mark_ended_and_delist", "apply", "apply_and_restock"])
       return false unless requested_action_validator.valid?(@requested_action)
       return false if @scope.nil?
       scope_validator = EnumAttributeValidator.new('String', ["default", "app", "platform", "global"])
       return false unless scope_validator.valid?(@scope)
       return false if @outcome.nil?
-      outcome_validator = EnumAttributeValidator.new('String', ["skipped", "failed", "review", "done"])
+      outcome_validator = EnumAttributeValidator.new('String', ["skipped", "failed", "done", "review"])
       return false unless outcome_validator.valid?(@outcome)
       return false if @detail.nil?
       return false if @can_confirm.nil?
@@ -350,7 +350,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] action Object to be assigned
     def action=(action)
-      validator = EnumAttributeValidator.new('String', ["record", "ignore", "review", "mark_ended", "notify", "record_and_delist", "import_and_record", "mark_ended_and_delist", "import", "apply", "apply_and_restock"])
+      validator = EnumAttributeValidator.new('String', ["record", "ignore", "notify", "review", "mark_ended", "import", "record_and_delist", "import_and_record", "mark_ended_and_delist", "apply", "apply_and_restock"])
       unless validator.valid?(action)
         fail ArgumentError, "invalid value for \"action\", must be one of #{validator.allowable_values}."
       end
@@ -360,7 +360,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] requested_action Object to be assigned
     def requested_action=(requested_action)
-      validator = EnumAttributeValidator.new('String', ["record", "ignore", "review", "mark_ended", "notify", "record_and_delist", "import_and_record", "mark_ended_and_delist", "import", "apply", "apply_and_restock"])
+      validator = EnumAttributeValidator.new('String', ["record", "ignore", "notify", "review", "mark_ended", "import", "record_and_delist", "import_and_record", "mark_ended_and_delist", "apply", "apply_and_restock"])
       unless validator.valid?(requested_action)
         fail ArgumentError, "invalid value for \"requested_action\", must be one of #{validator.allowable_values}."
       end
@@ -380,7 +380,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] outcome Object to be assigned
     def outcome=(outcome)
-      validator = EnumAttributeValidator.new('String', ["skipped", "failed", "review", "done"])
+      validator = EnumAttributeValidator.new('String', ["skipped", "failed", "done", "review"])
       unless validator.valid?(outcome)
         fail ArgumentError, "invalid value for \"outcome\", must be one of #{validator.allowable_values}."
       end

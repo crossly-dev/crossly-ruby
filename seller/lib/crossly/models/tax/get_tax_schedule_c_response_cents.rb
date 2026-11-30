@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -26,6 +26,11 @@ module Crossly
 
     attr_accessor :line5
 
+    attr_accessor :line6
+
+    # Line 5 + line 6.
+    attr_accessor :line7
+
     attr_accessor :line28
 
     attr_accessor :line31
@@ -38,6 +43,8 @@ module Crossly
         :'line3' => :'line3',
         :'line4' => :'line4',
         :'line5' => :'line5',
+        :'line6' => :'line6',
+        :'line7' => :'line7',
         :'line28' => :'line28',
         :'line31' => :'line31'
       }
@@ -56,6 +63,8 @@ module Crossly
         :'line3' => :'Float',
         :'line4' => :'Float',
         :'line5' => :'Float',
+        :'line6' => :'Float',
+        :'line7' => :'Float',
         :'line28' => :'Float',
         :'line31' => :'Float'
       }
@@ -102,6 +111,14 @@ module Crossly
         self.line5 = attributes[:'line5']
       end
 
+      if attributes.key?(:'line6')
+        self.line6 = attributes[:'line6']
+      end
+
+      if attributes.key?(:'line7')
+        self.line7 = attributes[:'line7']
+      end
+
       if attributes.key?(:'line28')
         self.line28 = attributes[:'line28']
       end
@@ -135,6 +152,14 @@ module Crossly
         invalid_properties.push('invalid value for "line5", line5 cannot be nil.')
       end
 
+      if @line6.nil?
+        invalid_properties.push('invalid value for "line6", line6 cannot be nil.')
+      end
+
+      if @line7.nil?
+        invalid_properties.push('invalid value for "line7", line7 cannot be nil.')
+      end
+
       if @line28.nil?
         invalid_properties.push('invalid value for "line28", line28 cannot be nil.')
       end
@@ -154,6 +179,8 @@ module Crossly
       return false if @line3.nil?
       return false if @line4.nil?
       return false if @line5.nil?
+      return false if @line6.nil?
+      return false if @line7.nil?
       return false if @line28.nil?
       return false if @line31.nil?
       true
@@ -169,6 +196,8 @@ module Crossly
           line3 == o.line3 &&
           line4 == o.line4 &&
           line5 == o.line5 &&
+          line6 == o.line6 &&
+          line7 == o.line7 &&
           line28 == o.line28 &&
           line31 == o.line31
     end
@@ -182,7 +211,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [line1, line2, line3, line4, line5, line28, line31].hash
+      [line1, line2, line3, line4, line5, line6, line7, line28, line31].hash
     end
 
     # Builds the object from hash

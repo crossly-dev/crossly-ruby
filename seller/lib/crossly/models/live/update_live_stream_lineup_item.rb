@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -31,6 +31,8 @@ module Crossly
 
     attr_accessor :pinned
 
+    attr_accessor :from_vault
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -41,7 +43,8 @@ module Crossly
         :'price_cents' => :'priceCents',
         :'image_url' => :'imageUrl',
         :'available' => :'available',
-        :'pinned' => :'pinned'
+        :'pinned' => :'pinned',
+        :'from_vault' => :'fromVault'
       }
     end
 
@@ -60,7 +63,8 @@ module Crossly
         :'price_cents' => :'Float',
         :'image_url' => :'String',
         :'available' => :'Boolean',
-        :'pinned' => :'Boolean'
+        :'pinned' => :'Boolean',
+        :'from_vault' => :'Boolean'
       }
     end
 
@@ -119,6 +123,10 @@ module Crossly
       if attributes.key?(:'pinned')
         self.pinned = attributes[:'pinned']
       end
+
+      if attributes.key?(:'from_vault')
+        self.from_vault = attributes[:'from_vault']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -145,6 +153,10 @@ module Crossly
         invalid_properties.push('invalid value for "pinned", pinned cannot be nil.')
       end
 
+      if @from_vault.nil?
+        invalid_properties.push('invalid value for "from_vault", from_vault cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -156,6 +168,7 @@ module Crossly
       return false if @price_cents.nil?
       return false if @available.nil?
       return false if @pinned.nil?
+      return false if @from_vault.nil?
       true
     end
 
@@ -171,7 +184,8 @@ module Crossly
           price_cents == o.price_cents &&
           image_url == o.image_url &&
           available == o.available &&
-          pinned == o.pinned
+          pinned == o.pinned &&
+          from_vault == o.from_vault
     end
 
     # @see the `==` method
@@ -183,7 +197,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [platform_listing_id, position, slug, title, price_cents, image_url, available, pinned].hash
+      [platform_listing_id, position, slug, title, price_cents, image_url, available, pinned, from_vault].hash
     end
 
     # Builds the object from hash

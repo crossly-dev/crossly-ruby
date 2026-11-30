@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -395,6 +395,349 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Create a Linear issue from a listing, order, inventory item, workflow or marketplace connection, in the connection's team (or `teamId`). The body links back to the record in Crossly.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateIntegrationLinearIssueRequest] :create_integration_linear_issue_request 
+    # @return [CreateIntegrationLinearIssueResponse]
+    def create_integration_linear_issue(opts = {})
+      data, _status_code, _headers = create_integration_linear_issue_with_http_info(opts)
+      data
+    end
+
+    # Create a Linear issue from a listing, order, inventory item, workflow or marketplace connection, in the connection&#39;s team (or &#x60;teamId&#x60;). The body links back to the record in Crossly.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateIntegrationLinearIssueRequest] :create_integration_linear_issue_request 
+    # @return [Array<(CreateIntegrationLinearIssueResponse, Integer, Hash)>] CreateIntegrationLinearIssueResponse data, response status code and response headers
+    def create_integration_linear_issue_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.create_integration_linear_issue ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/linear/issues'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_integration_linear_issue_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateIntegrationLinearIssueResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.create_integration_linear_issue",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#create_integration_linear_issue\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The Notion consent URL to open in a browser. Share one page in Notion's picker; Crossly makes its databases there.
+    # @param [Hash] opts the optional parameters
+    # @return [CreateIntegrationNotionConnectUrlResponse]
+    def create_integration_notion_connect_url(opts = {})
+      data, _status_code, _headers = create_integration_notion_connect_url_with_http_info(opts)
+      data
+    end
+
+    # The Notion consent URL to open in a browser. Share one page in Notion&#39;s picker; Crossly makes its databases there.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateIntegrationNotionConnectUrlResponse, Integer, Hash)>] CreateIntegrationNotionConnectUrlResponse data, response status code and response headers
+    def create_integration_notion_connect_url_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.create_integration_notion_connect_url ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/notion/connect-url'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateIntegrationNotionConnectUrlResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.create_integration_notion_connect_url",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#create_integration_notion_connect_url\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Sync now: queue a full sync (changed rows written, rows gone from Crossly moved to the Notion trash).
+    # @param [Hash] opts the optional parameters
+    # @return [CreateIntegrationNotionSyncResponse]
+    def create_integration_notion_sync(opts = {})
+      data, _status_code, _headers = create_integration_notion_sync_with_http_info(opts)
+      data
+    end
+
+    # Sync now: queue a full sync (changed rows written, rows gone from Crossly moved to the Notion trash).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateIntegrationNotionSyncResponse, Integer, Hash)>] CreateIntegrationNotionSyncResponse data, response status code and response headers
+    def create_integration_notion_sync_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.create_integration_notion_sync ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/notion/sync'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateIntegrationNotionSyncResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.create_integration_notion_sync",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#create_integration_notion_sync\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Post a test message to the chosen channel.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateIntegrationSlackTestResponse]
+    def create_integration_slack_test(id, opts = {})
+      data, _status_code, _headers = create_integration_slack_test_with_http_info(id, opts)
+      data
+    end
+
+    # Post a test message to the chosen channel.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateIntegrationSlackTestResponse, Integer, Hash)>] CreateIntegrationSlackTestResponse data, response status code and response headers
+    def create_integration_slack_test_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.create_integration_slack_test ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling IntegrationsApi.create_integration_slack_test"
+      end
+      # resource path
+      local_var_path = '/v1/integrations/slack/{id}/test'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateIntegrationSlackTestResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.create_integration_slack_test",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#create_integration_slack_test\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The Supabase consent URL to open in a browser. After consent the seller lands on Settings › Integrations › Supabase to pick a project.
+    # @param [Hash] opts the optional parameters
+    # @return [CreateIntegrationNotionConnectUrlResponse]
+    def create_integration_supabase_connect_url(opts = {})
+      data, _status_code, _headers = create_integration_supabase_connect_url_with_http_info(opts)
+      data
+    end
+
+    # The Supabase consent URL to open in a browser. After consent the seller lands on Settings › Integrations › Supabase to pick a project.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateIntegrationNotionConnectUrlResponse, Integer, Hash)>] CreateIntegrationNotionConnectUrlResponse data, response status code and response headers
+    def create_integration_supabase_connect_url_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.create_integration_supabase_connect_url ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/supabase/connect-url'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateIntegrationNotionConnectUrlResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.create_integration_supabase_connect_url",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#create_integration_supabase_connect_url\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Sync now: queue a full sync (every row upserted, rows gone from Crossly removed).
+    # @param [Hash] opts the optional parameters
+    # @return [CreateIntegrationNotionSyncResponse]
+    def create_integration_supabase_sync(opts = {})
+      data, _status_code, _headers = create_integration_supabase_sync_with_http_info(opts)
+      data
+    end
+
+    # Sync now: queue a full sync (every row upserted, rows gone from Crossly removed).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateIntegrationNotionSyncResponse, Integer, Hash)>] CreateIntegrationNotionSyncResponse data, response status code and response headers
+    def create_integration_supabase_sync_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.create_integration_supabase_sync ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/supabase/sync'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateIntegrationNotionSyncResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.create_integration_supabase_sync",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#create_integration_supabase_sync\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Deprecated alias: add a Slack/Discord/JSON webhook for automations. Use POST /api/v1/webhooks with kind.
     # @param create_notification_integration_request [CreateNotificationIntegrationRequest] 
     # @param [Hash] opts the optional parameters
@@ -776,7 +1119,7 @@ module Crossly
     # Disconnect a CRM. Buyers stop flowing to it; its delivery log goes with it.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_crm_integration(id, opts = {})
       data, _status_code, _headers = delete_crm_integration_with_http_info(id, opts)
       data
@@ -785,7 +1128,7 @@ module Crossly
     # Disconnect a CRM. Buyers stop flowing to it; its delivery log goes with it.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_crm_integration_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IntegrationsApi.delete_crm_integration ...'
@@ -812,7 +1155,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -837,7 +1180,7 @@ module Crossly
     # Disconnect Figma or Canva for the store.
     # @param tool [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_design_tool(tool, opts = {})
       data, _status_code, _headers = delete_design_tool_with_http_info(tool, opts)
       data
@@ -846,7 +1189,7 @@ module Crossly
     # Disconnect Figma or Canva for the store.
     # @param tool [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_design_tool_with_http_info(tool, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IntegrationsApi.delete_design_tool ...'
@@ -873,7 +1216,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -898,7 +1241,7 @@ module Crossly
     # Disconnect an email sender. The next newest becomes the default.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_email_provider(id, opts = {})
       data, _status_code, _headers = delete_email_provider_with_http_info(id, opts)
       data
@@ -907,7 +1250,7 @@ module Crossly
     # Disconnect an email sender. The next newest becomes the default.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_email_provider_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IntegrationsApi.delete_email_provider ...'
@@ -934,7 +1277,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -952,6 +1295,348 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: IntegrationsApi#delete_email_provider\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Disconnect Linear from the store: the token is revoked at Linear and deleted from Crossly.
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteIntegrationLinearResponse]
+    def delete_integration_linear(opts = {})
+      data, _status_code, _headers = delete_integration_linear_with_http_info(opts)
+      data
+    end
+
+    # Disconnect Linear from the store: the token is revoked at Linear and deleted from Crossly.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteIntegrationLinearResponse, Integer, Hash)>] DeleteIntegrationLinearResponse data, response status code and response headers
+    def delete_integration_linear_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.delete_integration_linear ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/linear'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteIntegrationLinearResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.delete_integration_linear",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#delete_integration_linear\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Disconnect Notion for this store: Crossly revokes and forgets its token and stops syncing. The databases stay in Notion.
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteIntegrationNotionResponse]
+    def delete_integration_notion(opts = {})
+      data, _status_code, _headers = delete_integration_notion_with_http_info(opts)
+      data
+    end
+
+    # Disconnect Notion for this store: Crossly revokes and forgets its token and stops syncing. The databases stay in Notion.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteIntegrationNotionResponse, Integer, Hash)>] DeleteIntegrationNotionResponse data, response status code and response headers
+    def delete_integration_notion_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.delete_integration_notion ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/notion'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteIntegrationNotionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.delete_integration_notion",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#delete_integration_notion\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Disconnect the store's Sentry integration (its tokens are deleted).
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteIntegrationSentryResponse]
+    def delete_integration_sentry(opts = {})
+      data, _status_code, _headers = delete_integration_sentry_with_http_info(opts)
+      data
+    end
+
+    # Disconnect the store&#39;s Sentry integration (its tokens are deleted).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteIntegrationSentryResponse, Integer, Hash)>] DeleteIntegrationSentryResponse data, response status code and response headers
+    def delete_integration_sentry_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.delete_integration_sentry ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/sentry'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteIntegrationSentryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.delete_integration_sentry",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#delete_integration_sentry\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Unlink one Sentry issue from its Crossly record.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [SuccessResponse]
+    def delete_integration_sentry_link(id, opts = {})
+      data, _status_code, _headers = delete_integration_sentry_link_with_http_info(id, opts)
+      data
+    end
+
+    # Unlink one Sentry issue from its Crossly record.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(SuccessResponse, Integer, Hash)>] SuccessResponse data, response status code and response headers
+    def delete_integration_sentry_link_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.delete_integration_sentry_link ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling IntegrationsApi.delete_integration_sentry_link"
+      end
+      # resource path
+      local_var_path = '/v1/integrations/sentry/links/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SuccessResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.delete_integration_sentry_link",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#delete_integration_sentry_link\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Disconnect a Slack workspace from the store: Slack revokes the bot token and Crossly deletes it.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [OkResponse]
+    def delete_integration_slack(id, opts = {})
+      data, _status_code, _headers = delete_integration_slack_with_http_info(id, opts)
+      data
+    end
+
+    # Disconnect a Slack workspace from the store: Slack revokes the bot token and Crossly deletes it.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(OkResponse, Integer, Hash)>] OkResponse data, response status code and response headers
+    def delete_integration_slack_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.delete_integration_slack ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling IntegrationsApi.delete_integration_slack"
+      end
+      # resource path
+      local_var_path = '/v1/integrations/slack/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'OkResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.delete_integration_slack",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#delete_integration_slack\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Disconnect Supabase: Crossly forgets its tokens and stops syncing. The crossly tables stay in the project.
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteIntegrationNotionResponse]
+    def delete_integration_supabase(opts = {})
+      data, _status_code, _headers = delete_integration_supabase_with_http_info(opts)
+      data
+    end
+
+    # Disconnect Supabase: Crossly forgets its tokens and stops syncing. The crossly tables stay in the project.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteIntegrationNotionResponse, Integer, Hash)>] DeleteIntegrationNotionResponse data, response status code and response headers
+    def delete_integration_supabase_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.delete_integration_supabase ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/supabase'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteIntegrationNotionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.delete_integration_supabase",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#delete_integration_supabase\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1020,7 +1705,7 @@ module Crossly
     # Remove a print and mail account.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_print_mail_credential(id, opts = {})
       data, _status_code, _headers = delete_print_mail_credential_with_http_info(id, opts)
       data
@@ -1029,7 +1714,7 @@ module Crossly
     # Remove a print and mail account.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_print_mail_credential_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IntegrationsApi.delete_print_mail_credential ...'
@@ -1056,7 +1741,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -1190,6 +1875,342 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: IntegrationsApi#get_integration\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The store's Linear connection: workspace, team, project, labels, event toggles and status (never a token). `configured` is false when this deployment has no Linear app.
+    # @param [Hash] opts the optional parameters
+    # @return [GetIntegrationLinearResponse]
+    def get_integration_linear(opts = {})
+      data, _status_code, _headers = get_integration_linear_with_http_info(opts)
+      data
+    end
+
+    # The store&#39;s Linear connection: workspace, team, project, labels, event toggles and status (never a token). &#x60;configured&#x60; is false when this deployment has no Linear app.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetIntegrationLinearResponse, Integer, Hash)>] GetIntegrationLinearResponse data, response status code and response headers
+    def get_integration_linear_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.get_integration_linear ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/linear'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetIntegrationLinearResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.get_integration_linear",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#get_integration_linear\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The store's Notion sync: workspace, parent page, the Crossly databases, last sync, rows per database, the last error.
+    # @param [Hash] opts the optional parameters
+    # @return [IntegrationNotionResponse]
+    def get_integration_notion(opts = {})
+      data, _status_code, _headers = get_integration_notion_with_http_info(opts)
+      data
+    end
+
+    # The store&#39;s Notion sync: workspace, parent page, the Crossly databases, last sync, rows per database, the last error.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(IntegrationNotionResponse, Integer, Hash)>] IntegrationNotionResponse data, response status code and response headers
+    def get_integration_notion_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.get_integration_notion ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/notion'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IntegrationNotionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.get_integration_notion",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#get_integration_notion\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The store's Sentry integration: configured, install link, linked org and status.
+    # @param [Hash] opts the optional parameters
+    # @return [GetIntegrationSentryResponse]
+    def get_integration_sentry(opts = {})
+      data, _status_code, _headers = get_integration_sentry_with_http_info(opts)
+      data
+    end
+
+    # The store&#39;s Sentry integration: configured, install link, linked org and status.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetIntegrationSentryResponse, Integer, Hash)>] GetIntegrationSentryResponse data, response status code and response headers
+    def get_integration_sentry_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.get_integration_sentry ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/sentry'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetIntegrationSentryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.get_integration_sentry",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#get_integration_sentry\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The store's Slack workspaces: channel, event toggles and status (never a token). `configured` is false when this deployment has no Slack app.
+    # @param [Hash] opts the optional parameters
+    # @return [GetIntegrationSlackResponse]
+    def get_integration_slack(opts = {})
+      data, _status_code, _headers = get_integration_slack_with_http_info(opts)
+      data
+    end
+
+    # The store&#39;s Slack workspaces: channel, event toggles and status (never a token). &#x60;configured&#x60; is false when this deployment has no Slack app.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetIntegrationSlackResponse, Integer, Hash)>] GetIntegrationSlackResponse data, response status code and response headers
+    def get_integration_slack_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.get_integration_slack ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/slack'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetIntegrationSlackResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.get_integration_slack",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#get_integration_slack\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Channels the Crossly bot can see in that workspace (public, and private ones it was invited to).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetIntegrationSlackChannelResponse]
+    def get_integration_slack_channel(id, opts = {})
+      data, _status_code, _headers = get_integration_slack_channel_with_http_info(id, opts)
+      data
+    end
+
+    # Channels the Crossly bot can see in that workspace (public, and private ones it was invited to).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetIntegrationSlackChannelResponse, Integer, Hash)>] GetIntegrationSlackChannelResponse data, response status code and response headers
+    def get_integration_slack_channel_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.get_integration_slack_channel ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling IntegrationsApi.get_integration_slack_channel"
+      end
+      # resource path
+      local_var_path = '/v1/integrations/slack/{id}/channels'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetIntegrationSlackChannelResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.get_integration_slack_channel",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#get_integration_slack_channel\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Supabase sync status: the project, the crossly schema version, last sync, row counts per table, the last error.
+    # @param [Hash] opts the optional parameters
+    # @return [GetIntegrationSupabaseResponse]
+    def get_integration_supabase(opts = {})
+      data, _status_code, _headers = get_integration_supabase_with_http_info(opts)
+      data
+    end
+
+    # Supabase sync status: the project, the crossly schema version, last sync, row counts per table, the last error.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetIntegrationSupabaseResponse, Integer, Hash)>] GetIntegrationSupabaseResponse data, response status code and response headers
+    def get_integration_supabase_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.get_integration_supabase ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/supabase'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetIntegrationSupabaseResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.get_integration_supabase",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#get_integration_supabase\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1398,6 +2419,491 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: IntegrationsApi#list_crm_integrations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Linear issues Crossly filed for the store (newest first): by store events and by hand. Filter by `recordType` + `recordId`, or `state`.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :record_type 
+    # @option opts [String] :record_id 
+    # @option opts [String] :state 
+    # @option opts [Float] :limit 
+    # @return [ListIntegrationLinearIssuesResponse]
+    def list_integration_linear_issues(opts = {})
+      data, _status_code, _headers = list_integration_linear_issues_with_http_info(opts)
+      data
+    end
+
+    # Linear issues Crossly filed for the store (newest first): by store events and by hand. Filter by &#x60;recordType&#x60; + &#x60;recordId&#x60;, or &#x60;state&#x60;.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :record_type 
+    # @option opts [String] :record_id 
+    # @option opts [String] :state 
+    # @option opts [Float] :limit 
+    # @return [Array<(ListIntegrationLinearIssuesResponse, Integer, Hash)>] ListIntegrationLinearIssuesResponse data, response status code and response headers
+    def list_integration_linear_issues_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.list_integration_linear_issues ...'
+      end
+      allowable_values = ["connection", "listing", "workflow", "order", "inventory_item"]
+      if @api_client.config.client_side_validation && opts[:'record_type'] && !allowable_values.include?(opts[:'record_type'])
+        fail ArgumentError, "invalid value for \"record_type\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["open", "resolved"]
+      if @api_client.config.client_side_validation && opts[:'state'] && !allowable_values.include?(opts[:'state'])
+        fail ArgumentError, "invalid value for \"state\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/integrations/linear/issues'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'recordType'] = opts[:'record_type'] if !opts[:'record_type'].nil?
+      query_params[:'recordId'] = opts[:'record_id'] if !opts[:'record_id'].nil?
+      query_params[:'state'] = opts[:'state'] if !opts[:'state'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListIntegrationLinearIssuesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.list_integration_linear_issues",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#list_integration_linear_issues\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A Linear team's labels and the workspace's labels, for `labelIds`.
+    # @param team_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListIntegrationLinearTeamLabelsResponse]
+    def list_integration_linear_team_labels(team_id, opts = {})
+      data, _status_code, _headers = list_integration_linear_team_labels_with_http_info(team_id, opts)
+      data
+    end
+
+    # A Linear team&#39;s labels and the workspace&#39;s labels, for &#x60;labelIds&#x60;.
+    # @param team_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListIntegrationLinearTeamLabelsResponse, Integer, Hash)>] ListIntegrationLinearTeamLabelsResponse data, response status code and response headers
+    def list_integration_linear_team_labels_with_http_info(team_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.list_integration_linear_team_labels ...'
+      end
+      # verify the required parameter 'team_id' is set
+      if @api_client.config.client_side_validation && team_id.nil?
+        fail ArgumentError, "Missing the required parameter 'team_id' when calling IntegrationsApi.list_integration_linear_team_labels"
+      end
+      # resource path
+      local_var_path = '/v1/integrations/linear/teams/{teamId}/labels'.sub('{' + 'teamId' + '}', CGI.escape(team_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListIntegrationLinearTeamLabelsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.list_integration_linear_team_labels",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#list_integration_linear_team_labels\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A Linear team's projects, for `projectId`.
+    # @param team_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListIntegrationLinearTeamProjectsResponse]
+    def list_integration_linear_team_projects(team_id, opts = {})
+      data, _status_code, _headers = list_integration_linear_team_projects_with_http_info(team_id, opts)
+      data
+    end
+
+    # A Linear team&#39;s projects, for &#x60;projectId&#x60;.
+    # @param team_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListIntegrationLinearTeamProjectsResponse, Integer, Hash)>] ListIntegrationLinearTeamProjectsResponse data, response status code and response headers
+    def list_integration_linear_team_projects_with_http_info(team_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.list_integration_linear_team_projects ...'
+      end
+      # verify the required parameter 'team_id' is set
+      if @api_client.config.client_side_validation && team_id.nil?
+        fail ArgumentError, "Missing the required parameter 'team_id' when calling IntegrationsApi.list_integration_linear_team_projects"
+      end
+      # resource path
+      local_var_path = '/v1/integrations/linear/teams/{teamId}/projects'.sub('{' + 'teamId' + '}', CGI.escape(team_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListIntegrationLinearTeamProjectsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.list_integration_linear_team_projects",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#list_integration_linear_team_projects\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Teams in the connected Linear workspace, for `teamId`.
+    # @param [Hash] opts the optional parameters
+    # @return [ListIntegrationLinearTeamsResponse]
+    def list_integration_linear_teams(opts = {})
+      data, _status_code, _headers = list_integration_linear_teams_with_http_info(opts)
+      data
+    end
+
+    # Teams in the connected Linear workspace, for &#x60;teamId&#x60;.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListIntegrationLinearTeamsResponse, Integer, Hash)>] ListIntegrationLinearTeamsResponse data, response status code and response headers
+    def list_integration_linear_teams_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.list_integration_linear_teams ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/linear/teams'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListIntegrationLinearTeamsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.list_integration_linear_teams",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#list_integration_linear_teams\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The Notion pages shared with Crossly (id, title, url, icon), to pick the one the databases go under.
+    # @param [Hash] opts the optional parameters
+    # @return [ListIntegrationNotionPagesResponse]
+    def list_integration_notion_pages(opts = {})
+      data, _status_code, _headers = list_integration_notion_pages_with_http_info(opts)
+      data
+    end
+
+    # The Notion pages shared with Crossly (id, title, url, icon), to pick the one the databases go under.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListIntegrationNotionPagesResponse, Integer, Hash)>] ListIntegrationNotionPagesResponse data, response status code and response headers
+    def list_integration_notion_pages_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.list_integration_notion_pages ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/notion/pages'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListIntegrationNotionPagesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.list_integration_notion_pages",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#list_integration_notion_pages\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The Sentry Alert Action log: each alert event Crossly acted on and what it did.
+    # @param [Hash] opts the optional parameters
+    # @return [ListIntegrationSentryActionsResponse]
+    def list_integration_sentry_actions(opts = {})
+      data, _status_code, _headers = list_integration_sentry_actions_with_http_info(opts)
+      data
+    end
+
+    # The Sentry Alert Action log: each alert event Crossly acted on and what it did.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListIntegrationSentryActionsResponse, Integer, Hash)>] ListIntegrationSentryActionsResponse data, response status code and response headers
+    def list_integration_sentry_actions_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.list_integration_sentry_actions ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/sentry/actions'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListIntegrationSentryActionsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.list_integration_sentry_actions",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#list_integration_sentry_actions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Sentry issues linked to the store's listings, orders and workflow runs.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :record_type 
+    # @option opts [String] :record_id 
+    # @option opts [Float] :limit 
+    # @return [ListIntegrationSentryLinksResponse]
+    def list_integration_sentry_links(opts = {})
+      data, _status_code, _headers = list_integration_sentry_links_with_http_info(opts)
+      data
+    end
+
+    # Sentry issues linked to the store&#39;s listings, orders and workflow runs.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :record_type 
+    # @option opts [String] :record_id 
+    # @option opts [Float] :limit 
+    # @return [Array<(ListIntegrationSentryLinksResponse, Integer, Hash)>] ListIntegrationSentryLinksResponse data, response status code and response headers
+    def list_integration_sentry_links_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.list_integration_sentry_links ...'
+      end
+      allowable_values = ["listing", "workflow_run", "order"]
+      if @api_client.config.client_side_validation && opts[:'record_type'] && !allowable_values.include?(opts[:'record_type'])
+        fail ArgumentError, "invalid value for \"record_type\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/integrations/sentry/links'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'recordType'] = opts[:'record_type'] if !opts[:'record_type'].nil?
+      query_params[:'recordId'] = opts[:'record_id'] if !opts[:'record_id'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListIntegrationSentryLinksResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.list_integration_sentry_links",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#list_integration_sentry_links\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The connected Supabase account's projects (ref, name, region, status), to pick one.
+    # @param [Hash] opts the optional parameters
+    # @return [ListIntegrationSupabaseProjectsResponse]
+    def list_integration_supabase_projects(opts = {})
+      data, _status_code, _headers = list_integration_supabase_projects_with_http_info(opts)
+      data
+    end
+
+    # The connected Supabase account&#39;s projects (ref, name, region, status), to pick one.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListIntegrationSupabaseProjectsResponse, Integer, Hash)>] ListIntegrationSupabaseProjectsResponse data, response status code and response headers
+    def list_integration_supabase_projects_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.list_integration_supabase_projects ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/supabase/projects'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListIntegrationSupabaseProjectsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.list_integration_supabase_projects",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#list_integration_supabase_projects\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1712,6 +3218,322 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: IntegrationsApi#update_email_provider\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set the team issues are filed in (`teamId`, null stops automatic issues), the project and labels, and which store events file an issue (`events`).
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateIntegrationLinearRequest] :update_integration_linear_request 
+    # @return [UpdateIntegrationLinearResponse]
+    def update_integration_linear(opts = {})
+      data, _status_code, _headers = update_integration_linear_with_http_info(opts)
+      data
+    end
+
+    # Set the team issues are filed in (&#x60;teamId&#x60;, null stops automatic issues), the project and labels, and which store events file an issue (&#x60;events&#x60;).
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateIntegrationLinearRequest] :update_integration_linear_request 
+    # @return [Array<(UpdateIntegrationLinearResponse, Integer, Hash)>] UpdateIntegrationLinearResponse data, response status code and response headers
+    def update_integration_linear_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.update_integration_linear ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/linear'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_integration_linear_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpdateIntegrationLinearResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.update_integration_linear",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#update_integration_linear\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Sync under this Notion page: makes the Crossly Sales and Inventory databases (and Listings, when on) there now and queues the first full sync.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateIntegrationNotionPageRequest] :update_integration_notion_page_request 
+    # @return [IntegrationNotionResponse]
+    def update_integration_notion_page(opts = {})
+      data, _status_code, _headers = update_integration_notion_page_with_http_info(opts)
+      data
+    end
+
+    # Sync under this Notion page: makes the Crossly Sales and Inventory databases (and Listings, when on) there now and queues the first full sync.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateIntegrationNotionPageRequest] :update_integration_notion_page_request 
+    # @return [Array<(IntegrationNotionResponse, Integer, Hash)>] IntegrationNotionResponse data, response status code and response headers
+    def update_integration_notion_page_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.update_integration_notion_page ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/notion/page'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_integration_notion_page_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IntegrationNotionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.update_integration_notion_page",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#update_integration_notion_page\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Turn the optional Crossly Listings database on or off.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateIntegrationNotionSettingRequest] :update_integration_notion_setting_request 
+    # @return [IntegrationNotionResponse]
+    def update_integration_notion_setting(opts = {})
+      data, _status_code, _headers = update_integration_notion_setting_with_http_info(opts)
+      data
+    end
+
+    # Turn the optional Crossly Listings database on or off.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateIntegrationNotionSettingRequest] :update_integration_notion_setting_request 
+    # @return [Array<(IntegrationNotionResponse, Integer, Hash)>] IntegrationNotionResponse data, response status code and response headers
+    def update_integration_notion_setting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.update_integration_notion_setting ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/notion/settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_integration_notion_setting_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IntegrationNotionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.update_integration_notion_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#update_integration_notion_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set the channel Crossly posts to (`channelId`, null to stop) and which events it posts (`notify`).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateIntegrationSlackRequest] :update_integration_slack_request 
+    # @return [UpdateIntegrationSlackResponse]
+    def update_integration_slack(id, opts = {})
+      data, _status_code, _headers = update_integration_slack_with_http_info(id, opts)
+      data
+    end
+
+    # Set the channel Crossly posts to (&#x60;channelId&#x60;, null to stop) and which events it posts (&#x60;notify&#x60;).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateIntegrationSlackRequest] :update_integration_slack_request 
+    # @return [Array<(UpdateIntegrationSlackResponse, Integer, Hash)>] UpdateIntegrationSlackResponse data, response status code and response headers
+    def update_integration_slack_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.update_integration_slack ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling IntegrationsApi.update_integration_slack"
+      end
+      # resource path
+      local_var_path = '/v1/integrations/slack/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_integration_slack_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpdateIntegrationSlackResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.update_integration_slack",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#update_integration_slack\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Sync into this Supabase project: creates the crossly schema there now and queues the first full sync.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateIntegrationSupabaseProjectRequest] :update_integration_supabase_project_request 
+    # @return [GetIntegrationSupabaseResponse]
+    def update_integration_supabase_project(opts = {})
+      data, _status_code, _headers = update_integration_supabase_project_with_http_info(opts)
+      data
+    end
+
+    # Sync into this Supabase project: creates the crossly schema there now and queues the first full sync.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateIntegrationSupabaseProjectRequest] :update_integration_supabase_project_request 
+    # @return [Array<(GetIntegrationSupabaseResponse, Integer, Hash)>] GetIntegrationSupabaseResponse data, response status code and response headers
+    def update_integration_supabase_project_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IntegrationsApi.update_integration_supabase_project ...'
+      end
+      # resource path
+      local_var_path = '/v1/integrations/supabase/project'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_integration_supabase_project_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetIntegrationSupabaseResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"IntegrationsApi.update_integration_supabase_project",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IntegrationsApi#update_integration_supabase_project\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,17 +19,82 @@ module Crossly
 
     attr_accessor :tiers
 
-    attr_accessor :min_buyers
+    attr_accessor :title
+
+    attr_accessor :description
+
+    # The headline goal (units). Default: the top tier's quantity.
+    attr_accessor :goal_qty
+
+    # Fewer units committed than this at the deadline → the goal-miss policy runs.
+    attr_accessor :min_qty_to_proceed
+
+    attr_accessor :per_buyer_max
+
+    # ISO deadline; or `days` from now.
+    attr_accessor :ends_at
 
     attr_accessor :days
+
+    attr_accessor :payment_mode
+
+    attr_accessor :goal_miss
+
+    # Days added once by `extend_once`.
+    attr_accessor :extend_days
+
+    attr_accessor :visibility
+
+    attr_accessor :visibility_tier_id
+
+    attr_accessor :placement
+
+    attr_accessor :share_copy
+
+    attr_accessor :share_image_url
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'listing_slug' => :'listingSlug',
         :'tiers' => :'tiers',
-        :'min_buyers' => :'minBuyers',
-        :'days' => :'days'
+        :'title' => :'title',
+        :'description' => :'description',
+        :'goal_qty' => :'goalQty',
+        :'min_qty_to_proceed' => :'minQtyToProceed',
+        :'per_buyer_max' => :'perBuyerMax',
+        :'ends_at' => :'endsAt',
+        :'days' => :'days',
+        :'payment_mode' => :'paymentMode',
+        :'goal_miss' => :'goalMiss',
+        :'extend_days' => :'extendDays',
+        :'visibility' => :'visibility',
+        :'visibility_tier_id' => :'visibilityTierId',
+        :'placement' => :'placement',
+        :'share_copy' => :'shareCopy',
+        :'share_image_url' => :'shareImageUrl'
       }
     end
 
@@ -42,15 +107,35 @@ module Crossly
     def self.openapi_types
       {
         :'listing_slug' => :'String',
-        :'tiers' => :'Array<CreateGroupBuyRequestTiers>',
-        :'min_buyers' => :'Float',
-        :'days' => :'Float'
+        :'tiers' => :'Array<MinQtyPriceCents>',
+        :'title' => :'String',
+        :'description' => :'String',
+        :'goal_qty' => :'Float',
+        :'min_qty_to_proceed' => :'Float',
+        :'per_buyer_max' => :'Float',
+        :'ends_at' => :'String',
+        :'days' => :'Float',
+        :'payment_mode' => :'String',
+        :'goal_miss' => :'String',
+        :'extend_days' => :'Float',
+        :'visibility' => :'String',
+        :'visibility_tier_id' => :'String',
+        :'placement' => :'CreateGroupBuyRequestPlacement',
+        :'share_copy' => :'String',
+        :'share_image_url' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'title',
+        :'description',
+        :'goal_qty',
+        :'ends_at',
+        :'visibility_tier_id',
+        :'share_copy',
+        :'share_image_url'
       ])
     end
 
@@ -79,12 +164,64 @@ module Crossly
         end
       end
 
-      if attributes.key?(:'min_buyers')
-        self.min_buyers = attributes[:'min_buyers']
+      if attributes.key?(:'title')
+        self.title = attributes[:'title']
+      end
+
+      if attributes.key?(:'description')
+        self.description = attributes[:'description']
+      end
+
+      if attributes.key?(:'goal_qty')
+        self.goal_qty = attributes[:'goal_qty']
+      end
+
+      if attributes.key?(:'min_qty_to_proceed')
+        self.min_qty_to_proceed = attributes[:'min_qty_to_proceed']
+      end
+
+      if attributes.key?(:'per_buyer_max')
+        self.per_buyer_max = attributes[:'per_buyer_max']
+      end
+
+      if attributes.key?(:'ends_at')
+        self.ends_at = attributes[:'ends_at']
       end
 
       if attributes.key?(:'days')
         self.days = attributes[:'days']
+      end
+
+      if attributes.key?(:'payment_mode')
+        self.payment_mode = attributes[:'payment_mode']
+      end
+
+      if attributes.key?(:'goal_miss')
+        self.goal_miss = attributes[:'goal_miss']
+      end
+
+      if attributes.key?(:'extend_days')
+        self.extend_days = attributes[:'extend_days']
+      end
+
+      if attributes.key?(:'visibility')
+        self.visibility = attributes[:'visibility']
+      end
+
+      if attributes.key?(:'visibility_tier_id')
+        self.visibility_tier_id = attributes[:'visibility_tier_id']
+      end
+
+      if attributes.key?(:'placement')
+        self.placement = attributes[:'placement']
+      end
+
+      if attributes.key?(:'share_copy')
+        self.share_copy = attributes[:'share_copy']
+      end
+
+      if attributes.key?(:'share_image_url')
+        self.share_image_url = attributes[:'share_image_url']
       end
     end
 
@@ -100,14 +237,6 @@ module Crossly
         invalid_properties.push('invalid value for "tiers", tiers cannot be nil.')
       end
 
-      if @min_buyers.nil?
-        invalid_properties.push('invalid value for "min_buyers", min_buyers cannot be nil.')
-      end
-
-      if @days.nil?
-        invalid_properties.push('invalid value for "days", days cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -116,9 +245,43 @@ module Crossly
     def valid?
       return false if @listing_slug.nil?
       return false if @tiers.nil?
-      return false if @min_buyers.nil?
-      return false if @days.nil?
+      payment_mode_validator = EnumAttributeValidator.new('String', ["authorize", "pay_refund"])
+      return false unless payment_mode_validator.valid?(@payment_mode)
+      goal_miss_validator = EnumAttributeValidator.new('String', ["cancel", "proceed", "extend_once"])
+      return false unless goal_miss_validator.valid?(@goal_miss)
+      visibility_validator = EnumAttributeValidator.new('String', ["link", "public", "followers", "loyalty_tier"])
+      return false unless visibility_validator.valid?(@visibility)
       true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] payment_mode Object to be assigned
+    def payment_mode=(payment_mode)
+      validator = EnumAttributeValidator.new('String', ["authorize", "pay_refund"])
+      unless validator.valid?(payment_mode)
+        fail ArgumentError, "invalid value for \"payment_mode\", must be one of #{validator.allowable_values}."
+      end
+      @payment_mode = payment_mode
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] goal_miss Object to be assigned
+    def goal_miss=(goal_miss)
+      validator = EnumAttributeValidator.new('String', ["cancel", "proceed", "extend_once"])
+      unless validator.valid?(goal_miss)
+        fail ArgumentError, "invalid value for \"goal_miss\", must be one of #{validator.allowable_values}."
+      end
+      @goal_miss = goal_miss
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] visibility Object to be assigned
+    def visibility=(visibility)
+      validator = EnumAttributeValidator.new('String', ["link", "public", "followers", "loyalty_tier"])
+      unless validator.valid?(visibility)
+        fail ArgumentError, "invalid value for \"visibility\", must be one of #{validator.allowable_values}."
+      end
+      @visibility = visibility
     end
 
     # Checks equality by comparing each attribute.
@@ -128,8 +291,21 @@ module Crossly
       self.class == o.class &&
           listing_slug == o.listing_slug &&
           tiers == o.tiers &&
-          min_buyers == o.min_buyers &&
-          days == o.days
+          title == o.title &&
+          description == o.description &&
+          goal_qty == o.goal_qty &&
+          min_qty_to_proceed == o.min_qty_to_proceed &&
+          per_buyer_max == o.per_buyer_max &&
+          ends_at == o.ends_at &&
+          days == o.days &&
+          payment_mode == o.payment_mode &&
+          goal_miss == o.goal_miss &&
+          extend_days == o.extend_days &&
+          visibility == o.visibility &&
+          visibility_tier_id == o.visibility_tier_id &&
+          placement == o.placement &&
+          share_copy == o.share_copy &&
+          share_image_url == o.share_image_url
     end
 
     # @see the `==` method
@@ -141,7 +317,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [listing_slug, tiers, min_buyers, days].hash
+      [listing_slug, tiers, title, description, goal_qty, min_qty_to_proceed, per_buyer_max, ends_at, days, payment_mode, goal_miss, extend_days, visibility, visibility_tier_id, placement, share_copy, share_image_url].hash
     end
 
     # Builds the object from hash

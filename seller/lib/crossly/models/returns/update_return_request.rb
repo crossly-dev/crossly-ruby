@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -15,6 +15,13 @@ require 'time'
 
 module Crossly
   class UpdateReturnRequest
+    attr_accessor :reason_code
+
+    # Cents the seller keeps from the refund. null clears it.
+    attr_accessor :restocking_fee_cents
+
+    attr_accessor :refund_on_receipt
+
     attr_accessor :status
 
     attr_accessor :reason
@@ -48,6 +55,9 @@ module Crossly
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'reason_code' => :'reasonCode',
+        :'restocking_fee_cents' => :'restockingFeeCents',
+        :'refund_on_receipt' => :'refundOnReceipt',
         :'status' => :'status',
         :'reason' => :'reason',
         :'notes' => :'notes',
@@ -63,6 +73,9 @@ module Crossly
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'reason_code' => :'String',
+        :'restocking_fee_cents' => :'Float',
+        :'refund_on_receipt' => :'Boolean',
         :'status' => :'String',
         :'reason' => :'String',
         :'notes' => :'String',
@@ -73,6 +86,8 @@ module Crossly
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'reason_code',
+        :'restocking_fee_cents',
         :'restocked_to_inventory_item_id'
       ])
     end
@@ -91,6 +106,18 @@ module Crossly
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'reason_code')
+        self.reason_code = attributes[:'reason_code']
+      end
+
+      if attributes.key?(:'restocking_fee_cents')
+        self.restocking_fee_cents = attributes[:'restocking_fee_cents']
+      end
+
+      if attributes.key?(:'refund_on_receipt')
+        self.refund_on_receipt = attributes[:'refund_on_receipt']
+      end
 
       if attributes.key?(:'status')
         self.status = attributes[:'status']
@@ -119,15 +146,27 @@ module Crossly
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      status_validator = EnumAttributeValidator.new('String', ["cancelled", "requested", "received", "inspected", "in_transit", "restocked", "damaged", "resold"])
+      reason_code_validator = EnumAttributeValidator.new('String', ["other", "changed_mind", "not_as_described", "wrong_size", "damaged_in_transit", "counterfeit_claim"])
+      return false unless reason_code_validator.valid?(@reason_code)
+      status_validator = EnumAttributeValidator.new('String', ["cancelled", "requested", "received", "damaged", "inspected", "in_transit", "restocked", "resold"])
       return false unless status_validator.valid?(@status)
       true
     end
 
     # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] reason_code Object to be assigned
+    def reason_code=(reason_code)
+      validator = EnumAttributeValidator.new('String', ["other", "changed_mind", "not_as_described", "wrong_size", "damaged_in_transit", "counterfeit_claim"])
+      unless validator.valid?(reason_code)
+        fail ArgumentError, "invalid value for \"reason_code\", must be one of #{validator.allowable_values}."
+      end
+      @reason_code = reason_code
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
     # @param [Object] status Object to be assigned
     def status=(status)
-      validator = EnumAttributeValidator.new('String', ["cancelled", "requested", "received", "inspected", "in_transit", "restocked", "damaged", "resold"])
+      validator = EnumAttributeValidator.new('String', ["cancelled", "requested", "received", "damaged", "inspected", "in_transit", "restocked", "resold"])
       unless validator.valid?(status)
         fail ArgumentError, "invalid value for \"status\", must be one of #{validator.allowable_values}."
       end
@@ -139,6 +178,9 @@ module Crossly
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          reason_code == o.reason_code &&
+          restocking_fee_cents == o.restocking_fee_cents &&
+          refund_on_receipt == o.refund_on_receipt &&
           status == o.status &&
           reason == o.reason &&
           notes == o.notes &&
@@ -154,7 +196,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [status, reason, notes, restocked_to_inventory_item_id].hash
+      [reason_code, restocking_fee_cents, refund_on_receipt, status, reason, notes, restocked_to_inventory_item_id].hash
     end
 
     # Builds the object from hash

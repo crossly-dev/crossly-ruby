@@ -4,17 +4,17 @@ All URIs are relative to *https://crossly.net/api*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
-| [**create_saved_view**](SavedViewsApi.md#create_saved_view) | **POST** /v1/saved-views | Create a saved view preset. |
-| [**delete_saved_view**](SavedViewsApi.md#delete_saved_view) | **DELETE** /v1/saved-views/{id} | Delete a saved view preset. |
-| [**list_saved_views**](SavedViewsApi.md#list_saved_views) | **GET** /v1/saved-views | List the seller&#39;s saved view presets. |
-| [**update_saved_view**](SavedViewsApi.md#update_saved_view) | **PATCH** /v1/saved-views/{id} | Update a saved view preset. |
+| [**create_saved_view**](SavedViewsApi.md#create_saved_view) | **POST** /v1/saved-views | Create a saved view in the store (private or shared, optionally pinned). |
+| [**delete_saved_view**](SavedViewsApi.md#delete_saved_view) | **DELETE** /v1/saved-views/{id} | Delete a saved view. |
+| [**list_saved_views**](SavedViewsApi.md#list_saved_views) | **GET** /v1/saved-views | List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones). |
+| [**update_saved_view**](SavedViewsApi.md#update_saved_view) | **PATCH** /v1/saved-views/{id} | Update a saved view, or set it as your default. |
 
 
 ## create_saved_view
 
 > <ListSavedViewsItem> create_saved_view(create_saved_view_request)
 
-Create a saved view preset.
+Create a saved view in the store (private or shared, optionally pinned).
 
 ### Examples
 
@@ -28,10 +28,10 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::SavedViewsApi.new
-create_saved_view_request = Crossly::CreateSavedViewRequest.new({resource: 'listings', name: 'name_example'}) # CreateSavedViewRequest | 
+create_saved_view_request = Crossly::CreateSavedViewRequest.new({resource: 'sales', name: 'name_example'}) # CreateSavedViewRequest | 
 
 begin
-  # Create a saved view preset.
+  # Create a saved view in the store (private or shared, optionally pinned).
   result = api_instance.create_saved_view(create_saved_view_request)
   p result
 rescue Crossly::ApiError => e
@@ -47,7 +47,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Create a saved view preset.
+  # Create a saved view in the store (private or shared, optionally pinned).
   data, status_code, headers = api_instance.create_saved_view_with_http_info(create_saved_view_request)
   p status_code # => 2xx
   p headers # => { ... }
@@ -81,7 +81,7 @@ end
 
 > <OkResponse> delete_saved_view(id)
 
-Delete a saved view preset.
+Delete a saved view.
 
 ### Examples
 
@@ -98,7 +98,7 @@ api_instance = Crossly::SavedViewsApi.new
 id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
 
 begin
-  # Delete a saved view preset.
+  # Delete a saved view.
   result = api_instance.delete_saved_view(id)
   p result
 rescue Crossly::ApiError => e
@@ -114,7 +114,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Delete a saved view preset.
+  # Delete a saved view.
   data, status_code, headers = api_instance.delete_saved_view_with_http_info(id)
   p status_code # => 2xx
   p headers # => { ... }
@@ -148,7 +148,7 @@ end
 
 > <ListSavedViewsResponse> list_saved_views(opts)
 
-List the seller's saved view presets.
+List the seller's saved views in the store (private ones of the caller + the store's shared ones).
 
 ### Examples
 
@@ -167,7 +167,7 @@ opts = {
 }
 
 begin
-  # List the seller's saved view presets.
+  # List the seller's saved views in the store (private ones of the caller + the store's shared ones).
   result = api_instance.list_saved_views(opts)
   p result
 rescue Crossly::ApiError => e
@@ -183,7 +183,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # List the seller's saved view presets.
+  # List the seller's saved views in the store (private ones of the caller + the store's shared ones).
   data, status_code, headers = api_instance.list_saved_views_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
@@ -217,7 +217,7 @@ end
 
 > <ListSavedViewsItem> update_saved_view(id, update_saved_view_request)
 
-Update a saved view preset.
+Update a saved view, or set it as your default.
 
 ### Examples
 
@@ -235,7 +235,7 @@ id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String |
 update_saved_view_request = Crossly::UpdateSavedViewRequest.new # UpdateSavedViewRequest | 
 
 begin
-  # Update a saved view preset.
+  # Update a saved view, or set it as your default.
   result = api_instance.update_saved_view(id, update_saved_view_request)
   p result
 rescue Crossly::ApiError => e
@@ -251,7 +251,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Update a saved view preset.
+  # Update a saved view, or set it as your default.
   data, status_code, headers = api_instance.update_saved_view_with_http_info(id, update_saved_view_request)
   p status_code # => 2xx
   p headers # => { ... }

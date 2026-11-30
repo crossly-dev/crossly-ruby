@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -29,6 +29,8 @@ module Crossly
 
     attr_accessor :is_self
 
+    attr_accessor :governance
+
     attr_accessor :id
 
     attr_accessor :member_user_id
@@ -55,6 +57,7 @@ module Crossly
         :'can_remove' => :'canRemove',
         :'manageable' => :'manageable',
         :'is_self' => :'isSelf',
+        :'governance' => :'governance',
         :'id' => :'id',
         :'member_user_id' => :'memberUserId',
         :'email' => :'email',
@@ -80,6 +83,7 @@ module Crossly
         :'can_remove' => :'Boolean',
         :'manageable' => :'Hash<String, Object>',
         :'is_self' => :'Boolean',
+        :'governance' => :'GetTeamMemberGovernanceResponseData',
         :'id' => :'String',
         :'member_user_id' => :'String',
         :'email' => :'String',
@@ -139,6 +143,10 @@ module Crossly
 
       if attributes.key?(:'is_self')
         self.is_self = attributes[:'is_self']
+      end
+
+      if attributes.key?(:'governance')
+        self.governance = attributes[:'governance']
       end
 
       if attributes.key?(:'id')
@@ -204,6 +212,10 @@ module Crossly
         invalid_properties.push('invalid value for "is_self", is_self cannot be nil.')
       end
 
+      if @governance.nil?
+        invalid_properties.push('invalid value for "governance", governance cannot be nil.')
+      end
+
       if @id.nil?
         invalid_properties.push('invalid value for "id", id cannot be nil.')
       end
@@ -235,6 +247,7 @@ module Crossly
       return false if @can_remove.nil?
       return false if @manageable.nil?
       return false if @is_self.nil?
+      return false if @governance.nil?
       return false if @id.nil?
       return false if @member_user_id.nil?
       return false if @role.nil?
@@ -253,6 +266,7 @@ module Crossly
           can_remove == o.can_remove &&
           manageable == o.manageable &&
           is_self == o.is_self &&
+          governance == o.governance &&
           id == o.id &&
           member_user_id == o.member_user_id &&
           email == o.email &&
@@ -273,7 +287,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [addable_stores, can_add_all_stores, can_remove, manageable, is_self, id, member_user_id, email, display_name, avatar_url, role, added_at, last_active_at, stores].hash
+      [addable_stores, can_add_all_stores, can_remove, manageable, is_self, governance, id, member_user_id, email, display_name, avatar_url, role, added_at, last_active_at, stores].hash
     end
 
     # Builds the object from hash

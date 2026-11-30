@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -256,7 +256,7 @@ module Crossly
       return false if @cost_unknown_items.nil?
       return false if @listed_value_cents.nil?
       return false if @size_by.nil?
-      size_by_validator = EnumAttributeValidator.new('String', ["value", "cost", "units"])
+      size_by_validator = EnumAttributeValidator.new('String', ["value", "units", "cost"])
       return false unless size_by_validator.valid?(@size_by)
       true
     end
@@ -264,7 +264,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] size_by Object to be assigned
     def size_by=(size_by)
-      validator = EnumAttributeValidator.new('String', ["value", "cost", "units"])
+      validator = EnumAttributeValidator.new('String', ["value", "units", "cost"])
       unless validator.valid?(size_by)
         fail ArgumentError, "invalid value for \"size_by\", must be one of #{validator.allowable_values}."
       end

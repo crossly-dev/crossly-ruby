@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -363,21 +363,21 @@ module Crossly
     # Stop promoting listings in a marketplace campaign. One result per listing.
     # @param platform [String] 
     # @param campaign_id [String] 
-    # @param update_live_stream_lineup_request [UpdateLiveStreamLineupRequest] 
+    # @param create_sponsored_ad_boost_remove_request [CreateSponsoredAdBoostRemoveRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateListingAdCampaignListingResponse]
-    def create_listing_ad_campaign_listing_remove(platform, campaign_id, update_live_stream_lineup_request, opts = {})
-      data, _status_code, _headers = create_listing_ad_campaign_listing_remove_with_http_info(platform, campaign_id, update_live_stream_lineup_request, opts)
+    def create_listing_ad_campaign_listing_remove(platform, campaign_id, create_sponsored_ad_boost_remove_request, opts = {})
+      data, _status_code, _headers = create_listing_ad_campaign_listing_remove_with_http_info(platform, campaign_id, create_sponsored_ad_boost_remove_request, opts)
       data
     end
 
     # Stop promoting listings in a marketplace campaign. One result per listing.
     # @param platform [String] 
     # @param campaign_id [String] 
-    # @param update_live_stream_lineup_request [UpdateLiveStreamLineupRequest] 
+    # @param create_sponsored_ad_boost_remove_request [CreateSponsoredAdBoostRemoveRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateListingAdCampaignListingResponse, Integer, Hash)>] CreateListingAdCampaignListingResponse data, response status code and response headers
-    def create_listing_ad_campaign_listing_remove_with_http_info(platform, campaign_id, update_live_stream_lineup_request, opts = {})
+    def create_listing_ad_campaign_listing_remove_with_http_info(platform, campaign_id, create_sponsored_ad_boost_remove_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdsApi.create_listing_ad_campaign_listing_remove ...'
       end
@@ -389,9 +389,9 @@ module Crossly
       if @api_client.config.client_side_validation && campaign_id.nil?
         fail ArgumentError, "Missing the required parameter 'campaign_id' when calling AdsApi.create_listing_ad_campaign_listing_remove"
       end
-      # verify the required parameter 'update_live_stream_lineup_request' is set
-      if @api_client.config.client_side_validation && update_live_stream_lineup_request.nil?
-        fail ArgumentError, "Missing the required parameter 'update_live_stream_lineup_request' when calling AdsApi.create_listing_ad_campaign_listing_remove"
+      # verify the required parameter 'create_sponsored_ad_boost_remove_request' is set
+      if @api_client.config.client_side_validation && create_sponsored_ad_boost_remove_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_sponsored_ad_boost_remove_request' when calling AdsApi.create_listing_ad_campaign_listing_remove"
       end
       # resource path
       local_var_path = '/v1/listing-ads/{platform}/campaigns/{campaignId}/listings/remove'.sub('{' + 'platform' + '}', CGI.escape(platform.to_s)).sub('{' + 'campaignId' + '}', CGI.escape(campaign_id.to_s))
@@ -413,7 +413,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_live_stream_lineup_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_sponsored_ad_boost_remove_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'CreateListingAdCampaignListingResponse'
@@ -434,6 +434,218 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AdsApi#create_listing_ad_campaign_listing_remove\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+    # @param platform [String] 
+    # @param campaign_id [String] 
+    # @param create_marketplace_ad_campaign_enrol_request [CreateMarketplaceAdCampaignEnrolRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateMarketplaceAdCampaignEnrolResponse]
+    def create_marketplace_ad_campaign_enrol(platform, campaign_id, create_marketplace_ad_campaign_enrol_request, opts = {})
+      data, _status_code, _headers = create_marketplace_ad_campaign_enrol_with_http_info(platform, campaign_id, create_marketplace_ad_campaign_enrol_request, opts)
+      data
+    end
+
+    # Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+    # @param platform [String] 
+    # @param campaign_id [String] 
+    # @param create_marketplace_ad_campaign_enrol_request [CreateMarketplaceAdCampaignEnrolRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateMarketplaceAdCampaignEnrolResponse, Integer, Hash)>] CreateMarketplaceAdCampaignEnrolResponse data, response status code and response headers
+    def create_marketplace_ad_campaign_enrol_with_http_info(platform, campaign_id, create_marketplace_ad_campaign_enrol_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdsApi.create_marketplace_ad_campaign_enrol ...'
+      end
+      # verify the required parameter 'platform' is set
+      if @api_client.config.client_side_validation && platform.nil?
+        fail ArgumentError, "Missing the required parameter 'platform' when calling AdsApi.create_marketplace_ad_campaign_enrol"
+      end
+      # verify the required parameter 'campaign_id' is set
+      if @api_client.config.client_side_validation && campaign_id.nil?
+        fail ArgumentError, "Missing the required parameter 'campaign_id' when calling AdsApi.create_marketplace_ad_campaign_enrol"
+      end
+      # verify the required parameter 'create_marketplace_ad_campaign_enrol_request' is set
+      if @api_client.config.client_side_validation && create_marketplace_ad_campaign_enrol_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_marketplace_ad_campaign_enrol_request' when calling AdsApi.create_marketplace_ad_campaign_enrol"
+      end
+      # resource path
+      local_var_path = '/v1/marketplace-ads/{platform}/campaigns/{campaignId}/enrol'.sub('{' + 'platform' + '}', CGI.escape(platform.to_s)).sub('{' + 'campaignId' + '}', CGI.escape(campaign_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_marketplace_ad_campaign_enrol_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateMarketplaceAdCampaignEnrolResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AdsApi.create_marketplace_ad_campaign_enrol",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdsApi#create_marketplace_ad_campaign_enrol\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+    # @param create_marketplace_ad_rule_request [CreateMarketplaceAdRuleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [MarketplaceAdRuleResponse]
+    def create_marketplace_ad_rule(create_marketplace_ad_rule_request, opts = {})
+      data, _status_code, _headers = create_marketplace_ad_rule_with_http_info(create_marketplace_ad_rule_request, opts)
+      data
+    end
+
+    # Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+    # @param create_marketplace_ad_rule_request [CreateMarketplaceAdRuleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(MarketplaceAdRuleResponse, Integer, Hash)>] MarketplaceAdRuleResponse data, response status code and response headers
+    def create_marketplace_ad_rule_with_http_info(create_marketplace_ad_rule_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdsApi.create_marketplace_ad_rule ...'
+      end
+      # verify the required parameter 'create_marketplace_ad_rule_request' is set
+      if @api_client.config.client_side_validation && create_marketplace_ad_rule_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_marketplace_ad_rule_request' when calling AdsApi.create_marketplace_ad_rule"
+      end
+      # resource path
+      local_var_path = '/v1/marketplace-ads/rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_marketplace_ad_rule_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MarketplaceAdRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AdsApi.create_marketplace_ad_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdsApi#create_marketplace_ad_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateMarketplaceAdRuleRunRequest] :create_marketplace_ad_rule_run_request 
+    # @return [CreateMarketplaceAdRuleRunResponse]
+    def create_marketplace_ad_rule_run(id, opts = {})
+      data, _status_code, _headers = create_marketplace_ad_rule_run_with_http_info(id, opts)
+      data
+    end
+
+    # Run an auto-enrol rule now. dryRun&#x3D;true returns the plan (create / remove / skip with the reason) and changes nothing.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateMarketplaceAdRuleRunRequest] :create_marketplace_ad_rule_run_request 
+    # @return [Array<(CreateMarketplaceAdRuleRunResponse, Integer, Hash)>] CreateMarketplaceAdRuleRunResponse data, response status code and response headers
+    def create_marketplace_ad_rule_run_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdsApi.create_marketplace_ad_rule_run ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AdsApi.create_marketplace_ad_rule_run"
+      end
+      # resource path
+      local_var_path = '/v1/marketplace-ads/rules/{id}/run'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_marketplace_ad_rule_run_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateMarketplaceAdRuleRunResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AdsApi.create_marketplace_ad_rule_run",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdsApi#create_marketplace_ad_rule_run\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -505,25 +717,25 @@ module Crossly
     end
 
     # Stop boosting listings in bulk.
-    # @param update_live_stream_lineup_request [UpdateLiveStreamLineupRequest] 
+    # @param create_sponsored_ad_boost_remove_request [CreateSponsoredAdBoostRemoveRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateSponsoredAdBoostRemoveResponse]
-    def create_sponsored_ad_boost_remove(update_live_stream_lineup_request, opts = {})
-      data, _status_code, _headers = create_sponsored_ad_boost_remove_with_http_info(update_live_stream_lineup_request, opts)
+    def create_sponsored_ad_boost_remove(create_sponsored_ad_boost_remove_request, opts = {})
+      data, _status_code, _headers = create_sponsored_ad_boost_remove_with_http_info(create_sponsored_ad_boost_remove_request, opts)
       data
     end
 
     # Stop boosting listings in bulk.
-    # @param update_live_stream_lineup_request [UpdateLiveStreamLineupRequest] 
+    # @param create_sponsored_ad_boost_remove_request [CreateSponsoredAdBoostRemoveRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateSponsoredAdBoostRemoveResponse, Integer, Hash)>] CreateSponsoredAdBoostRemoveResponse data, response status code and response headers
-    def create_sponsored_ad_boost_remove_with_http_info(update_live_stream_lineup_request, opts = {})
+    def create_sponsored_ad_boost_remove_with_http_info(create_sponsored_ad_boost_remove_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdsApi.create_sponsored_ad_boost_remove ...'
       end
-      # verify the required parameter 'update_live_stream_lineup_request' is set
-      if @api_client.config.client_side_validation && update_live_stream_lineup_request.nil?
-        fail ArgumentError, "Missing the required parameter 'update_live_stream_lineup_request' when calling AdsApi.create_sponsored_ad_boost_remove"
+      # verify the required parameter 'create_sponsored_ad_boost_remove_request' is set
+      if @api_client.config.client_side_validation && create_sponsored_ad_boost_remove_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_sponsored_ad_boost_remove_request' when calling AdsApi.create_sponsored_ad_boost_remove"
       end
       # resource path
       local_var_path = '/v1/sponsored-ads/boosts/remove'
@@ -545,7 +757,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_live_stream_lineup_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_sponsored_ad_boost_remove_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'CreateSponsoredAdBoostRemoveResponse'
@@ -571,19 +783,25 @@ module Crossly
     end
 
     # Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \"auto\"), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \"wholesale_catalog\" + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
+    # @param create_sponsored_ad_campaign_request [CreateSponsoredAdCampaignRequest] 
     # @param [Hash] opts the optional parameters
     # @return [SponsoredAdCampaignResponse]
-    def create_sponsored_ad_campaign(opts = {})
-      data, _status_code, _headers = create_sponsored_ad_campaign_with_http_info(opts)
+    def create_sponsored_ad_campaign(create_sponsored_ad_campaign_request, opts = {})
+      data, _status_code, _headers = create_sponsored_ad_campaign_with_http_info(create_sponsored_ad_campaign_request, opts)
       data
     end
 
     # Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \&quot;auto\&quot;), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \&quot;wholesale_catalog\&quot; + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
+    # @param create_sponsored_ad_campaign_request [CreateSponsoredAdCampaignRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(SponsoredAdCampaignResponse, Integer, Hash)>] SponsoredAdCampaignResponse data, response status code and response headers
-    def create_sponsored_ad_campaign_with_http_info(opts = {})
+    def create_sponsored_ad_campaign_with_http_info(create_sponsored_ad_campaign_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdsApi.create_sponsored_ad_campaign ...'
+      end
+      # verify the required parameter 'create_sponsored_ad_campaign_request' is set
+      if @api_client.config.client_side_validation && create_sponsored_ad_campaign_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_sponsored_ad_campaign_request' when calling AdsApi.create_sponsored_ad_campaign"
       end
       # resource path
       local_var_path = '/v1/sponsored-ads/campaigns'
@@ -595,12 +813,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_sponsored_ad_campaign_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'SponsoredAdCampaignResponse'
@@ -743,6 +966,67 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AdsApi#create_sponsored_ad_campaign_status\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteStoryResponse]
+    def delete_marketplace_ad_rule(id, opts = {})
+      data, _status_code, _headers = delete_marketplace_ad_rule_with_http_info(id, opts)
+      data
+    end
+
+    # Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteStoryResponse, Integer, Hash)>] DeleteStoryResponse data, response status code and response headers
+    def delete_marketplace_ad_rule_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdsApi.delete_marketplace_ad_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AdsApi.delete_marketplace_ad_rule"
+      end
+      # resource path
+      local_var_path = '/v1/marketplace-ads/rules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteStoryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AdsApi.delete_marketplace_ad_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdsApi#delete_marketplace_ad_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -998,9 +1282,137 @@ module Crossly
       return data, status_code, headers
     end
 
+    # One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+    # @param platform [String] 
+    # @param campaign_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetMarketplaceAdCampaignResponse]
+    def get_marketplace_ad_campaign(platform, campaign_id, opts = {})
+      data, _status_code, _headers = get_marketplace_ad_campaign_with_http_info(platform, campaign_id, opts)
+      data
+    end
+
+    # One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+    # @param platform [String] 
+    # @param campaign_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetMarketplaceAdCampaignResponse, Integer, Hash)>] GetMarketplaceAdCampaignResponse data, response status code and response headers
+    def get_marketplace_ad_campaign_with_http_info(platform, campaign_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdsApi.get_marketplace_ad_campaign ...'
+      end
+      # verify the required parameter 'platform' is set
+      if @api_client.config.client_side_validation && platform.nil?
+        fail ArgumentError, "Missing the required parameter 'platform' when calling AdsApi.get_marketplace_ad_campaign"
+      end
+      # verify the required parameter 'campaign_id' is set
+      if @api_client.config.client_side_validation && campaign_id.nil?
+        fail ArgumentError, "Missing the required parameter 'campaign_id' when calling AdsApi.get_marketplace_ad_campaign"
+      end
+      # resource path
+      local_var_path = '/v1/marketplace-ads/{platform}/campaigns/{campaignId}'.sub('{' + 'platform' + '}', CGI.escape(platform.to_s)).sub('{' + 'campaignId' + '}', CGI.escape(campaign_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetMarketplaceAdCampaignResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AdsApi.get_marketplace_ad_campaign",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdsApi#get_marketplace_ad_campaign\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # One auto-enrol rule.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [MarketplaceAdRuleResponse]
+    def get_marketplace_ad_rule(id, opts = {})
+      data, _status_code, _headers = get_marketplace_ad_rule_with_http_info(id, opts)
+      data
+    end
+
+    # One auto-enrol rule.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(MarketplaceAdRuleResponse, Integer, Hash)>] MarketplaceAdRuleResponse data, response status code and response headers
+    def get_marketplace_ad_rule_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdsApi.get_marketplace_ad_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AdsApi.get_marketplace_ad_rule"
+      end
+      # resource path
+      local_var_path = '/v1/marketplace-ads/rules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MarketplaceAdRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AdsApi.get_marketplace_ad_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdsApi#get_marketplace_ad_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh=true re-reads the balance.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :refresh 
+    # @option opts [Boolean] :refresh 
     # @return [GetSponsoredAdBillingResponse]
     def get_sponsored_ad_billing(opts = {})
       data, _status_code, _headers = get_sponsored_ad_billing_with_http_info(opts)
@@ -1009,15 +1421,11 @@ module Crossly
 
     # What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :refresh 
+    # @option opts [Boolean] :refresh 
     # @return [Array<(GetSponsoredAdBillingResponse, Integer, Hash)>] GetSponsoredAdBillingResponse data, response status code and response headers
     def get_sponsored_ad_billing_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdsApi.get_sponsored_ad_billing ...'
-      end
-      allowable_values = ["true", "false"]
-      if @api_client.config.client_side_validation && opts[:'refresh'] && !allowable_values.include?(opts[:'refresh'])
-        fail ArgumentError, "invalid value for \"refresh\", must be one of #{allowable_values}"
       end
       # resource path
       local_var_path = '/v1/sponsored-ads/billing'
@@ -1312,7 +1720,7 @@ module Crossly
 
     # What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh=true re-reads CBX.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :refresh 
+    # @option opts [Boolean] :refresh 
     # @return [GetSponsoredAdFundResponse]
     def get_sponsored_ad_fund(opts = {})
       data, _status_code, _headers = get_sponsored_ad_fund_with_http_info(opts)
@@ -1321,15 +1729,11 @@ module Crossly
 
     # What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh&#x3D;true re-reads CBX.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :refresh 
+    # @option opts [Boolean] :refresh 
     # @return [Array<(GetSponsoredAdFundResponse, Integer, Hash)>] GetSponsoredAdFundResponse data, response status code and response headers
     def get_sponsored_ad_fund_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdsApi.get_sponsored_ad_fund ...'
-      end
-      allowable_values = ["true", "false"]
-      if @api_client.config.client_side_validation && opts[:'refresh'] && !allowable_values.include?(opts[:'refresh'])
-        fail ArgumentError, "invalid value for \"refresh\", must be one of #{allowable_values}"
       end
       # resource path
       local_var_path = '/v1/sponsored-ads/funds'
@@ -1611,6 +2015,311 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+    # @param platform [String] 
+    # @param campaign_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [ListMarketplaceAdCampaignCandidatesResponse]
+    def list_marketplace_ad_campaign_candidates(platform, campaign_id, opts = {})
+      data, _status_code, _headers = list_marketplace_ad_campaign_candidates_with_http_info(platform, campaign_id, opts)
+      data
+    end
+
+    # Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+    # @param platform [String] 
+    # @param campaign_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [Array<(ListMarketplaceAdCampaignCandidatesResponse, Integer, Hash)>] ListMarketplaceAdCampaignCandidatesResponse data, response status code and response headers
+    def list_marketplace_ad_campaign_candidates_with_http_info(platform, campaign_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdsApi.list_marketplace_ad_campaign_candidates ...'
+      end
+      # verify the required parameter 'platform' is set
+      if @api_client.config.client_side_validation && platform.nil?
+        fail ArgumentError, "Missing the required parameter 'platform' when calling AdsApi.list_marketplace_ad_campaign_candidates"
+      end
+      # verify the required parameter 'campaign_id' is set
+      if @api_client.config.client_side_validation && campaign_id.nil?
+        fail ArgumentError, "Missing the required parameter 'campaign_id' when calling AdsApi.list_marketplace_ad_campaign_candidates"
+      end
+      # resource path
+      local_var_path = '/v1/marketplace-ads/{platform}/campaigns/{campaignId}/candidates'.sub('{' + 'platform' + '}', CGI.escape(platform.to_s)).sub('{' + 'campaignId' + '}', CGI.escape(campaign_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'pageSize'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListMarketplaceAdCampaignCandidatesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AdsApi.list_marketplace_ad_campaign_candidates",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdsApi#list_marketplace_ad_campaign_candidates\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+    # @param platform [String] 
+    # @param campaign_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :status 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [ListMarketplaceAdCampaignListingsResponse]
+    def list_marketplace_ad_campaign_listings(platform, campaign_id, opts = {})
+      data, _status_code, _headers = list_marketplace_ad_campaign_listings_with_http_info(platform, campaign_id, opts)
+      data
+    end
+
+    # A marketplace campaign&#39;s enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+    # @param platform [String] 
+    # @param campaign_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :status 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [Array<(ListMarketplaceAdCampaignListingsResponse, Integer, Hash)>] ListMarketplaceAdCampaignListingsResponse data, response status code and response headers
+    def list_marketplace_ad_campaign_listings_with_http_info(platform, campaign_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdsApi.list_marketplace_ad_campaign_listings ...'
+      end
+      # verify the required parameter 'platform' is set
+      if @api_client.config.client_side_validation && platform.nil?
+        fail ArgumentError, "Missing the required parameter 'platform' when calling AdsApi.list_marketplace_ad_campaign_listings"
+      end
+      # verify the required parameter 'campaign_id' is set
+      if @api_client.config.client_side_validation && campaign_id.nil?
+        fail ArgumentError, "Missing the required parameter 'campaign_id' when calling AdsApi.list_marketplace_ad_campaign_listings"
+      end
+      allowable_values = ["live", "paused", "pending", "failed", "rejected"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/marketplace-ads/{platform}/campaigns/{campaignId}/listings'.sub('{' + 'platform' + '}', CGI.escape(platform.to_s)).sub('{' + 'campaignId' + '}', CGI.escape(campaign_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'pageSize'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListMarketplaceAdCampaignListingsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AdsApi.list_marketplace_ad_campaign_listings",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdsApi#list_marketplace_ad_campaign_listings\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The store's auto-enrol rules for marketplace campaigns, with each one's last run.
+    # @param [Hash] opts the optional parameters
+    # @return [ListMarketplaceAdRulesResponse]
+    def list_marketplace_ad_rules(opts = {})
+      data, _status_code, _headers = list_marketplace_ad_rules_with_http_info(opts)
+      data
+    end
+
+    # The store&#39;s auto-enrol rules for marketplace campaigns, with each one&#39;s last run.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListMarketplaceAdRulesResponse, Integer, Hash)>] ListMarketplaceAdRulesResponse data, response status code and response headers
+    def list_marketplace_ad_rules_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdsApi.list_marketplace_ad_rules ...'
+      end
+      # resource path
+      local_var_path = '/v1/marketplace-ads/rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListMarketplaceAdRulesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AdsApi.list_marketplace_ad_rules",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdsApi#list_marketplace_ad_rules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over `days`. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :platform 
+    # @option opts [String] :status 
+    # @option opts [String] :sort 
+    # @option opts [Float] :days Attribution window for sales while promoted, in days.
+    # @option opts [String] :refresh 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [ListMarketplaceAdsResponse]
+    def list_marketplace_ads(opts = {})
+      data, _status_code, _headers = list_marketplace_ads_with_http_info(opts)
+      data
+    end
+
+    # Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over &#x60;days&#x60;. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :platform 
+    # @option opts [String] :status 
+    # @option opts [String] :sort 
+    # @option opts [Float] :days Attribution window for sales while promoted, in days.
+    # @option opts [String] :refresh 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [Array<(ListMarketplaceAdsResponse, Integer, Hash)>] ListMarketplaceAdsResponse data, response status code and response headers
+    def list_marketplace_ads_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdsApi.list_marketplace_ads ...'
+      end
+      allowable_values = ["paused", "running", "other", "ended"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["name", "sales", "listings", "platform"]
+      if @api_client.config.client_side_validation && opts[:'sort'] && !allowable_values.include?(opts[:'sort'])
+        fail ArgumentError, "invalid value for \"sort\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["0", "1", "true", "false"]
+      if @api_client.config.client_side_validation && opts[:'refresh'] && !allowable_values.include?(opts[:'refresh'])
+        fail ArgumentError, "invalid value for \"refresh\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/marketplace-ads'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'platform'] = opts[:'platform'] if !opts[:'platform'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
+      query_params[:'days'] = opts[:'days'] if !opts[:'days'].nil?
+      query_params[:'refresh'] = opts[:'refresh'] if !opts[:'refresh'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'pageSize'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListMarketplaceAdsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AdsApi.list_marketplace_ads",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdsApi#list_marketplace_ads\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :kind 
@@ -1632,7 +2341,7 @@ module Crossly
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdsApi.list_sponsored_ad_billing_history ...'
       end
-      allowable_values = ["topup", "refund", "credit", "charge", "boost_fee"]
+      allowable_values = ["refund", "topup", "credit", "charge", "boost_fee"]
       if @api_client.config.client_side_validation && opts[:'kind'] && !allowable_values.include?(opts[:'kind'])
         fail ArgumentError, "invalid value for \"kind\", must be one of #{allowable_values}"
       end
@@ -2135,6 +2844,78 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+    # @param id [String] 
+    # @param update_marketplace_ad_rule_request [UpdateMarketplaceAdRuleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [MarketplaceAdRuleResponse]
+    def update_marketplace_ad_rule(id, update_marketplace_ad_rule_request, opts = {})
+      data, _status_code, _headers = update_marketplace_ad_rule_with_http_info(id, update_marketplace_ad_rule_request, opts)
+      data
+    end
+
+    # Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+    # @param id [String] 
+    # @param update_marketplace_ad_rule_request [UpdateMarketplaceAdRuleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(MarketplaceAdRuleResponse, Integer, Hash)>] MarketplaceAdRuleResponse data, response status code and response headers
+    def update_marketplace_ad_rule_with_http_info(id, update_marketplace_ad_rule_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdsApi.update_marketplace_ad_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AdsApi.update_marketplace_ad_rule"
+      end
+      # verify the required parameter 'update_marketplace_ad_rule_request' is set
+      if @api_client.config.client_side_validation && update_marketplace_ad_rule_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_marketplace_ad_rule_request' when calling AdsApi.update_marketplace_ad_rule"
+      end
+      # resource path
+      local_var_path = '/v1/marketplace-ads/rules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_marketplace_ad_rule_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MarketplaceAdRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AdsApi.update_marketplace_ad_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdsApi#update_marketplace_ad_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
     # @param update_sponsored_ad_billing_auto_topup_request [UpdateSponsoredAdBillingAutoTopupRequest] 
     # @param [Hash] opts the optional parameters
@@ -2269,24 +3050,30 @@ module Crossly
 
     # Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
     # @param id [String] 
+    # @param update_sponsored_ad_campaign_request [UpdateSponsoredAdCampaignRequest] 
     # @param [Hash] opts the optional parameters
     # @return [SponsoredAdCampaignResponse]
-    def update_sponsored_ad_campaign(id, opts = {})
-      data, _status_code, _headers = update_sponsored_ad_campaign_with_http_info(id, opts)
+    def update_sponsored_ad_campaign(id, update_sponsored_ad_campaign_request, opts = {})
+      data, _status_code, _headers = update_sponsored_ad_campaign_with_http_info(id, update_sponsored_ad_campaign_request, opts)
       data
     end
 
     # Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
     # @param id [String] 
+    # @param update_sponsored_ad_campaign_request [UpdateSponsoredAdCampaignRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(SponsoredAdCampaignResponse, Integer, Hash)>] SponsoredAdCampaignResponse data, response status code and response headers
-    def update_sponsored_ad_campaign_with_http_info(id, opts = {})
+    def update_sponsored_ad_campaign_with_http_info(id, update_sponsored_ad_campaign_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdsApi.update_sponsored_ad_campaign ...'
       end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling AdsApi.update_sponsored_ad_campaign"
+      end
+      # verify the required parameter 'update_sponsored_ad_campaign_request' is set
+      if @api_client.config.client_side_validation && update_sponsored_ad_campaign_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_sponsored_ad_campaign_request' when calling AdsApi.update_sponsored_ad_campaign"
       end
       # resource path
       local_var_path = '/v1/sponsored-ads/campaigns/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
@@ -2298,12 +3085,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_sponsored_ad_campaign_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'SponsoredAdCampaignResponse'

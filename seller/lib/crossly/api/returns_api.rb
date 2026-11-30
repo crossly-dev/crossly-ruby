@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,18 +19,20 @@ module Crossly
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
-    # Mark a return received: refunds the buyer, less the restocking or try fee you keep.
+    # Mark a return received: refunds the buyer, less the restocking or try fee you keep. `refundAs: \"store_credit\"` refunds it as store credit at your store (plus your return bonus) instead of to the card.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [CreatePolicyReturnReceivedRequest] :create_policy_return_received_request 
     # @return [CreatePolicyReturnReceivedResponse]
     def create_policy_return_received(id, opts = {})
       data, _status_code, _headers = create_policy_return_received_with_http_info(id, opts)
       data
     end
 
-    # Mark a return received: refunds the buyer, less the restocking or try fee you keep.
+    # Mark a return received: refunds the buyer, less the restocking or try fee you keep. &#x60;refundAs: \&quot;store_credit\&quot;&#x60; refunds it as store credit at your store (plus your return bonus) instead of to the card.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [CreatePolicyReturnReceivedRequest] :create_policy_return_received_request 
     # @return [Array<(CreatePolicyReturnReceivedResponse, Integer, Hash)>] CreatePolicyReturnReceivedResponse data, response status code and response headers
     def create_policy_return_received_with_http_info(id, opts = {})
       if @api_client.config.debugging
@@ -50,12 +52,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_policy_return_received_request'])
 
       # return_type
       return_type = opts[:debug_return_type] || 'CreatePolicyReturnReceivedResponse'
@@ -81,25 +88,25 @@ module Crossly
     end
 
     # Open a return record on an order (rejects if another open return exists).
-    # @param order_id_reason_request [OrderIdReasonRequest] 
+    # @param create_return_request [CreateReturnRequest] 
     # @param [Hash] opts the optional parameters
     # @return [GetReturnResponse]
-    def create_return(order_id_reason_request, opts = {})
-      data, _status_code, _headers = create_return_with_http_info(order_id_reason_request, opts)
+    def create_return(create_return_request, opts = {})
+      data, _status_code, _headers = create_return_with_http_info(create_return_request, opts)
       data
     end
 
     # Open a return record on an order (rejects if another open return exists).
-    # @param order_id_reason_request [OrderIdReasonRequest] 
+    # @param create_return_request [CreateReturnRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetReturnResponse, Integer, Hash)>] GetReturnResponse data, response status code and response headers
-    def create_return_with_http_info(order_id_reason_request, opts = {})
+    def create_return_with_http_info(create_return_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ReturnsApi.create_return ...'
       end
-      # verify the required parameter 'order_id_reason_request' is set
-      if @api_client.config.client_side_validation && order_id_reason_request.nil?
-        fail ArgumentError, "Missing the required parameter 'order_id_reason_request' when calling ReturnsApi.create_return"
+      # verify the required parameter 'create_return_request' is set
+      if @api_client.config.client_side_validation && create_return_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_return_request' when calling ReturnsApi.create_return"
       end
       # resource path
       local_var_path = '/v1/returns'
@@ -121,7 +128,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(order_id_reason_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_return_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'GetReturnResponse'
@@ -286,6 +293,135 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateReturnLabelRequest] :create_return_label_request 
+    # @return [CreateReturnLabelResponse]
+    def create_return_label(id, opts = {})
+      data, _status_code, _headers = create_return_label_with_http_info(id, opts)
+      data
+    end
+
+    # Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateReturnLabelRequest] :create_return_label_request 
+    # @return [Array<(CreateReturnLabelResponse, Integer, Hash)>] CreateReturnLabelResponse data, response status code and response headers
+    def create_return_label_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ReturnsApi.create_return_label ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ReturnsApi.create_return_label"
+      end
+      # resource path
+      local_var_path = '/v1/returns/{id}/label'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_return_label_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateReturnLabelResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ReturnsApi.create_return_label",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ReturnsApi#create_return_label\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Send a return record's label link to the buyer through the order messages.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateReturnLabelResponse]
+    def create_return_label_send(id, opts = {})
+      data, _status_code, _headers = create_return_label_send_with_http_info(id, opts)
+      data
+    end
+
+    # Send a return record&#39;s label link to the buyer through the order messages.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateReturnLabelResponse, Integer, Hash)>] CreateReturnLabelResponse data, response status code and response headers
+    def create_return_label_send_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ReturnsApi.create_return_label_send ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ReturnsApi.create_return_label_send"
+      end
+      # resource path
+      local_var_path = '/v1/returns/{id}/label/send'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateReturnLabelResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ReturnsApi.create_return_label_send",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ReturnsApi#create_return_label_send\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get one return record.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
@@ -343,6 +479,128 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ReturnsApi#get_return\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # What an inspected or restocked return can do next (\"Back to selling\"): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth >= $100), rentals and wholesale apply. choices lists what applies now. Read-only.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetReturnBackToSellingResponse]
+    def get_return_back_to_selling(id, opts = {})
+      data, _status_code, _headers = get_return_back_to_selling_with_http_info(id, opts)
+      data
+    end
+
+    # What an inspected or restocked return can do next (\&quot;Back to selling\&quot;): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth &gt;&#x3D; $100), rentals and wholesale apply. choices lists what applies now. Read-only.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetReturnBackToSellingResponse, Integer, Hash)>] GetReturnBackToSellingResponse data, response status code and response headers
+    def get_return_back_to_selling_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ReturnsApi.get_return_back_to_selling ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ReturnsApi.get_return_back_to_selling"
+      end
+      # resource path
+      local_var_path = '/v1/returns/{id}/back-to-selling'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetReturnBackToSellingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ReturnsApi.get_return_back_to_selling",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ReturnsApi#get_return_back_to_selling\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetReturnRefundQuoteResponse]
+    def get_return_refund_quote(id, opts = {})
+      data, _status_code, _headers = get_return_refund_quote_with_http_info(id, opts)
+      data
+    end
+
+    # What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetReturnRefundQuoteResponse, Integer, Hash)>] GetReturnRefundQuoteResponse data, response status code and response headers
+    def get_return_refund_quote_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ReturnsApi.get_return_refund_quote ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ReturnsApi.get_return_refund_quote"
+      end
+      # resource path
+      local_var_path = '/v1/returns/{id}/refund-quote'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetReturnRefundQuoteResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ReturnsApi.get_return_refund_quote",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ReturnsApi#get_return_refund_quote\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -407,6 +665,10 @@ module Crossly
 
     # List returns. Default: your return records (the physical-return workflow), status=open|closed|<exact>. source=request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :status &#39;open&#39; (requested … inspected), &#39;closed&#39; (restocked, damaged, resold, cancelled) or one exact status.
+    # @option opts [String] :source &#39;request&#39;: the open buyer return requests from the Crossly marketplace instead of your return records.
+    # @option opts [Integer] :page  (default to 1)
+    # @option opts [Integer] :limit Page size, at most 100. (default to 25)
     # @option opts [String] :assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id.
     # @return [ListReturnsResponse]
     def list_returns(opts = {})
@@ -416,17 +678,37 @@ module Crossly
 
     # List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :status &#39;open&#39; (requested … inspected), &#39;closed&#39; (restocked, damaged, resold, cancelled) or one exact status.
+    # @option opts [String] :source &#39;request&#39;: the open buyer return requests from the Crossly marketplace instead of your return records.
+    # @option opts [Integer] :page 
+    # @option opts [Integer] :limit Page size, at most 100.
     # @option opts [String] :assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id.
     # @return [Array<(ListReturnsResponse, Integer, Hash)>] ListReturnsResponse data, response status code and response headers
     def list_returns_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ReturnsApi.list_returns ...'
       end
+      allowable_values = ["request"]
+      if @api_client.config.client_side_validation && opts[:'source'] && !allowable_values.include?(opts[:'source'])
+        fail ArgumentError, "invalid value for \"source\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling ReturnsApi.list_returns, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling ReturnsApi.list_returns, must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/v1/returns'
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'source'] = opts[:'source'] if !opts[:'source'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
       query_params[:'assignee'] = opts[:'assignee'] if !opts[:'assignee'].nil?
 
       # header parameters

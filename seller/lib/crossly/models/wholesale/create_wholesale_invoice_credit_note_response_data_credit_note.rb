@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -29,13 +29,13 @@ module Crossly
 
     attr_accessor :created_by_user_id
 
-    attr_accessor :buyer_user_id
-
-    attr_accessor :reason
+    attr_accessor :seller_user_id
 
     attr_accessor :amount_cents
 
-    attr_accessor :seller_user_id
+    attr_accessor :buyer_user_id
+
+    attr_accessor :reason
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -47,10 +47,10 @@ module Crossly
         :'invoice_id' => :'invoiceId',
         :'note' => :'note',
         :'created_by_user_id' => :'createdByUserId',
-        :'buyer_user_id' => :'buyerUserId',
-        :'reason' => :'reason',
+        :'seller_user_id' => :'sellerUserId',
         :'amount_cents' => :'amountCents',
-        :'seller_user_id' => :'sellerUserId'
+        :'buyer_user_id' => :'buyerUserId',
+        :'reason' => :'reason'
       }
     end
 
@@ -69,10 +69,10 @@ module Crossly
         :'invoice_id' => :'String',
         :'note' => :'String',
         :'created_by_user_id' => :'String',
-        :'buyer_user_id' => :'String',
-        :'reason' => :'String',
+        :'seller_user_id' => :'String',
         :'amount_cents' => :'Float',
-        :'seller_user_id' => :'String'
+        :'buyer_user_id' => :'String',
+        :'reason' => :'String'
       }
     end
 
@@ -82,7 +82,7 @@ module Crossly
         :'number',
         :'note',
         :'created_by_user_id',
-        :'reason',
+        :'reason'
       ])
     end
 
@@ -129,20 +129,20 @@ module Crossly
         self.created_by_user_id = attributes[:'created_by_user_id']
       end
 
-      if attributes.key?(:'buyer_user_id')
-        self.buyer_user_id = attributes[:'buyer_user_id']
-      end
-
-      if attributes.key?(:'reason')
-        self.reason = attributes[:'reason']
+      if attributes.key?(:'seller_user_id')
+        self.seller_user_id = attributes[:'seller_user_id']
       end
 
       if attributes.key?(:'amount_cents')
         self.amount_cents = attributes[:'amount_cents']
       end
 
-      if attributes.key?(:'seller_user_id')
-        self.seller_user_id = attributes[:'seller_user_id']
+      if attributes.key?(:'buyer_user_id')
+        self.buyer_user_id = attributes[:'buyer_user_id']
+      end
+
+      if attributes.key?(:'reason')
+        self.reason = attributes[:'reason']
       end
     end
 
@@ -166,16 +166,16 @@ module Crossly
         invalid_properties.push('invalid value for "invoice_id", invoice_id cannot be nil.')
       end
 
-      if @buyer_user_id.nil?
-        invalid_properties.push('invalid value for "buyer_user_id", buyer_user_id cannot be nil.')
+      if @seller_user_id.nil?
+        invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
       end
 
       if @amount_cents.nil?
         invalid_properties.push('invalid value for "amount_cents", amount_cents cannot be nil.')
       end
 
-      if @seller_user_id.nil?
-        invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
+      if @buyer_user_id.nil?
+        invalid_properties.push('invalid value for "buyer_user_id", buyer_user_id cannot be nil.')
       end
 
       invalid_properties
@@ -188,9 +188,9 @@ module Crossly
       return false if @created_at.nil?
       return false if @kind.nil?
       return false if @invoice_id.nil?
-      return false if @buyer_user_id.nil?
-      return false if @amount_cents.nil?
       return false if @seller_user_id.nil?
+      return false if @amount_cents.nil?
+      return false if @buyer_user_id.nil?
       true
     end
 
@@ -206,10 +206,10 @@ module Crossly
           invoice_id == o.invoice_id &&
           note == o.note &&
           created_by_user_id == o.created_by_user_id &&
-          buyer_user_id == o.buyer_user_id &&
-          reason == o.reason &&
+          seller_user_id == o.seller_user_id &&
           amount_cents == o.amount_cents &&
-          seller_user_id == o.seller_user_id
+          buyer_user_id == o.buyer_user_id &&
+          reason == o.reason
     end
 
     # @see the `==` method
@@ -221,7 +221,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [number, id, created_at, kind, invoice_id, note, created_by_user_id, buyer_user_id, reason, amount_cents, seller_user_id].hash
+      [number, id, created_at, kind, invoice_id, note, created_by_user_id, seller_user_id, amount_cents, buyer_user_id, reason].hash
     end
 
     # Builds the object from hash

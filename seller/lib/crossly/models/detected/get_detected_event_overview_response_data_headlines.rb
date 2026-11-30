@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -16,23 +16,23 @@ require 'time'
 module Crossly
   # Headline keys per topic card, in order.
   class GetDetectedEventOverviewResponseDataHeadlines
+    attr_accessor :sales
+
     attr_accessor :listings
 
     attr_accessor :orders
 
     attr_accessor :account
 
-    attr_accessor :sales
-
     attr_accessor :buyers
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'sales' => :'sales',
         :'listings' => :'listings',
         :'orders' => :'orders',
         :'account' => :'account',
-        :'sales' => :'sales',
         :'buyers' => :'buyers'
       }
     end
@@ -45,10 +45,10 @@ module Crossly
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'sales' => :'Array<String>',
         :'listings' => :'Array<String>',
         :'orders' => :'Array<String>',
         :'account' => :'Array<String>',
-        :'sales' => :'Array<String>',
         :'buyers' => :'Array<String>'
       }
     end
@@ -74,6 +74,12 @@ module Crossly
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'sales')
+        if (value = attributes[:'sales']).is_a?(Array)
+          self.sales = value
+        end
+      end
+
       if attributes.key?(:'listings')
         if (value = attributes[:'listings']).is_a?(Array)
           self.listings = value
@@ -92,12 +98,6 @@ module Crossly
         end
       end
 
-      if attributes.key?(:'sales')
-        if (value = attributes[:'sales']).is_a?(Array)
-          self.sales = value
-        end
-      end
-
       if attributes.key?(:'buyers')
         if (value = attributes[:'buyers']).is_a?(Array)
           self.buyers = value
@@ -109,6 +109,10 @@ module Crossly
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
+      if @sales.nil?
+        invalid_properties.push('invalid value for "sales", sales cannot be nil.')
+      end
+
       if @listings.nil?
         invalid_properties.push('invalid value for "listings", listings cannot be nil.')
       end
@@ -121,10 +125,6 @@ module Crossly
         invalid_properties.push('invalid value for "account", account cannot be nil.')
       end
 
-      if @sales.nil?
-        invalid_properties.push('invalid value for "sales", sales cannot be nil.')
-      end
-
       if @buyers.nil?
         invalid_properties.push('invalid value for "buyers", buyers cannot be nil.')
       end
@@ -135,10 +135,10 @@ module Crossly
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
+      return false if @sales.nil?
       return false if @listings.nil?
       return false if @orders.nil?
       return false if @account.nil?
-      return false if @sales.nil?
       return false if @buyers.nil?
       true
     end
@@ -148,10 +148,10 @@ module Crossly
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          sales == o.sales &&
           listings == o.listings &&
           orders == o.orders &&
           account == o.account &&
-          sales == o.sales &&
           buyers == o.buyers
     end
 
@@ -164,7 +164,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [listings, orders, account, sales, buyers].hash
+      [sales, listings, orders, account, buyers].hash
     end
 
     # Builds the object from hash

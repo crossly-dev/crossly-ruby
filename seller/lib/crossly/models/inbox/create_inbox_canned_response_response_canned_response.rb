@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -23,13 +23,13 @@ module Crossly
 
     attr_accessor :user_id
 
+    attr_accessor :sort_order
+
     attr_accessor :title
 
     attr_accessor :body
 
     attr_accessor :surface
-
-    attr_accessor :sort_order
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -38,10 +38,10 @@ module Crossly
         :'name' => :'name',
         :'created_at' => :'createdAt',
         :'user_id' => :'userId',
+        :'sort_order' => :'sortOrder',
         :'title' => :'title',
         :'body' => :'body',
-        :'surface' => :'surface',
-        :'sort_order' => :'sortOrder'
+        :'surface' => :'surface'
       }
     end
 
@@ -57,10 +57,10 @@ module Crossly
         :'name' => :'String',
         :'created_at' => :'Time',
         :'user_id' => :'String',
+        :'sort_order' => :'Float',
         :'title' => :'String',
         :'body' => :'String',
-        :'surface' => :'String',
-        :'sort_order' => :'Float'
+        :'surface' => :'String'
       }
     end
 
@@ -102,6 +102,10 @@ module Crossly
         self.user_id = attributes[:'user_id']
       end
 
+      if attributes.key?(:'sort_order')
+        self.sort_order = attributes[:'sort_order']
+      end
+
       if attributes.key?(:'title')
         self.title = attributes[:'title']
       end
@@ -112,10 +116,6 @@ module Crossly
 
       if attributes.key?(:'surface')
         self.surface = attributes[:'surface']
-      end
-
-      if attributes.key?(:'sort_order')
-        self.sort_order = attributes[:'sort_order']
       end
     end
 
@@ -139,16 +139,16 @@ module Crossly
         invalid_properties.push('invalid value for "user_id", user_id cannot be nil.')
       end
 
+      if @sort_order.nil?
+        invalid_properties.push('invalid value for "sort_order", sort_order cannot be nil.')
+      end
+
       if @body.nil?
         invalid_properties.push('invalid value for "body", body cannot be nil.')
       end
 
       if @surface.nil?
         invalid_properties.push('invalid value for "surface", surface cannot be nil.')
-      end
-
-      if @sort_order.nil?
-        invalid_properties.push('invalid value for "sort_order", sort_order cannot be nil.')
       end
 
       invalid_properties
@@ -161,9 +161,9 @@ module Crossly
       return false if @name.nil?
       return false if @created_at.nil?
       return false if @user_id.nil?
+      return false if @sort_order.nil?
       return false if @body.nil?
       return false if @surface.nil?
-      return false if @sort_order.nil?
       true
     end
 
@@ -176,10 +176,10 @@ module Crossly
           name == o.name &&
           created_at == o.created_at &&
           user_id == o.user_id &&
+          sort_order == o.sort_order &&
           title == o.title &&
           body == o.body &&
-          surface == o.surface &&
-          sort_order == o.sort_order
+          surface == o.surface
     end
 
     # @see the `==` method
@@ -191,7 +191,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, created_at, user_id, title, body, surface, sort_order].hash
+      [id, name, created_at, user_id, sort_order, title, body, surface].hash
     end
 
     # Builds the object from hash

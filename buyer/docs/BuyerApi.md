@@ -271,6 +271,7 @@ All URIs are relative to *https://crossly.net/api*
 | [**list_buyer_size_memory_prompts**](BuyerApi.md#list_buyer_size_memory_prompts) | **GET** /v1/buyer/size-memory/prompts | Delivered orders with a size that you haven’t said how they fit (the last 60 days). |
 | [**list_buyer_size_memory_sizes**](BuyerApi.md#list_buyer_size_memory_sizes) | **GET** /v1/buyer/size-memory/sizes | The sizes learned from what you bought and kept, by kind of item (shoes, tops, bottoms, dresses, outerwear) and department. |
 | [**list_buyer_splits**](BuyerApi.md#list_buyer_splits) | **GET** /v1/buyer/splits | Purchases you split, with each share’s status. |
+| [**list_buyer_store_credit**](BuyerApi.md#list_buyer_store_credit) | **GET** /v1/buyer/store-credit | Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout. |
 | [**list_buyer_store_listings**](BuyerApi.md#list_buyer_store_listings) | **GET** /v1/buyer/stores/{slug}/listings | A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges. |
 | [**list_buyer_subscriptions**](BuyerApi.md#list_buyer_subscriptions) | **GET** /v1/buyer/subscriptions | Your subscribe &amp; save standing orders. |
 | [**list_buyer_together**](BuyerApi.md#list_buyer_together) | **GET** /v1/buyer/together | Shop-together rooms you are in. |
@@ -18194,6 +18195,70 @@ This endpoint does not need any parameter.
 ### Return type
 
 **BuyerResponse3**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_buyer_store_credit
+
+> <ListBuyerStoreCreditResponse> list_buyer_store_credit
+
+Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly_buyer'
+# setup authorization
+CrosslyBuyer.configure do |config|
+  # Configure Bearer authorization: BuyerOAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = CrosslyBuyer::BuyerApi.new
+
+begin
+  # Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+  result = api_instance.list_buyer_store_credit
+  p result
+rescue CrosslyBuyer::ApiError => e
+  puts "Error when calling BuyerApi->list_buyer_store_credit: #{e}"
+end
+```
+
+#### Using the list_buyer_store_credit_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListBuyerStoreCreditResponse>, Integer, Hash)> list_buyer_store_credit_with_http_info
+
+```ruby
+begin
+  # Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+  data, status_code, headers = api_instance.list_buyer_store_credit_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListBuyerStoreCreditResponse>
+rescue CrosslyBuyer::ApiError => e
+  puts "Error when calling BuyerApi->list_buyer_store_credit_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListBuyerStoreCreditResponse**
 
 ### Authorization
 

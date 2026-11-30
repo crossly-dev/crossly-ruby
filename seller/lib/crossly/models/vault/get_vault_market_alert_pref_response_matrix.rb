@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -21,9 +21,9 @@ module Crossly
 
     attr_accessor :price
 
-    attr_accessor :auction
-
     attr_accessor :follow
+
+    attr_accessor :auction
 
     attr_accessor :prediction
 
@@ -55,8 +55,8 @@ module Crossly
         :'fill' => :'fill',
         :'account' => :'account',
         :'price' => :'price',
-        :'auction' => :'auction',
         :'follow' => :'follow',
+        :'auction' => :'auction',
         :'prediction' => :'prediction',
         :'option_expiry' => :'option_expiry',
         :'margin_call' => :'margin_call',
@@ -83,8 +83,8 @@ module Crossly
         :'fill' => :'GetVaultMarketAlertPrefResponseMatrixFill',
         :'account' => :'GetVaultMarketAlertPrefResponseMatrixFill',
         :'price' => :'GetVaultMarketAlertPrefResponseMatrixFill',
-        :'auction' => :'GetVaultMarketAlertPrefResponseMatrixFill',
         :'follow' => :'GetVaultMarketAlertPrefResponseMatrixFill',
+        :'auction' => :'GetVaultMarketAlertPrefResponseMatrixFill',
         :'prediction' => :'GetVaultMarketAlertPrefResponseMatrixFill',
         :'option_expiry' => :'GetVaultMarketAlertPrefResponseMatrixFill',
         :'margin_call' => :'GetVaultMarketAlertPrefResponseMatrixFill',
@@ -133,12 +133,12 @@ module Crossly
         self.price = attributes[:'price']
       end
 
-      if attributes.key?(:'auction')
-        self.auction = attributes[:'auction']
-      end
-
       if attributes.key?(:'follow')
         self.follow = attributes[:'follow']
+      end
+
+      if attributes.key?(:'auction')
+        self.auction = attributes[:'auction']
       end
 
       if attributes.key?(:'prediction')
@@ -206,12 +206,12 @@ module Crossly
         invalid_properties.push('invalid value for "price", price cannot be nil.')
       end
 
-      if @auction.nil?
-        invalid_properties.push('invalid value for "auction", auction cannot be nil.')
-      end
-
       if @follow.nil?
         invalid_properties.push('invalid value for "follow", follow cannot be nil.')
+      end
+
+      if @auction.nil?
+        invalid_properties.push('invalid value for "auction", auction cannot be nil.')
       end
 
       if @prediction.nil?
@@ -271,8 +271,8 @@ module Crossly
       return false if @fill.nil?
       return false if @account.nil?
       return false if @price.nil?
-      return false if @auction.nil?
       return false if @follow.nil?
+      return false if @auction.nil?
       return false if @prediction.nil?
       return false if @option_expiry.nil?
       return false if @margin_call.nil?
@@ -296,8 +296,8 @@ module Crossly
           fill == o.fill &&
           account == o.account &&
           price == o.price &&
-          auction == o.auction &&
           follow == o.follow &&
+          auction == o.auction &&
           prediction == o.prediction &&
           option_expiry == o.option_expiry &&
           margin_call == o.margin_call &&
@@ -321,7 +321,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [fill, account, price, auction, follow, prediction, option_expiry, margin_call, adl, p2p_loan, market_open, receipt_token, set_goal, share_offering, share_vote, option_settlement, prediction_odds].hash
+      [fill, account, price, follow, auction, prediction, option_expiry, margin_call, adl, p2p_loan, market_open, receipt_token, set_goal, share_offering, share_vote, option_settlement, prediction_odds].hash
     end
 
     # Builds the object from hash

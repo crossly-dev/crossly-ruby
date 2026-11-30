@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -147,19 +147,19 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @email.nil?
-      email_validator = EnumAttributeValidator.new('String', ["unavailable", "off", "send", "quiet"])
+      email_validator = EnumAttributeValidator.new('String', ["off", "unavailable", "send", "quiet"])
       return false unless email_validator.valid?(@email)
       return false if @push.nil?
-      push_validator = EnumAttributeValidator.new('String', ["unavailable", "off", "send", "quiet"])
+      push_validator = EnumAttributeValidator.new('String', ["off", "unavailable", "send", "quiet"])
       return false unless push_validator.valid?(@push)
       return false if @telegram.nil?
-      telegram_validator = EnumAttributeValidator.new('String', ["unavailable", "off", "send", "quiet"])
+      telegram_validator = EnumAttributeValidator.new('String', ["off", "unavailable", "send", "quiet"])
       return false unless telegram_validator.valid?(@telegram)
       return false if @webhook.nil?
-      webhook_validator = EnumAttributeValidator.new('String', ["unavailable", "off", "send", "quiet"])
+      webhook_validator = EnumAttributeValidator.new('String', ["off", "unavailable", "send", "quiet"])
       return false unless webhook_validator.valid?(@webhook)
       return false if @terminal.nil?
-      terminal_validator = EnumAttributeValidator.new('String', ["unavailable", "off", "send", "quiet"])
+      terminal_validator = EnumAttributeValidator.new('String', ["off", "unavailable", "send", "quiet"])
       return false unless terminal_validator.valid?(@terminal)
       true
     end
@@ -167,7 +167,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] email Object to be assigned
     def email=(email)
-      validator = EnumAttributeValidator.new('String', ["unavailable", "off", "send", "quiet"])
+      validator = EnumAttributeValidator.new('String', ["off", "unavailable", "send", "quiet"])
       unless validator.valid?(email)
         fail ArgumentError, "invalid value for \"email\", must be one of #{validator.allowable_values}."
       end
@@ -177,7 +177,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] push Object to be assigned
     def push=(push)
-      validator = EnumAttributeValidator.new('String', ["unavailable", "off", "send", "quiet"])
+      validator = EnumAttributeValidator.new('String', ["off", "unavailable", "send", "quiet"])
       unless validator.valid?(push)
         fail ArgumentError, "invalid value for \"push\", must be one of #{validator.allowable_values}."
       end
@@ -187,7 +187,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] telegram Object to be assigned
     def telegram=(telegram)
-      validator = EnumAttributeValidator.new('String', ["unavailable", "off", "send", "quiet"])
+      validator = EnumAttributeValidator.new('String', ["off", "unavailable", "send", "quiet"])
       unless validator.valid?(telegram)
         fail ArgumentError, "invalid value for \"telegram\", must be one of #{validator.allowable_values}."
       end
@@ -197,7 +197,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] webhook Object to be assigned
     def webhook=(webhook)
-      validator = EnumAttributeValidator.new('String', ["unavailable", "off", "send", "quiet"])
+      validator = EnumAttributeValidator.new('String', ["off", "unavailable", "send", "quiet"])
       unless validator.valid?(webhook)
         fail ArgumentError, "invalid value for \"webhook\", must be one of #{validator.allowable_values}."
       end
@@ -207,7 +207,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] terminal Object to be assigned
     def terminal=(terminal)
-      validator = EnumAttributeValidator.new('String', ["unavailable", "off", "send", "quiet"])
+      validator = EnumAttributeValidator.new('String', ["off", "unavailable", "send", "quiet"])
       unless validator.valid?(terminal)
         fail ArgumentError, "invalid value for \"terminal\", must be one of #{validator.allowable_values}."
       end

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -67,6 +67,9 @@ module Crossly
 
     attr_accessor :health_score
 
+    # P(sells in the next 30 days), 0..1 (api-engage analytics/predictive/sell-probability.ts): null when the row has nothing left to sell (sold, ended) or is not live anywhere.
+    attr_accessor :sell_probability
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -95,7 +98,8 @@ module Crossly
         :'cost_known' => :'costKnown',
         :'details_pending' => :'detailsPending',
         :'last_activity_at' => :'lastActivityAt',
-        :'health_score' => :'healthScore'
+        :'health_score' => :'healthScore',
+        :'sell_probability' => :'sellProbability'
       }
     end
 
@@ -132,7 +136,8 @@ module Crossly
         :'cost_known' => :'Boolean',
         :'details_pending' => :'Boolean',
         :'last_activity_at' => :'String',
-        :'health_score' => :'Float'
+        :'health_score' => :'Float',
+        :'sell_probability' => :'Float'
       }
     end
 
@@ -153,6 +158,7 @@ module Crossly
         :'margin_rate',
         :'days_to_sell',
         :'last_activity_at',
+        :'sell_probability'
       ])
     end
 
@@ -278,6 +284,10 @@ module Crossly
       if attributes.key?(:'health_score')
         self.health_score = attributes[:'health_score']
       end
+
+      if attributes.key?(:'sell_probability')
+        self.sell_probability = attributes[:'sell_probability']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -383,7 +393,8 @@ module Crossly
           cost_known == o.cost_known &&
           details_pending == o.details_pending &&
           last_activity_at == o.last_activity_at &&
-          health_score == o.health_score
+          health_score == o.health_score &&
+          sell_probability == o.sell_probability
     end
 
     # @see the `==` method
@@ -395,7 +406,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [listing_id, inventory_item_ids, title, image_url, brand, category_main, condition, size, status, price_cents, first_listed_at, days_listed, channels, views, favorites, offers, conversations, units_sold, net_sales_cents, net_profit_cents, margin_rate, days_to_sell, cost_known, details_pending, last_activity_at, health_score].hash
+      [listing_id, inventory_item_ids, title, image_url, brand, category_main, condition, size, status, price_cents, first_listed_at, days_listed, channels, views, favorites, offers, conversations, units_sold, net_sales_cents, net_profit_cents, margin_rate, days_to_sell, cost_known, details_pending, last_activity_at, health_score, sell_probability].hash
     end
 
     # Builds the object from hash

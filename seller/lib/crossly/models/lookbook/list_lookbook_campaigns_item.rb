@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -21,6 +21,10 @@ module Crossly
 
     attr_accessor :status
 
+    attr_accessor :seller_user_id
+
+    attr_accessor :error
+
     attr_accessor :subject
 
     attr_accessor :started_at
@@ -28,10 +32,6 @@ module Crossly
     attr_accessor :finished_at
 
     attr_accessor :skipped_count
-
-    attr_accessor :error
-
-    attr_accessor :seller_user_id
 
     attr_accessor :scheduled_at
 
@@ -71,12 +71,12 @@ module Crossly
         :'id' => :'id',
         :'created_at' => :'createdAt',
         :'status' => :'status',
+        :'seller_user_id' => :'sellerUserId',
+        :'error' => :'error',
         :'subject' => :'subject',
         :'started_at' => :'startedAt',
         :'finished_at' => :'finishedAt',
         :'skipped_count' => :'skippedCount',
-        :'error' => :'error',
-        :'seller_user_id' => :'sellerUserId',
         :'scheduled_at' => :'scheduledAt',
         :'design_version' => :'designVersion',
         :'collection_id' => :'collectionId',
@@ -107,12 +107,12 @@ module Crossly
         :'id' => :'String',
         :'created_at' => :'Time',
         :'status' => :'String',
+        :'seller_user_id' => :'String',
+        :'error' => :'String',
         :'subject' => :'String',
         :'started_at' => :'Time',
         :'finished_at' => :'Time',
         :'skipped_count' => :'Float',
-        :'error' => :'String',
-        :'seller_user_id' => :'String',
         :'scheduled_at' => :'Time',
         :'design_version' => :'Float',
         :'collection_id' => :'String',
@@ -135,9 +135,9 @@ module Crossly
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'error',
         :'started_at',
         :'finished_at',
-        :'error',
         :'idempotency_key',
         :'credential_id',
         :'preheader',
@@ -172,6 +172,14 @@ module Crossly
         self.status = attributes[:'status']
       end
 
+      if attributes.key?(:'seller_user_id')
+        self.seller_user_id = attributes[:'seller_user_id']
+      end
+
+      if attributes.key?(:'error')
+        self.error = attributes[:'error']
+      end
+
       if attributes.key?(:'subject')
         self.subject = attributes[:'subject']
       end
@@ -186,14 +194,6 @@ module Crossly
 
       if attributes.key?(:'skipped_count')
         self.skipped_count = attributes[:'skipped_count']
-      end
-
-      if attributes.key?(:'error')
-        self.error = attributes[:'error']
-      end
-
-      if attributes.key?(:'seller_user_id')
-        self.seller_user_id = attributes[:'seller_user_id']
       end
 
       if attributes.key?(:'scheduled_at')
@@ -277,16 +277,16 @@ module Crossly
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
+      if @seller_user_id.nil?
+        invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
+      end
+
       if @subject.nil?
         invalid_properties.push('invalid value for "subject", subject cannot be nil.')
       end
 
       if @skipped_count.nil?
         invalid_properties.push('invalid value for "skipped_count", skipped_count cannot be nil.')
-      end
-
-      if @seller_user_id.nil?
-        invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
       end
 
       if @scheduled_at.nil?
@@ -346,9 +346,9 @@ module Crossly
       return false if @id.nil?
       return false if @created_at.nil?
       return false if @status.nil?
+      return false if @seller_user_id.nil?
       return false if @subject.nil?
       return false if @skipped_count.nil?
-      return false if @seller_user_id.nil?
       return false if @scheduled_at.nil?
       return false if @design_version.nil?
       return false if @collection_id.nil?
@@ -372,12 +372,12 @@ module Crossly
           id == o.id &&
           created_at == o.created_at &&
           status == o.status &&
+          seller_user_id == o.seller_user_id &&
+          error == o.error &&
           subject == o.subject &&
           started_at == o.started_at &&
           finished_at == o.finished_at &&
           skipped_count == o.skipped_count &&
-          error == o.error &&
-          seller_user_id == o.seller_user_id &&
           scheduled_at == o.scheduled_at &&
           design_version == o.design_version &&
           collection_id == o.collection_id &&
@@ -405,7 +405,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, status, subject, started_at, finished_at, skipped_count, error, seller_user_id, scheduled_at, design_version, collection_id, idempotency_key, credential_id, preheader, intro, footer_address, recipients_total, sent_count, failed_count, opened_count, clicked_count, bounced_count, unsubscribed_count, created_via].hash
+      [id, created_at, status, seller_user_id, error, subject, started_at, finished_at, skipped_count, scheduled_at, design_version, collection_id, idempotency_key, credential_id, preheader, intro, footer_address, recipients_total, sent_count, failed_count, opened_count, clicked_count, bounced_count, unsubscribed_count, created_via].hash
     end
 
     # Builds the object from hash

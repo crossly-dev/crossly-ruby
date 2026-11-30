@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -35,6 +35,8 @@ module Crossly
 
     attr_accessor :after
 
+    attr_accessor :release
+
     attr_accessor :world
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -50,6 +52,7 @@ module Crossly
         :'promotion' => :'promotion',
         :'fulfilment' => :'fulfilment',
         :'after' => :'after',
+        :'release' => :'release',
         :'world' => :'world'
       }
     end
@@ -72,6 +75,7 @@ module Crossly
         :'promotion' => :'CreateBrandingDropPublishResponseDataConfigPromotion',
         :'fulfilment' => :'CreateBrandingDropPublishResponseDataConfigFulfilment',
         :'after' => :'ListBrandingDropsItemConfigAfter',
+        :'release' => :'ListBrandingDropsItemConfigRelease',
         :'world' => :'CreateBrandingDropPublishResponseDataConfigWorld'
       }
     end
@@ -138,6 +142,10 @@ module Crossly
         self.after = attributes[:'after']
       end
 
+      if attributes.key?(:'release')
+        self.release = attributes[:'release']
+      end
+
       if attributes.key?(:'world')
         self.world = attributes[:'world']
       end
@@ -187,6 +195,10 @@ module Crossly
         invalid_properties.push('invalid value for "after", after cannot be nil.')
       end
 
+      if @release.nil?
+        invalid_properties.push('invalid value for "release", release cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -203,6 +215,7 @@ module Crossly
       return false if @promotion.nil?
       return false if @fulfilment.nil?
       return false if @after.nil?
+      return false if @release.nil?
       true
     end
 
@@ -221,6 +234,7 @@ module Crossly
           promotion == o.promotion &&
           fulfilment == o.fulfilment &&
           after == o.after &&
+          release == o.release &&
           world == o.world
     end
 
@@ -233,7 +247,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [what, where, format, access, limits, pricing, schedule, promotion, fulfilment, after, world].hash
+      [what, where, format, access, limits, pricing, schedule, promotion, fulfilment, after, release, world].hash
     end
 
     # Builds the object from hash

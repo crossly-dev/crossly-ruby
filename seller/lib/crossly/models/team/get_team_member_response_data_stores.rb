@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -39,6 +39,14 @@ module Crossly
 
     attr_accessor :updated_at
 
+    # The saved team role it follows (team-custom-roles), with its name; null = not following one.
+    attr_accessor :role_id
+
+    attr_accessor :role_name
+
+    # What it holds on top of the role (empty when not following one).
+    attr_accessor :overrides
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -51,7 +59,10 @@ module Crossly
         :'preset_label' => :'presetLabel',
         :'legacy' => :'legacy',
         :'summary' => :'summary',
-        :'updated_at' => :'updatedAt'
+        :'updated_at' => :'updatedAt',
+        :'role_id' => :'roleId',
+        :'role_name' => :'roleName',
+        :'overrides' => :'overrides'
       }
     end
 
@@ -72,7 +83,10 @@ module Crossly
         :'preset_label' => :'String',
         :'legacy' => :'Boolean',
         :'summary' => :'String',
-        :'updated_at' => :'String'
+        :'updated_at' => :'String',
+        :'role_id' => :'String',
+        :'role_name' => :'String',
+        :'overrides' => :'Array<String>'
       }
     end
 
@@ -82,6 +96,9 @@ module Crossly
         :'storefront_id',
         :'preset',
         :'preset_label',
+        :'role_id',
+        :'role_name',
+        :'overrides'
       ])
     end
 
@@ -140,6 +157,20 @@ module Crossly
 
       if attributes.key?(:'updated_at')
         self.updated_at = attributes[:'updated_at']
+      end
+
+      if attributes.key?(:'role_id')
+        self.role_id = attributes[:'role_id']
+      end
+
+      if attributes.key?(:'role_name')
+        self.role_name = attributes[:'role_name']
+      end
+
+      if attributes.key?(:'overrides')
+        if (value = attributes[:'overrides']).is_a?(Array)
+          self.overrides = value
+        end
       end
     end
 
@@ -205,7 +236,10 @@ module Crossly
           preset_label == o.preset_label &&
           legacy == o.legacy &&
           summary == o.summary &&
-          updated_at == o.updated_at
+          updated_at == o.updated_at &&
+          role_id == o.role_id &&
+          role_name == o.role_name &&
+          overrides == o.overrides
     end
 
     # @see the `==` method
@@ -217,7 +251,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [storefront_id, key, store_name, permissions, limits, preset, preset_label, legacy, summary, updated_at].hash
+      [storefront_id, key, store_name, permissions, limits, preset, preset_label, legacy, summary, updated_at, role_id, role_name, overrides].hash
     end
 
     # Builds the object from hash

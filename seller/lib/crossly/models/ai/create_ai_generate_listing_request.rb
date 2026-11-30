@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -27,6 +27,8 @@ module Crossly
 
     attr_accessor :model
 
+    attr_accessor :template_id
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -35,7 +37,8 @@ module Crossly
         :'category' => :'category',
         :'condition' => :'condition',
         :'notes' => :'notes',
-        :'model' => :'model'
+        :'model' => :'model',
+        :'template_id' => :'templateId'
       }
     end
 
@@ -52,7 +55,8 @@ module Crossly
         :'category' => :'String',
         :'condition' => :'String',
         :'notes' => :'String',
-        :'model' => :'String'
+        :'model' => :'String',
+        :'template_id' => :'String'
       }
     end
 
@@ -102,6 +106,10 @@ module Crossly
       if attributes.key?(:'model')
         self.model = attributes[:'model']
       end
+
+      if attributes.key?(:'template_id')
+        self.template_id = attributes[:'template_id']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -132,7 +140,8 @@ module Crossly
           category == o.category &&
           condition == o.condition &&
           notes == o.notes &&
-          model == o.model
+          model == o.model &&
+          template_id == o.template_id
     end
 
     # @see the `==` method
@@ -144,7 +153,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [image_urls, brand, category, condition, notes, model].hash
+      [image_urls, brand, category, condition, notes, model, template_id].hash
     end
 
     # Builds the object from hash

@@ -4,9 +4,10 @@ All URIs are relative to *https://crossly.net/api*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
-| [**create_branding_drop**](BrandingApi.md#create_branding_drop) | **POST** /v1/branding/drops | Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing. |
+| [**create_branding_drop**](BrandingApi.md#create_branding_drop) | **POST** /v1/branding/drops | Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state). |
 | [**create_branding_drop_control**](BrandingApi.md#create_branding_drop_control) | **POST** /v1/branding/drops/{id}/controls/{control} | Live controls: pause, resume, extend (body endsAt), release-wave, end, draw (raffle). |
 | [**create_branding_drop_publish**](BrandingApi.md#create_branding_drop_publish) | **POST** /v1/branding/drops/{id}/publish | Publish: scheduled, or pending_review for a brand partner without self-publish. Brand partners need a verified business on Stripe (403 business_verification_required). |
+| [**create_branding_drop_release_retry**](BrandingApi.md#create_branding_drop_release_retry) | **POST** /v1/branding/drops/{id}/releases/{platform}/retry | Drop everywhere: resend one marketplace&#39;s failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop&#39;s &#x60;releases&#x60; rows show each marketplace&#39;s state. 409 before the marketplaces&#39; turn or after the drop is over. |
 | [**create_branding_drop_restock_run**](BrandingApi.md#create_branding_drop_restock_run) | **POST** /v1/branding/drops/{id}/restock-run | Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after). |
 | [**create_branding_event_cancel**](BrandingApi.md#create_branding_event_cancel) | **POST** /v1/branding/events/{id}/cancel | Cancel a published event with the reason attendees see. |
 | [**create_branding_event_check_in**](BrandingApi.md#create_branding_event_check_in) | **POST** /v1/branding/events/{id}/check-in | Check a ticket in at the door by its QR token. |
@@ -21,6 +22,7 @@ All URIs are relative to *https://crossly.net/api*
 | [**list_branding_brand_seller_search**](BrandingApi.md#list_branding_brand_seller_search) | **GET** /v1/branding/brand/sellers/search | Find a store to authorise by its name or slug (?q&#x3D;, at least 2 characters). |
 | [**list_branding_brand_sellers**](BrandingApi.md#list_branding_brand_sellers) | **GET** /v1/branding/brand/sellers | Your authorised sellers (approved brand partners), each with its store name and status. |
 | [**list_branding_drop_buyers**](BrandingApi.md#list_branding_drop_buyers) | **GET** /v1/branding/drops/{id}/buyers | A drop&#39;s buyers: public username, units claimed, order id and when, oldest first. |
+| [**list_branding_drop_vault_fulfilment**](BrandingApi.md#list_branding_drop_vault_fulfilment) | **GET** /v1/branding/drops/{id}/vault-fulfilment | A vault-held drop&#39;s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking. |
 | [**list_branding_drops**](BrandingApi.md#list_branding_drops) | **GET** /v1/branding/drops | Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all. |
 | [**update_branding_brand**](BrandingApi.md#update_branding_brand) | **PATCH** /v1/branding/brand | Edit your brand profile: logoUrl, bannerUrl, story, links. |
 | [**update_branding_brand_seller**](BrandingApi.md#update_branding_brand_seller) | **PUT** /v1/branding/brand/sellers | Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }. |
@@ -33,7 +35,7 @@ All URIs are relative to *https://crossly.net/api*
 
 > <CreateBrandingDropResponse> create_branding_drop(create_branding_drop_request)
 
-Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
+Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
 
 ### Examples
 
@@ -50,7 +52,7 @@ api_instance = Crossly::BrandingApi.new
 create_branding_drop_request = Crossly::CreateBrandingDropRequest.new({name: 'name_example', config: { key: 3.56}}) # CreateBrandingDropRequest | 
 
 begin
-  # Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
+  # Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
   result = api_instance.create_branding_drop(create_branding_drop_request)
   p result
 rescue Crossly::ApiError => e
@@ -66,7 +68,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
+  # Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
   data, status_code, headers = api_instance.create_branding_drop_with_http_info(create_branding_drop_request)
   p status_code # => 2xx
   p headers # => { ... }
@@ -225,6 +227,75 @@ end
 ### Return type
 
 **CreateBrandingDropPublishResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## create_branding_drop_release_retry
+
+> <CreateBrandingDropReleaseRetryResponse> create_branding_drop_release_retry(id, platform)
+
+Drop everywhere: resend one marketplace's failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop's `releases` rows show each marketplace's state. 409 before the marketplaces' turn or after the drop is over.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::BrandingApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+platform = 'platform_example' # String | 
+
+begin
+  # Drop everywhere: resend one marketplace's failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop's `releases` rows show each marketplace's state. 409 before the marketplaces' turn or after the drop is over.
+  result = api_instance.create_branding_drop_release_retry(id, platform)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling BrandingApi->create_branding_drop_release_retry: #{e}"
+end
+```
+
+#### Using the create_branding_drop_release_retry_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateBrandingDropReleaseRetryResponse>, Integer, Hash)> create_branding_drop_release_retry_with_http_info(id, platform)
+
+```ruby
+begin
+  # Drop everywhere: resend one marketplace's failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop's `releases` rows show each marketplace's state. 409 before the marketplaces' turn or after the drop is over.
+  data, status_code, headers = api_instance.create_branding_drop_release_retry_with_http_info(id, platform)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateBrandingDropReleaseRetryResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling BrandingApi->create_branding_drop_release_retry_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **platform** | **String** |  |  |
+
+### Return type
+
+**CreateBrandingDropReleaseRetryResponse**
 
 ### Authorization
 
@@ -1162,6 +1233,73 @@ end
 ### Return type
 
 **ListBrandingDropBuyersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_branding_drop_vault_fulfilment
+
+> <ListLiveStreamVaultFulfilmentResponse> list_branding_drop_vault_fulfilment(id)
+
+A vault-held drop's sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::BrandingApi.new
+id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+
+begin
+  # A vault-held drop's sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
+  result = api_instance.list_branding_drop_vault_fulfilment(id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling BrandingApi->list_branding_drop_vault_fulfilment: #{e}"
+end
+```
+
+#### Using the list_branding_drop_vault_fulfilment_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListLiveStreamVaultFulfilmentResponse>, Integer, Hash)> list_branding_drop_vault_fulfilment_with_http_info(id)
+
+```ruby
+begin
+  # A vault-held drop's sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
+  data, status_code, headers = api_instance.list_branding_drop_vault_fulfilment_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListLiveStreamVaultFulfilmentResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling BrandingApi->list_branding_drop_vault_fulfilment_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+**ListLiveStreamVaultFulfilmentResponse**
 
 ### Authorization
 

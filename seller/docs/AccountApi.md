@@ -23,6 +23,7 @@ All URIs are relative to *https://crossly.net/api*
 | [**list_auth_sessions**](AccountApi.md#list_auth_sessions) | **GET** /v1/auth/sessions | List, search and filter your sign-in sessions. |
 | [**list_connected_apps**](AccountApi.md#list_connected_apps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize. |
 | [**update_account_notification_preference**](AccountApi.md#update_account_notification_preference) | **PUT** /v1/account/notification-preferences | Turn notifications on or off per event and channel (email, push, in-app). |
+| [**update_account_notification_preference2**](AccountApi.md#update_account_notification_preference2) | **PATCH** /v1/account/notification-preferences | Set quiet hours and the daily or weekly digest, for you or for one store you work in. |
 
 
 ## create_account_cancel_deletion
@@ -1274,6 +1275,73 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **update_account_notification_preference_request** | **UpdateAccountNotificationPreferenceRequest** |  |  |
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_account_notification_preference2
+
+> <GetAccountNotificationPreferenceResponse> update_account_notification_preference2(update_account_notification_preference2_request)
+
+Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AccountApi.new
+update_account_notification_preference2_request = Crossly::UpdateAccountNotificationPreference2Request.new # UpdateAccountNotificationPreference2Request | 
+
+begin
+  # Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+  result = api_instance.update_account_notification_preference2(update_account_notification_preference2_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AccountApi->update_account_notification_preference2: #{e}"
+end
+```
+
+#### Using the update_account_notification_preference2_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetAccountNotificationPreferenceResponse>, Integer, Hash)> update_account_notification_preference2_with_http_info(update_account_notification_preference2_request)
+
+```ruby
+begin
+  # Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+  data, status_code, headers = api_instance.update_account_notification_preference2_with_http_info(update_account_notification_preference2_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetAccountNotificationPreferenceResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AccountApi->update_account_notification_preference2_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **update_account_notification_preference2_request** | **UpdateAccountNotificationPreference2Request** |  |  |
 
 ### Return type
 

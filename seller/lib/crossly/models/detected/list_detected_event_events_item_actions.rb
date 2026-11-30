@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -166,7 +166,7 @@ module Crossly
     def valid?
       return false if @id.nil?
       return false if @type.nil?
-      type_validator = EnumAttributeValidator.new('String', ["ignore", "relist", "cancel_order", "ask", "record_sale", "void_sale", "record_event", "link_to_item", "unlink_item", "import_as_item", "create_stub", "attach_history_only", "decrement_stock", "restore_stock", "set_stock", "oversell_alert", "sync_sibling_qty", "delist_siblings", "end_siblings", "relist_siblings", "update_siblings", "end_this_listing", "apply_remote_change", "revert_remote_change", "mark_ended", "record_platform_change", "share", "apply_order_event", "accept_cancel_request", "decline_cancel_request", "mark_shipped", "mark_delivered", "record_refund", "restock_on_return", "track_with_crossly", "accept_offer", "decline_offer", "counter_offer", "send_offer_to_likers", "reply", "auto_reply_vacation", "leave_feedback", "await_confirmation", "fire_automation", "outbound_webhook", "notify", "confirm_job", "log_only"])
+      type_validator = EnumAttributeValidator.new('String', ["share", "relist", "ignore", "cancel_order", "notify", "ask", "record_sale", "void_sale", "record_event", "link_to_item", "unlink_item", "import_as_item", "create_stub", "attach_history_only", "decrement_stock", "restore_stock", "set_stock", "oversell_alert", "sync_sibling_qty", "delist_siblings", "end_siblings", "relist_siblings", "update_siblings", "end_this_listing", "apply_remote_change", "revert_remote_change", "mark_ended", "record_platform_change", "apply_order_event", "accept_cancel_request", "decline_cancel_request", "mark_shipped", "mark_delivered", "record_refund", "restock_on_return", "track_with_crossly", "accept_offer", "decline_offer", "counter_offer", "send_offer_to_likers", "reply", "auto_reply_vacation", "leave_feedback", "await_confirmation", "fire_automation", "outbound_webhook", "confirm_job", "log_only"])
       return false unless type_validator.valid?(@type)
       return false if @target_label.nil?
       mode_validator = EnumAttributeValidator.new('String', ["direct", "ask", "relay", "skip"])
@@ -181,7 +181,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] type Object to be assigned
     def type=(type)
-      validator = EnumAttributeValidator.new('String', ["ignore", "relist", "cancel_order", "ask", "record_sale", "void_sale", "record_event", "link_to_item", "unlink_item", "import_as_item", "create_stub", "attach_history_only", "decrement_stock", "restore_stock", "set_stock", "oversell_alert", "sync_sibling_qty", "delist_siblings", "end_siblings", "relist_siblings", "update_siblings", "end_this_listing", "apply_remote_change", "revert_remote_change", "mark_ended", "record_platform_change", "share", "apply_order_event", "accept_cancel_request", "decline_cancel_request", "mark_shipped", "mark_delivered", "record_refund", "restock_on_return", "track_with_crossly", "accept_offer", "decline_offer", "counter_offer", "send_offer_to_likers", "reply", "auto_reply_vacation", "leave_feedback", "await_confirmation", "fire_automation", "outbound_webhook", "notify", "confirm_job", "log_only"])
+      validator = EnumAttributeValidator.new('String', ["share", "relist", "ignore", "cancel_order", "notify", "ask", "record_sale", "void_sale", "record_event", "link_to_item", "unlink_item", "import_as_item", "create_stub", "attach_history_only", "decrement_stock", "restore_stock", "set_stock", "oversell_alert", "sync_sibling_qty", "delist_siblings", "end_siblings", "relist_siblings", "update_siblings", "end_this_listing", "apply_remote_change", "revert_remote_change", "mark_ended", "record_platform_change", "apply_order_event", "accept_cancel_request", "decline_cancel_request", "mark_shipped", "mark_delivered", "record_refund", "restock_on_return", "track_with_crossly", "accept_offer", "decline_offer", "counter_offer", "send_offer_to_likers", "reply", "auto_reply_vacation", "leave_feedback", "await_confirmation", "fire_automation", "outbound_webhook", "confirm_job", "log_only"])
       unless validator.valid?(type)
         fail ArgumentError, "invalid value for \"type\", must be one of #{validator.allowable_values}."
       end

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -37,11 +37,11 @@ module Crossly
 
     attr_accessor :strategy
 
+    attr_accessor :new_price_cents
+
     attr_accessor :approval
 
     attr_accessor :old_price_cents
-
-    attr_accessor :new_price_cents
 
     attr_accessor :changed
 
@@ -61,9 +61,9 @@ module Crossly
         :'floor_cents' => :'floorCents',
         :'decided_at' => :'decidedAt',
         :'strategy' => :'strategy',
+        :'new_price_cents' => :'newPriceCents',
         :'approval' => :'approval',
         :'old_price_cents' => :'oldPriceCents',
-        :'new_price_cents' => :'newPriceCents',
         :'changed' => :'changed',
         :'floor_was_net' => :'floorWasNet'
       }
@@ -88,9 +88,9 @@ module Crossly
         :'floor_cents' => :'Float',
         :'decided_at' => :'Time',
         :'strategy' => :'String',
+        :'new_price_cents' => :'Float',
         :'approval' => :'String',
         :'old_price_cents' => :'Float',
-        :'new_price_cents' => :'Float',
         :'changed' => :'Boolean',
         :'floor_was_net' => :'Boolean'
       }
@@ -105,9 +105,9 @@ module Crossly
         :'rule_id',
         :'floor_cents',
         :'decided_at',
+        :'new_price_cents',
         :'approval',
         :'old_price_cents',
-        :'new_price_cents',
       ])
     end
 
@@ -170,16 +170,16 @@ module Crossly
         self.strategy = attributes[:'strategy']
       end
 
+      if attributes.key?(:'new_price_cents')
+        self.new_price_cents = attributes[:'new_price_cents']
+      end
+
       if attributes.key?(:'approval')
         self.approval = attributes[:'approval']
       end
 
       if attributes.key?(:'old_price_cents')
         self.old_price_cents = attributes[:'old_price_cents']
-      end
-
-      if attributes.key?(:'new_price_cents')
-        self.new_price_cents = attributes[:'new_price_cents']
       end
 
       if attributes.key?(:'changed')
@@ -255,9 +255,9 @@ module Crossly
           floor_cents == o.floor_cents &&
           decided_at == o.decided_at &&
           strategy == o.strategy &&
+          new_price_cents == o.new_price_cents &&
           approval == o.approval &&
           old_price_cents == o.old_price_cents &&
-          new_price_cents == o.new_price_cents &&
           changed == o.changed &&
           floor_was_net == o.floor_was_net
     end
@@ -271,7 +271,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, user_id, platform, listing_id, platform_listing_id, reason, rule_id, floor_cents, decided_at, strategy, approval, old_price_cents, new_price_cents, changed, floor_was_net].hash
+      [id, created_at, user_id, platform, listing_id, platform_listing_id, reason, rule_id, floor_cents, decided_at, strategy, new_price_cents, approval, old_price_cents, changed, floor_was_net].hash
     end
 
     # Builds the object from hash

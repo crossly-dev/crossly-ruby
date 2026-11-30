@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -125,7 +125,7 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @kind.nil?
-      kind_validator = EnumAttributeValidator.new('String', ["open", "daily", "buy_in", "sell_off", "reopen", "periodic"])
+      kind_validator = EnumAttributeValidator.new('String', ["daily", "open", "buy_in", "sell_off", "reopen", "periodic"])
       return false unless kind_validator.valid?(@kind)
       return false if @closes_at.nil?
       return false if @note.nil?
@@ -135,7 +135,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] kind Object to be assigned
     def kind=(kind)
-      validator = EnumAttributeValidator.new('String', ["open", "daily", "buy_in", "sell_off", "reopen", "periodic"])
+      validator = EnumAttributeValidator.new('String', ["daily", "open", "buy_in", "sell_off", "reopen", "periodic"])
       unless validator.valid?(kind)
         fail ArgumentError, "invalid value for \"kind\", must be one of #{validator.allowable_values}."
       end

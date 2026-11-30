@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -174,6 +174,9 @@ module Crossly
     # Set when import's bin-packing (see _import-one.ts) created THIS listing to hold a same-platform straggler it couldn't fit onto an existing candidate listing for the same physical item — points at the primary/first candidate. Purely informational: this listing is a real, independently listable/delistable row, not a shadow. Null for every ordinarily-created listing.
     attr_accessor :duplicate_of_listing_id
 
+    # The listing this draft was copied from (Duplicate / List similar, migration 1700; api-listings services/listings/duplicate.ts). Informational, not FK'd: the copy is a fully independent listing and the original may be deleted. Null for every listing that was not made as a copy.
+    attr_accessor :duplicated_from_id
+
     # UUID minted on a seller's machine for a draft written offline.  The idempotency key for desktop sync. The failure it guards is a POST that succeeds server-side whose reply is lost — the client cannot tell that from a failure, retries, and one item becomes two live listings against one piece of stock. Unique per user (partial index, migration 0268); null for every listing that did not come from an offline draft.
     attr_accessor :client_draft_id
 
@@ -190,6 +193,15 @@ module Crossly
 
     # The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.
     attr_accessor :assignee_member_id
+
+    # When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here.
+    attr_accessor :first_listed_at
+
+    # When `price` last changed (1696, same trigger). NULL = never changed: readers fall back to firstListedAt.
+    attr_accessor :last_price_change_at
+
+    # scoreListing() stored (1696) so the health sort is an ORDER BY. NULL = not scored yet: the trigger nulls it when a field the score reads changes; api-commerce-core services/listing-quality/stored-score.ts fills it.
+    attr_accessor :quality_score
 
     attr_accessor :created_at
 
@@ -289,12 +301,16 @@ module Crossly
         :'ebay_attributes_enriched_at' => :'ebayAttributesEnrichedAt',
         :'source' => :'source',
         :'duplicate_of_listing_id' => :'duplicateOfListingId',
+        :'duplicated_from_id' => :'duplicatedFromId',
         :'client_draft_id' => :'clientDraftId',
         :'attributed_oauth_app_id' => :'attributedOauthAppId',
         :'attributed_grant_id' => :'attributedGrantId',
         :'quota_bucket' => :'quotaBucket',
         :'storefront_id' => :'storefrontId',
         :'assignee_member_id' => :'assigneeMemberId',
+        :'first_listed_at' => :'firstListedAt',
+        :'last_price_change_at' => :'lastPriceChangeAt',
+        :'quality_score' => :'qualityScore',
         :'created_at' => :'createdAt',
         :'updated_at' => :'updatedAt'
       }
@@ -377,12 +393,16 @@ module Crossly
         :'ebay_attributes_enriched_at' => :'Time',
         :'source' => :'String',
         :'duplicate_of_listing_id' => :'String',
+        :'duplicated_from_id' => :'String',
         :'client_draft_id' => :'String',
         :'attributed_oauth_app_id' => :'String',
         :'attributed_grant_id' => :'String',
         :'quota_bucket' => :'String',
         :'storefront_id' => :'String',
         :'assignee_member_id' => :'String',
+        :'first_listed_at' => :'Time',
+        :'last_price_change_at' => :'Time',
+        :'quality_score' => :'Float',
         :'created_at' => :'Time',
         :'updated_at' => :'Time'
       }
@@ -435,12 +455,16 @@ module Crossly
         :'sold_at',
         :'ebay_attributes_enriched_at',
         :'duplicate_of_listing_id',
+        :'duplicated_from_id',
         :'client_draft_id',
         :'attributed_oauth_app_id',
         :'attributed_grant_id',
         :'quota_bucket',
         :'storefront_id',
         :'assignee_member_id',
+        :'first_listed_at',
+        :'last_price_change_at',
+        :'quality_score',
       ])
     end
 
@@ -767,6 +791,10 @@ module Crossly
         self.duplicate_of_listing_id = attributes[:'duplicate_of_listing_id']
       end
 
+      if attributes.key?(:'duplicated_from_id')
+        self.duplicated_from_id = attributes[:'duplicated_from_id']
+      end
+
       if attributes.key?(:'client_draft_id')
         self.client_draft_id = attributes[:'client_draft_id']
       end
@@ -789,6 +817,18 @@ module Crossly
 
       if attributes.key?(:'assignee_member_id')
         self.assignee_member_id = attributes[:'assignee_member_id']
+      end
+
+      if attributes.key?(:'first_listed_at')
+        self.first_listed_at = attributes[:'first_listed_at']
+      end
+
+      if attributes.key?(:'last_price_change_at')
+        self.last_price_change_at = attributes[:'last_price_change_at']
+      end
+
+      if attributes.key?(:'quality_score')
+        self.quality_score = attributes[:'quality_score']
       end
 
       if attributes.key?(:'created_at')
@@ -1034,12 +1074,16 @@ module Crossly
           ebay_attributes_enriched_at == o.ebay_attributes_enriched_at &&
           source == o.source &&
           duplicate_of_listing_id == o.duplicate_of_listing_id &&
+          duplicated_from_id == o.duplicated_from_id &&
           client_draft_id == o.client_draft_id &&
           attributed_oauth_app_id == o.attributed_oauth_app_id &&
           attributed_grant_id == o.attributed_grant_id &&
           quota_bucket == o.quota_bucket &&
           storefront_id == o.storefront_id &&
           assignee_member_id == o.assignee_member_id &&
+          first_listed_at == o.first_listed_at &&
+          last_price_change_at == o.last_price_change_at &&
+          quality_score == o.quality_score &&
           created_at == o.created_at &&
           updated_at == o.updated_at
     end
@@ -1053,7 +1097,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [effective_title, effective_price, effective_description, effective_images, effective_brand, effective_condition, effective_size, effective_sku, effective_color, effective_tags, platform_listings, inventory_item_id, id, user_id, name, title, description, description_html, price, currency, images, video_url, ai_media_urls, ai_media_declared, ai_media_detected_urls, status, condition, grade_key, grading, brand, size, material, style, pattern, department, gender, item_type, size_system, color, tags, sku, is_digital, quantity, quantity_available, weight_lb, weight_oz, dimension_lin, dimension_win, dimension_hin, publish_at, scheduled_platforms, parent_listing_id, group_kind, is_bundle, automation_assigned_rule_ids, automation_blocked_rule_ids, automation_assigned_chain_ids, automation_blocked_chain_ids, workflow_blocked_ids, workflow_assigned_ids, hs_code, country_of_origin, price_floor_cents, floor_is_net, delisted_at, sold_at, ebay_attributes_enriched_at, source, duplicate_of_listing_id, client_draft_id, attributed_oauth_app_id, attributed_grant_id, quota_bucket, storefront_id, assignee_member_id, created_at, updated_at].hash
+      [effective_title, effective_price, effective_description, effective_images, effective_brand, effective_condition, effective_size, effective_sku, effective_color, effective_tags, platform_listings, inventory_item_id, id, user_id, name, title, description, description_html, price, currency, images, video_url, ai_media_urls, ai_media_declared, ai_media_detected_urls, status, condition, grade_key, grading, brand, size, material, style, pattern, department, gender, item_type, size_system, color, tags, sku, is_digital, quantity, quantity_available, weight_lb, weight_oz, dimension_lin, dimension_win, dimension_hin, publish_at, scheduled_platforms, parent_listing_id, group_kind, is_bundle, automation_assigned_rule_ids, automation_blocked_rule_ids, automation_assigned_chain_ids, automation_blocked_chain_ids, workflow_blocked_ids, workflow_assigned_ids, hs_code, country_of_origin, price_floor_cents, floor_is_net, delisted_at, sold_at, ebay_attributes_enriched_at, source, duplicate_of_listing_id, duplicated_from_id, client_draft_id, attributed_oauth_app_id, attributed_grant_id, quota_bucket, storefront_id, assignee_member_id, first_listed_at, last_price_change_at, quality_score, created_at, updated_at].hash
     end
 
     # Builds the object from hash

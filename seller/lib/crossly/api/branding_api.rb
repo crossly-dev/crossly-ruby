@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,7 +19,7 @@ module Crossly
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
-    # Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
+    # Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
     # @param create_branding_drop_request [CreateBrandingDropRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateBrandingDropResponse]
@@ -28,7 +28,7 @@ module Crossly
       data
     end
 
-    # Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
+    # Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
     # @param create_branding_drop_request [CreateBrandingDropRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateBrandingDropResponse, Integer, Hash)>] CreateBrandingDropResponse data, response status code and response headers
@@ -216,6 +216,77 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BrandingApi#create_branding_drop_publish\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Drop everywhere: resend one marketplace's failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop's `releases` rows show each marketplace's state. 409 before the marketplaces' turn or after the drop is over.
+    # @param id [String] 
+    # @param platform [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateBrandingDropReleaseRetryResponse]
+    def create_branding_drop_release_retry(id, platform, opts = {})
+      data, _status_code, _headers = create_branding_drop_release_retry_with_http_info(id, platform, opts)
+      data
+    end
+
+    # Drop everywhere: resend one marketplace&#39;s failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop&#39;s &#x60;releases&#x60; rows show each marketplace&#39;s state. 409 before the marketplaces&#39; turn or after the drop is over.
+    # @param id [String] 
+    # @param platform [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateBrandingDropReleaseRetryResponse, Integer, Hash)>] CreateBrandingDropReleaseRetryResponse data, response status code and response headers
+    def create_branding_drop_release_retry_with_http_info(id, platform, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BrandingApi.create_branding_drop_release_retry ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling BrandingApi.create_branding_drop_release_retry"
+      end
+      # verify the required parameter 'platform' is set
+      if @api_client.config.client_side_validation && platform.nil?
+        fail ArgumentError, "Missing the required parameter 'platform' when calling BrandingApi.create_branding_drop_release_retry"
+      end
+      if @api_client.config.client_side_validation && platform.to_s.length > 40
+        fail ArgumentError, 'invalid value for "platform" when calling BrandingApi.create_branding_drop_release_retry, the character length must be smaller than or equal to 40.'
+      end
+
+      # resource path
+      local_var_path = '/v1/branding/drops/{id}/releases/{platform}/retry'.sub('{' + 'id' + '}', CGI.escape(id.to_s)).sub('{' + 'platform' + '}', CGI.escape(platform.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateBrandingDropReleaseRetryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"BrandingApi.create_branding_drop_release_retry",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BrandingApi#create_branding_drop_release_retry\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1078,6 +1149,67 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BrandingApi#list_branding_drop_buyers\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A vault-held drop's sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListLiveStreamVaultFulfilmentResponse]
+    def list_branding_drop_vault_fulfilment(id, opts = {})
+      data, _status_code, _headers = list_branding_drop_vault_fulfilment_with_http_info(id, opts)
+      data
+    end
+
+    # A vault-held drop&#39;s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListLiveStreamVaultFulfilmentResponse, Integer, Hash)>] ListLiveStreamVaultFulfilmentResponse data, response status code and response headers
+    def list_branding_drop_vault_fulfilment_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BrandingApi.list_branding_drop_vault_fulfilment ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling BrandingApi.list_branding_drop_vault_fulfilment"
+      end
+      # resource path
+      local_var_path = '/v1/branding/drops/{id}/vault-fulfilment'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListLiveStreamVaultFulfilmentResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"BrandingApi.list_branding_drop_vault_fulfilment",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BrandingApi#list_branding_drop_vault_fulfilment\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

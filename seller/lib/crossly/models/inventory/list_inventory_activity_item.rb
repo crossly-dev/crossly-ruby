@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -23,9 +23,17 @@ module Crossly
 
     attr_accessor :platform
 
+    attr_accessor :actor_user_id
+
     attr_accessor :inventory_item_id
 
     attr_accessor :order_id
+
+    attr_accessor :cost_cents
+
+    attr_accessor :note
+
+    attr_accessor :reason
 
     attr_accessor :type
 
@@ -44,8 +52,12 @@ module Crossly
         :'created_at' => :'createdAt',
         :'user_id' => :'userId',
         :'platform' => :'platform',
+        :'actor_user_id' => :'actorUserId',
         :'inventory_item_id' => :'inventoryItemId',
         :'order_id' => :'orderId',
+        :'cost_cents' => :'costCents',
+        :'note' => :'note',
+        :'reason' => :'reason',
         :'type' => :'type',
         :'delta' => :'delta',
         :'quantity_before' => :'quantityBefore',
@@ -66,8 +78,12 @@ module Crossly
         :'created_at' => :'Time',
         :'user_id' => :'String',
         :'platform' => :'String',
+        :'actor_user_id' => :'String',
         :'inventory_item_id' => :'String',
         :'order_id' => :'String',
+        :'cost_cents' => :'Float',
+        :'note' => :'String',
+        :'reason' => :'String',
         :'type' => :'String',
         :'delta' => :'Float',
         :'quantity_before' => :'Float',
@@ -80,8 +96,12 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'platform',
+        :'actor_user_id',
         :'inventory_item_id',
         :'order_id',
+        :'cost_cents',
+        :'note',
+        :'reason',
         :'delta',
         :'quantity_before',
         :'quantity_after',
@@ -120,12 +140,28 @@ module Crossly
         self.platform = attributes[:'platform']
       end
 
+      if attributes.key?(:'actor_user_id')
+        self.actor_user_id = attributes[:'actor_user_id']
+      end
+
       if attributes.key?(:'inventory_item_id')
         self.inventory_item_id = attributes[:'inventory_item_id']
       end
 
       if attributes.key?(:'order_id')
         self.order_id = attributes[:'order_id']
+      end
+
+      if attributes.key?(:'cost_cents')
+        self.cost_cents = attributes[:'cost_cents']
+      end
+
+      if attributes.key?(:'note')
+        self.note = attributes[:'note']
+      end
+
+      if attributes.key?(:'reason')
+        self.reason = attributes[:'reason']
       end
 
       if attributes.key?(:'type')
@@ -191,8 +227,12 @@ module Crossly
           created_at == o.created_at &&
           user_id == o.user_id &&
           platform == o.platform &&
+          actor_user_id == o.actor_user_id &&
           inventory_item_id == o.inventory_item_id &&
           order_id == o.order_id &&
+          cost_cents == o.cost_cents &&
+          note == o.note &&
+          reason == o.reason &&
           type == o.type &&
           delta == o.delta &&
           quantity_before == o.quantity_before &&
@@ -209,7 +249,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, user_id, platform, inventory_item_id, order_id, type, delta, quantity_before, quantity_after, sale_id].hash
+      [id, created_at, user_id, platform, actor_user_id, inventory_item_id, order_id, cost_cents, note, reason, type, delta, quantity_before, quantity_after, sale_id].hash
     end
 
     # Builds the object from hash

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -22,6 +22,9 @@ module Crossly
 
     attr_accessor :period
 
+    # The method every number below is on (the tax profile's; BOOKS_METHOD_NOTES has its one-line note).
+    attr_accessor :method
+
     attr_accessor :range
 
     attr_accessor :prev_range
@@ -30,9 +33,14 @@ module Crossly
 
     attr_accessor :pnl
 
+    attr_accessor :programs
+
     attr_accessor :monthly
 
     attr_accessor :by_marketplace
+
+    # Per store (BooksStoreRow), default first; null with fewer than two stores. Absent from older payloads.
+    attr_accessor :by_store
 
     attr_accessor :cogs_detail
 
@@ -43,6 +51,8 @@ module Crossly
     attr_accessor :estimated_tax
 
     attr_accessor :sales_tax
+
+    attr_accessor :liabilities
 
     attr_accessor :health
 
@@ -74,17 +84,21 @@ module Crossly
         :'year' => :'year',
         :'first_sale_year' => :'firstSaleYear',
         :'period' => :'period',
+        :'method' => :'method',
         :'range' => :'range',
         :'prev_range' => :'prevRange',
         :'kpis' => :'kpis',
         :'pnl' => :'pnl',
+        :'programs' => :'programs',
         :'monthly' => :'monthly',
         :'by_marketplace' => :'byMarketplace',
+        :'by_store' => :'byStore',
         :'cogs_detail' => :'cogsDetail',
         :'mileage' => :'mileage',
         :'expenses_totals' => :'expensesTotals',
         :'estimated_tax' => :'estimatedTax',
         :'sales_tax' => :'salesTax',
+        :'liabilities' => :'liabilities',
         :'health' => :'health'
       }
     end
@@ -100,17 +114,21 @@ module Crossly
         :'year' => :'Float',
         :'first_sale_year' => :'Float',
         :'period' => :'String',
+        :'method' => :'String',
         :'range' => :'GetBookExpenseResponseDataRange',
         :'prev_range' => :'CreateListingTagRenameRequest',
         :'kpis' => :'GetBookResponseDataKpis',
         :'pnl' => :'GetBookResponseDataPnl',
+        :'programs' => :'GetBookResponseDataPrograms',
         :'monthly' => :'Array<GetBookResponseDataMonthly>',
         :'by_marketplace' => :'Array<GetBookResponseDataByMarketplace>',
+        :'by_store' => :'Array<GetBookResponseDataByStore>',
         :'cogs_detail' => :'GetBookResponseDataCogsDetail',
         :'mileage' => :'GetBookResponseDataMileage',
         :'expenses_totals' => :'Array<GetBookResponseDataExpensesTotals>',
         :'estimated_tax' => :'GetBookResponseDataEstimatedTax',
         :'sales_tax' => :'GetBookResponseDataSalesTax',
+        :'liabilities' => :'GetBookResponseDataLiabilities',
         :'health' => :'GetBookResponseDataHealth'
       }
     end
@@ -119,6 +137,9 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'first_sale_year',
+        :'programs',
+        :'by_store',
+        :'liabilities',
       ])
     end
 
@@ -149,6 +170,10 @@ module Crossly
         self.period = attributes[:'period']
       end
 
+      if attributes.key?(:'method')
+        self.method = attributes[:'method']
+      end
+
       if attributes.key?(:'range')
         self.range = attributes[:'range']
       end
@@ -165,6 +190,10 @@ module Crossly
         self.pnl = attributes[:'pnl']
       end
 
+      if attributes.key?(:'programs')
+        self.programs = attributes[:'programs']
+      end
+
       if attributes.key?(:'monthly')
         if (value = attributes[:'monthly']).is_a?(Array)
           self.monthly = value
@@ -174,6 +203,12 @@ module Crossly
       if attributes.key?(:'by_marketplace')
         if (value = attributes[:'by_marketplace']).is_a?(Array)
           self.by_marketplace = value
+        end
+      end
+
+      if attributes.key?(:'by_store')
+        if (value = attributes[:'by_store']).is_a?(Array)
+          self.by_store = value
         end
       end
 
@@ -199,6 +234,10 @@ module Crossly
         self.sales_tax = attributes[:'sales_tax']
       end
 
+      if attributes.key?(:'liabilities')
+        self.liabilities = attributes[:'liabilities']
+      end
+
       if attributes.key?(:'health')
         self.health = attributes[:'health']
       end
@@ -214,6 +253,10 @@ module Crossly
 
       if @period.nil?
         invalid_properties.push('invalid value for "period", period cannot be nil.')
+      end
+
+      if @method.nil?
+        invalid_properties.push('invalid value for "method", method cannot be nil.')
       end
 
       if @range.nil?
@@ -274,6 +317,9 @@ module Crossly
       return false if @period.nil?
       period_validator = EnumAttributeValidator.new('String', ["fy", "ytd", "q1", "q2", "q3", "q4", "m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12"])
       return false unless period_validator.valid?(@period)
+      return false if @method.nil?
+      method_validator = EnumAttributeValidator.new('String', ["cash", "accrual"])
+      return false unless method_validator.valid?(@method)
       return false if @range.nil?
       return false if @prev_range.nil?
       return false if @kpis.nil?
@@ -299,6 +345,16 @@ module Crossly
       @period = period
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] method Object to be assigned
+    def method=(method)
+      validator = EnumAttributeValidator.new('String', ["cash", "accrual"])
+      unless validator.valid?(method)
+        fail ArgumentError, "invalid value for \"method\", must be one of #{validator.allowable_values}."
+      end
+      @method = method
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -307,17 +363,21 @@ module Crossly
           year == o.year &&
           first_sale_year == o.first_sale_year &&
           period == o.period &&
+          method == o.method &&
           range == o.range &&
           prev_range == o.prev_range &&
           kpis == o.kpis &&
           pnl == o.pnl &&
+          programs == o.programs &&
           monthly == o.monthly &&
           by_marketplace == o.by_marketplace &&
+          by_store == o.by_store &&
           cogs_detail == o.cogs_detail &&
           mileage == o.mileage &&
           expenses_totals == o.expenses_totals &&
           estimated_tax == o.estimated_tax &&
           sales_tax == o.sales_tax &&
+          liabilities == o.liabilities &&
           health == o.health
     end
 
@@ -330,7 +390,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [year, first_sale_year, period, range, prev_range, kpis, pnl, monthly, by_marketplace, cogs_detail, mileage, expenses_totals, estimated_tax, sales_tax, health].hash
+      [year, first_sale_year, period, method, range, prev_range, kpis, pnl, programs, monthly, by_marketplace, by_store, cogs_detail, mileage, expenses_totals, estimated_tax, sales_tax, liabilities, health].hash
     end
 
     # Builds the object from hash

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -17,11 +17,11 @@ module Crossly
   class GetWorkflowRunResponseDataNodeRuns
     attr_accessor :status
 
+    attr_accessor :error
+
     attr_accessor :started_at
 
     attr_accessor :finished_at
-
-    attr_accessor :error
 
     attr_accessor :node_id
 
@@ -67,9 +67,9 @@ module Crossly
     def self.attribute_map
       {
         :'status' => :'status',
+        :'error' => :'error',
         :'started_at' => :'startedAt',
         :'finished_at' => :'finishedAt',
-        :'error' => :'error',
         :'node_id' => :'nodeId',
         :'attempt' => :'attempt',
         :'truncated' => :'truncated',
@@ -91,9 +91,9 @@ module Crossly
     def self.openapi_types
       {
         :'status' => :'String',
+        :'error' => :'GetWorkflowRunNodeItemError',
         :'started_at' => :'String',
         :'finished_at' => :'String',
-        :'error' => :'GetWorkflowRunNodeItemError',
         :'node_id' => :'String',
         :'attempt' => :'Float',
         :'truncated' => :'Boolean',
@@ -109,8 +109,8 @@ module Crossly
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'finished_at',
         :'error',
+        :'finished_at',
         :'truncated',
         :'duration_ms'
       ])
@@ -135,16 +135,16 @@ module Crossly
         self.status = attributes[:'status']
       end
 
+      if attributes.key?(:'error')
+        self.error = attributes[:'error']
+      end
+
       if attributes.key?(:'started_at')
         self.started_at = attributes[:'started_at']
       end
 
       if attributes.key?(:'finished_at')
         self.finished_at = attributes[:'finished_at']
-      end
-
-      if attributes.key?(:'error')
-        self.error = attributes[:'error']
       end
 
       if attributes.key?(:'node_id')
@@ -233,7 +233,7 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @status.nil?
-      status_validator = EnumAttributeValidator.new('String', ["skipped", "failed", "running", "waiting", "succeeded", "dry", "pinned"])
+      status_validator = EnumAttributeValidator.new('String', ["skipped", "failed", "pinned", "running", "waiting", "succeeded", "dry"])
       return false unless status_validator.valid?(@status)
       return false if @started_at.nil?
       return false if @node_id.nil?
@@ -249,7 +249,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] status Object to be assigned
     def status=(status)
-      validator = EnumAttributeValidator.new('String', ["skipped", "failed", "running", "waiting", "succeeded", "dry", "pinned"])
+      validator = EnumAttributeValidator.new('String', ["skipped", "failed", "pinned", "running", "waiting", "succeeded", "dry"])
       unless validator.valid?(status)
         fail ArgumentError, "invalid value for \"status\", must be one of #{validator.allowable_values}."
       end
@@ -262,9 +262,9 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           status == o.status &&
+          error == o.error &&
           started_at == o.started_at &&
           finished_at == o.finished_at &&
-          error == o.error &&
           node_id == o.node_id &&
           attempt == o.attempt &&
           truncated == o.truncated &&
@@ -285,7 +285,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [status, started_at, finished_at, error, node_id, attempt, truncated, id, seq, node_type, input_count, output_counts, duration_ms].hash
+      [status, error, started_at, finished_at, node_id, attempt, truncated, id, seq, node_type, input_count, output_counts, duration_ms].hash
     end
 
     # Builds the object from hash

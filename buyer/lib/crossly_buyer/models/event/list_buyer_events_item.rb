@@ -202,7 +202,7 @@ module CrosslyBuyer
       return false if @title.nil?
       return false if @starts_at.nil?
       return false if @phase.nil?
-      phase_validator = EnumAttributeValidator.new('String', ["live", "ended", "upcoming"])
+      phase_validator = EnumAttributeValidator.new('String', ["live", "upcoming", "ended"])
       return false unless phase_validator.valid?(@phase)
       return false if @location_type.nil?
       return false if @going_count.nil?
@@ -212,7 +212,7 @@ module CrosslyBuyer
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] phase Object to be assigned
     def phase=(phase)
-      validator = EnumAttributeValidator.new('String', ["live", "ended", "upcoming"])
+      validator = EnumAttributeValidator.new('String', ["live", "upcoming", "ended"])
       unless validator.valid?(phase)
         fail ArgumentError, "invalid value for \"phase\", must be one of #{validator.allowable_values}."
       end

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -72,6 +72,14 @@ module Crossly
         invalid_properties.push('invalid value for "ids", ids cannot be nil.')
       end
 
+      if @ids.length > 200
+        invalid_properties.push('invalid value for "ids", number of items must be less than or equal to 200.')
+      end
+
+      if @ids.length < 1
+        invalid_properties.push('invalid value for "ids", number of items must be greater than or equal to 1.')
+      end
+
       invalid_properties
     end
 
@@ -79,7 +87,27 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @ids.nil?
+      return false if @ids.length > 200
+      return false if @ids.length < 1
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] ids Value to be assigned
+    def ids=(ids)
+      if ids.nil?
+        fail ArgumentError, 'ids cannot be nil'
+      end
+
+      if ids.length > 200
+        fail ArgumentError, 'invalid value for "ids", number of items must be less than or equal to 200.'
+      end
+
+      if ids.length < 1
+        fail ArgumentError, 'invalid value for "ids", number of items must be greater than or equal to 1.'
+      end
+
+      @ids = ids
     end
 
     # Checks equality by comparing each attribute.

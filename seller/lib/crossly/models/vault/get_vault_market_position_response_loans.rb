@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -18,6 +18,8 @@ module Crossly
     attr_accessor :id
 
     attr_accessor :status
+
+    attr_accessor :apr_bps
 
     attr_accessor :closed_at
 
@@ -36,8 +38,6 @@ module Crossly
     attr_accessor :late_penalty_paid_cents
 
     attr_accessor :lender_user_id
-
-    attr_accessor :apr_bps
 
     attr_accessor :mark_cents_at_open
 
@@ -58,6 +58,7 @@ module Crossly
       {
         :'id' => :'id',
         :'status' => :'status',
+        :'apr_bps' => :'aprBps',
         :'closed_at' => :'closedAt',
         :'opened_at' => :'openedAt',
         :'vault_item_id' => :'vaultItemId',
@@ -67,7 +68,6 @@ module Crossly
         :'fees_paid_cents' => :'feesPaidCents',
         :'late_penalty_paid_cents' => :'latePenaltyPaidCents',
         :'lender_user_id' => :'lenderUserId',
-        :'apr_bps' => :'aprBps',
         :'mark_cents_at_open' => :'markCentsAtOpen',
         :'fees_accrued_cents' => :'feesAccruedCents',
         :'lender_storage_cents' => :'lenderStorageCents',
@@ -88,6 +88,7 @@ module Crossly
       {
         :'id' => :'String',
         :'status' => :'String',
+        :'apr_bps' => :'Float',
         :'closed_at' => :'Time',
         :'opened_at' => :'Time',
         :'vault_item_id' => :'String',
@@ -97,7 +98,6 @@ module Crossly
         :'fees_paid_cents' => :'Float',
         :'late_penalty_paid_cents' => :'Float',
         :'lender_user_id' => :'String',
-        :'apr_bps' => :'Float',
         :'mark_cents_at_open' => :'Float',
         :'fees_accrued_cents' => :'String',
         :'lender_storage_cents' => :'Float',
@@ -142,6 +142,10 @@ module Crossly
         self.status = attributes[:'status']
       end
 
+      if attributes.key?(:'apr_bps')
+        self.apr_bps = attributes[:'apr_bps']
+      end
+
       if attributes.key?(:'closed_at')
         self.closed_at = attributes[:'closed_at']
       end
@@ -176,10 +180,6 @@ module Crossly
 
       if attributes.key?(:'lender_user_id')
         self.lender_user_id = attributes[:'lender_user_id']
-      end
-
-      if attributes.key?(:'apr_bps')
-        self.apr_bps = attributes[:'apr_bps']
       end
 
       if attributes.key?(:'mark_cents_at_open')
@@ -223,6 +223,10 @@ module Crossly
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
+      if @apr_bps.nil?
+        invalid_properties.push('invalid value for "apr_bps", apr_bps cannot be nil.')
+      end
+
       if @opened_at.nil?
         invalid_properties.push('invalid value for "opened_at", opened_at cannot be nil.')
       end
@@ -251,10 +255,6 @@ module Crossly
         invalid_properties.push('invalid value for "lender_user_id", lender_user_id cannot be nil.')
       end
 
-      if @apr_bps.nil?
-        invalid_properties.push('invalid value for "apr_bps", apr_bps cannot be nil.')
-      end
-
       if @mark_cents_at_open.nil?
         invalid_properties.push('invalid value for "mark_cents_at_open", mark_cents_at_open cannot be nil.')
       end
@@ -279,6 +279,7 @@ module Crossly
     def valid?
       return false if @id.nil?
       return false if @status.nil?
+      return false if @apr_bps.nil?
       return false if @opened_at.nil?
       return false if @vault_item_id.nil?
       return false if @position_id.nil?
@@ -286,7 +287,6 @@ module Crossly
       return false if @fees_paid_cents.nil?
       return false if @late_penalty_paid_cents.nil?
       return false if @lender_user_id.nil?
-      return false if @apr_bps.nil?
       return false if @mark_cents_at_open.nil?
       return false if @fees_accrued_cents.nil?
       return false if @lender_storage_cents.nil?
@@ -301,6 +301,7 @@ module Crossly
       self.class == o.class &&
           id == o.id &&
           status == o.status &&
+          apr_bps == o.apr_bps &&
           closed_at == o.closed_at &&
           opened_at == o.opened_at &&
           vault_item_id == o.vault_item_id &&
@@ -310,7 +311,6 @@ module Crossly
           fees_paid_cents == o.fees_paid_cents &&
           late_penalty_paid_cents == o.late_penalty_paid_cents &&
           lender_user_id == o.lender_user_id &&
-          apr_bps == o.apr_bps &&
           mark_cents_at_open == o.mark_cents_at_open &&
           fees_accrued_cents == o.fees_accrued_cents &&
           lender_storage_cents == o.lender_storage_cents &&
@@ -329,7 +329,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, status, closed_at, opened_at, vault_item_id, holder_account_id, position_id, book_key, fees_paid_cents, late_penalty_paid_cents, lender_user_id, apr_bps, mark_cents_at_open, fees_accrued_cents, lender_storage_cents, recalled_at, recall_due_at, returned_vault_item_id, late_penalty_accrued_cents].hash
+      [id, status, apr_bps, closed_at, opened_at, vault_item_id, holder_account_id, position_id, book_key, fees_paid_cents, late_penalty_paid_cents, lender_user_id, mark_cents_at_open, fees_accrued_cents, lender_storage_cents, recalled_at, recall_due_at, returned_vault_item_id, late_penalty_accrued_cents].hash
     end
 
     # Builds the object from hash

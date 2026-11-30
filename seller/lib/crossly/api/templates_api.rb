@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -81,6 +81,76 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: TemplatesApi#create_me_template\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Apply a template to many listings.
+    # Writes the template into each listing in `ids` (up to 500, the caller's own). `mode` fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (`bulkJobId`); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateMeTemplateApplyBulkRequest] :create_me_template_apply_bulk_request 
+    # @return [CreateMeTemplateApplyBulkResponse]
+    def create_me_template_apply_bulk(id, opts = {})
+      data, _status_code, _headers = create_me_template_apply_bulk_with_http_info(id, opts)
+      data
+    end
+
+    # Apply a template to many listings.
+    # Writes the template into each listing in &#x60;ids&#x60; (up to 500, the caller&#39;s own). &#x60;mode&#x60; fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (&#x60;bulkJobId&#x60;); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateMeTemplateApplyBulkRequest] :create_me_template_apply_bulk_request 
+    # @return [Array<(CreateMeTemplateApplyBulkResponse, Integer, Hash)>] CreateMeTemplateApplyBulkResponse data, response status code and response headers
+    def create_me_template_apply_bulk_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TemplatesApi.create_me_template_apply_bulk ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling TemplatesApi.create_me_template_apply_bulk"
+      end
+      # resource path
+      local_var_path = '/v1/me/templates/{id}/apply-bulk'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_me_template_apply_bulk_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateMeTemplateApplyBulkResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TemplatesApi.create_me_template_apply_bulk",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TemplatesApi#create_me_template_apply_bulk\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -456,7 +526,7 @@ module Crossly
       return data, status_code, headers
     end
 
-    # The seller's default template for a category.
+    # The seller's default template for a category (no category: the default for all new listings).
     # Returns { template: null } rather than 404 when the seller has no default for that category — \"no default\" is a normal answer, not an error, and callers hydrate a form from it.
     # @param [Hash] opts the optional parameters
     # @return [GetMeTemplateSuggestResponse]
@@ -465,7 +535,7 @@ module Crossly
       data
     end
 
-    # The seller&#39;s default template for a category.
+    # The seller&#39;s default template for a category (no category: the default for all new listings).
     # Returns { template: null } rather than 404 when the seller has no default for that category — \&quot;no default\&quot; is a normal answer, not an error, and callers hydrate a form from it.
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetMeTemplateSuggestResponse, Integer, Hash)>] GetMeTemplateSuggestResponse data, response status code and response headers

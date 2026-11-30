@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,11 +19,17 @@ module Crossly
 
     attr_accessor :count
 
+    attr_accessor :logged_at
+
+    attr_accessor :sourcing_log_ref
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'ok' => :'ok',
-        :'count' => :'count'
+        :'count' => :'count',
+        :'logged_at' => :'loggedAt',
+        :'sourcing_log_ref' => :'sourcingLogRef'
       }
     end
 
@@ -36,7 +42,9 @@ module Crossly
     def self.openapi_types
       {
         :'ok' => :'Boolean',
-        :'count' => :'Float'
+        :'count' => :'Float',
+        :'logged_at' => :'String',
+        :'sourcing_log_ref' => :'String'
       }
     end
 
@@ -68,6 +76,14 @@ module Crossly
       if attributes.key?(:'count')
         self.count = attributes[:'count']
       end
+
+      if attributes.key?(:'logged_at')
+        self.logged_at = attributes[:'logged_at']
+      end
+
+      if attributes.key?(:'sourcing_log_ref')
+        self.sourcing_log_ref = attributes[:'sourcing_log_ref']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -82,6 +98,14 @@ module Crossly
         invalid_properties.push('invalid value for "count", count cannot be nil.')
       end
 
+      if @logged_at.nil?
+        invalid_properties.push('invalid value for "logged_at", logged_at cannot be nil.')
+      end
+
+      if @sourcing_log_ref.nil?
+        invalid_properties.push('invalid value for "sourcing_log_ref", sourcing_log_ref cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -90,6 +114,8 @@ module Crossly
     def valid?
       return false if @ok.nil?
       return false if @count.nil?
+      return false if @logged_at.nil?
+      return false if @sourcing_log_ref.nil?
       true
     end
 
@@ -99,7 +125,9 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           ok == o.ok &&
-          count == o.count
+          count == o.count &&
+          logged_at == o.logged_at &&
+          sourcing_log_ref == o.sourcing_log_ref
     end
 
     # @see the `==` method
@@ -111,7 +139,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [ok, count].hash
+      [ok, count, logged_at, sourcing_log_ref].hash
     end
 
     # Builds the object from hash

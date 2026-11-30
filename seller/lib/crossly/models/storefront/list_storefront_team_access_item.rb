@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -31,9 +31,13 @@ module Crossly
 
     attr_accessor :spending_cap_cents
 
+    attr_accessor :updated_by_user_id
+
     attr_accessor :limits
 
-    attr_accessor :updated_by_user_id
+    attr_accessor :role_id
+
+    attr_accessor :overrides
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -46,8 +50,10 @@ module Crossly
         :'storefront_id' => :'storefrontId',
         :'member_user_id' => :'memberUserId',
         :'spending_cap_cents' => :'spendingCapCents',
+        :'updated_by_user_id' => :'updatedByUserId',
         :'limits' => :'limits',
-        :'updated_by_user_id' => :'updatedByUserId'
+        :'role_id' => :'roleId',
+        :'overrides' => :'overrides'
       }
     end
 
@@ -67,8 +73,10 @@ module Crossly
         :'storefront_id' => :'String',
         :'member_user_id' => :'String',
         :'spending_cap_cents' => :'Float',
+        :'updated_by_user_id' => :'String',
         :'limits' => :'Hash<String, Object>',
-        :'updated_by_user_id' => :'String'
+        :'role_id' => :'String',
+        :'overrides' => :'Array<String>'
       }
     end
 
@@ -78,7 +86,8 @@ module Crossly
         :'revoked_at',
         :'storefront_id',
         :'spending_cap_cents',
-        :'updated_by_user_id'
+        :'updated_by_user_id',
+        :'role_id',
       ])
     end
 
@@ -131,14 +140,24 @@ module Crossly
         self.spending_cap_cents = attributes[:'spending_cap_cents']
       end
 
+      if attributes.key?(:'updated_by_user_id')
+        self.updated_by_user_id = attributes[:'updated_by_user_id']
+      end
+
       if attributes.key?(:'limits')
         if (value = attributes[:'limits']).is_a?(Hash)
           self.limits = value
         end
       end
 
-      if attributes.key?(:'updated_by_user_id')
-        self.updated_by_user_id = attributes[:'updated_by_user_id']
+      if attributes.key?(:'role_id')
+        self.role_id = attributes[:'role_id']
+      end
+
+      if attributes.key?(:'overrides')
+        if (value = attributes[:'overrides']).is_a?(Array)
+          self.overrides = value
+        end
       end
     end
 
@@ -170,6 +189,10 @@ module Crossly
         invalid_properties.push('invalid value for "limits", limits cannot be nil.')
       end
 
+      if @overrides.nil?
+        invalid_properties.push('invalid value for "overrides", overrides cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -182,6 +205,7 @@ module Crossly
       return false if @owner_user_id.nil?
       return false if @member_user_id.nil?
       return false if @limits.nil?
+      return false if @overrides.nil?
       true
     end
 
@@ -198,8 +222,10 @@ module Crossly
           storefront_id == o.storefront_id &&
           member_user_id == o.member_user_id &&
           spending_cap_cents == o.spending_cap_cents &&
+          updated_by_user_id == o.updated_by_user_id &&
           limits == o.limits &&
-          updated_by_user_id == o.updated_by_user_id
+          role_id == o.role_id &&
+          overrides == o.overrides
     end
 
     # @see the `==` method
@@ -211,7 +237,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, revoked_at, scopes, owner_user_id, storefront_id, member_user_id, spending_cap_cents, limits, updated_by_user_id].hash
+      [id, created_at, revoked_at, scopes, owner_user_id, storefront_id, member_user_id, spending_cap_cents, updated_by_user_id, limits, role_id, overrides].hash
     end
 
     # Builds the object from hash

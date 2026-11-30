@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,11 +19,15 @@ module Crossly
 
     attr_accessor :avg_sale
 
+    # The asking price per marketplace (the dashboard grid's pinned \"<platform> price\" columns, shared listings-grid-layout.ts). Only when the caller asks for it (`rowPricingFor` opts.byPlatform): the public v1 list keeps its two averages.
+    attr_accessor :by_platform
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'avg_asking' => :'avgAsking',
-        :'avg_sale' => :'avgSale'
+        :'avg_sale' => :'avgSale',
+        :'by_platform' => :'byPlatform'
       }
     end
 
@@ -36,7 +40,8 @@ module Crossly
     def self.openapi_types
       {
         :'avg_asking' => :'ListListingsItemPricingAvgAsking',
-        :'avg_sale' => :'ListListingsItemPricingAvgAsking'
+        :'avg_sale' => :'ListListingsItemPricingAvgAsking',
+        :'by_platform' => :'Array<ListListingsItemPricingByPlatform>'
       }
     end
 
@@ -44,7 +49,8 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'avg_asking',
-        :'avg_sale'
+        :'avg_sale',
+        :'by_platform'
       ])
     end
 
@@ -70,6 +76,12 @@ module Crossly
       if attributes.key?(:'avg_sale')
         self.avg_sale = attributes[:'avg_sale']
       end
+
+      if attributes.key?(:'by_platform')
+        if (value = attributes[:'by_platform']).is_a?(Array)
+          self.by_platform = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -91,7 +103,8 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           avg_asking == o.avg_asking &&
-          avg_sale == o.avg_sale
+          avg_sale == o.avg_sale &&
+          by_platform == o.by_platform
     end
 
     # @see the `==` method
@@ -103,7 +116,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [avg_asking, avg_sale].hash
+      [avg_asking, avg_sale, by_platform].hash
     end
 
     # Builds the object from hash

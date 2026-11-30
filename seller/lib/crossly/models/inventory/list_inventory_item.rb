@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -87,6 +87,8 @@ module Crossly
 
     attr_accessor :storage_note
 
+    attr_accessor :location_id
+
     attr_accessor :market_sku_id
 
     attr_accessor :market_variant_id
@@ -109,6 +111,16 @@ module Crossly
 
     attr_accessor :floor_is_net
 
+    attr_accessor :reorder_point
+
+    attr_accessor :par_level
+
+    attr_accessor :preferred_supplier
+
+    attr_accessor :reorder_alerted_at
+
+    attr_accessor :is_kit
+
     attr_accessor :acquired_at
 
     attr_accessor :acquired_source
@@ -128,6 +140,8 @@ module Crossly
     attr_accessor :allowance_app_id
 
     attr_accessor :assignee_member_id
+
+    attr_accessor :consignor_id
 
     attr_accessor :category
 
@@ -192,6 +206,7 @@ module Crossly
         :'warehouse_location' => :'warehouseLocation',
         :'storage_bin' => :'storageBin',
         :'storage_note' => :'storageNote',
+        :'location_id' => :'locationId',
         :'market_sku_id' => :'marketSkuId',
         :'market_variant_id' => :'marketVariantId',
         :'grade_key' => :'gradeKey',
@@ -203,6 +218,11 @@ module Crossly
         :'supplier' => :'supplier',
         :'price_floor_cents' => :'priceFloorCents',
         :'floor_is_net' => :'floorIsNet',
+        :'reorder_point' => :'reorderPoint',
+        :'par_level' => :'parLevel',
+        :'preferred_supplier' => :'preferredSupplier',
+        :'reorder_alerted_at' => :'reorderAlertedAt',
+        :'is_kit' => :'isKit',
         :'acquired_at' => :'acquiredAt',
         :'acquired_source' => :'acquiredSource',
         :'weight_lb' => :'weightLb',
@@ -213,6 +233,7 @@ module Crossly
         :'parcel_source' => :'parcelSource',
         :'allowance_app_id' => :'allowanceAppId',
         :'assignee_member_id' => :'assigneeMemberId',
+        :'consignor_id' => :'consignorId',
         :'category' => :'category'
       }
     end
@@ -261,6 +282,7 @@ module Crossly
         :'warehouse_location' => :'String',
         :'storage_bin' => :'String',
         :'storage_note' => :'String',
+        :'location_id' => :'String',
         :'market_sku_id' => :'String',
         :'market_variant_id' => :'String',
         :'grade_key' => :'String',
@@ -272,6 +294,11 @@ module Crossly
         :'supplier' => :'ListInventoryItemSupplier',
         :'price_floor_cents' => :'Float',
         :'floor_is_net' => :'Boolean',
+        :'reorder_point' => :'Float',
+        :'par_level' => :'Float',
+        :'preferred_supplier' => :'String',
+        :'reorder_alerted_at' => :'Time',
+        :'is_kit' => :'Boolean',
         :'acquired_at' => :'Time',
         :'acquired_source' => :'String',
         :'weight_lb' => :'String',
@@ -282,6 +309,7 @@ module Crossly
         :'parcel_source' => :'String',
         :'allowance_app_id' => :'String',
         :'assignee_member_id' => :'String',
+        :'consignor_id' => :'String',
         :'category' => :'MainSub'
       }
     end
@@ -309,6 +337,7 @@ module Crossly
         :'warehouse_location',
         :'storage_bin',
         :'storage_note',
+        :'location_id',
         :'market_sku_id',
         :'market_variant_id',
         :'grade_key',
@@ -318,6 +347,10 @@ module Crossly
         :'cost_basis_cents',
         :'supplier',
         :'price_floor_cents',
+        :'reorder_point',
+        :'par_level',
+        :'preferred_supplier',
+        :'reorder_alerted_at',
         :'acquired_at',
         :'acquired_source',
         :'weight_lb',
@@ -328,6 +361,7 @@ module Crossly
         :'parcel_source',
         :'allowance_app_id',
         :'assignee_member_id',
+        :'consignor_id',
         :'category'
       ])
     end
@@ -499,6 +533,10 @@ module Crossly
         self.storage_note = attributes[:'storage_note']
       end
 
+      if attributes.key?(:'location_id')
+        self.location_id = attributes[:'location_id']
+      end
+
       if attributes.key?(:'market_sku_id')
         self.market_sku_id = attributes[:'market_sku_id']
       end
@@ -543,6 +581,26 @@ module Crossly
         self.floor_is_net = attributes[:'floor_is_net']
       end
 
+      if attributes.key?(:'reorder_point')
+        self.reorder_point = attributes[:'reorder_point']
+      end
+
+      if attributes.key?(:'par_level')
+        self.par_level = attributes[:'par_level']
+      end
+
+      if attributes.key?(:'preferred_supplier')
+        self.preferred_supplier = attributes[:'preferred_supplier']
+      end
+
+      if attributes.key?(:'reorder_alerted_at')
+        self.reorder_alerted_at = attributes[:'reorder_alerted_at']
+      end
+
+      if attributes.key?(:'is_kit')
+        self.is_kit = attributes[:'is_kit']
+      end
+
       if attributes.key?(:'acquired_at')
         self.acquired_at = attributes[:'acquired_at']
       end
@@ -581,6 +639,10 @@ module Crossly
 
       if attributes.key?(:'assignee_member_id')
         self.assignee_member_id = attributes[:'assignee_member_id']
+      end
+
+      if attributes.key?(:'consignor_id')
+        self.consignor_id = attributes[:'consignor_id']
       end
 
       if attributes.key?(:'category')
@@ -664,6 +726,10 @@ module Crossly
         invalid_properties.push('invalid value for "floor_is_net", floor_is_net cannot be nil.')
       end
 
+      if @is_kit.nil?
+        invalid_properties.push('invalid value for "is_kit", is_kit cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -690,6 +756,7 @@ module Crossly
       return false unless vault_sell_from_validator.valid?(@vault_sell_from)
       return false if @include_tax_in_landed.nil?
       return false if @floor_is_net.nil?
+      return false if @is_kit.nil?
       true
     end
 
@@ -744,6 +811,7 @@ module Crossly
           warehouse_location == o.warehouse_location &&
           storage_bin == o.storage_bin &&
           storage_note == o.storage_note &&
+          location_id == o.location_id &&
           market_sku_id == o.market_sku_id &&
           market_variant_id == o.market_variant_id &&
           grade_key == o.grade_key &&
@@ -755,6 +823,11 @@ module Crossly
           supplier == o.supplier &&
           price_floor_cents == o.price_floor_cents &&
           floor_is_net == o.floor_is_net &&
+          reorder_point == o.reorder_point &&
+          par_level == o.par_level &&
+          preferred_supplier == o.preferred_supplier &&
+          reorder_alerted_at == o.reorder_alerted_at &&
+          is_kit == o.is_kit &&
           acquired_at == o.acquired_at &&
           acquired_source == o.acquired_source &&
           weight_lb == o.weight_lb &&
@@ -765,6 +838,7 @@ module Crossly
           parcel_source == o.parcel_source &&
           allowance_app_id == o.allowance_app_id &&
           assignee_member_id == o.assignee_member_id &&
+          consignor_id == o.consignor_id &&
           category == o.category
     end
 
@@ -777,7 +851,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, brand, created_at, updated_at, user_id, status, notes, storefront_id, source, images, sku, quantity, quantity_available, quantity_reserved, wholesale_reserve, quantity_sold, original_price, condition, size, material, style, pattern, department, gender, item_type, size_system, color, default_title, video_url, provenance_receipt_id, tags, labels, custom_label, warehouse_location, storage_bin, storage_note, market_sku_id, market_variant_id, grade_key, vault_sell_from, grading, first_listed_at, include_tax_in_landed, cost_basis_cents, supplier, price_floor_cents, floor_is_net, acquired_at, acquired_source, weight_lb, weight_oz, dimension_lin, dimension_win, dimension_hin, parcel_source, allowance_app_id, assignee_member_id, category].hash
+      [id, brand, created_at, updated_at, user_id, status, notes, storefront_id, source, images, sku, quantity, quantity_available, quantity_reserved, wholesale_reserve, quantity_sold, original_price, condition, size, material, style, pattern, department, gender, item_type, size_system, color, default_title, video_url, provenance_receipt_id, tags, labels, custom_label, warehouse_location, storage_bin, storage_note, location_id, market_sku_id, market_variant_id, grade_key, vault_sell_from, grading, first_listed_at, include_tax_in_landed, cost_basis_cents, supplier, price_floor_cents, floor_is_net, reorder_point, par_level, preferred_supplier, reorder_alerted_at, is_kit, acquired_at, acquired_source, weight_lb, weight_oz, dimension_lin, dimension_win, dimension_hin, parcel_source, allowance_app_id, assignee_member_id, consignor_id, category].hash
     end
 
     # Builds the object from hash

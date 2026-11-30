@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -343,6 +343,175 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingBulkAttachShowResponse]
+    def create_listing_bulk_attach_show(opts = {})
+      data, _status_code, _headers = create_listing_bulk_attach_show_with_http_info(opts)
+      data
+    end
+
+    # Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingBulkAttachShowResponse, Integer, Hash)>] CreateListingBulkAttachShowResponse data, response status code and response headers
+    def create_listing_bulk_attach_show_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_bulk_attach_show ...'
+      end
+      # resource path
+      local_var_path = '/v1/listings/bulk-attach-show'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingBulkAttachShowResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_bulk_attach_show",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_bulk_attach_show\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+    # Body `{ verb, listingIds, params, filters? }`. `verb`: `offer_likers` (params `{ percent | amountCents, base?: \"current\" | \"original\", shippingDiscount?, message?, platforms? }`: a private offer to likers, and to eBay watchers; each marketplace's minimum discount, cooldown and per-listing count apply, and no offer goes below the seller's offer floor or break-even), `share` (`{ platforms? }`), `relist` (`{ platforms?, minAgeDays? }`) or `price_drop` (`{ percent | amountCents, floorCents?, platforms? }`). Up to 500 listings. Each listing comes back with `eligible`, the `platforms` it runs on and why any copy was `skipped`; `skippedWhy` counts the reasons. Starts one workflow run per kind of step (listed in `runs`, visible in the seller's Automation run history); the automation guardrails and plan limits apply to every step.
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingBulkAutomationResponse]
+    def create_listing_bulk_automation(opts = {})
+      data, _status_code, _headers = create_listing_bulk_automation_with_http_info(opts)
+      data
+    end
+
+    # Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+    # Body &#x60;{ verb, listingIds, params, filters? }&#x60;. &#x60;verb&#x60;: &#x60;offer_likers&#x60; (params &#x60;{ percent | amountCents, base?: \&quot;current\&quot; | \&quot;original\&quot;, shippingDiscount?, message?, platforms? }&#x60;: a private offer to likers, and to eBay watchers; each marketplace&#39;s minimum discount, cooldown and per-listing count apply, and no offer goes below the seller&#39;s offer floor or break-even), &#x60;share&#x60; (&#x60;{ platforms? }&#x60;), &#x60;relist&#x60; (&#x60;{ platforms?, minAgeDays? }&#x60;) or &#x60;price_drop&#x60; (&#x60;{ percent | amountCents, floorCents?, platforms? }&#x60;). Up to 500 listings. Each listing comes back with &#x60;eligible&#x60;, the &#x60;platforms&#x60; it runs on and why any copy was &#x60;skipped&#x60;; &#x60;skippedWhy&#x60; counts the reasons. Starts one workflow run per kind of step (listed in &#x60;runs&#x60;, visible in the seller&#39;s Automation run history); the automation guardrails and plan limits apply to every step.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingBulkAutomationResponse, Integer, Hash)>] CreateListingBulkAutomationResponse data, response status code and response headers
+    def create_listing_bulk_automation_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_bulk_automation ...'
+      end
+      # resource path
+      local_var_path = '/v1/listings/bulk-automation'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingBulkAutomationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_bulk_automation",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_bulk_automation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
+    # Body `{ verb, listingIds, params, filters? }`. `verb`: `offer_likers` (params `{ percent | amountCents, base?: \"current\" | \"original\", shippingDiscount?, message?, platforms? }`: a private offer to likers, and to eBay watchers; each marketplace's minimum discount, cooldown and per-listing count apply, and no offer goes below the seller's offer floor or break-even), `share` (`{ platforms? }`), `relist` (`{ platforms?, minAgeDays? }`) or `price_drop` (`{ percent | amountCents, floorCents?, platforms? }`). Up to 500 listings. Each listing comes back with `eligible`, the `platforms` it runs on and why any copy was `skipped`; `skippedWhy` counts the reasons. Changes nothing.
+    # @param [Hash] opts the optional parameters
+    # @return [CreateAiExtractReceiptResponse]
+    def create_listing_bulk_automation_preview(opts = {})
+      data, _status_code, _headers = create_listing_bulk_automation_preview_with_http_info(opts)
+      data
+    end
+
+    # Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
+    # Body &#x60;{ verb, listingIds, params, filters? }&#x60;. &#x60;verb&#x60;: &#x60;offer_likers&#x60; (params &#x60;{ percent | amountCents, base?: \&quot;current\&quot; | \&quot;original\&quot;, shippingDiscount?, message?, platforms? }&#x60;: a private offer to likers, and to eBay watchers; each marketplace&#39;s minimum discount, cooldown and per-listing count apply, and no offer goes below the seller&#39;s offer floor or break-even), &#x60;share&#x60; (&#x60;{ platforms? }&#x60;), &#x60;relist&#x60; (&#x60;{ platforms?, minAgeDays? }&#x60;) or &#x60;price_drop&#x60; (&#x60;{ percent | amountCents, floorCents?, platforms? }&#x60;). Up to 500 listings. Each listing comes back with &#x60;eligible&#x60;, the &#x60;platforms&#x60; it runs on and why any copy was &#x60;skipped&#x60;; &#x60;skippedWhy&#x60; counts the reasons. Changes nothing.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateAiExtractReceiptResponse, Integer, Hash)>] CreateAiExtractReceiptResponse data, response status code and response headers
+    def create_listing_bulk_automation_preview_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_bulk_automation_preview ...'
+      end
+      # resource path
+      local_var_path = '/v1/listings/bulk-automation/preview'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateAiExtractReceiptResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_bulk_automation_preview",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_bulk_automation_preview\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Check listing status on platforms
     # @param create_listing_bulk_delete_request [CreateListingBulkDeleteRequest] 
     # @param [Hash] opts the optional parameters
@@ -410,25 +579,25 @@ module Crossly
     end
 
     # Bulk crosspost (no delist phase)
-    # @param create_listing_bulk_relist_request [CreateListingBulkRelistRequest] 
+    # @param create_listing_bulk_crosspost_request [CreateListingBulkCrosspostRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [CreateListingBulkDeleteResponse]
-    def create_listing_bulk_crosspost(create_listing_bulk_relist_request, opts = {})
-      data, _status_code, _headers = create_listing_bulk_crosspost_with_http_info(create_listing_bulk_relist_request, opts)
+    # @return [CreateListingBulkCrosspostResponse]
+    def create_listing_bulk_crosspost(create_listing_bulk_crosspost_request, opts = {})
+      data, _status_code, _headers = create_listing_bulk_crosspost_with_http_info(create_listing_bulk_crosspost_request, opts)
       data
     end
 
     # Bulk crosspost (no delist phase)
-    # @param create_listing_bulk_relist_request [CreateListingBulkRelistRequest] 
+    # @param create_listing_bulk_crosspost_request [CreateListingBulkCrosspostRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(CreateListingBulkDeleteResponse, Integer, Hash)>] CreateListingBulkDeleteResponse data, response status code and response headers
-    def create_listing_bulk_crosspost_with_http_info(create_listing_bulk_relist_request, opts = {})
+    # @return [Array<(CreateListingBulkCrosspostResponse, Integer, Hash)>] CreateListingBulkCrosspostResponse data, response status code and response headers
+    def create_listing_bulk_crosspost_with_http_info(create_listing_bulk_crosspost_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_bulk_crosspost ...'
       end
-      # verify the required parameter 'create_listing_bulk_relist_request' is set
-      if @api_client.config.client_side_validation && create_listing_bulk_relist_request.nil?
-        fail ArgumentError, "Missing the required parameter 'create_listing_bulk_relist_request' when calling ListingsApi.create_listing_bulk_crosspost"
+      # verify the required parameter 'create_listing_bulk_crosspost_request' is set
+      if @api_client.config.client_side_validation && create_listing_bulk_crosspost_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_bulk_crosspost_request' when calling ListingsApi.create_listing_bulk_crosspost"
       end
       # resource path
       local_var_path = '/v1/listings/bulk-crosspost'
@@ -450,10 +619,10 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_bulk_relist_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_bulk_crosspost_request)
 
       # return_type
-      return_type = opts[:debug_return_type] || 'CreateListingBulkDeleteResponse'
+      return_type = opts[:debug_return_type] || 'CreateListingBulkCrosspostResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -471,6 +640,72 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#create_listing_bulk_crosspost\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Preflight a bulk crosspost: which marketplaces can take the selection
+    # @param create_listing_bulk_crosspost_preflight_request [CreateListingBulkCrosspostPreflightRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingBulkCrosspostPreflightResponse]
+    def create_listing_bulk_crosspost_preflight(create_listing_bulk_crosspost_preflight_request, opts = {})
+      data, _status_code, _headers = create_listing_bulk_crosspost_preflight_with_http_info(create_listing_bulk_crosspost_preflight_request, opts)
+      data
+    end
+
+    # Preflight a bulk crosspost: which marketplaces can take the selection
+    # @param create_listing_bulk_crosspost_preflight_request [CreateListingBulkCrosspostPreflightRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingBulkCrosspostPreflightResponse, Integer, Hash)>] CreateListingBulkCrosspostPreflightResponse data, response status code and response headers
+    def create_listing_bulk_crosspost_preflight_with_http_info(create_listing_bulk_crosspost_preflight_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_bulk_crosspost_preflight ...'
+      end
+      # verify the required parameter 'create_listing_bulk_crosspost_preflight_request' is set
+      if @api_client.config.client_side_validation && create_listing_bulk_crosspost_preflight_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_bulk_crosspost_preflight_request' when calling ListingsApi.create_listing_bulk_crosspost_preflight"
+      end
+      # resource path
+      local_var_path = '/v1/listings/bulk-crosspost/preflight'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_bulk_crosspost_preflight_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingBulkCrosspostPreflightResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_bulk_crosspost_preflight",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_bulk_crosspost_preflight\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -673,6 +908,72 @@ module Crossly
       return data, status_code, headers
     end
 
+    # One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
+    # @param create_listing_bulk_duplicate_request [CreateListingBulkDuplicateRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingBulkDuplicateResponse]
+    def create_listing_bulk_duplicate(create_listing_bulk_duplicate_request, opts = {})
+      data, _status_code, _headers = create_listing_bulk_duplicate_with_http_info(create_listing_bulk_duplicate_request, opts)
+      data
+    end
+
+    # One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
+    # @param create_listing_bulk_duplicate_request [CreateListingBulkDuplicateRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingBulkDuplicateResponse, Integer, Hash)>] CreateListingBulkDuplicateResponse data, response status code and response headers
+    def create_listing_bulk_duplicate_with_http_info(create_listing_bulk_duplicate_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_bulk_duplicate ...'
+      end
+      # verify the required parameter 'create_listing_bulk_duplicate_request' is set
+      if @api_client.config.client_side_validation && create_listing_bulk_duplicate_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_bulk_duplicate_request' when calling ListingsApi.create_listing_bulk_duplicate"
+      end
+      # resource path
+      local_var_path = '/v1/listings/bulk-duplicate'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_bulk_duplicate_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingBulkDuplicateResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_bulk_duplicate",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_bulk_duplicate\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Permanently delete listings (live ones need allowLive)
     # @param create_listing_bulk_delete_request [CreateListingBulkDeleteRequest] 
     # @param [Hash] opts the optional parameters
@@ -871,6 +1172,72 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Preview a bulk listing field update
+    # @param create_listing_bulk_update_preview_request [CreateListingBulkUpdatePreviewRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingBulkUpdatePreviewResponse]
+    def create_listing_bulk_update_preview(create_listing_bulk_update_preview_request, opts = {})
+      data, _status_code, _headers = create_listing_bulk_update_preview_with_http_info(create_listing_bulk_update_preview_request, opts)
+      data
+    end
+
+    # Preview a bulk listing field update
+    # @param create_listing_bulk_update_preview_request [CreateListingBulkUpdatePreviewRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingBulkUpdatePreviewResponse, Integer, Hash)>] CreateListingBulkUpdatePreviewResponse data, response status code and response headers
+    def create_listing_bulk_update_preview_with_http_info(create_listing_bulk_update_preview_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_bulk_update_preview ...'
+      end
+      # verify the required parameter 'create_listing_bulk_update_preview_request' is set
+      if @api_client.config.client_side_validation && create_listing_bulk_update_preview_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_bulk_update_preview_request' when calling ListingsApi.create_listing_bulk_update_preview"
+      end
+      # resource path
+      local_var_path = '/v1/listings/bulk-update/preview'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_bulk_update_preview_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingBulkUpdatePreviewResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_bulk_update_preview",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_bulk_update_preview\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Fetch hydrated listings by ID
     # @param create_listing_by_id_request [CreateListingByIdRequest] 
     # @param [Hash] opts the optional parameters
@@ -933,6 +1300,69 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#create_listing_by_id\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Undo a change set.
+    # Puts every listing of the change set back to its old values and pushes them to the marketplaces. Returns `changeSetId` (the undo, itself undoable), `reverted`, `skipped` ([{ listingId, field }]) and `bulkJobId`. 409 `change_set_already_reverted` when it was undone already; 400 `change_set_nothing_to_revert` when every field was edited again since, `change_set_revert_too_large` over 100 listings for fields other than title / description / price.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingChangeSetRevertResponse]
+    def create_listing_change_set_revert(id, opts = {})
+      data, _status_code, _headers = create_listing_change_set_revert_with_http_info(id, opts)
+      data
+    end
+
+    # Undo a change set.
+    # Puts every listing of the change set back to its old values and pushes them to the marketplaces. Returns &#x60;changeSetId&#x60; (the undo, itself undoable), &#x60;reverted&#x60;, &#x60;skipped&#x60; ([{ listingId, field }]) and &#x60;bulkJobId&#x60;. 409 &#x60;change_set_already_reverted&#x60; when it was undone already; 400 &#x60;change_set_nothing_to_revert&#x60; when every field was edited again since, &#x60;change_set_revert_too_large&#x60; over 100 listings for fields other than title / description / price.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingChangeSetRevertResponse, Integer, Hash)>] CreateListingChangeSetRevertResponse data, response status code and response headers
+    def create_listing_change_set_revert_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_change_set_revert ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.create_listing_change_set_revert"
+      end
+      # resource path
+      local_var_path = '/v1/listings/change-sets/{id}/revert'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingChangeSetRevertResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_change_set_revert",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_change_set_revert\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1065,6 +1495,267 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Export listings as CSV: the listings list query as `filter`, or `listingIds`, with `columns` [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+    # @param [Hash] opts the optional parameters
+    # @return [String]
+    def create_listing_csv_export(opts = {})
+      data, _status_code, _headers = create_listing_csv_export_with_http_info(opts)
+      data
+    end
+
+    # Export listings as CSV: the listings list query as &#x60;filter&#x60;, or &#x60;listingIds&#x60;, with &#x60;columns&#x60; [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(String, Integer, Hash)>] String data, response status code and response headers
+    def create_listing_csv_export_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_csv_export ...'
+      end
+      # resource path
+      local_var_path = '/v1/listings/csv/export'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['text/csv', 'application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'String'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_csv_export",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_csv_export\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+    # @param create_listing_csv_import_commit_request [CreateListingCsvImportCommitRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingCsvImportCommitResponse]
+    def create_listing_csv_import_commit(create_listing_csv_import_commit_request, opts = {})
+      data, _status_code, _headers = create_listing_csv_import_commit_with_http_info(create_listing_csv_import_commit_request, opts)
+      data
+    end
+
+    # Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+    # @param create_listing_csv_import_commit_request [CreateListingCsvImportCommitRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingCsvImportCommitResponse, Integer, Hash)>] CreateListingCsvImportCommitResponse data, response status code and response headers
+    def create_listing_csv_import_commit_with_http_info(create_listing_csv_import_commit_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_csv_import_commit ...'
+      end
+      # verify the required parameter 'create_listing_csv_import_commit_request' is set
+      if @api_client.config.client_side_validation && create_listing_csv_import_commit_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_csv_import_commit_request' when calling ListingsApi.create_listing_csv_import_commit"
+      end
+      # resource path
+      local_var_path = '/v1/listings/csv/import/commit'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_csv_import_commit_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingCsvImportCommitResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_csv_import_commit",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_csv_import_commit\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+    # @param create_listing_csv_import_commit_request [CreateListingCsvImportCommitRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingCsvImportValidateResponse]
+    def create_listing_csv_import_validate(create_listing_csv_import_commit_request, opts = {})
+      data, _status_code, _headers = create_listing_csv_import_validate_with_http_info(create_listing_csv_import_commit_request, opts)
+      data
+    end
+
+    # Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+    # @param create_listing_csv_import_commit_request [CreateListingCsvImportCommitRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingCsvImportValidateResponse, Integer, Hash)>] CreateListingCsvImportValidateResponse data, response status code and response headers
+    def create_listing_csv_import_validate_with_http_info(create_listing_csv_import_commit_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_csv_import_validate ...'
+      end
+      # verify the required parameter 'create_listing_csv_import_commit_request' is set
+      if @api_client.config.client_side_validation && create_listing_csv_import_commit_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_csv_import_commit_request' when calling ListingsApi.create_listing_csv_import_validate"
+      end
+      # resource path
+      local_var_path = '/v1/listings/csv/import/validate'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_csv_import_commit_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingCsvImportValidateResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_csv_import_validate",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_csv_import_validate\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Retry a sale's failed delist on one marketplace.
+    # Returns { saleId, platform, code, message }: `pending` when the delist was sent again, `already_delisted` when the listing is no longer live there. 404 `not_found` without that outcome; 409 `conflict` when it did not fail.
+    # @param id [String] 
+    # @param create_listing_delist_outcome_retry_request [CreateListingDelistOutcomeRetryRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingDelistOutcomeRetryResponse]
+    def create_listing_delist_outcome_retry(id, create_listing_delist_outcome_retry_request, opts = {})
+      data, _status_code, _headers = create_listing_delist_outcome_retry_with_http_info(id, create_listing_delist_outcome_retry_request, opts)
+      data
+    end
+
+    # Retry a sale&#39;s failed delist on one marketplace.
+    # Returns { saleId, platform, code, message }: &#x60;pending&#x60; when the delist was sent again, &#x60;already_delisted&#x60; when the listing is no longer live there. 404 &#x60;not_found&#x60; without that outcome; 409 &#x60;conflict&#x60; when it did not fail.
+    # @param id [String] 
+    # @param create_listing_delist_outcome_retry_request [CreateListingDelistOutcomeRetryRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingDelistOutcomeRetryResponse, Integer, Hash)>] CreateListingDelistOutcomeRetryResponse data, response status code and response headers
+    def create_listing_delist_outcome_retry_with_http_info(id, create_listing_delist_outcome_retry_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_delist_outcome_retry ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.create_listing_delist_outcome_retry"
+      end
+      # verify the required parameter 'create_listing_delist_outcome_retry_request' is set
+      if @api_client.config.client_side_validation && create_listing_delist_outcome_retry_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_delist_outcome_retry_request' when calling ListingsApi.create_listing_delist_outcome_retry"
+      end
+      # resource path
+      local_var_path = '/v1/listings/delist-outcomes/{id}/retry'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_delist_outcome_retry_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingDelistOutcomeRetryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_delist_outcome_retry",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_delist_outcome_retry\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Resolve a detected marketplace-drift discrepancy: accept the platform value, push ours back, relist to apply it, or dismiss.
     # @param id [String] 
     # @param discrepancy_id [String] 
@@ -1143,6 +1834,78 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Copy a listing into 1-50 new drafts titled like the original (no \"[COPY]\" suffix; `duplicatedFromId` links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
+    # @param id [String] 
+    # @param create_listing_duplicate_request [CreateListingDuplicateRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingDuplicateResponse]
+    def create_listing_duplicate(id, create_listing_duplicate_request, opts = {})
+      data, _status_code, _headers = create_listing_duplicate_with_http_info(id, create_listing_duplicate_request, opts)
+      data
+    end
+
+    # Copy a listing into 1-50 new drafts titled like the original (no \&quot;[COPY]\&quot; suffix; &#x60;duplicatedFromId&#x60; links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
+    # @param id [String] 
+    # @param create_listing_duplicate_request [CreateListingDuplicateRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingDuplicateResponse, Integer, Hash)>] CreateListingDuplicateResponse data, response status code and response headers
+    def create_listing_duplicate_with_http_info(id, create_listing_duplicate_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_duplicate ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.create_listing_duplicate"
+      end
+      # verify the required parameter 'create_listing_duplicate_request' is set
+      if @api_client.config.client_side_validation && create_listing_duplicate_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_duplicate_request' when calling ListingsApi.create_listing_duplicate"
+      end
+      # resource path
+      local_var_path = '/v1/listings/{id}/duplicate'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_duplicate_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingDuplicateResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_duplicate",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_duplicate\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Attach a real platform listing to this listing by pasting its live URL.
     # @param id [String] 
     # @param create_listing_import_by_url_request [CreateListingImportByUrlRequest] 
@@ -1211,6 +1974,151 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#create_listing_import_by_url\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Dismiss a listing issue for 7 or 30 days, or for good.
+    # Returns { key, until } (until null = for good). The issue leaves the queue while it lasts.
+    # @param key [String] The issue key (from GET /api/v1/listings/issues).
+    # @param create_listing_issue_dismiss_request [CreateListingIssueDismissRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingIssueDismissResponse]
+    def create_listing_issue_dismiss(key, create_listing_issue_dismiss_request, opts = {})
+      data, _status_code, _headers = create_listing_issue_dismiss_with_http_info(key, create_listing_issue_dismiss_request, opts)
+      data
+    end
+
+    # Dismiss a listing issue for 7 or 30 days, or for good.
+    # Returns { key, until } (until null &#x3D; for good). The issue leaves the queue while it lasts.
+    # @param key [String] The issue key (from GET /api/v1/listings/issues).
+    # @param create_listing_issue_dismiss_request [CreateListingIssueDismissRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingIssueDismissResponse, Integer, Hash)>] CreateListingIssueDismissResponse data, response status code and response headers
+    def create_listing_issue_dismiss_with_http_info(key, create_listing_issue_dismiss_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_issue_dismiss ...'
+      end
+      # verify the required parameter 'key' is set
+      if @api_client.config.client_side_validation && key.nil?
+        fail ArgumentError, "Missing the required parameter 'key' when calling ListingsApi.create_listing_issue_dismiss"
+      end
+      if @api_client.config.client_side_validation && key.to_s.length > 120
+        fail ArgumentError, 'invalid value for "key" when calling ListingsApi.create_listing_issue_dismiss, the character length must be smaller than or equal to 120.'
+      end
+
+      # verify the required parameter 'create_listing_issue_dismiss_request' is set
+      if @api_client.config.client_side_validation && create_listing_issue_dismiss_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_issue_dismiss_request' when calling ListingsApi.create_listing_issue_dismiss"
+      end
+      # resource path
+      local_var_path = '/v1/listings/issues/{key}/dismiss'.sub('{' + 'key' + '}', CGI.escape(key.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_issue_dismiss_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingIssueDismissResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_issue_dismiss",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_issue_dismiss\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Run a listing issue's one-click fix.
+    # delist (sold_but_live, partially_delisted), push_quantity, apply_price (the suggested price), retry_publish, check_status or link_inventory. Returns { key, verb, status, message, bulkJobId }: status `queued` (sent to the marketplace), `done` or `cleared` (nothing left to fix). 400 `manual_fix` for add_sku.
+    # @param key [String] The issue key (from GET /api/v1/listings/issues).
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingIssueFixResponse]
+    def create_listing_issue_fix(key, opts = {})
+      data, _status_code, _headers = create_listing_issue_fix_with_http_info(key, opts)
+      data
+    end
+
+    # Run a listing issue&#39;s one-click fix.
+    # delist (sold_but_live, partially_delisted), push_quantity, apply_price (the suggested price), retry_publish, check_status or link_inventory. Returns { key, verb, status, message, bulkJobId }: status &#x60;queued&#x60; (sent to the marketplace), &#x60;done&#x60; or &#x60;cleared&#x60; (nothing left to fix). 400 &#x60;manual_fix&#x60; for add_sku.
+    # @param key [String] The issue key (from GET /api/v1/listings/issues).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingIssueFixResponse, Integer, Hash)>] CreateListingIssueFixResponse data, response status code and response headers
+    def create_listing_issue_fix_with_http_info(key, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_issue_fix ...'
+      end
+      # verify the required parameter 'key' is set
+      if @api_client.config.client_side_validation && key.nil?
+        fail ArgumentError, "Missing the required parameter 'key' when calling ListingsApi.create_listing_issue_fix"
+      end
+      if @api_client.config.client_side_validation && key.to_s.length > 120
+        fail ArgumentError, 'invalid value for "key" when calling ListingsApi.create_listing_issue_fix, the character length must be smaller than or equal to 120.'
+      end
+
+      # resource path
+      local_var_path = '/v1/listings/issues/{key}/fix'.sub('{' + 'key' + '}', CGI.escape(key.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingIssueFixResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_issue_fix",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_issue_fix\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1287,6 +2195,74 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
+    # Pass `listingIds` (up to 200), or describe the item with `categoryId` (master category), `brand` and `price` (major units); `platforms` narrows the marketplaces (default: every one you are connected to). Each row: `listPriceCents` (per-platform override, else your price rules), `feeCents` and `feeSource` (schedule | history | flat), `estNetCents`, your `medianDaysToSell` and 30-day `sellThrough` there over the last 365 days for that category/brand, `sampleSize`, `estimated` (the segment had fewer than 5 sales there, so your overall figures were used), `score`, `recommended` (top 3) and a plain-words `reason`. Best first. A listingIds set with none of yours is a 404.
+    # @param create_listing_marketplace_fit_request [CreateListingMarketplaceFitRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingMarketplaceFitResponse]
+    def create_listing_marketplace_fit(create_listing_marketplace_fit_request, opts = {})
+      data, _status_code, _headers = create_listing_marketplace_fit_with_http_info(create_listing_marketplace_fit_request, opts)
+      data
+    end
+
+    # Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
+    # Pass &#x60;listingIds&#x60; (up to 200), or describe the item with &#x60;categoryId&#x60; (master category), &#x60;brand&#x60; and &#x60;price&#x60; (major units); &#x60;platforms&#x60; narrows the marketplaces (default: every one you are connected to). Each row: &#x60;listPriceCents&#x60; (per-platform override, else your price rules), &#x60;feeCents&#x60; and &#x60;feeSource&#x60; (schedule | history | flat), &#x60;estNetCents&#x60;, your &#x60;medianDaysToSell&#x60; and 30-day &#x60;sellThrough&#x60; there over the last 365 days for that category/brand, &#x60;sampleSize&#x60;, &#x60;estimated&#x60; (the segment had fewer than 5 sales there, so your overall figures were used), &#x60;score&#x60;, &#x60;recommended&#x60; (top 3) and a plain-words &#x60;reason&#x60;. Best first. A listingIds set with none of yours is a 404.
+    # @param create_listing_marketplace_fit_request [CreateListingMarketplaceFitRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingMarketplaceFitResponse, Integer, Hash)>] CreateListingMarketplaceFitResponse data, response status code and response headers
+    def create_listing_marketplace_fit_with_http_info(create_listing_marketplace_fit_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_marketplace_fit ...'
+      end
+      # verify the required parameter 'create_listing_marketplace_fit_request' is set
+      if @api_client.config.client_side_validation && create_listing_marketplace_fit_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_marketplace_fit_request' when calling ListingsApi.create_listing_marketplace_fit"
+      end
+      # resource path
+      local_var_path = '/v1/listings/marketplace-fit'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_marketplace_fit_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingMarketplaceFitResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_marketplace_fit",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_marketplace_fit\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Merge the same item listed on different marketplaces into one listing; all stay live.
     # @param create_listing_merge_request [CreateListingMergeRequest] 
     # @param [Hash] opts the optional parameters
@@ -1349,6 +2325,741 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#create_listing_merge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan's monthly photo edits (failed photos are free). Returns a jobId to poll.
+    # @param create_listing_photo_cleanup_request [CreateListingPhotoCleanupRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingPhotoCleanupResponse]
+    def create_listing_photo_cleanup(create_listing_photo_cleanup_request, opts = {})
+      data, _status_code, _headers = create_listing_photo_cleanup_with_http_info(create_listing_photo_cleanup_request, opts)
+      data
+    end
+
+    # Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan&#39;s monthly photo edits (failed photos are free). Returns a jobId to poll.
+    # @param create_listing_photo_cleanup_request [CreateListingPhotoCleanupRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingPhotoCleanupResponse, Integer, Hash)>] CreateListingPhotoCleanupResponse data, response status code and response headers
+    def create_listing_photo_cleanup_with_http_info(create_listing_photo_cleanup_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_photo_cleanup ...'
+      end
+      # verify the required parameter 'create_listing_photo_cleanup_request' is set
+      if @api_client.config.client_side_validation && create_listing_photo_cleanup_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_photo_cleanup_request' when calling ListingsApi.create_listing_photo_cleanup"
+      end
+      # resource path
+      local_var_path = '/v1/listings/photos/cleanup'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_photo_cleanup_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingPhotoCleanupResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_photo_cleanup",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_photo_cleanup\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+    # @param variant_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingPhotoVariantRevertResponse]
+    def create_listing_photo_variant_revert(variant_id, opts = {})
+      data, _status_code, _headers = create_listing_photo_variant_revert_with_http_info(variant_id, opts)
+      data
+    end
+
+    # Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+    # @param variant_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingPhotoVariantRevertResponse, Integer, Hash)>] CreateListingPhotoVariantRevertResponse data, response status code and response headers
+    def create_listing_photo_variant_revert_with_http_info(variant_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_photo_variant_revert ...'
+      end
+      # verify the required parameter 'variant_id' is set
+      if @api_client.config.client_side_validation && variant_id.nil?
+        fail ArgumentError, "Missing the required parameter 'variant_id' when calling ListingsApi.create_listing_photo_variant_revert"
+      end
+      # resource path
+      local_var_path = '/v1/listings/photos/variants/{variantId}/revert'.sub('{' + 'variantId' + '}', CGI.escape(variant_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingPhotoVariantRevertResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_photo_variant_revert",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_photo_variant_revert\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Propose listing changes for review.
+    # Exactly one of: `{ listingIds, generate: { fields: [title, description, specifics, tags], instructions? } }` (the AI writes each listing in the background: 202 with `status: generating`, poll GET /:id), `{ items: [{ listingId, field, after }] }` (fields: title, description, price, condition, brand, size, colors, tags) or `{ rows }` (a bulk-update rows body with \"set\" ops only). Values equal to the listing's are dropped; ones the store's automation guardrails stop are `blocked` with a `reason`. 400 `ai_key_required` without a usable AI key, `proposal_not_stageable` for an op that is not a \"set\".
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateListingProposalRequest] :create_listing_proposal_request 
+    # @return [ListingProposalResponse]
+    def create_listing_proposal(opts = {})
+      data, _status_code, _headers = create_listing_proposal_with_http_info(opts)
+      data
+    end
+
+    # Propose listing changes for review.
+    # Exactly one of: &#x60;{ listingIds, generate: { fields: [title, description, specifics, tags], instructions? } }&#x60; (the AI writes each listing in the background: 202 with &#x60;status: generating&#x60;, poll GET /:id), &#x60;{ items: [{ listingId, field, after }] }&#x60; (fields: title, description, price, condition, brand, size, colors, tags) or &#x60;{ rows }&#x60; (a bulk-update rows body with \&quot;set\&quot; ops only). Values equal to the listing&#39;s are dropped; ones the store&#39;s automation guardrails stop are &#x60;blocked&#x60; with a &#x60;reason&#x60;. 400 &#x60;ai_key_required&#x60; without a usable AI key, &#x60;proposal_not_stageable&#x60; for an op that is not a \&quot;set\&quot;.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateListingProposalRequest] :create_listing_proposal_request 
+    # @return [Array<(ListingProposalResponse, Integer, Hash)>] ListingProposalResponse data, response status code and response headers
+    def create_listing_proposal_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_proposal ...'
+      end
+      # resource path
+      local_var_path = '/v1/listings/proposals'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_listing_proposal_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListingProposalResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_proposal",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_proposal\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Approve proposed changes.
+    # Writes the chosen pending items (`itemIds`, or `all: true`) to the listings and pushes them to the marketplaces. An item whose listing changed since it was proposed, or that the guardrails stop, is `blocked` instead. Returns `proposal`, `applied`, `blocked`, `failed` and `changeSetId` (undo it with POST /v1/listings/change-sets/:id/revert). 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateListingProposalApplyRequest] :create_listing_proposal_apply_request 
+    # @return [CreateListingProposalApplyResponse]
+    def create_listing_proposal_apply(id, opts = {})
+      data, _status_code, _headers = create_listing_proposal_apply_with_http_info(id, opts)
+      data
+    end
+
+    # Approve proposed changes.
+    # Writes the chosen pending items (&#x60;itemIds&#x60;, or &#x60;all: true&#x60;) to the listings and pushes them to the marketplaces. An item whose listing changed since it was proposed, or that the guardrails stop, is &#x60;blocked&#x60; instead. Returns &#x60;proposal&#x60;, &#x60;applied&#x60;, &#x60;blocked&#x60;, &#x60;failed&#x60; and &#x60;changeSetId&#x60; (undo it with POST /v1/listings/change-sets/:id/revert). 409 &#x60;proposal_not_ready&#x60; while the AI is still writing it; 400 &#x60;proposal_nothing_pending&#x60; when none of the items sent is still pending.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateListingProposalApplyRequest] :create_listing_proposal_apply_request 
+    # @return [Array<(CreateListingProposalApplyResponse, Integer, Hash)>] CreateListingProposalApplyResponse data, response status code and response headers
+    def create_listing_proposal_apply_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_proposal_apply ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.create_listing_proposal_apply"
+      end
+      # resource path
+      local_var_path = '/v1/listings/proposals/{id}/apply'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_listing_proposal_apply_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingProposalApplyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_proposal_apply",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_proposal_apply\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Rewrite proposed changes with a new instruction.
+    # The AI writes the chosen pending items (`itemIds`; none = every pending one, at most 25 listings) again following `instructions`. Each counts as one AI enhancement. 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateListingProposalRegenerateRequest] :create_listing_proposal_regenerate_request 
+    # @return [ListingProposalResponse]
+    def create_listing_proposal_regenerate(id, opts = {})
+      data, _status_code, _headers = create_listing_proposal_regenerate_with_http_info(id, opts)
+      data
+    end
+
+    # Rewrite proposed changes with a new instruction.
+    # The AI writes the chosen pending items (&#x60;itemIds&#x60;; none &#x3D; every pending one, at most 25 listings) again following &#x60;instructions&#x60;. Each counts as one AI enhancement. 409 &#x60;proposal_not_ready&#x60; while the AI is still writing it; 400 &#x60;proposal_nothing_pending&#x60; when none of the items sent is still pending.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateListingProposalRegenerateRequest] :create_listing_proposal_regenerate_request 
+    # @return [Array<(ListingProposalResponse, Integer, Hash)>] ListingProposalResponse data, response status code and response headers
+    def create_listing_proposal_regenerate_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_proposal_regenerate ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.create_listing_proposal_regenerate"
+      end
+      # resource path
+      local_var_path = '/v1/listings/proposals/{id}/regenerate'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_listing_proposal_regenerate_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListingProposalResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_proposal_regenerate",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_proposal_regenerate\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Reject proposed changes.
+    # Rejects the chosen pending items (`itemIds`; none = every pending item). Nothing is written. 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateInventoryCsvExportRequest] :create_inventory_csv_export_request 
+    # @return [ListingProposalResponse]
+    def create_listing_proposal_reject(id, opts = {})
+      data, _status_code, _headers = create_listing_proposal_reject_with_http_info(id, opts)
+      data
+    end
+
+    # Reject proposed changes.
+    # Rejects the chosen pending items (&#x60;itemIds&#x60;; none &#x3D; every pending item). Nothing is written. 409 &#x60;proposal_not_ready&#x60; while the AI is still writing it; 400 &#x60;proposal_nothing_pending&#x60; when none of the items sent is still pending.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateInventoryCsvExportRequest] :create_inventory_csv_export_request 
+    # @return [Array<(ListingProposalResponse, Integer, Hash)>] ListingProposalResponse data, response status code and response headers
+    def create_listing_proposal_reject_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_proposal_reject ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.create_listing_proposal_reject"
+      end
+      # resource path
+      local_var_path = '/v1/listings/proposals/{id}/reject'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_inventory_csv_export_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListingProposalResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_proposal_reject",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_proposal_reject\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Discard a failed publish task.
+    # Moves a failed task to `done` as `discarded`; nothing is sent to the marketplace. 404 for a task that is not yours; 409 for one that is not failed or was already retried or discarded.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingPublishTaskDiscardResponse]
+    def create_listing_publish_task_discard(id, opts = {})
+      data, _status_code, _headers = create_listing_publish_task_discard_with_http_info(id, opts)
+      data
+    end
+
+    # Discard a failed publish task.
+    # Moves a failed task to &#x60;done&#x60; as &#x60;discarded&#x60;; nothing is sent to the marketplace. 404 for a task that is not yours; 409 for one that is not failed or was already retried or discarded.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingPublishTaskDiscardResponse, Integer, Hash)>] CreateListingPublishTaskDiscardResponse data, response status code and response headers
+    def create_listing_publish_task_discard_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_publish_task_discard ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.create_listing_publish_task_discard"
+      end
+      # resource path
+      local_var_path = '/v1/listings/publish-tasks/{id}/discard'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingPublishTaskDiscardResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_publish_task_discard",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_publish_task_discard\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Retry failed publish tasks.
+    # Body `{ taskIds: uuid[] (1-200), confirmOverFreeQuota? }`. Returns `{ retried: [{ taskId, bulkJobId }], skipped: [{ taskId, reason }] }`: a task that is not failed, already live on the marketplace, or refused by a plan or marketplace limit is skipped with the reason, never an error for the whole call.
+    # @param create_listing_publish_task_retry_request [CreateListingPublishTaskRetryRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingPublishTaskRetryResponse]
+    def create_listing_publish_task_retry(create_listing_publish_task_retry_request, opts = {})
+      data, _status_code, _headers = create_listing_publish_task_retry_with_http_info(create_listing_publish_task_retry_request, opts)
+      data
+    end
+
+    # Retry failed publish tasks.
+    # Body &#x60;{ taskIds: uuid[] (1-200), confirmOverFreeQuota? }&#x60;. Returns &#x60;{ retried: [{ taskId, bulkJobId }], skipped: [{ taskId, reason }] }&#x60;: a task that is not failed, already live on the marketplace, or refused by a plan or marketplace limit is skipped with the reason, never an error for the whole call.
+    # @param create_listing_publish_task_retry_request [CreateListingPublishTaskRetryRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingPublishTaskRetryResponse, Integer, Hash)>] CreateListingPublishTaskRetryResponse data, response status code and response headers
+    def create_listing_publish_task_retry_with_http_info(create_listing_publish_task_retry_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_publish_task_retry ...'
+      end
+      # verify the required parameter 'create_listing_publish_task_retry_request' is set
+      if @api_client.config.client_side_validation && create_listing_publish_task_retry_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_publish_task_retry_request' when calling ListingsApi.create_listing_publish_task_retry"
+      end
+      # resource path
+      local_var_path = '/v1/listings/publish-tasks/retry'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_publish_task_retry_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingPublishTaskRetryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_publish_task_retry",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_publish_task_retry\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Restore a listing to an earlier version.
+    # Puts the listing back to how it was before that revision: every field it or a later revision changed. 400 `revision_nothing_to_restore` when the listing already matches.
+    # @param id [String] 
+    # @param revision_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingChangeSetRevertResponse]
+    def create_listing_revision_restore(id, revision_id, opts = {})
+      data, _status_code, _headers = create_listing_revision_restore_with_http_info(id, revision_id, opts)
+      data
+    end
+
+    # Restore a listing to an earlier version.
+    # Puts the listing back to how it was before that revision: every field it or a later revision changed. 400 &#x60;revision_nothing_to_restore&#x60; when the listing already matches.
+    # @param id [String] 
+    # @param revision_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingChangeSetRevertResponse, Integer, Hash)>] CreateListingChangeSetRevertResponse data, response status code and response headers
+    def create_listing_revision_restore_with_http_info(id, revision_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_revision_restore ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.create_listing_revision_restore"
+      end
+      # verify the required parameter 'revision_id' is set
+      if @api_client.config.client_side_validation && revision_id.nil?
+        fail ArgumentError, "Missing the required parameter 'revision_id' when calling ListingsApi.create_listing_revision_restore"
+      end
+      # resource path
+      local_var_path = '/v1/listings/{id}/revisions/{revisionId}/restore'.sub('{' + 'id' + '}', CGI.escape(id.to_s)).sub('{' + 'revisionId' + '}', CGI.escape(revision_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingChangeSetRevertResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_revision_restore",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_revision_restore\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+    # `verb` publish (default), delist or relist. mode `at`: every listing at `at`. mode `drip`: `perDay` a day from `startAt`, or spread across `times` (\"HH:MM\" in `tz`) each day. publish: `platforms` = where to publish (omitted = keep the ones booked); new marketplaces pass the plan, the monthly crosspost cap and the fee check (`confirmOverFreeQuota`). delist / relist: `platforms` omitted = every marketplace it is live on. Booking a listing again moves it. Returns { verb, scheduled, skipped[], firstAt, lastAt, days, message }.
+    # @param create_listing_schedule_request [CreateListingScheduleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingScheduleResponse]
+    def create_listing_schedule(create_listing_schedule_request, opts = {})
+      data, _status_code, _headers = create_listing_schedule_with_http_info(create_listing_schedule_request, opts)
+      data
+    end
+
+    # Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+    # &#x60;verb&#x60; publish (default), delist or relist. mode &#x60;at&#x60;: every listing at &#x60;at&#x60;. mode &#x60;drip&#x60;: &#x60;perDay&#x60; a day from &#x60;startAt&#x60;, or spread across &#x60;times&#x60; (\&quot;HH:MM\&quot; in &#x60;tz&#x60;) each day. publish: &#x60;platforms&#x60; &#x3D; where to publish (omitted &#x3D; keep the ones booked); new marketplaces pass the plan, the monthly crosspost cap and the fee check (&#x60;confirmOverFreeQuota&#x60;). delist / relist: &#x60;platforms&#x60; omitted &#x3D; every marketplace it is live on. Booking a listing again moves it. Returns { verb, scheduled, skipped[], firstAt, lastAt, days, message }.
+    # @param create_listing_schedule_request [CreateListingScheduleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingScheduleResponse, Integer, Hash)>] CreateListingScheduleResponse data, response status code and response headers
+    def create_listing_schedule_with_http_info(create_listing_schedule_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_schedule ...'
+      end
+      # verify the required parameter 'create_listing_schedule_request' is set
+      if @api_client.config.client_side_validation && create_listing_schedule_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_schedule_request' when calling ListingsApi.create_listing_schedule"
+      end
+      # resource path
+      local_var_path = '/v1/listings/schedule'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_schedule_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingScheduleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_schedule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_schedule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Turn a request in words (\"sold Nike over $50 this month\") into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in `dropped`.
+    # @param create_listing_search_parse_request [CreateListingSearchParseRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingSearchParseResponse]
+    def create_listing_search_parse(create_listing_search_parse_request, opts = {})
+      data, _status_code, _headers = create_listing_search_parse_with_http_info(create_listing_search_parse_request, opts)
+      data
+    end
+
+    # Turn a request in words (\&quot;sold Nike over $50 this month\&quot;) into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in &#x60;dropped&#x60;.
+    # @param create_listing_search_parse_request [CreateListingSearchParseRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingSearchParseResponse, Integer, Hash)>] CreateListingSearchParseResponse data, response status code and response headers
+    def create_listing_search_parse_with_http_info(create_listing_search_parse_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_search_parse ...'
+      end
+      # verify the required parameter 'create_listing_search_parse_request' is set
+      if @api_client.config.client_side_validation && create_listing_search_parse_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_search_parse_request' when calling ListingsApi.create_listing_search_parse"
+      end
+      # resource path
+      local_var_path = '/v1/listings/search/parse'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_search_parse_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingSearchParseResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_search_parse",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_search_parse\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1485,7 +3196,318 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+    # Take a listing off the scheduled queue.
+    # Clears its scheduled publish (a draft stays a draft) and cancels its pending delist / relist. `verb` or `actionId` clears only that booking. Returns { listingId, cleared, message }.
+    # @param id [String] 
+    # @param create_listing_unschedule_request [CreateListingUnscheduleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingUnscheduleResponse]
+    def create_listing_unschedule(id, create_listing_unschedule_request, opts = {})
+      data, _status_code, _headers = create_listing_unschedule_with_http_info(id, create_listing_unschedule_request, opts)
+      data
+    end
+
+    # Take a listing off the scheduled queue.
+    # Clears its scheduled publish (a draft stays a draft) and cancels its pending delist / relist. &#x60;verb&#x60; or &#x60;actionId&#x60; clears only that booking. Returns { listingId, cleared, message }.
+    # @param id [String] 
+    # @param create_listing_unschedule_request [CreateListingUnscheduleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingUnscheduleResponse, Integer, Hash)>] CreateListingUnscheduleResponse data, response status code and response headers
+    def create_listing_unschedule_with_http_info(id, create_listing_unschedule_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_unschedule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.create_listing_unschedule"
+      end
+      # verify the required parameter 'create_listing_unschedule_request' is set
+      if @api_client.config.client_side_validation && create_listing_unschedule_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_listing_unschedule_request' when calling ListingsApi.create_listing_unschedule"
+      end
+      # resource path
+      local_var_path = '/v1/listings/{id}/unschedule'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_unschedule_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingUnscheduleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_unschedule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_unschedule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Check a listing's words against the store's word alerts.
+    # Body: { title?, description?, tags?, brand?, platforms? (marketplace ids; omitted = only the rules that apply everywhere, reported as \"all\"), overrides? ({ <platform>: { title?, description?, tags?, brand? } }, checked instead for that marketplace) }. Returns `blocked` (marketplaces a block hit stops) and `results` [{ platform, blocked, reason, hits: [{ ruleId, pattern, match, field, tagIndex?, start, end, severity, note }] }]. Nothing is saved.
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingWordCheckResponse]
+    def create_listing_word_check(opts = {})
+      data, _status_code, _headers = create_listing_word_check_with_http_info(opts)
+      data
+    end
+
+    # Check a listing&#39;s words against the store&#39;s word alerts.
+    # Body: { title?, description?, tags?, brand?, platforms? (marketplace ids; omitted &#x3D; only the rules that apply everywhere, reported as \&quot;all\&quot;), overrides? ({ &lt;platform&gt;: { title?, description?, tags?, brand? } }, checked instead for that marketplace) }. Returns &#x60;blocked&#x60; (marketplaces a block hit stops) and &#x60;results&#x60; [{ platform, blocked, reason, hits: [{ ruleId, pattern, match, field, tagIndex?, start, end, severity, note }] }]. Nothing is saved.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingWordCheckResponse, Integer, Hash)>] CreateListingWordCheckResponse data, response status code and response headers
+    def create_listing_word_check_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_word_check ...'
+      end
+      # resource path
+      local_var_path = '/v1/listings/word-check'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingWordCheckResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_word_check",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_word_check\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Add a word alert to the store.
+    # Body: { platform? (a marketplace id or \"all\", default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] = all), severity? (warn | block: a block hit stops that marketplace's publish), note?, enabled? }. A regex that matches empty text or nests repeats is a 400. Returns the rule.
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingWordRuleResponse]
+    def create_listing_word_rule(opts = {})
+      data, _status_code, _headers = create_listing_word_rule_with_http_info(opts)
+      data
+    end
+
+    # Add a word alert to the store.
+    # Body: { platform? (a marketplace id or \&quot;all\&quot;, default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] &#x3D; all), severity? (warn | block: a block hit stops that marketplace&#39;s publish), note?, enabled? }. A regex that matches empty text or nests repeats is a 400. Returns the rule.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingWordRuleResponse, Integer, Hash)>] CreateListingWordRuleResponse data, response status code and response headers
+    def create_listing_word_rule_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_listing_word_rule ...'
+      end
+      # resource path
+      local_var_path = '/v1/listing-word-rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingWordRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_listing_word_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_listing_word_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateLiveDestinationRequest] :create_live_destination_request 
+    # @return [LiveDestinationResponse]
+    def create_live_destination(opts = {})
+      data, _status_code, _headers = create_live_destination_with_http_info(opts)
+      data
+    end
+
+    # Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateLiveDestinationRequest] :create_live_destination_request 
+    # @return [Array<(LiveDestinationResponse, Integer, Hash)>] LiveDestinationResponse data, response status code and response headers
+    def create_live_destination_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_live_destination ...'
+      end
+      # resource path
+      local_var_path = '/v1/live/destinations'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_live_destination_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'LiveDestinationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_live_destination",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_live_destination\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [LiveDestinationResponse]
+    def create_live_destination_test(id, opts = {})
+      data, _status_code, _headers = create_live_destination_test_with_http_info(id, opts)
+      data
+    end
+
+    # Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(LiveDestinationResponse, Integer, Hash)>] LiveDestinationResponse data, response status code and response headers
+    def create_live_destination_test_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_live_destination_test ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.create_live_destination_test"
+      end
+      # resource path
+      local_var_path = '/v1/live/destinations/{id}/test'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'LiveDestinationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_live_destination_test",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_live_destination_test\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); `fromVault` names those that ship from your Crossly vault.
     # @param create_live_stream_request [CreateLiveStreamRequest] 
     # @param [Hash] opts the optional parameters
     # @return [LiveStreamResponse]
@@ -1494,7 +3516,7 @@ module Crossly
       data
     end
 
-    # Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+    # Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); &#x60;fromVault&#x60; names those that ship from your Crossly vault.
     # @param create_live_stream_request [CreateLiveStreamRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(LiveStreamResponse, Integer, Hash)>] LiveStreamResponse data, response status code and response headers
@@ -1547,6 +3569,74 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#create_live_stream\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateLiveStreamClipRequest] :create_live_stream_clip_request 
+    # @return [CreateLiveStreamClipResponse]
+    def create_live_stream_clip(id, opts = {})
+      data, _status_code, _headers = create_live_stream_clip_with_http_info(id, opts)
+      data
+    end
+
+    # Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateLiveStreamClipRequest] :create_live_stream_clip_request 
+    # @return [Array<(CreateLiveStreamClipResponse, Integer, Hash)>] CreateLiveStreamClipResponse data, response status code and response headers
+    def create_live_stream_clip_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_live_stream_clip ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.create_live_stream_clip"
+      end
+      # resource path
+      local_var_path = '/v1/live-streams/{id}/clips'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_live_stream_clip_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateLiveStreamClipResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_live_stream_clip",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_live_stream_clip\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1730,6 +3820,72 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#create_live_stream_end\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
+    # @param create_live_stream_next_lineup_request [CreateLiveStreamNextLineupRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateLiveStreamNextLineupResponse]
+    def create_live_stream_next_lineup(create_live_stream_next_lineup_request, opts = {})
+      data, _status_code, _headers = create_live_stream_next_lineup_with_http_info(create_live_stream_next_lineup_request, opts)
+      data
+    end
+
+    # Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
+    # @param create_live_stream_next_lineup_request [CreateLiveStreamNextLineupRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateLiveStreamNextLineupResponse, Integer, Hash)>] CreateLiveStreamNextLineupResponse data, response status code and response headers
+    def create_live_stream_next_lineup_with_http_info(create_live_stream_next_lineup_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.create_live_stream_next_lineup ...'
+      end
+      # verify the required parameter 'create_live_stream_next_lineup_request' is set
+      if @api_client.config.client_side_validation && create_live_stream_next_lineup_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_live_stream_next_lineup_request' when calling ListingsApi.create_live_stream_next_lineup"
+      end
+      # resource path
+      local_var_path = '/v1/live-streams/next/lineup'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_live_stream_next_lineup_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateLiveStreamNextLineupResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.create_live_stream_next_lineup",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#create_live_stream_next_lineup\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -2435,7 +4591,7 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+    # Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
     # @param create_story_request [CreateStoryRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateStoryResponse]
@@ -2444,7 +4600,7 @@ module Crossly
       data
     end
 
-    # Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+    # Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
     # @param create_story_request [CreateStoryRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateStoryResponse, Integer, Hash)>] CreateStoryResponse data, response status code and response headers
@@ -3081,6 +5237,191 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Remove a word alert.
+    # Removes the store's own rule (`deleted: true`). For a built-in it removes the store's changes, so Crossly's version applies again (`deleted: false`, `rule`).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteListingWordRuleResponse]
+    def delete_listing_word_rule(id, opts = {})
+      data, _status_code, _headers = delete_listing_word_rule_with_http_info(id, opts)
+      data
+    end
+
+    # Remove a word alert.
+    # Removes the store&#39;s own rule (&#x60;deleted: true&#x60;). For a built-in it removes the store&#39;s changes, so Crossly&#39;s version applies again (&#x60;deleted: false&#x60;, &#x60;rule&#x60;).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteListingWordRuleResponse, Integer, Hash)>] DeleteListingWordRuleResponse data, response status code and response headers
+    def delete_listing_word_rule_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.delete_listing_word_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.delete_listing_word_rule"
+      end
+      # resource path
+      local_var_path = '/v1/listing-word-rules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteListingWordRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.delete_listing_word_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#delete_listing_word_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Take a clip down.
+    # @param clip_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteLiveClipResponse]
+    def delete_live_clip(clip_id, opts = {})
+      data, _status_code, _headers = delete_live_clip_with_http_info(clip_id, opts)
+      data
+    end
+
+    # Take a clip down.
+    # @param clip_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
+    def delete_live_clip_with_http_info(clip_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.delete_live_clip ...'
+      end
+      # verify the required parameter 'clip_id' is set
+      if @api_client.config.client_side_validation && clip_id.nil?
+        fail ArgumentError, "Missing the required parameter 'clip_id' when calling ListingsApi.delete_live_clip"
+      end
+      # resource path
+      local_var_path = '/v1/live-clips/{clipId}'.sub('{' + 'clipId' + '}', CGI.escape(clip_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.delete_live_clip",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#delete_live_clip\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Remove a simulcast destination. Refused while a live show is sending to it.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteStoryResponse]
+    def delete_live_destination(id, opts = {})
+      data, _status_code, _headers = delete_live_destination_with_http_info(id, opts)
+      data
+    end
+
+    # Remove a simulcast destination. Refused while a live show is sending to it.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteStoryResponse, Integer, Hash)>] DeleteStoryResponse data, response status code and response headers
+    def delete_live_destination_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.delete_live_destination ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.delete_live_destination"
+      end
+      # resource path
+      local_var_path = '/v1/live/destinations/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteStoryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.delete_live_destination",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#delete_live_destination\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Unpin the launch from your live show. Returns `{ ok }`.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
@@ -3145,7 +5486,7 @@ module Crossly
     # Stop offering a listing for rent (existing bookings stand).
     # @param platform_listing_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_rental_offer(platform_listing_id, opts = {})
       data, _status_code, _headers = delete_rental_offer_with_http_info(platform_listing_id, opts)
       data
@@ -3154,7 +5495,7 @@ module Crossly
     # Stop offering a listing for rent (existing bookings stand).
     # @param platform_listing_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_rental_offer_with_http_info(platform_listing_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ListingsApi.delete_rental_offer ...'
@@ -3181,7 +5522,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -3267,7 +5608,7 @@ module Crossly
     # Dissolve a group. Its options stay as ordinary listings.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_variation_group(id, opts = {})
       data, _status_code, _headers = delete_variation_group_with_http_info(id, opts)
       data
@@ -3276,7 +5617,7 @@ module Crossly
     # Dissolve a group. Its options stay as ordinary listings.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_variation_group_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ListingsApi.delete_variation_group ...'
@@ -3303,7 +5644,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -3508,6 +5849,181 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Get a change set with its revisions.
+    # The change set and up to 200 of its revisions, each with its field `diff` ({ field: { from, to } }).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetListingChangeSetResponse]
+    def get_listing_change_set(id, opts = {})
+      data, _status_code, _headers = get_listing_change_set_with_http_info(id, opts)
+      data
+    end
+
+    # Get a change set with its revisions.
+    # The change set and up to 200 of its revisions, each with its field &#x60;diff&#x60; ({ field: { from, to } }).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetListingChangeSetResponse, Integer, Hash)>] GetListingChangeSetResponse data, response status code and response headers
+    def get_listing_change_set_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_listing_change_set ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.get_listing_change_set"
+      end
+      # resource path
+      local_var_path = '/v1/listings/change-sets/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetListingChangeSetResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_listing_change_set",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_listing_change_set\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+    # @param [Hash] opts the optional parameters
+    # @return [GetListingCsvColumnResponse]
+    def get_listing_csv_column(opts = {})
+      data, _status_code, _headers = get_listing_csv_column_with_http_info(opts)
+      data
+    end
+
+    # The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetListingCsvColumnResponse, Integer, Hash)>] GetListingCsvColumnResponse data, response status code and response headers
+    def get_listing_csv_column_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_listing_csv_column ...'
+      end
+      # resource path
+      local_var_path = '/v1/listings/csv/columns'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetListingCsvColumnResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_listing_csv_column",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_listing_csv_column\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get the store's listing defaults.
+    # `ai` ({ tone: neutral | friendly | professional | humorous, length: standard | concise, `fillOptionalFields`, `instructions` { title, description, condition }, `templates` [{ id, name, prompt }] }), `descriptionFooter` (appended to every published description), `marketplaceFooters` (a marketplace's own footer, instead of the store's), `defaultMarketplaces` (where a new listing starts; [] = every listable one), `photoFit` (marketplace id → crop | pad_white | pad_black: how its photos are fitted to its frame on publish; absent = as uploaded), `staleAfterDays`, `requireSku` and `version`.
+    # @param [Hash] opts the optional parameters
+    # @return [GetListingDefaultResponse]
+    def get_listing_default(opts = {})
+      data, _status_code, _headers = get_listing_default_with_http_info(opts)
+      data
+    end
+
+    # Get the store&#39;s listing defaults.
+    # &#x60;ai&#x60; ({ tone: neutral | friendly | professional | humorous, length: standard | concise, &#x60;fillOptionalFields&#x60;, &#x60;instructions&#x60; { title, description, condition }, &#x60;templates&#x60; [{ id, name, prompt }] }), &#x60;descriptionFooter&#x60; (appended to every published description), &#x60;marketplaceFooters&#x60; (a marketplace&#39;s own footer, instead of the store&#39;s), &#x60;defaultMarketplaces&#x60; (where a new listing starts; [] &#x3D; every listable one), &#x60;photoFit&#x60; (marketplace id → crop | pad_white | pad_black: how its photos are fitted to its frame on publish; absent &#x3D; as uploaded), &#x60;staleAfterDays&#x60;, &#x60;requireSku&#x60; and &#x60;version&#x60;.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetListingDefaultResponse, Integer, Hash)>] GetListingDefaultResponse data, response status code and response headers
+    def get_listing_default_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_listing_default ...'
+      end
+      # resource path
+      local_var_path = '/v1/listing-defaults'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetListingDefaultResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_listing_default",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_listing_default\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Distinct brands + categories across listings + inventory.
     # @param [Hash] opts the optional parameters
     # @return [GetListingFacetResponse]
@@ -3559,6 +6075,130 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#get_listing_facet\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A photo cleanup's progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+    # @param job_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetListingPhotoCleanupResponse]
+    def get_listing_photo_cleanup(job_id, opts = {})
+      data, _status_code, _headers = get_listing_photo_cleanup_with_http_info(job_id, opts)
+      data
+    end
+
+    # A photo cleanup&#39;s progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+    # @param job_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetListingPhotoCleanupResponse, Integer, Hash)>] GetListingPhotoCleanupResponse data, response status code and response headers
+    def get_listing_photo_cleanup_with_http_info(job_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_listing_photo_cleanup ...'
+      end
+      # verify the required parameter 'job_id' is set
+      if @api_client.config.client_side_validation && job_id.nil?
+        fail ArgumentError, "Missing the required parameter 'job_id' when calling ListingsApi.get_listing_photo_cleanup"
+      end
+      # resource path
+      local_var_path = '/v1/listings/photos/cleanup/{jobId}'.sub('{' + 'jobId' + '}', CGI.escape(job_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetListingPhotoCleanupResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_listing_photo_cleanup",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_listing_photo_cleanup\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get a proposal with its items.
+    # Every item: the listing, the `field`, `before` (its value when proposed) and `after` (the proposed value), `status` and, when blocked or failed, the `reason`. Poll it while `status` is `generating`.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListingProposalResponse]
+    def get_listing_proposal(id, opts = {})
+      data, _status_code, _headers = get_listing_proposal_with_http_info(id, opts)
+      data
+    end
+
+    # Get a proposal with its items.
+    # Every item: the listing, the &#x60;field&#x60;, &#x60;before&#x60; (its value when proposed) and &#x60;after&#x60; (the proposed value), &#x60;status&#x60; and, when blocked or failed, the &#x60;reason&#x60;. Poll it while &#x60;status&#x60; is &#x60;generating&#x60;.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListingProposalResponse, Integer, Hash)>] ListingProposalResponse data, response status code and response headers
+    def get_listing_proposal_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_listing_proposal ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.get_listing_proposal"
+      end
+      # resource path
+      local_var_path = '/v1/listings/proposals/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListingProposalResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_listing_proposal",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_listing_proposal\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -3685,6 +6325,469 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#get_listing_sku_exist\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List the store's word alerts.
+    # `rules`: [{ id, platform (a marketplace id or \"all\"), pattern, match (word | regex), fields ([] = title, description, tags and brand), severity (warn | block), note, enabled, builtIn }]. Crossly's built-ins come first with id `default:<key>`; a block-severity hit stops that marketplace's publish.
+    # @param [Hash] opts the optional parameters
+    # @return [GetListingWordRuleResponse]
+    def get_listing_word_rule(opts = {})
+      data, _status_code, _headers = get_listing_word_rule_with_http_info(opts)
+      data
+    end
+
+    # List the store&#39;s word alerts.
+    # &#x60;rules&#x60;: [{ id, platform (a marketplace id or \&quot;all\&quot;), pattern, match (word | regex), fields ([] &#x3D; title, description, tags and brand), severity (warn | block), note, enabled, builtIn }]. Crossly&#39;s built-ins come first with id &#x60;default:&lt;key&gt;&#x60;; a block-severity hit stops that marketplace&#39;s publish.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetListingWordRuleResponse, Integer, Hash)>] GetListingWordRuleResponse data, response status code and response headers
+    def get_listing_word_rule_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_listing_word_rule ...'
+      end
+      # resource path
+      local_var_path = '/v1/listing-word-rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetListingWordRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_listing_word_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_listing_word_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The store's simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported=false when this deployment's video provider cannot re-broadcast.
+    # @param [Hash] opts the optional parameters
+    # @return [GetLiveDestinationResponse]
+    def get_live_destination(opts = {})
+      data, _status_code, _headers = get_live_destination_with_http_info(opts)
+      data
+    end
+
+    # The store&#39;s simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported&#x3D;false when this deployment&#39;s video provider cannot re-broadcast.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetLiveDestinationResponse, Integer, Hash)>] GetLiveDestinationResponse data, response status code and response headers
+    def get_live_destination_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_live_destination ...'
+      end
+      # resource path
+      local_var_path = '/v1/live/destinations'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetLiveDestinationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_live_destination",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_live_destination\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The store's live-show defaults: the control room's preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool's starting entry rule (follow | comment + keyword | tip) and winner count.
+    # @param [Hash] opts the optional parameters
+    # @return [GetLiveSettingResponse]
+    def get_live_setting(opts = {})
+      data, _status_code, _headers = get_live_setting_with_http_info(opts)
+      data
+    end
+
+    # The store&#39;s live-show defaults: the control room&#39;s preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool&#39;s starting entry rule (follow | comment + keyword | tip) and winner count.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetLiveSettingResponse, Integer, Hash)>] GetLiveSettingResponse data, response status code and response headers
+    def get_live_setting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_live_setting ...'
+      end
+      # resource path
+      local_var_path = '/v1/live-settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetLiveSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_live_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_live_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Your shows that can still take listings (scheduled or live), soonest first. include=whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :include 
+    # @return [GetLiveShowUpcomingResponse]
+    def get_live_show_upcoming(opts = {})
+      data, _status_code, _headers = get_live_show_upcoming_with_http_info(opts)
+      data
+    end
+
+    # Your shows that can still take listings (scheduled or live), soonest first. include&#x3D;whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :include 
+    # @return [Array<(GetLiveShowUpcomingResponse, Integer, Hash)>] GetLiveShowUpcomingResponse data, response status code and response headers
+    def get_live_show_upcoming_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_live_show_upcoming ...'
+      end
+      # resource path
+      local_var_path = '/v1/live/shows/upcoming'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetLiveShowUpcomingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_live_show_upcoming",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_live_show_upcoming\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetLiveStreamAnalyticResponse]
+    def get_live_stream_analytic(id, opts = {})
+      data, _status_code, _headers = get_live_stream_analytic_with_http_info(id, opts)
+      data
+    end
+
+    # A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetLiveStreamAnalyticResponse, Integer, Hash)>] GetLiveStreamAnalyticResponse data, response status code and response headers
+    def get_live_stream_analytic_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_live_stream_analytic ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.get_live_stream_analytic"
+      end
+      # resource path
+      local_var_path = '/v1/live-streams/{id}/analytics'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetLiveStreamAnalyticResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_live_stream_analytic",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_live_stream_analytic\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly's chat and checkout.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetLiveStreamDestinationResponse]
+    def get_live_stream_destination(id, opts = {})
+      data, _status_code, _headers = get_live_stream_destination_with_http_info(id, opts)
+      data
+    end
+
+    # Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly&#39;s chat and checkout.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetLiveStreamDestinationResponse, Integer, Hash)>] GetLiveStreamDestinationResponse data, response status code and response headers
+    def get_live_stream_destination_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_live_stream_destination ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.get_live_stream_destination"
+      end
+      # resource path
+      local_var_path = '/v1/live-streams/{id}/destinations'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetLiveStreamDestinationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_live_stream_destination",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_live_stream_destination\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetLiveStreamPromoteResponse]
+    def get_live_stream_promote(id, opts = {})
+      data, _status_code, _headers = get_live_stream_promote_with_http_info(id, opts)
+      data
+    end
+
+    # A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetLiveStreamPromoteResponse, Integer, Hash)>] GetLiveStreamPromoteResponse data, response status code and response headers
+    def get_live_stream_promote_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_live_stream_promote ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.get_live_stream_promote"
+      end
+      # resource path
+      local_var_path = '/v1/live-streams/{id}/promote'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetLiveStreamPromoteResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_live_stream_promote",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_live_stream_promote\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
+    # @param [Hash] opts the optional parameters
+    # @return [GetLiveStreamPromoteSettingResponse]
+    def get_live_stream_promote_setting(opts = {})
+      data, _status_code, _headers = get_live_stream_promote_setting_with_http_info(opts)
+      data
+    end
+
+    # Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetLiveStreamPromoteSettingResponse, Integer, Hash)>] GetLiveStreamPromoteSettingResponse data, response status code and response headers
+    def get_live_stream_promote_setting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_live_stream_promote_setting ...'
+      end
+      # resource path
+      local_var_path = '/v1/live-streams/promote-settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetLiveStreamPromoteSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_live_stream_promote_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_live_stream_promote_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -4385,6 +7488,145 @@ module Crossly
       return data, status_code, headers
     end
 
+    # One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetStoryAnalyticResponse]
+    def get_story_analytic(id, opts = {})
+      data, _status_code, _headers = get_story_analytic_with_http_info(id, opts)
+      data
+    end
+
+    # One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetStoryAnalyticResponse, Integer, Hash)>] GetStoryAnalyticResponse data, response status code and response headers
+    def get_story_analytic_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.get_story_analytic ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.get_story_analytic"
+      end
+      # resource path
+      local_var_path = '/v1/stories/{id}/analytics'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStoryAnalyticResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.get_story_analytic",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#get_story_analytic\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
+    # Soonest first. Each entry: `kind`, `source` (the exact feature, e.g. brand_drop or auction), `title`, `startsAt` / `endsAt` (ISO 8601; an all-day entry runs 00:00Z to 00:00Z the day after its last), `href` (the dashboard page that manages it) and `conflict` with `conflicts[]` ({ id, reason }) when it clashes with another entry: a drop during a live show, a timed sale while you are on vacation. Default window: a week back to 60 days ahead; at most 186 days. `meta.partial` is true when a source could not be read.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :from Start: YYYY-MM-DD or an ISO 8601 date-time.
+    # @option opts [String] :to End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time.
+    # @option opts [String] :kinds Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind.
+    # @return [ListCalendarResponse]
+    def list_calendar(opts = {})
+      data, _status_code, _headers = list_calendar_with_http_info(opts)
+      data
+    end
+
+    # Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
+    # Soonest first. Each entry: &#x60;kind&#x60;, &#x60;source&#x60; (the exact feature, e.g. brand_drop or auction), &#x60;title&#x60;, &#x60;startsAt&#x60; / &#x60;endsAt&#x60; (ISO 8601; an all-day entry runs 00:00Z to 00:00Z the day after its last), &#x60;href&#x60; (the dashboard page that manages it) and &#x60;conflict&#x60; with &#x60;conflicts[]&#x60; ({ id, reason }) when it clashes with another entry: a drop during a live show, a timed sale while you are on vacation. Default window: a week back to 60 days ahead; at most 186 days. &#x60;meta.partial&#x60; is true when a source could not be read.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :from Start: YYYY-MM-DD or an ISO 8601 date-time.
+    # @option opts [String] :to End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time.
+    # @option opts [String] :kinds Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind.
+    # @return [Array<(ListCalendarResponse, Integer, Hash)>] ListCalendarResponse data, response status code and response headers
+    def list_calendar_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.list_calendar ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'from'].nil? && opts[:'from'].to_s.length > 40
+        fail ArgumentError, 'invalid value for "opts[:"from"]" when calling ListingsApi.list_calendar, the character length must be smaller than or equal to 40.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'to'].nil? && opts[:'to'].to_s.length > 40
+        fail ArgumentError, 'invalid value for "opts[:"to"]" when calling ListingsApi.list_calendar, the character length must be smaller than or equal to 40.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'kinds'].nil? && opts[:'kinds'].to_s.length > 400
+        fail ArgumentError, 'invalid value for "opts[:"kinds"]" when calling ListingsApi.list_calendar, the character length must be smaller than or equal to 400.'
+      end
+
+      # resource path
+      local_var_path = '/v1/calendar'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'from'] = opts[:'from'] if !opts[:'from'].nil?
+      query_params[:'to'] = opts[:'to'] if !opts[:'to'].nil?
+      query_params[:'kinds'] = opts[:'kinds'] if !opts[:'kinds'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListCalendarResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.list_calendar",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#list_calendar\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Who RSVPd: display name, avatar, going or interested, and when. No contact details.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
@@ -4562,6 +7804,164 @@ module Crossly
       return data, status_code, headers
     end
 
+    # List change sets (edits that can be undone).
+    # Every action that changed listings: `source` (editor, bulk_edit, grid, ai_improve, repricer, workflow, api, mcp, restore, revert), `rowCount` listings, the `fields` it touched, who made it (`actor.kind`: user, member, workflow, ai, api, mcp, system), `revertedAt` once undone and a `sample` of its listings. Filter with `source`. Kept 90 days. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page; absent on the last page.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :limit 
+    # @option opts [String] :before 
+    # @option opts [String] :source 
+    # @return [ListListingChangeSetsResponse]
+    def list_listing_change_sets(opts = {})
+      data, _status_code, _headers = list_listing_change_sets_with_http_info(opts)
+      data
+    end
+
+    # List change sets (edits that can be undone).
+    # Every action that changed listings: &#x60;source&#x60; (editor, bulk_edit, grid, ai_improve, repricer, workflow, api, mcp, restore, revert), &#x60;rowCount&#x60; listings, the &#x60;fields&#x60; it touched, who made it (&#x60;actor.kind&#x60;: user, member, workflow, ai, api, mcp, system), &#x60;revertedAt&#x60; once undone and a &#x60;sample&#x60; of its listings. Filter with &#x60;source&#x60;. Kept 90 days. Newest first, keyset-paged: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60; for the next page; absent on the last page.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :limit 
+    # @option opts [String] :before 
+    # @option opts [String] :source 
+    # @return [Array<(ListListingChangeSetsResponse, Integer, Hash)>] ListListingChangeSetsResponse data, response status code and response headers
+    def list_listing_change_sets_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.list_listing_change_sets ...'
+      end
+      allowable_values = ["api", "workflow", "mcp", "grid", "editor", "bulk_edit", "ai_improve", "repricer", "restore", "revert"]
+      if @api_client.config.client_side_validation && opts[:'source'] && !allowable_values.include?(opts[:'source'])
+        fail ArgumentError, "invalid value for \"source\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/listings/change-sets'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'before'] = opts[:'before'] if !opts[:'before'].nil?
+      query_params[:'source'] = opts[:'source'] if !opts[:'source'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListListingChangeSetsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.list_listing_change_sets",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#list_listing_change_sets\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List delist outcomes: per sale, what happened on every other marketplace.
+    # Sales newest first, the last 60 days by default (`from` reaches further, up to 90). Each row: `saleId`, `listingId`, `listingTitle`, `soldOn`, `detectedAt`, `qtySold`, `qtyRemaining` and `outcomes[]` ({ platform, accountSlot, code, at, error, attempt }), code one of delisted, delisted_after_offer_cancel, qty_decremented, not_listed, already_delisted, disabled_by_policy, failed_connection, failed_unexpected, pending. `status` narrows to sales with a failed outcome, one still pending, or all settled (done). Retry a failed one with POST /api/v1/listings/delist-outcomes/:saleId/retry.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :from Only sales from this time on (ISO date or date-time).
+    # @option opts [String] :status 
+    # @option opts [String] :listing_id Only this listing&#39;s sales.
+    # @option opts [Integer] :page 
+    # @option opts [Integer] :limit 
+    # @return [ListListingDelistOutcomesResponse]
+    def list_listing_delist_outcomes(opts = {})
+      data, _status_code, _headers = list_listing_delist_outcomes_with_http_info(opts)
+      data
+    end
+
+    # List delist outcomes: per sale, what happened on every other marketplace.
+    # Sales newest first, the last 60 days by default (&#x60;from&#x60; reaches further, up to 90). Each row: &#x60;saleId&#x60;, &#x60;listingId&#x60;, &#x60;listingTitle&#x60;, &#x60;soldOn&#x60;, &#x60;detectedAt&#x60;, &#x60;qtySold&#x60;, &#x60;qtyRemaining&#x60; and &#x60;outcomes[]&#x60; ({ platform, accountSlot, code, at, error, attempt }), code one of delisted, delisted_after_offer_cancel, qty_decremented, not_listed, already_delisted, disabled_by_policy, failed_connection, failed_unexpected, pending. &#x60;status&#x60; narrows to sales with a failed outcome, one still pending, or all settled (done). Retry a failed one with POST /api/v1/listings/delist-outcomes/:saleId/retry.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :from Only sales from this time on (ISO date or date-time).
+    # @option opts [String] :status 
+    # @option opts [String] :listing_id Only this listing&#39;s sales.
+    # @option opts [Integer] :page 
+    # @option opts [Integer] :limit 
+    # @return [Array<(ListListingDelistOutcomesResponse, Integer, Hash)>] ListListingDelistOutcomesResponse data, response status code and response headers
+    def list_listing_delist_outcomes_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.list_listing_delist_outcomes ...'
+      end
+      allowable_values = ["all", "failed", "pending", "done"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling ListingsApi.list_listing_delist_outcomes, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling ListingsApi.list_listing_delist_outcomes, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling ListingsApi.list_listing_delist_outcomes, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/v1/listings/delist-outcomes'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'from'] = opts[:'from'] if !opts[:'from'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'listingId'] = opts[:'listing_id'] if !opts[:'listing_id'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListListingDelistOutcomesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.list_listing_delist_outcomes",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#list_listing_delist_outcomes\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List detected marketplace-drift discrepancies for a listing.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
@@ -4674,6 +8074,383 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#list_listing_ids\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List listing issues: what needs attention across the inventory, each with a one-click fix.
+    # Open (not dismissed) issues, most severe first. Each: `key`, `type` (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), `severity`, `listingId`, `listingTitle`, `platform`, `accountSlot`, `reason`, `fix` ({ verb, label }), and for qty_mismatch `listedQuantity` / `expectedQuantity`, for price_drift `listedPrice` / `suggestedPrice` / `currency`. `meta.counts` holds the open issues per type whatever `type` filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :type 
+    # @option opts [String] :listing_id Only this listing&#39;s issues.
+    # @option opts [Integer] :page 
+    # @option opts [Integer] :limit 
+    # @return [ListListingIssuesResponse]
+    def list_listing_issues(opts = {})
+      data, _status_code, _headers = list_listing_issues_with_http_info(opts)
+      data
+    end
+
+    # List listing issues: what needs attention across the inventory, each with a one-click fix.
+    # Open (not dismissed) issues, most severe first. Each: &#x60;key&#x60;, &#x60;type&#x60; (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), &#x60;severity&#x60;, &#x60;listingId&#x60;, &#x60;listingTitle&#x60;, &#x60;platform&#x60;, &#x60;accountSlot&#x60;, &#x60;reason&#x60;, &#x60;fix&#x60; ({ verb, label }), and for qty_mismatch &#x60;listedQuantity&#x60; / &#x60;expectedQuantity&#x60;, for price_drift &#x60;listedPrice&#x60; / &#x60;suggestedPrice&#x60; / &#x60;currency&#x60;. &#x60;meta.counts&#x60; holds the open issues per type whatever &#x60;type&#x60; filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :type 
+    # @option opts [String] :listing_id Only this listing&#39;s issues.
+    # @option opts [Integer] :page 
+    # @option opts [Integer] :limit 
+    # @return [Array<(ListListingIssuesResponse, Integer, Hash)>] ListListingIssuesResponse data, response status code and response headers
+    def list_listing_issues_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.list_listing_issues ...'
+      end
+      allowable_values = ["all", "sold_but_live", "partially_delisted", "qty_mismatch", "price_drift", "missing_sku", "publish_failed", "stale_sync", "unlinked_live"]
+      if @api_client.config.client_side_validation && opts[:'type'] && !allowable_values.include?(opts[:'type'])
+        fail ArgumentError, "invalid value for \"type\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling ListingsApi.list_listing_issues, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling ListingsApi.list_listing_issues, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling ListingsApi.list_listing_issues, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/v1/listings/issues'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'type'] = opts[:'type'] if !opts[:'type'].nil?
+      query_params[:'listingId'] = opts[:'listing_id'] if !opts[:'listing_id'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListListingIssuesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.list_listing_issues",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#list_listing_issues\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List proposed listing changes.
+    # Proposals waiting for review or already reviewed: `source` (ai_bulk, mcp, workflow, manual, api), `status` (generating, open, closed, failed), item `counts` by status (pending, applied, rejected, blocked, failed) and `listingCount`. Filter with `status` (open, closed, all) and `source`. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :status 
+    # @option opts [String] :source 
+    # @option opts [Float] :limit 
+    # @option opts [String] :before 
+    # @return [ListListingProposalsResponse]
+    def list_listing_proposals(opts = {})
+      data, _status_code, _headers = list_listing_proposals_with_http_info(opts)
+      data
+    end
+
+    # List proposed listing changes.
+    # Proposals waiting for review or already reviewed: &#x60;source&#x60; (ai_bulk, mcp, workflow, manual, api), &#x60;status&#x60; (generating, open, closed, failed), item &#x60;counts&#x60; by status (pending, applied, rejected, blocked, failed) and &#x60;listingCount&#x60;. Filter with &#x60;status&#x60; (open, closed, all) and &#x60;source&#x60;. Newest first, keyset-paged: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60; for the next page.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :status 
+    # @option opts [String] :source 
+    # @option opts [Float] :limit 
+    # @option opts [String] :before 
+    # @return [Array<(ListListingProposalsResponse, Integer, Hash)>] ListListingProposalsResponse data, response status code and response headers
+    def list_listing_proposals_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.list_listing_proposals ...'
+      end
+      allowable_values = ["all", "open", "closed"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["api", "manual", "workflow", "mcp", "ai_bulk"]
+      if @api_client.config.client_side_validation && opts[:'source'] && !allowable_values.include?(opts[:'source'])
+        fail ArgumentError, "invalid value for \"source\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/listings/proposals'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'source'] = opts[:'source'] if !opts[:'source'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'before'] = opts[:'before'] if !opts[:'before'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListListingProposalsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.list_listing_proposals",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#list_listing_proposals\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List publish tasks (the Publishing queue).
+    # One row per listing × marketplace of a crosspost, update, delist or relist job in the last 30 days, newest first. `state`: `active` (default), `failed` or `done`. Optional `platform`, `listingId`. Keyset paging: pass `meta.nextCursor` back as `cursor`. `meta.counts` holds the total per state. Retry failed tasks with POST /v1/listings/publish-tasks/retry.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :state 
+    # @option opts [Float] :limit 
+    # @option opts [String] :cursor 
+    # @option opts [String] :platform 
+    # @option opts [String] :listing_id 
+    # @return [ListListingPublishTasksResponse]
+    def list_listing_publish_tasks(opts = {})
+      data, _status_code, _headers = list_listing_publish_tasks_with_http_info(opts)
+      data
+    end
+
+    # List publish tasks (the Publishing queue).
+    # One row per listing × marketplace of a crosspost, update, delist or relist job in the last 30 days, newest first. &#x60;state&#x60;: &#x60;active&#x60; (default), &#x60;failed&#x60; or &#x60;done&#x60;. Optional &#x60;platform&#x60;, &#x60;listingId&#x60;. Keyset paging: pass &#x60;meta.nextCursor&#x60; back as &#x60;cursor&#x60;. &#x60;meta.counts&#x60; holds the total per state. Retry failed tasks with POST /v1/listings/publish-tasks/retry.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :state 
+    # @option opts [Float] :limit 
+    # @option opts [String] :cursor 
+    # @option opts [String] :platform 
+    # @option opts [String] :listing_id 
+    # @return [Array<(ListListingPublishTasksResponse, Integer, Hash)>] ListListingPublishTasksResponse data, response status code and response headers
+    def list_listing_publish_tasks_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.list_listing_publish_tasks ...'
+      end
+      allowable_values = ["active", "failed", "done"]
+      if @api_client.config.client_side_validation && opts[:'state'] && !allowable_values.include?(opts[:'state'])
+        fail ArgumentError, "invalid value for \"state\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/listings/publish-tasks'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'state'] = opts[:'state'] if !opts[:'state'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'cursor'] = opts[:'cursor'] if !opts[:'cursor'].nil?
+      query_params[:'platform'] = opts[:'platform'] if !opts[:'platform'].nil?
+      query_params[:'listingId'] = opts[:'listing_id'] if !opts[:'listing_id'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListListingPublishTasksResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.list_listing_publish_tasks",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#list_listing_publish_tasks\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List a listing's revisions.
+    # Each revision: `diff` ({ field: { from, to } } over title, description, price, quantity, condition, brand, size, color, tags, sku, images, category), the change set it belongs to (`changeSetId`, `source`, `label`), who made it (`actor`) and `revertedAt` when that change set was undone. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page; absent on the last page.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :limit 
+    # @option opts [String] :before 
+    # @return [ListListingRevisionsResponse]
+    def list_listing_revisions(id, opts = {})
+      data, _status_code, _headers = list_listing_revisions_with_http_info(id, opts)
+      data
+    end
+
+    # List a listing&#39;s revisions.
+    # Each revision: &#x60;diff&#x60; ({ field: { from, to } } over title, description, price, quantity, condition, brand, size, color, tags, sku, images, category), the change set it belongs to (&#x60;changeSetId&#x60;, &#x60;source&#x60;, &#x60;label&#x60;), who made it (&#x60;actor&#x60;) and &#x60;revertedAt&#x60; when that change set was undone. Newest first, keyset-paged: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60; for the next page; absent on the last page.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :limit 
+    # @option opts [String] :before 
+    # @return [Array<(ListListingRevisionsResponse, Integer, Hash)>] ListListingRevisionsResponse data, response status code and response headers
+    def list_listing_revisions_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.list_listing_revisions ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.list_listing_revisions"
+      end
+      # resource path
+      local_var_path = '/v1/listings/{id}/revisions'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'before'] = opts[:'before'] if !opts[:'before'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListListingRevisionsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.list_listing_revisions",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#list_listing_revisions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
+    # Each entry: `key`, `listingId`, `title`, `imageUrl`, `listingStatus`, `verb` (publish, delist or relist), `platforms` (null = every marketplace the listing is live on when it fires), `runAt` and `actionId` (the delist / relist booking; null for a publish). Default window: now to 31 days on, at most 62 days. `meta` holds the window. Book or move with POST /api/v1/listings/schedule, clear with POST /api/v1/listings/:id/unschedule.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Time] :from 
+    # @option opts [Time] :to 
+    # @option opts [String] :verb 
+    # @return [ListListingScheduledResponse]
+    def list_listing_scheduled(opts = {})
+      data, _status_code, _headers = list_listing_scheduled_with_http_info(opts)
+      data
+    end
+
+    # List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
+    # Each entry: &#x60;key&#x60;, &#x60;listingId&#x60;, &#x60;title&#x60;, &#x60;imageUrl&#x60;, &#x60;listingStatus&#x60;, &#x60;verb&#x60; (publish, delist or relist), &#x60;platforms&#x60; (null &#x3D; every marketplace the listing is live on when it fires), &#x60;runAt&#x60; and &#x60;actionId&#x60; (the delist / relist booking; null for a publish). Default window: now to 31 days on, at most 62 days. &#x60;meta&#x60; holds the window. Book or move with POST /api/v1/listings/schedule, clear with POST /api/v1/listings/:id/unschedule.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Time] :from 
+    # @option opts [Time] :to 
+    # @option opts [String] :verb 
+    # @return [Array<(ListListingScheduledResponse, Integer, Hash)>] ListListingScheduledResponse data, response status code and response headers
+    def list_listing_scheduled_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.list_listing_scheduled ...'
+      end
+      allowable_values = ["publish", "delist", "relist"]
+      if @api_client.config.client_side_validation && opts[:'verb'] && !allowable_values.include?(opts[:'verb'])
+        fail ArgumentError, "invalid value for \"verb\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/listings/scheduled'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'from'] = opts[:'from'] if !opts[:'from'].nil?
+      query_params[:'to'] = opts[:'to'] if !opts[:'to'].nil?
+      query_params[:'verb'] = opts[:'verb'] if !opts[:'verb'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListListingScheduledResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.list_listing_scheduled",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#list_listing_scheduled\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -4822,6 +8599,12 @@ module Crossly
     # @option opts [Array<String>] :tag Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate.
     # @option opts [Boolean] :still_live Only listings still active on at least one marketplace. With status&#x3D;sold: sold items still buyable somewhere (a delist failed, is pending or never ran).
     # @option opts [String] :assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id.
+    # @option opts [String] :sort_by Order (default created_at). health &#x3D; quality score (asc &#x3D; worst first); days_listed &#x3D; days since first listed (desc &#x3D; stalest first); last_price_change &#x3D; when the price last changed (asc &#x3D; longest unchanged); likes / watchers / views &#x3D; current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first).
+    # @option opts [String] :sort_order Default desc.
+    # @option opts [Integer] :listed_days_min Listed at least this many days.
+    # @option opts [Integer] :listed_days_max Listed at most this many days.
+    # @option opts [Integer] :no_price_change_days The price has not changed for at least this many days.
+    # @option opts [Integer] :engagement_min At least this many likes + watchers across the listing&#39;s marketplaces.
     # @return [ListListingsResponse]
     def list_listings(opts = {})
       data, _status_code, _headers = list_listings_with_http_info(opts)
@@ -4841,6 +8624,12 @@ module Crossly
     # @option opts [Array<String>] :tag Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate.
     # @option opts [Boolean] :still_live Only listings still active on at least one marketplace. With status&#x3D;sold: sold items still buyable somewhere (a delist failed, is pending or never ran).
     # @option opts [String] :assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id.
+    # @option opts [String] :sort_by Order (default created_at). health &#x3D; quality score (asc &#x3D; worst first); days_listed &#x3D; days since first listed (desc &#x3D; stalest first); last_price_change &#x3D; when the price last changed (asc &#x3D; longest unchanged); likes / watchers / views &#x3D; current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first).
+    # @option opts [String] :sort_order Default desc.
+    # @option opts [Integer] :listed_days_min Listed at least this many days.
+    # @option opts [Integer] :listed_days_max Listed at most this many days.
+    # @option opts [Integer] :no_price_change_days The price has not changed for at least this many days.
+    # @option opts [Integer] :engagement_min At least this many likes + watchers across the listing&#39;s marketplaces.
     # @return [Array<(ListListingsResponse, Integer, Hash)>] ListListingsResponse data, response status code and response headers
     def list_listings_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -4866,6 +8655,30 @@ module Crossly
       if @api_client.config.client_side_validation && opts[:'kind'] && !allowable_values.include?(opts[:'kind'])
         fail ArgumentError, "invalid value for \"kind\", must be one of #{allowable_values}"
       end
+      allowable_values = ["created_at", "updated_at", "price", "health", "days_listed", "last_price_change", "likes", "watchers", "views"]
+      if @api_client.config.client_side_validation && opts[:'sort_by'] && !allowable_values.include?(opts[:'sort_by'])
+        fail ArgumentError, "invalid value for \"sort_by\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["asc", "desc"]
+      if @api_client.config.client_side_validation && opts[:'sort_order'] && !allowable_values.include?(opts[:'sort_order'])
+        fail ArgumentError, "invalid value for \"sort_order\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'listed_days_min'].nil? && opts[:'listed_days_min'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"listed_days_min"]" when calling ListingsApi.list_listings, must be greater than or equal to 0.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'listed_days_max'].nil? && opts[:'listed_days_max'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"listed_days_max"]" when calling ListingsApi.list_listings, must be greater than or equal to 0.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'no_price_change_days'].nil? && opts[:'no_price_change_days'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"no_price_change_days"]" when calling ListingsApi.list_listings, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'engagement_min'].nil? && opts[:'engagement_min'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"engagement_min"]" when calling ListingsApi.list_listings, must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/v1/listings'
 
@@ -4881,6 +8694,12 @@ module Crossly
       query_params[:'tag'] = @api_client.build_collection_param(opts[:'tag'], :multi) if !opts[:'tag'].nil?
       query_params[:'stillLive'] = opts[:'still_live'] if !opts[:'still_live'].nil?
       query_params[:'assignee'] = opts[:'assignee'] if !opts[:'assignee'].nil?
+      query_params[:'sortBy'] = opts[:'sort_by'] if !opts[:'sort_by'].nil?
+      query_params[:'sortOrder'] = opts[:'sort_order'] if !opts[:'sort_order'].nil?
+      query_params[:'listedDaysMin'] = opts[:'listed_days_min'] if !opts[:'listed_days_min'].nil?
+      query_params[:'listedDaysMax'] = opts[:'listed_days_max'] if !opts[:'listed_days_max'].nil?
+      query_params[:'noPriceChangeDays'] = opts[:'no_price_change_days'] if !opts[:'no_price_change_days'].nil?
+      query_params[:'engagementMin'] = opts[:'engagement_min'] if !opts[:'engagement_min'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -4912,6 +8731,67 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#list_listings\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListLiveStreamClipsResponse]
+    def list_live_stream_clips(id, opts = {})
+      data, _status_code, _headers = list_live_stream_clips_with_http_info(id, opts)
+      data
+    end
+
+    # The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListLiveStreamClipsResponse, Integer, Hash)>] ListLiveStreamClipsResponse data, response status code and response headers
+    def list_live_stream_clips_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.list_live_stream_clips ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.list_live_stream_clips"
+      end
+      # resource path
+      local_var_path = '/v1/live-streams/{id}/clips'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListLiveStreamClipsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.list_live_stream_clips",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#list_live_stream_clips\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -5356,6 +9236,61 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
+    # @param [Hash] opts the optional parameters
+    # @return [ListStoryAutoResponse]
+    def list_story_auto(opts = {})
+      data, _status_code, _headers = list_story_auto_with_http_info(opts)
+      data
+    end
+
+    # Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListStoryAutoResponse, Integer, Hash)>] ListStoryAutoResponse data, response status code and response headers
+    def list_story_auto_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.list_story_auto ...'
+      end
+      # resource path
+      local_var_path = '/v1/stories/auto'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListStoryAutoResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.list_story_auto",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#list_story_auto\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Edit an event. Omitted fields are unchanged; null clears.
     # @param id [String] 
     # @param update_event_request [UpdateEventRequest] 
@@ -5497,25 +9432,31 @@ module Crossly
     # Edit a listing and fan out update jobs to existing platform listings.
     # The fields to change go in `changes` (a sparse object, e.g. `{ \"changes\": { \"price\": 24.99 } }`). `data` is accepted as an alias of `changes` (the name create and bulk create use); sending both is a 400. Omit `platforms` to push the edit everywhere the listing is live.
     # @param id [String] 
+    # @param update_listing_request [UpdateListingRequest] 
     # @param [Hash] opts the optional parameters
     # @return [UpdateListingResponse]
-    def update_listing(id, opts = {})
-      data, _status_code, _headers = update_listing_with_http_info(id, opts)
+    def update_listing(id, update_listing_request, opts = {})
+      data, _status_code, _headers = update_listing_with_http_info(id, update_listing_request, opts)
       data
     end
 
     # Edit a listing and fan out update jobs to existing platform listings.
     # The fields to change go in &#x60;changes&#x60; (a sparse object, e.g. &#x60;{ \&quot;changes\&quot;: { \&quot;price\&quot;: 24.99 } }&#x60;). &#x60;data&#x60; is accepted as an alias of &#x60;changes&#x60; (the name create and bulk create use); sending both is a 400. Omit &#x60;platforms&#x60; to push the edit everywhere the listing is live.
     # @param id [String] 
+    # @param update_listing_request [UpdateListingRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(UpdateListingResponse, Integer, Hash)>] UpdateListingResponse data, response status code and response headers
-    def update_listing_with_http_info(id, opts = {})
+    def update_listing_with_http_info(id, update_listing_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ListingsApi.update_listing ...'
       end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.update_listing"
+      end
+      # verify the required parameter 'update_listing_request' is set
+      if @api_client.config.client_side_validation && update_listing_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_listing_request' when calling ListingsApi.update_listing"
       end
       # resource path
       local_var_path = '/v1/listings/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
@@ -5527,12 +9468,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_listing_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'UpdateListingResponse'
@@ -5673,6 +9619,61 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Replace the store's saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
+    # @param [Hash] opts the optional parameters
+    # @return [UpdateListingCsvPresetResponse]
+    def update_listing_csv_preset(opts = {})
+      data, _status_code, _headers = update_listing_csv_preset_with_http_info(opts)
+      data
+    end
+
+    # Replace the store&#39;s saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(UpdateListingCsvPresetResponse, Integer, Hash)>] UpdateListingCsvPresetResponse data, response status code and response headers
+    def update_listing_csv_preset_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.update_listing_csv_preset ...'
+      end
+      # resource path
+      local_var_path = '/v1/listings/csv/presets'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpdateListingCsvPresetResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.update_listing_csv_preset",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#update_listing_csv_preset\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
     # @param id [String] 
     # @param update_listing_custom_request [UpdateListingCustomRequest] 
@@ -5741,6 +9742,63 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#update_listing_custom\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update the store's listing defaults.
+    # Only the fields sent change. `ai` merges one level deep (`{ ai: { tone: \"friendly\" } }` keeps the rest); `ai.templates` (at most 10, each { id?, name, prompt }; a template without an id gets one), `marketplaceFooters`, `defaultMarketplaces` and `photoFit` (marketplace id → none | crop | pad_white | pad_black) replace the whole list or map. Unknown keys are a 400. Send `expectedVersion` to refuse a save over a newer one (409). Returns the listing defaults.
+    # @param [Hash] opts the optional parameters
+    # @return [UpdateListingDefaultResponse]
+    def update_listing_default(opts = {})
+      data, _status_code, _headers = update_listing_default_with_http_info(opts)
+      data
+    end
+
+    # Update the store&#39;s listing defaults.
+    # Only the fields sent change. &#x60;ai&#x60; merges one level deep (&#x60;{ ai: { tone: \&quot;friendly\&quot; } }&#x60; keeps the rest); &#x60;ai.templates&#x60; (at most 10, each { id?, name, prompt }; a template without an id gets one), &#x60;marketplaceFooters&#x60;, &#x60;defaultMarketplaces&#x60; and &#x60;photoFit&#x60; (marketplace id → none | crop | pad_white | pad_black) replace the whole list or map. Unknown keys are a 400. Send &#x60;expectedVersion&#x60; to refuse a save over a newer one (409). Returns the listing defaults.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(UpdateListingDefaultResponse, Integer, Hash)>] UpdateListingDefaultResponse data, response status code and response headers
+    def update_listing_default_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.update_listing_default ...'
+      end
+      # resource path
+      local_var_path = '/v1/listing-defaults'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpdateListingDefaultResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.update_listing_default",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#update_listing_default\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -5823,6 +9881,199 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Change a word alert.
+    # Only the fields sent change ({ platform? (a marketplace id or \"all\", default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] = all), severity? (warn | block: a block hit stops that marketplace's publish), note?, enabled? }). A built-in (`default:<key>`) takes only `enabled` and `severity`. Returns the rule.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateListingWordRuleResponse]
+    def update_listing_word_rule(id, opts = {})
+      data, _status_code, _headers = update_listing_word_rule_with_http_info(id, opts)
+      data
+    end
+
+    # Change a word alert.
+    # Only the fields sent change ({ platform? (a marketplace id or \&quot;all\&quot;, default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] &#x3D; all), severity? (warn | block: a block hit stops that marketplace&#39;s publish), note?, enabled? }). A built-in (&#x60;default:&lt;key&gt;&#x60;) takes only &#x60;enabled&#x60; and &#x60;severity&#x60;. Returns the rule.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateListingWordRuleResponse, Integer, Hash)>] CreateListingWordRuleResponse data, response status code and response headers
+    def update_listing_word_rule_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.update_listing_word_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.update_listing_word_rule"
+      end
+      # resource path
+      local_var_path = '/v1/listing-word-rules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateListingWordRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.update_listing_word_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#update_listing_word_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateLiveDestinationRequest] :update_live_destination_request 
+    # @return [LiveDestinationResponse]
+    def update_live_destination(id, opts = {})
+      data, _status_code, _headers = update_live_destination_with_http_info(id, opts)
+      data
+    end
+
+    # Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateLiveDestinationRequest] :update_live_destination_request 
+    # @return [Array<(LiveDestinationResponse, Integer, Hash)>] LiveDestinationResponse data, response status code and response headers
+    def update_live_destination_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.update_live_destination ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.update_live_destination"
+      end
+      # resource path
+      local_var_path = '/v1/live/destinations/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_live_destination_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'LiveDestinationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.update_live_destination",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#update_live_destination\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateLiveSettingRequest] :update_live_setting_request 
+    # @return [GetLiveSettingResponse]
+    def update_live_setting(opts = {})
+      data, _status_code, _headers = update_live_setting_with_http_info(opts)
+      data
+    end
+
+    # Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateLiveSettingRequest] :update_live_setting_request 
+    # @return [Array<(GetLiveSettingResponse, Integer, Hash)>] GetLiveSettingResponse data, response status code and response headers
+    def update_live_setting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.update_live_setting ...'
+      end
+      # resource path
+      local_var_path = '/v1/live-settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_live_setting_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetLiveSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.update_live_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#update_live_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Edit a show that has not ended: title, description, cover, category, start time (not once live) or connection method (browser | phone | encoder).
     # @param id [String] 
     # @param [Hash] opts the optional parameters
@@ -5891,7 +10142,75 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+    # Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateLiveStreamDestinationRequest] :update_live_stream_destination_request 
+    # @return [GetLiveStreamDestinationResponse]
+    def update_live_stream_destination(id, opts = {})
+      data, _status_code, _headers = update_live_stream_destination_with_http_info(id, opts)
+      data
+    end
+
+    # Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateLiveStreamDestinationRequest] :update_live_stream_destination_request 
+    # @return [Array<(GetLiveStreamDestinationResponse, Integer, Hash)>] GetLiveStreamDestinationResponse data, response status code and response headers
+    def update_live_stream_destination_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.update_live_stream_destination ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.update_live_stream_destination"
+      end
+      # resource path
+      local_var_path = '/v1/live-streams/{id}/destinations'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_live_stream_destination_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetLiveStreamDestinationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.update_live_stream_destination",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#update_live_stream_destination\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. `fromVault` names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted = every item keeps its source): when one sells the vault ships it, you never pack it.
     # @param id [String] 
     # @param update_live_stream_lineup_request [UpdateLiveStreamLineupRequest] 
     # @param [Hash] opts the optional parameters
@@ -5901,7 +10220,7 @@ module Crossly
       data
     end
 
-    # Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+    # Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. &#x60;fromVault&#x60; names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted &#x3D; every item keeps its source): when one sells the vault ships it, you never pack it.
     # @param id [String] 
     # @param update_live_stream_lineup_request [UpdateLiveStreamLineupRequest] 
     # @param [Hash] opts the optional parameters
@@ -5959,6 +10278,136 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#update_live_stream_lineup\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateLiveStreamPromoteRequest] :update_live_stream_promote_request 
+    # @return [GetLiveStreamPromoteResponse]
+    def update_live_stream_promote(id, opts = {})
+      data, _status_code, _headers = update_live_stream_promote_with_http_info(id, opts)
+      data
+    end
+
+    # Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateLiveStreamPromoteRequest] :update_live_stream_promote_request 
+    # @return [Array<(GetLiveStreamPromoteResponse, Integer, Hash)>] GetLiveStreamPromoteResponse data, response status code and response headers
+    def update_live_stream_promote_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.update_live_stream_promote ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ListingsApi.update_live_stream_promote"
+      end
+      # resource path
+      local_var_path = '/v1/live-streams/{id}/promote'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_live_stream_promote_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetLiveStreamPromoteResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.update_live_stream_promote",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#update_live_stream_promote\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateLiveStreamPromoteSettingRequest] :update_live_stream_promote_setting_request 
+    # @return [GetLiveStreamPromoteSettingResponse]
+    def update_live_stream_promote_setting(opts = {})
+      data, _status_code, _headers = update_live_stream_promote_setting_with_http_info(opts)
+      data
+    end
+
+    # Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateLiveStreamPromoteSettingRequest] :update_live_stream_promote_setting_request 
+    # @return [Array<(GetLiveStreamPromoteSettingResponse, Integer, Hash)>] GetLiveStreamPromoteSettingResponse data, response status code and response headers
+    def update_live_stream_promote_setting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.update_live_stream_promote_setting ...'
+      end
+      # resource path
+      local_var_path = '/v1/live-streams/promote-settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_live_stream_promote_setting_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetLiveStreamPromoteSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.update_live_stream_promote_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#update_live_stream_promote_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -6295,6 +10744,78 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ListingsApi#update_rental_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
+    # @param kind [String] 
+    # @param enabled_request [EnabledRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [UpdateStoryAutoResponse]
+    def update_story_auto(kind, enabled_request, opts = {})
+      data, _status_code, _headers = update_story_auto_with_http_info(kind, enabled_request, opts)
+      data
+    end
+
+    # Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
+    # @param kind [String] 
+    # @param enabled_request [EnabledRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(UpdateStoryAutoResponse, Integer, Hash)>] UpdateStoryAutoResponse data, response status code and response headers
+    def update_story_auto_with_http_info(kind, enabled_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ListingsApi.update_story_auto ...'
+      end
+      # verify the required parameter 'kind' is set
+      if @api_client.config.client_side_validation && kind.nil?
+        fail ArgumentError, "Missing the required parameter 'kind' when calling ListingsApi.update_story_auto"
+      end
+      # verify the required parameter 'enabled_request' is set
+      if @api_client.config.client_side_validation && enabled_request.nil?
+        fail ArgumentError, "Missing the required parameter 'enabled_request' when calling ListingsApi.update_story_auto"
+      end
+      # resource path
+      local_var_path = '/v1/stories/auto/{kind}'.sub('{' + 'kind' + '}', CGI.escape(kind.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(enabled_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpdateStoryAutoResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ListingsApi.update_story_auto",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ListingsApi#update_story_auto\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

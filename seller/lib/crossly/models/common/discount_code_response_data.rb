@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -33,11 +33,11 @@ module Crossly
 
     attr_accessor :kind
 
-    attr_accessor :batch_id
+    attr_accessor :code
 
     attr_accessor :seller_user_id
 
-    attr_accessor :code
+    attr_accessor :batch_id
 
     attr_accessor :starts_at
 
@@ -75,9 +75,9 @@ module Crossly
         :'status' => :'status',
         :'storefront_id' => :'storefrontId',
         :'kind' => :'kind',
-        :'batch_id' => :'batchId',
-        :'seller_user_id' => :'sellerUserId',
         :'code' => :'code',
+        :'seller_user_id' => :'sellerUserId',
+        :'batch_id' => :'batchId',
         :'starts_at' => :'startsAt',
         :'discount_type' => :'discountType',
         :'percent_off_bps' => :'percentOffBps',
@@ -110,9 +110,9 @@ module Crossly
         :'status' => :'String',
         :'storefront_id' => :'String',
         :'kind' => :'String',
-        :'batch_id' => :'String',
-        :'seller_user_id' => :'String',
         :'code' => :'String',
+        :'seller_user_id' => :'String',
+        :'batch_id' => :'String',
         :'starts_at' => :'Time',
         :'discount_type' => :'String',
         :'percent_off_bps' => :'Float',
@@ -135,8 +135,8 @@ module Crossly
         :'expires_at',
         :'storefront_id',
         :'kind',
-        :'batch_id',
         :'seller_user_id',
+        :'batch_id',
         :'starts_at',
         :'percent_off_bps',
         :'fixed_off_cents',
@@ -198,16 +198,16 @@ module Crossly
         self.kind = attributes[:'kind']
       end
 
-      if attributes.key?(:'batch_id')
-        self.batch_id = attributes[:'batch_id']
+      if attributes.key?(:'code')
+        self.code = attributes[:'code']
       end
 
       if attributes.key?(:'seller_user_id')
         self.seller_user_id = attributes[:'seller_user_id']
       end
 
-      if attributes.key?(:'code')
-        self.code = attributes[:'code']
+      if attributes.key?(:'batch_id')
+        self.batch_id = attributes[:'batch_id']
       end
 
       if attributes.key?(:'starts_at')
@@ -345,9 +345,9 @@ module Crossly
           status == o.status &&
           storefront_id == o.storefront_id &&
           kind == o.kind &&
-          batch_id == o.batch_id &&
-          seller_user_id == o.seller_user_id &&
           code == o.code &&
+          seller_user_id == o.seller_user_id &&
+          batch_id == o.batch_id &&
           starts_at == o.starts_at &&
           discount_type == o.discount_type &&
           percent_off_bps == o.percent_off_bps &&
@@ -371,7 +371,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, active, created_at, updated_at, expires_at, status, storefront_id, kind, batch_id, seller_user_id, code, starts_at, discount_type, percent_off_bps, fixed_off_cents, min_order_cents, platform_listing_ids, max_redemptions, redemption_count, rules, given_cents, parent_code_id, auto_apply].hash
+      [id, name, active, created_at, updated_at, expires_at, status, storefront_id, kind, code, seller_user_id, batch_id, starts_at, discount_type, percent_off_bps, fixed_off_cents, min_order_cents, platform_listing_ids, max_redemptions, redemption_count, rules, given_cents, parent_code_id, auto_apply].hash
     end
 
     # Builds the object from hash

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -191,7 +191,7 @@ module Crossly
     def valid?
       return false if @vault_item_id.nil?
       return false if @how.nil?
-      how_validator = EnumAttributeValidator.new('String', ["buy", "sell", "pack", "gift_in", "swap_in", "loan_return", "grading_in", "other_in", "swap_out", "loan_cash", "buyback", "gift_out", "donate", "lent_out", "other_out"])
+      how_validator = EnumAttributeValidator.new('String', ["buy", "sell", "pack", "donate", "gift_in", "swap_in", "loan_return", "grading_in", "other_in", "swap_out", "loan_cash", "buyback", "gift_out", "lent_out", "other_out"])
       return false unless how_validator.valid?(@how)
       return false if @disposed_at.nil?
       return false if @proceeds_cents.nil?
@@ -203,7 +203,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] how Object to be assigned
     def how=(how)
-      validator = EnumAttributeValidator.new('String', ["buy", "sell", "pack", "gift_in", "swap_in", "loan_return", "grading_in", "other_in", "swap_out", "loan_cash", "buyback", "gift_out", "donate", "lent_out", "other_out"])
+      validator = EnumAttributeValidator.new('String', ["buy", "sell", "pack", "donate", "gift_in", "swap_in", "loan_return", "grading_in", "other_in", "swap_out", "loan_cash", "buyback", "gift_out", "lent_out", "other_out"])
       unless validator.valid?(how)
         fail ArgumentError, "invalid value for \"how\", must be one of #{validator.allowable_values}."
       end

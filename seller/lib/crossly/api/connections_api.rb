@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -140,6 +140,205 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Everything Crossly runs on: the browser extension, paired computers, the seller app and print agents.
+    # extension: the newest release, whether a browser is talking to Crossly now, each browser profile with its last heartbeat and build, and the cookie accounts the extension keeps signed in. desktop: the paired computers. phones: the seller-app sign-ins (null when they could not be read) and the phones with alerts on. print: the paired computers that can print.
+    # @param [Hash] opts the optional parameters
+    # @return [GetDeviceOverviewResponse]
+    def get_device_overview(opts = {})
+      data, _status_code, _headers = get_device_overview_with_http_info(opts)
+      data
+    end
+
+    # Everything Crossly runs on: the browser extension, paired computers, the seller app and print agents.
+    # extension: the newest release, whether a browser is talking to Crossly now, each browser profile with its last heartbeat and build, and the cookie accounts the extension keeps signed in. desktop: the paired computers. phones: the seller-app sign-ins (null when they could not be read) and the phones with alerts on. print: the paired computers that can print.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetDeviceOverviewResponse, Integer, Hash)>] GetDeviceOverviewResponse data, response status code and response headers
+    def get_device_overview_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ConnectionsApi.get_device_overview ...'
+      end
+      # resource path
+      local_var_path = '/v1/devices/overview'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetDeviceOverviewResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ConnectionsApi.get_device_overview",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ConnectionsApi#get_device_overview\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A paired computer's own controls: keep-warm accounts, backups, printing defaults.
+    # Also returns what each control may choose from: the connected accounts the computer can keep signed in, its printers, the label sizes it can print, and Crossly’s defaults. A null setting follows the default.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetDeviceSettingResponse]
+    def get_device_setting(id, opts = {})
+      data, _status_code, _headers = get_device_setting_with_http_info(id, opts)
+      data
+    end
+
+    # A paired computer&#39;s own controls: keep-warm accounts, backups, printing defaults.
+    # Also returns what each control may choose from: the connected accounts the computer can keep signed in, its printers, the label sizes it can print, and Crossly’s defaults. A null setting follows the default.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetDeviceSettingResponse, Integer, Hash)>] GetDeviceSettingResponse data, response status code and response headers
+    def get_device_setting_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ConnectionsApi.get_device_setting ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ConnectionsApi.get_device_setting"
+      end
+      # resource path
+      local_var_path = '/v1/devices/{id}/settings'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetDeviceSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ConnectionsApi.get_device_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ConnectionsApi#get_device_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # What a paired computer did: keep-warm visits, backups and print jobs, newest first.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :kind 
+    # @option opts [Integer] :limit 
+    # @return [ListDeviceActivityResponse]
+    def list_device_activity(id, opts = {})
+      data, _status_code, _headers = list_device_activity_with_http_info(id, opts)
+      data
+    end
+
+    # What a paired computer did: keep-warm visits, backups and print jobs, newest first.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :kind 
+    # @option opts [Integer] :limit 
+    # @return [Array<(ListDeviceActivityResponse, Integer, Hash)>] ListDeviceActivityResponse data, response status code and response headers
+    def list_device_activity_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ConnectionsApi.list_device_activity ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ConnectionsApi.list_device_activity"
+      end
+      allowable_values = ["keep_warm", "backup", "print"]
+      if @api_client.config.client_side_validation && opts[:'kind'] && !allowable_values.include?(opts[:'kind'])
+        fail ArgumentError, "invalid value for \"kind\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling ConnectionsApi.list_device_activity, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling ConnectionsApi.list_device_activity, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/v1/devices/{id}/activity'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'kind'] = opts[:'kind'] if !opts[:'kind'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListDeviceActivityResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ConnectionsApi.list_device_activity",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ConnectionsApi#list_device_activity\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Machines paired to this account, and what each can do.
     # Capabilities are what the machine DECLARED it can do at pairing — print, scan_watch, browser, cookie_jar, proxy_bind, scale. A machine only declares \"scale\" when one actually answered, never on the assumption that one might.
     # @param [Hash] opts the optional parameters
@@ -265,6 +464,80 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ConnectionsApi#update_device\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Change a paired computer's controls. Any subset; null resets a field to Crossly's default.
+    # keepWarmAccountIds: null = every eligible connected account, [] = none. The computer picks the change up on its next policy refresh (within the hour); print defaults apply to the next job queued.
+    # @param id [String] 
+    # @param update_device_setting_request [UpdateDeviceSettingRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [UpdateDeviceSettingResponse]
+    def update_device_setting(id, update_device_setting_request, opts = {})
+      data, _status_code, _headers = update_device_setting_with_http_info(id, update_device_setting_request, opts)
+      data
+    end
+
+    # Change a paired computer&#39;s controls. Any subset; null resets a field to Crossly&#39;s default.
+    # keepWarmAccountIds: null &#x3D; every eligible connected account, [] &#x3D; none. The computer picks the change up on its next policy refresh (within the hour); print defaults apply to the next job queued.
+    # @param id [String] 
+    # @param update_device_setting_request [UpdateDeviceSettingRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(UpdateDeviceSettingResponse, Integer, Hash)>] UpdateDeviceSettingResponse data, response status code and response headers
+    def update_device_setting_with_http_info(id, update_device_setting_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ConnectionsApi.update_device_setting ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ConnectionsApi.update_device_setting"
+      end
+      # verify the required parameter 'update_device_setting_request' is set
+      if @api_client.config.client_side_validation && update_device_setting_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_device_setting_request' when calling ConnectionsApi.update_device_setting"
+      end
+      # resource path
+      local_var_path = '/v1/devices/{id}/settings'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_device_setting_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpdateDeviceSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"ConnectionsApi.update_device_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ConnectionsApi#update_device_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

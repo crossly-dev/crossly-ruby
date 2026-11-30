@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -55,11 +55,11 @@ module Crossly
 
     attr_accessor :tags
 
+    attr_accessor :sort_order
+
     attr_accessor :weight_oz
 
     attr_accessor :title
-
-    attr_accessor :sort_order
 
     attr_accessor :scope
 
@@ -68,6 +68,8 @@ module Crossly
     attr_accessor :title_variants
 
     attr_accessor :default_for_category
+
+    attr_accessor :default_for_all
 
     attr_accessor :share_token
 
@@ -94,13 +96,14 @@ module Crossly
         :'size_system' => :'sizeSystem',
         :'color' => :'color',
         :'tags' => :'tags',
+        :'sort_order' => :'sortOrder',
         :'weight_oz' => :'weightOz',
         :'title' => :'title',
-        :'sort_order' => :'sortOrder',
         :'scope' => :'scope',
         :'description_variants' => :'descriptionVariants',
         :'title_variants' => :'titleVariants',
         :'default_for_category' => :'defaultForCategory',
+        :'default_for_all' => :'defaultForAll',
         :'share_token' => :'shareToken'
       }
     end
@@ -133,13 +136,14 @@ module Crossly
         :'size_system' => :'String',
         :'color' => :'String',
         :'tags' => :'Array<String>',
+        :'sort_order' => :'Float',
         :'weight_oz' => :'Float',
         :'title' => :'String',
-        :'sort_order' => :'Float',
         :'scope' => :'String',
         :'description_variants' => :'Array<String>',
         :'title_variants' => :'Array<String>',
         :'default_for_category' => :'String',
+        :'default_for_all' => :'Boolean',
         :'share_token' => :'String'
       }
     end
@@ -267,16 +271,16 @@ module Crossly
         end
       end
 
+      if attributes.key?(:'sort_order')
+        self.sort_order = attributes[:'sort_order']
+      end
+
       if attributes.key?(:'weight_oz')
         self.weight_oz = attributes[:'weight_oz']
       end
 
       if attributes.key?(:'title')
         self.title = attributes[:'title']
-      end
-
-      if attributes.key?(:'sort_order')
-        self.sort_order = attributes[:'sort_order']
       end
 
       if attributes.key?(:'scope')
@@ -297,6 +301,10 @@ module Crossly
 
       if attributes.key?(:'default_for_category')
         self.default_for_category = attributes[:'default_for_category']
+      end
+
+      if attributes.key?(:'default_for_all')
+        self.default_for_all = attributes[:'default_for_all']
       end
 
       if attributes.key?(:'share_token')
@@ -340,6 +348,10 @@ module Crossly
         invalid_properties.push('invalid value for "scope", scope cannot be nil.')
       end
 
+      if @default_for_all.nil?
+        invalid_properties.push('invalid value for "default_for_all", default_for_all cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -354,6 +366,7 @@ module Crossly
       return false if @is_default.nil?
       return false if @sort_order.nil?
       return false if @scope.nil?
+      return false if @default_for_all.nil?
       true
     end
 
@@ -382,13 +395,14 @@ module Crossly
           size_system == o.size_system &&
           color == o.color &&
           tags == o.tags &&
+          sort_order == o.sort_order &&
           weight_oz == o.weight_oz &&
           title == o.title &&
-          sort_order == o.sort_order &&
           scope == o.scope &&
           description_variants == o.description_variants &&
           title_variants == o.title_variants &&
           default_for_category == o.default_for_category &&
+          default_for_all == o.default_for_all &&
           share_token == o.share_token
     end
 
@@ -401,7 +415,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, brand, name, created_at, updated_at, user_id, description, notes, is_default, condition, size, material, style, pattern, department, gender, item_type, size_system, color, tags, weight_oz, title, sort_order, scope, description_variants, title_variants, default_for_category, share_token].hash
+      [id, brand, name, created_at, updated_at, user_id, description, notes, is_default, condition, size, material, style, pattern, department, gender, item_type, size_system, color, tags, sort_order, weight_oz, title, scope, description_variants, title_variants, default_for_category, default_for_all, share_token].hash
     end
 
     # Builds the object from hash

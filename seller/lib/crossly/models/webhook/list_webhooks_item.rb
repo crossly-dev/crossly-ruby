@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -41,6 +41,9 @@ module Crossly
     attr_accessor :url
 
     attr_accessor :app_name
+
+    # When the signing secret was last rotated (json; null = never). The secrets themselves never leave the api.
+    attr_accessor :secret_rotated_at
 
     attr_accessor :last_delivery_at
 
@@ -93,6 +96,7 @@ module Crossly
         :'events' => :'events',
         :'url' => :'url',
         :'app_name' => :'appName',
+        :'secret_rotated_at' => :'secretRotatedAt',
         :'last_delivery_at' => :'lastDeliveryAt',
         :'oauth_app_id' => :'oauthAppId',
         :'destination' => :'destination',
@@ -123,6 +127,7 @@ module Crossly
         :'events' => :'Array<String>',
         :'url' => :'String',
         :'app_name' => :'String',
+        :'secret_rotated_at' => :'Time',
         :'last_delivery_at' => :'Time',
         :'oauth_app_id' => :'String',
         :'destination' => :'Hash<String, Object>',
@@ -141,6 +146,7 @@ module Crossly
         :'last_error',
         :'last_error_at',
         :'app_name',
+        :'secret_rotated_at',
         :'last_delivery_at',
         :'oauth_app_id',
       ])
@@ -213,6 +219,10 @@ module Crossly
 
       if attributes.key?(:'app_name')
         self.app_name = attributes[:'app_name']
+      end
+
+      if attributes.key?(:'secret_rotated_at')
+        self.secret_rotated_at = attributes[:'secret_rotated_at']
       end
 
       if attributes.key?(:'last_delivery_at')
@@ -301,7 +311,7 @@ module Crossly
       return false if @id.nil?
       return false if @created_at.nil?
       return false if @kind.nil?
-      kind_validator = EnumAttributeValidator.new('String', ["json", "teams", "discord", "slack", "telegram", "google_chat", "mattermost", "zapier"])
+      kind_validator = EnumAttributeValidator.new('String', ["json", "teams", "discord", "slack", "telegram", "google_chat", "mattermost", "basecamp", "zapier"])
       return false unless kind_validator.valid?(@kind)
       return false if @enabled.nil?
       return false if @consecutive_failures.nil?
@@ -317,7 +327,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] kind Object to be assigned
     def kind=(kind)
-      validator = EnumAttributeValidator.new('String', ["json", "teams", "discord", "slack", "telegram", "google_chat", "mattermost", "zapier"])
+      validator = EnumAttributeValidator.new('String', ["json", "teams", "discord", "slack", "telegram", "google_chat", "mattermost", "basecamp", "zapier"])
       unless validator.valid?(kind)
         fail ArgumentError, "invalid value for \"kind\", must be one of #{validator.allowable_values}."
       end
@@ -342,6 +352,7 @@ module Crossly
           events == o.events &&
           url == o.url &&
           app_name == o.app_name &&
+          secret_rotated_at == o.secret_rotated_at &&
           last_delivery_at == o.last_delivery_at &&
           oauth_app_id == o.oauth_app_id &&
           destination == o.destination &&
@@ -359,7 +370,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, created_at, description, storefront_id, kind, enabled, consecutive_failures, last_error, last_error_at, events, url, app_name, last_delivery_at, oauth_app_id, destination, event_delivery, has_bot_token, header_names].hash
+      [id, name, created_at, description, storefront_id, kind, enabled, consecutive_failures, last_error, last_error_at, events, url, app_name, secret_rotated_at, last_delivery_at, oauth_app_id, destination, event_delivery, has_bot_token, header_names].hash
     end
 
     # Builds the object from hash

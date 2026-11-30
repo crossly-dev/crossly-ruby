@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -29,6 +29,8 @@ module Crossly
 
     attr_accessor :seo
 
+    attr_accessor :tracking
+
     attr_accessor :pages
 
     attr_accessor :templates
@@ -43,6 +45,7 @@ module Crossly
         :'footer' => :'footer',
         :'popup' => :'popup',
         :'seo' => :'seo',
+        :'tracking' => :'tracking',
         :'pages' => :'pages',
         :'templates' => :'templates'
       }
@@ -63,6 +66,7 @@ module Crossly
         :'footer' => :'StorefrontResponse3DataDraftFooter',
         :'popup' => :'StorefrontResponse3DataDraftPopup',
         :'seo' => :'StorefrontResponse3DataDraftSeo',
+        :'tracking' => :'StorefrontResponse3DataDraftTracking',
         :'pages' => :'Array<StorefrontResponse3DataDraftPages>',
         :'templates' => :'StorefrontResponse3DataDraftTemplates'
       }
@@ -117,6 +121,10 @@ module Crossly
         self.seo = attributes[:'seo']
       end
 
+      if attributes.key?(:'tracking')
+        self.tracking = attributes[:'tracking']
+      end
+
       if attributes.key?(:'pages')
         if (value = attributes[:'pages']).is_a?(Array)
           self.pages = value
@@ -160,6 +168,10 @@ module Crossly
         invalid_properties.push('invalid value for "seo", seo cannot be nil.')
       end
 
+      if @tracking.nil?
+        invalid_properties.push('invalid value for "tracking", tracking cannot be nil.')
+      end
+
       if @pages.nil?
         invalid_properties.push('invalid value for "pages", pages cannot be nil.')
       end
@@ -181,6 +193,7 @@ module Crossly
       return false if @footer.nil?
       return false if @popup.nil?
       return false if @seo.nil?
+      return false if @tracking.nil?
       return false if @pages.nil?
       return false if @templates.nil?
       true
@@ -198,6 +211,7 @@ module Crossly
           footer == o.footer &&
           popup == o.popup &&
           seo == o.seo &&
+          tracking == o.tracking &&
           pages == o.pages &&
           templates == o.templates
     end
@@ -211,7 +225,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [version, theme, header, announcement, footer, popup, seo, pages, templates].hash
+      [version, theme, header, announcement, footer, popup, seo, tracking, pages, templates].hash
     end
 
     # Builds the object from hash

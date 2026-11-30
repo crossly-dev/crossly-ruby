@@ -25,11 +25,11 @@ module CrosslyBuyer
 
     attr_accessor :note
 
-    attr_accessor :buyer_user_id
-
     attr_accessor :seller_user_id
 
     attr_accessor :lines
+
+    attr_accessor :buyer_user_id
 
     attr_accessor :ship_to
 
@@ -47,9 +47,9 @@ module CrosslyBuyer
         :'updated_at' => :'updatedAt',
         :'status' => :'status',
         :'note' => :'note',
-        :'buyer_user_id' => :'buyerUserId',
         :'seller_user_id' => :'sellerUserId',
         :'lines' => :'lines',
+        :'buyer_user_id' => :'buyerUserId',
         :'ship_to' => :'shipTo',
         :'seller_note' => :'sellerNote',
         :'quoted_cents' => :'quotedCents',
@@ -70,9 +70,9 @@ module CrosslyBuyer
         :'updated_at' => :'Time',
         :'status' => :'String',
         :'note' => :'String',
-        :'buyer_user_id' => :'String',
         :'seller_user_id' => :'String',
         :'lines' => :'Array<CreateBuyerWholesaleFreightRequestResponseDataLines>',
+        :'buyer_user_id' => :'String',
         :'ship_to' => :'Hash<String, Object>',
         :'seller_note' => :'String',
         :'quoted_cents' => :'Float',
@@ -126,10 +126,6 @@ module CrosslyBuyer
         self.note = attributes[:'note']
       end
 
-      if attributes.key?(:'buyer_user_id')
-        self.buyer_user_id = attributes[:'buyer_user_id']
-      end
-
       if attributes.key?(:'seller_user_id')
         self.seller_user_id = attributes[:'seller_user_id']
       end
@@ -138,6 +134,10 @@ module CrosslyBuyer
         if (value = attributes[:'lines']).is_a?(Array)
           self.lines = value
         end
+      end
+
+      if attributes.key?(:'buyer_user_id')
+        self.buyer_user_id = attributes[:'buyer_user_id']
       end
 
       if attributes.key?(:'ship_to')
@@ -179,16 +179,16 @@ module CrosslyBuyer
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
-      if @buyer_user_id.nil?
-        invalid_properties.push('invalid value for "buyer_user_id", buyer_user_id cannot be nil.')
-      end
-
       if @seller_user_id.nil?
         invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
       end
 
       if @lines.nil?
         invalid_properties.push('invalid value for "lines", lines cannot be nil.')
+      end
+
+      if @buyer_user_id.nil?
+        invalid_properties.push('invalid value for "buyer_user_id", buyer_user_id cannot be nil.')
       end
 
       invalid_properties
@@ -201,9 +201,9 @@ module CrosslyBuyer
       return false if @created_at.nil?
       return false if @updated_at.nil?
       return false if @status.nil?
-      return false if @buyer_user_id.nil?
       return false if @seller_user_id.nil?
       return false if @lines.nil?
+      return false if @buyer_user_id.nil?
       true
     end
 
@@ -217,9 +217,9 @@ module CrosslyBuyer
           updated_at == o.updated_at &&
           status == o.status &&
           note == o.note &&
-          buyer_user_id == o.buyer_user_id &&
           seller_user_id == o.seller_user_id &&
           lines == o.lines &&
+          buyer_user_id == o.buyer_user_id &&
           ship_to == o.ship_to &&
           seller_note == o.seller_note &&
           quoted_cents == o.quoted_cents &&
@@ -235,7 +235,7 @@ module CrosslyBuyer
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, updated_at, status, note, buyer_user_id, seller_user_id, lines, ship_to, seller_note, quoted_cents, weight_lbs].hash
+      [id, created_at, updated_at, status, note, seller_user_id, lines, buyer_user_id, ship_to, seller_note, quoted_cents, weight_lbs].hash
     end
 
     # Builds the object from hash

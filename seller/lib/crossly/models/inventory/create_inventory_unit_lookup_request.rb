@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -15,6 +15,8 @@ require 'time'
 
 module Crossly
   class CreateInventoryUnitLookupRequest
+    attr_accessor :code
+
     attr_accessor :value
 
     attr_accessor :namespace
@@ -44,6 +46,7 @@ module Crossly
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'code' => :'code',
         :'value' => :'value',
         :'namespace' => :'namespace'
       }
@@ -57,6 +60,7 @@ module Crossly
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'code' => :'String',
         :'value' => :'String',
         :'namespace' => :'String'
       }
@@ -83,6 +87,10 @@ module Crossly
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'code')
+        self.code = attributes[:'code']
+      end
+
       if attributes.key?(:'value')
         self.value = attributes[:'value']
       end
@@ -96,17 +104,12 @@ module Crossly
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @value.nil?
-        invalid_properties.push('invalid value for "value", value cannot be nil.')
-      end
-
       invalid_properties
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @value.nil?
       namespace_validator = EnumAttributeValidator.new('String', ["custom", "gtin", "serial", "imei", "licence_key"])
       return false unless namespace_validator.valid?(@namespace)
       true
@@ -127,6 +130,7 @@ module Crossly
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          code == o.code &&
           value == o.value &&
           namespace == o.namespace
     end
@@ -140,7 +144,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [value, namespace].hash
+      [code, value, namespace].hash
     end
 
     # Builds the object from hash

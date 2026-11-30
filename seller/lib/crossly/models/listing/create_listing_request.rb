@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -49,7 +49,7 @@ module Crossly
 
     attr_accessor :brand
 
-    # Per-marketplace overrides, e.g. { ebay: { conditionId: '3000' }, poshmark: { brand: 'Nike' } }.
+    # Per-marketplace overrides, e.g. { ebay: { conditionId: '3000' }, poshmark: { brand: 'Nike' } }; `photos` ({ ids: [<photo url>] }) is that marketplace's photo subset and order.
     attr_accessor :overrides
 
     attr_accessor :supplier
@@ -369,7 +369,7 @@ module Crossly
     def valid?
       return false if @platforms.nil?
       return false if @data.nil?
-      condition_validator = EnumAttributeValidator.new('String', ["new", "good", "fair", "like_new", "poor", "refurbished"])
+      condition_validator = EnumAttributeValidator.new('String', ["new", "good", "like_new", "fair", "poor", "refurbished"])
       return false unless condition_validator.valid?(@condition)
       true
     end
@@ -377,7 +377,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] condition Object to be assigned
     def condition=(condition)
-      validator = EnumAttributeValidator.new('String', ["new", "good", "fair", "like_new", "poor", "refurbished"])
+      validator = EnumAttributeValidator.new('String', ["new", "good", "like_new", "fair", "poor", "refurbished"])
       unless validator.valid?(condition)
         fail ArgumentError, "invalid value for \"condition\", must be one of #{validator.allowable_values}."
       end

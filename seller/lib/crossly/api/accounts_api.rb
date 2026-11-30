@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -406,6 +406,89 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AccountsApi#create_connection_lightspeed_x_token\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+    # @param account_id [String] A marketplace account id (browser-session account or OAuth / key connection).
+    # @param panel_id [String] The settings panel; which ones an account has depends on its marketplace.
+    # @param action_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateConnectionSettingActionResponse]
+    def create_connection_setting_action(account_id, panel_id, action_id, opts = {})
+      data, _status_code, _headers = create_connection_setting_action_with_http_info(account_id, panel_id, action_id, opts)
+      data
+    end
+
+    # Run a settings panel&#39;s action (sync_business_policies: import the eBay account&#39;s business policies as Crossly policies).
+    # @param account_id [String] A marketplace account id (browser-session account or OAuth / key connection).
+    # @param panel_id [String] The settings panel; which ones an account has depends on its marketplace.
+    # @param action_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateConnectionSettingActionResponse, Integer, Hash)>] CreateConnectionSettingActionResponse data, response status code and response headers
+    def create_connection_setting_action_with_http_info(account_id, panel_id, action_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AccountsApi.create_connection_setting_action ...'
+      end
+      # verify the required parameter 'account_id' is set
+      if @api_client.config.client_side_validation && account_id.nil?
+        fail ArgumentError, "Missing the required parameter 'account_id' when calling AccountsApi.create_connection_setting_action"
+      end
+      # verify the required parameter 'panel_id' is set
+      if @api_client.config.client_side_validation && panel_id.nil?
+        fail ArgumentError, "Missing the required parameter 'panel_id' when calling AccountsApi.create_connection_setting_action"
+      end
+      # verify enum value
+      allowable_values = ["offer_defaults", "mercari_smart_pricing", "ebay_offers_and_policies", "poshmark_listing_defaults", "bump_defaults", "whatnot_defaults"]
+      if @api_client.config.client_side_validation && !allowable_values.include?(panel_id)
+        fail ArgumentError, "invalid value for \"panel_id\", must be one of #{allowable_values}"
+      end
+      # verify the required parameter 'action_id' is set
+      if @api_client.config.client_side_validation && action_id.nil?
+        fail ArgumentError, "Missing the required parameter 'action_id' when calling AccountsApi.create_connection_setting_action"
+      end
+      # verify enum value
+      allowable_values = ["sync_business_policies"]
+      if @api_client.config.client_side_validation && !allowable_values.include?(action_id)
+        fail ArgumentError, "invalid value for \"action_id\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/connections/{accountId}/settings/{panelId}/actions/{actionId}'.sub('{' + 'accountId' + '}', CGI.escape(account_id.to_s)).sub('{' + 'panelId' + '}', CGI.escape(panel_id.to_s)).sub('{' + 'actionId' + '}', CGI.escape(action_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateConnectionSettingActionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AccountsApi.create_connection_setting_action",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AccountsApi#create_connection_setting_action\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1403,6 +1486,78 @@ module Crossly
       return data, status_code, headers
     end
 
+    # One of a marketplace account's settings panels: every field's saved value, else its default.
+    # @param account_id [String] A marketplace account id (browser-session account or OAuth / key connection).
+    # @param panel_id [String] The settings panel; which ones an account has depends on its marketplace.
+    # @param [Hash] opts the optional parameters
+    # @return [GetConnectionSettingResponse]
+    def get_connection_setting(account_id, panel_id, opts = {})
+      data, _status_code, _headers = get_connection_setting_with_http_info(account_id, panel_id, opts)
+      data
+    end
+
+    # One of a marketplace account&#39;s settings panels: every field&#39;s saved value, else its default.
+    # @param account_id [String] A marketplace account id (browser-session account or OAuth / key connection).
+    # @param panel_id [String] The settings panel; which ones an account has depends on its marketplace.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetConnectionSettingResponse, Integer, Hash)>] GetConnectionSettingResponse data, response status code and response headers
+    def get_connection_setting_with_http_info(account_id, panel_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AccountsApi.get_connection_setting ...'
+      end
+      # verify the required parameter 'account_id' is set
+      if @api_client.config.client_side_validation && account_id.nil?
+        fail ArgumentError, "Missing the required parameter 'account_id' when calling AccountsApi.get_connection_setting"
+      end
+      # verify the required parameter 'panel_id' is set
+      if @api_client.config.client_side_validation && panel_id.nil?
+        fail ArgumentError, "Missing the required parameter 'panel_id' when calling AccountsApi.get_connection_setting"
+      end
+      # verify enum value
+      allowable_values = ["offer_defaults", "mercari_smart_pricing", "ebay_offers_and_policies", "poshmark_listing_defaults", "bump_defaults", "whatnot_defaults"]
+      if @api_client.config.client_side_validation && !allowable_values.include?(panel_id)
+        fail ArgumentError, "invalid value for \"panel_id\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/connections/{accountId}/settings/{panelId}'.sub('{' + 'accountId' + '}', CGI.escape(account_id.to_s)).sub('{' + 'panelId' + '}', CGI.escape(panel_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetConnectionSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AccountsApi.get_connection_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AccountsApi#get_connection_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
     # @param [Hash] opts the optional parameters
     # @return [GetConnectionStoreResponse]
@@ -1792,6 +1947,61 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AccountsApi#list_connection_email_emails\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+    # @param [Hash] opts the optional parameters
+    # @return [ListConnectionHealthResponse]
+    def list_connection_health(opts = {})
+      data, _status_code, _headers = list_connection_health_with_http_info(opts)
+      data
+    end
+
+    # Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListConnectionHealthResponse, Integer, Hash)>] ListConnectionHealthResponse data, response status code and response headers
+    def list_connection_health_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AccountsApi.list_connection_health ...'
+      end
+      # resource path
+      local_var_path = '/v1/connections/health'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListConnectionHealthResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AccountsApi.list_connection_health",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AccountsApi#list_connection_health\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -2376,6 +2586,89 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AccountsApi#update_connection_policy_management\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+    # @param account_id [String] A marketplace account id (browser-session account or OAuth / key connection).
+    # @param panel_id [String] The settings panel; which ones an account has depends on its marketplace.
+    # @param request_body [Hash<String, Object>] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetConnectionSettingResponse]
+    def update_connection_setting(account_id, panel_id, request_body, opts = {})
+      data, _status_code, _headers = update_connection_setting_with_http_info(account_id, panel_id, request_body, opts)
+      data
+    end
+
+    # Change some fields of a marketplace account&#39;s settings panel (null puts a field back to its default).
+    # @param account_id [String] A marketplace account id (browser-session account or OAuth / key connection).
+    # @param panel_id [String] The settings panel; which ones an account has depends on its marketplace.
+    # @param request_body [Hash<String, Object>] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetConnectionSettingResponse, Integer, Hash)>] GetConnectionSettingResponse data, response status code and response headers
+    def update_connection_setting_with_http_info(account_id, panel_id, request_body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AccountsApi.update_connection_setting ...'
+      end
+      # verify the required parameter 'account_id' is set
+      if @api_client.config.client_side_validation && account_id.nil?
+        fail ArgumentError, "Missing the required parameter 'account_id' when calling AccountsApi.update_connection_setting"
+      end
+      # verify the required parameter 'panel_id' is set
+      if @api_client.config.client_side_validation && panel_id.nil?
+        fail ArgumentError, "Missing the required parameter 'panel_id' when calling AccountsApi.update_connection_setting"
+      end
+      # verify enum value
+      allowable_values = ["offer_defaults", "mercari_smart_pricing", "ebay_offers_and_policies", "poshmark_listing_defaults", "bump_defaults", "whatnot_defaults"]
+      if @api_client.config.client_side_validation && !allowable_values.include?(panel_id)
+        fail ArgumentError, "invalid value for \"panel_id\", must be one of #{allowable_values}"
+      end
+      # verify the required parameter 'request_body' is set
+      if @api_client.config.client_side_validation && request_body.nil?
+        fail ArgumentError, "Missing the required parameter 'request_body' when calling AccountsApi.update_connection_setting"
+      end
+      # resource path
+      local_var_path = '/v1/connections/{accountId}/settings/{panelId}'.sub('{' + 'accountId' + '}', CGI.escape(account_id.to_s)).sub('{' + 'panelId' + '}', CGI.escape(panel_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(request_body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetConnectionSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AccountsApi.update_connection_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AccountsApi#update_connection_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

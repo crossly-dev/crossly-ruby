@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -339,25 +339,25 @@ module Crossly
     end
 
     # The buyer or the marketplace cancels an order (order.cancelled).
-    # @param order_id_reason_request [OrderIdReasonRequest] 
+    # @param create_sandbox_simulate_order_cancelled_request [CreateSandboxSimulateOrderCancelledRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateSandboxSimulateOrderCancelledResponse]
-    def create_sandbox_simulate_order_cancelled(order_id_reason_request, opts = {})
-      data, _status_code, _headers = create_sandbox_simulate_order_cancelled_with_http_info(order_id_reason_request, opts)
+    def create_sandbox_simulate_order_cancelled(create_sandbox_simulate_order_cancelled_request, opts = {})
+      data, _status_code, _headers = create_sandbox_simulate_order_cancelled_with_http_info(create_sandbox_simulate_order_cancelled_request, opts)
       data
     end
 
     # The buyer or the marketplace cancels an order (order.cancelled).
-    # @param order_id_reason_request [OrderIdReasonRequest] 
+    # @param create_sandbox_simulate_order_cancelled_request [CreateSandboxSimulateOrderCancelledRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateSandboxSimulateOrderCancelledResponse, Integer, Hash)>] CreateSandboxSimulateOrderCancelledResponse data, response status code and response headers
-    def create_sandbox_simulate_order_cancelled_with_http_info(order_id_reason_request, opts = {})
+    def create_sandbox_simulate_order_cancelled_with_http_info(create_sandbox_simulate_order_cancelled_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: SandboxApi.create_sandbox_simulate_order_cancelled ...'
       end
-      # verify the required parameter 'order_id_reason_request' is set
-      if @api_client.config.client_side_validation && order_id_reason_request.nil?
-        fail ArgumentError, "Missing the required parameter 'order_id_reason_request' when calling SandboxApi.create_sandbox_simulate_order_cancelled"
+      # verify the required parameter 'create_sandbox_simulate_order_cancelled_request' is set
+      if @api_client.config.client_side_validation && create_sandbox_simulate_order_cancelled_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_sandbox_simulate_order_cancelled_request' when calling SandboxApi.create_sandbox_simulate_order_cancelled"
       end
       # resource path
       local_var_path = '/v1/sandbox/simulate/order.cancelled'
@@ -379,7 +379,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(order_id_reason_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_sandbox_simulate_order_cancelled_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'CreateSandboxSimulateOrderCancelledResponse'
@@ -405,25 +405,25 @@ module Crossly
     end
 
     # The carrier delivers a shipped order (order.delivered).
-    # @param order_id_reason_request [OrderIdReasonRequest] 
+    # @param create_sandbox_simulate_order_cancelled_request [CreateSandboxSimulateOrderCancelledRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateSandboxSimulateOrderDeliveredResponse]
-    def create_sandbox_simulate_order_delivered(order_id_reason_request, opts = {})
-      data, _status_code, _headers = create_sandbox_simulate_order_delivered_with_http_info(order_id_reason_request, opts)
+    def create_sandbox_simulate_order_delivered(create_sandbox_simulate_order_cancelled_request, opts = {})
+      data, _status_code, _headers = create_sandbox_simulate_order_delivered_with_http_info(create_sandbox_simulate_order_cancelled_request, opts)
       data
     end
 
     # The carrier delivers a shipped order (order.delivered).
-    # @param order_id_reason_request [OrderIdReasonRequest] 
+    # @param create_sandbox_simulate_order_cancelled_request [CreateSandboxSimulateOrderCancelledRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateSandboxSimulateOrderDeliveredResponse, Integer, Hash)>] CreateSandboxSimulateOrderDeliveredResponse data, response status code and response headers
-    def create_sandbox_simulate_order_delivered_with_http_info(order_id_reason_request, opts = {})
+    def create_sandbox_simulate_order_delivered_with_http_info(create_sandbox_simulate_order_cancelled_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: SandboxApi.create_sandbox_simulate_order_delivered ...'
       end
-      # verify the required parameter 'order_id_reason_request' is set
-      if @api_client.config.client_side_validation && order_id_reason_request.nil?
-        fail ArgumentError, "Missing the required parameter 'order_id_reason_request' when calling SandboxApi.create_sandbox_simulate_order_delivered"
+      # verify the required parameter 'create_sandbox_simulate_order_cancelled_request' is set
+      if @api_client.config.client_side_validation && create_sandbox_simulate_order_cancelled_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_sandbox_simulate_order_cancelled_request' when calling SandboxApi.create_sandbox_simulate_order_delivered"
       end
       # resource path
       local_var_path = '/v1/sandbox/simulate/order.delivered'
@@ -445,7 +445,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(order_id_reason_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_sandbox_simulate_order_cancelled_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'CreateSandboxSimulateOrderDeliveredResponse'

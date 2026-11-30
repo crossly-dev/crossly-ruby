@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -25,11 +25,11 @@ module Crossly
 
     attr_accessor :closed_at
 
+    attr_accessor :series_id
+
     attr_accessor :holder_account_id
 
     attr_accessor :side
-
-    attr_accessor :series_id
 
     attr_accessor :strategy
 
@@ -75,9 +75,9 @@ module Crossly
         :'expires_at' => :'expiresAt',
         :'status' => :'status',
         :'closed_at' => :'closedAt',
+        :'series_id' => :'seriesId',
         :'holder_account_id' => :'holderAccountId',
         :'side' => :'side',
-        :'series_id' => :'seriesId',
         :'strategy' => :'strategy',
         :'combo_key' => :'comboKey',
         :'legs' => :'legs',
@@ -101,9 +101,9 @@ module Crossly
         :'expires_at' => :'Time',
         :'status' => :'String',
         :'closed_at' => :'Time',
+        :'series_id' => :'String',
         :'holder_account_id' => :'String',
         :'side' => :'String',
-        :'series_id' => :'String',
         :'strategy' => :'String',
         :'combo_key' => :'String',
         :'legs' => :'Array<ListVaultMarketOptionCombosItemLegs>',
@@ -159,16 +159,16 @@ module Crossly
         self.closed_at = attributes[:'closed_at']
       end
 
+      if attributes.key?(:'series_id')
+        self.series_id = attributes[:'series_id']
+      end
+
       if attributes.key?(:'holder_account_id')
         self.holder_account_id = attributes[:'holder_account_id']
       end
 
       if attributes.key?(:'side')
         self.side = attributes[:'side']
-      end
-
-      if attributes.key?(:'series_id')
-        self.series_id = attributes[:'series_id']
       end
 
       if attributes.key?(:'strategy')
@@ -222,12 +222,12 @@ module Crossly
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
-      if @side.nil?
-        invalid_properties.push('invalid value for "side", side cannot be nil.')
-      end
-
       if @series_id.nil?
         invalid_properties.push('invalid value for "series_id", series_id cannot be nil.')
+      end
+
+      if @side.nil?
+        invalid_properties.push('invalid value for "side", side cannot be nil.')
       end
 
       if @strategy.nil?
@@ -262,10 +262,10 @@ module Crossly
       return false if @status.nil?
       status_validator = EnumAttributeValidator.new('String', ["expired", "cancelled", "open", "filled"])
       return false unless status_validator.valid?(@status)
+      return false if @series_id.nil?
       return false if @side.nil?
       side_validator = EnumAttributeValidator.new('String', ["buy", "sell"])
       return false unless side_validator.valid?(@side)
-      return false if @series_id.nil?
       return false if @strategy.nil?
       return false if @combo_key.nil?
       return false if @legs.nil?
@@ -304,9 +304,9 @@ module Crossly
           expires_at == o.expires_at &&
           status == o.status &&
           closed_at == o.closed_at &&
+          series_id == o.series_id &&
           holder_account_id == o.holder_account_id &&
           side == o.side &&
-          series_id == o.series_id &&
           strategy == o.strategy &&
           combo_key == o.combo_key &&
           legs == o.legs &&
@@ -325,7 +325,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, expires_at, status, closed_at, holder_account_id, side, series_id, strategy, combo_key, legs, qty_milli, limit_cents, requester_user_id, combo_fill_id].hash
+      [id, created_at, expires_at, status, closed_at, series_id, holder_account_id, side, strategy, combo_key, legs, qty_milli, limit_cents, requester_user_id, combo_fill_id].hash
     end
 
     # Builds the object from hash

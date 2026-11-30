@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -357,20 +357,20 @@ module Crossly
 
     # Pause, resume (active) or archive a discount code.
     # @param id [String] 
-    # @param create_discount_code_status_request [CreateDiscountCodeStatusRequest] 
+    # @param create_promo_rule_status_request [CreatePromoRuleStatusRequest] 
     # @param [Hash] opts the optional parameters
     # @return [DiscountCodeResponse]
-    def create_discount_code_status(id, create_discount_code_status_request, opts = {})
-      data, _status_code, _headers = create_discount_code_status_with_http_info(id, create_discount_code_status_request, opts)
+    def create_discount_code_status(id, create_promo_rule_status_request, opts = {})
+      data, _status_code, _headers = create_discount_code_status_with_http_info(id, create_promo_rule_status_request, opts)
       data
     end
 
     # Pause, resume (active) or archive a discount code.
     # @param id [String] 
-    # @param create_discount_code_status_request [CreateDiscountCodeStatusRequest] 
+    # @param create_promo_rule_status_request [CreatePromoRuleStatusRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(DiscountCodeResponse, Integer, Hash)>] DiscountCodeResponse data, response status code and response headers
-    def create_discount_code_status_with_http_info(id, create_discount_code_status_request, opts = {})
+    def create_discount_code_status_with_http_info(id, create_promo_rule_status_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DiscountsApi.create_discount_code_status ...'
       end
@@ -378,9 +378,9 @@ module Crossly
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling DiscountsApi.create_discount_code_status"
       end
-      # verify the required parameter 'create_discount_code_status_request' is set
-      if @api_client.config.client_side_validation && create_discount_code_status_request.nil?
-        fail ArgumentError, "Missing the required parameter 'create_discount_code_status_request' when calling DiscountsApi.create_discount_code_status"
+      # verify the required parameter 'create_promo_rule_status_request' is set
+      if @api_client.config.client_side_validation && create_promo_rule_status_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_promo_rule_status_request' when calling DiscountsApi.create_discount_code_status"
       end
       # resource path
       local_var_path = '/v1/discount-codes/{id}/status'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
@@ -402,7 +402,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_discount_code_status_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_promo_rule_status_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'DiscountCodeResponse'
@@ -423,6 +423,183 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DiscountsApi#create_discount_code_status\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Issue a store gift card (no payment): `{ amountCents, recipientEmail, recipientName?, message?, deliverAt? }`. The code is emailed to the recipient and redeems to credit at the store.
+    # @param [Hash] opts the optional parameters
+    # @return [DiscountGiftCardResponse]
+    def create_discount_gift_card(opts = {})
+      data, _status_code, _headers = create_discount_gift_card_with_http_info(opts)
+      data
+    end
+
+    # Issue a store gift card (no payment): &#x60;{ amountCents, recipientEmail, recipientName?, message?, deliverAt? }&#x60;. The code is emailed to the recipient and redeems to credit at the store.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DiscountGiftCardResponse, Integer, Hash)>] DiscountGiftCardResponse data, response status code and response headers
+    def create_discount_gift_card_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.create_discount_gift_card ...'
+      end
+      # resource path
+      local_var_path = '/v1/discounts/gift-cards'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DiscountGiftCardResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.create_discount_gift_card",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#create_discount_gift_card\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Re-send a delivered, unredeemed store gift card to its recipient with a NEW code; the old code stops working.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [DiscountGiftCardResponse]
+    def create_discount_gift_card_resend(id, opts = {})
+      data, _status_code, _headers = create_discount_gift_card_resend_with_http_info(id, opts)
+      data
+    end
+
+    # Re-send a delivered, unredeemed store gift card to its recipient with a NEW code; the old code stops working.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DiscountGiftCardResponse, Integer, Hash)>] DiscountGiftCardResponse data, response status code and response headers
+    def create_discount_gift_card_resend_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.create_discount_gift_card_resend ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DiscountsApi.create_discount_gift_card_resend"
+      end
+      # resource path
+      local_var_path = '/v1/discounts/gift-cards/{id}/resend'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DiscountGiftCardResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.create_discount_gift_card_resend",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#create_discount_gift_card_resend\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Void an unredeemed store gift card: its code stops working. A redeemed card cannot be voided.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [DiscountGiftCardResponse]
+    def create_discount_gift_card_void(id, opts = {})
+      data, _status_code, _headers = create_discount_gift_card_void_with_http_info(id, opts)
+      data
+    end
+
+    # Void an unredeemed store gift card: its code stops working. A redeemed card cannot be voided.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DiscountGiftCardResponse, Integer, Hash)>] DiscountGiftCardResponse data, response status code and response headers
+    def create_discount_gift_card_void_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.create_discount_gift_card_void ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DiscountsApi.create_discount_gift_card_void"
+      end
+      # resource path
+      local_var_path = '/v1/discounts/gift-cards/{id}/void'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DiscountGiftCardResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.create_discount_gift_card_void",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#create_discount_gift_card_void\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -482,10 +659,389 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Crossly shop: send a percent-off offer to the watchers of every watched live listing (or `listingIds`).
+    # Body `{ percentOff (1-50), expiresInHours? (1-168, default 48), message?, listingIds? }`. A listing whose offer would be under the seller's offer floor is skipped (`skipped`).
+    # @param [Hash] opts the optional parameters
+    # @return [CreateDiscountOfferRuleSendNowResponse]
+    def create_discount_offer_rule_send_now(opts = {})
+      data, _status_code, _headers = create_discount_offer_rule_send_now_with_http_info(opts)
+      data
+    end
+
+    # Crossly shop: send a percent-off offer to the watchers of every watched live listing (or &#x60;listingIds&#x60;).
+    # Body &#x60;{ percentOff (1-50), expiresInHours? (1-168, default 48), message?, listingIds? }&#x60;. A listing whose offer would be under the seller&#39;s offer floor is skipped (&#x60;skipped&#x60;).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateDiscountOfferRuleSendNowResponse, Integer, Hash)>] CreateDiscountOfferRuleSendNowResponse data, response status code and response headers
+    def create_discount_offer_rule_send_now_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.create_discount_offer_rule_send_now ...'
+      end
+      # resource path
+      local_var_path = '/v1/discounts/offer-rules/send-now'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateDiscountOfferRuleSendNowResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.create_discount_offer_rule_send_now",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#create_discount_offer_rule_send_now\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Start a timed sale: percent off or one sale price, a window, marketplaces, a listing filter and a floor.
+    # Body `{ name, discountType: \"percent\" | \"fixed_price\", percentOff? (1-75), fixedPriceCents?, startsAt?, endsAt, platforms?, filter?: { tagsAny?, labelsAny?, category?, minAgeDays?, maxAgeDays? }, floorCents? }`. Runs the store's sale workflow once (`runId`); the sale appears in GET /v1/discounts/sales a moment later and its prices go back when it ends. Only marketplaces whose prices can be put back take part.
+    # @param [Hash] opts the optional parameters
+    # @return [CreateDiscountSaleResponse]
+    def create_discount_sale(opts = {})
+      data, _status_code, _headers = create_discount_sale_with_http_info(opts)
+      data
+    end
+
+    # Start a timed sale: percent off or one sale price, a window, marketplaces, a listing filter and a floor.
+    # Body &#x60;{ name, discountType: \&quot;percent\&quot; | \&quot;fixed_price\&quot;, percentOff? (1-75), fixedPriceCents?, startsAt?, endsAt, platforms?, filter?: { tagsAny?, labelsAny?, category?, minAgeDays?, maxAgeDays? }, floorCents? }&#x60;. Runs the store&#39;s sale workflow once (&#x60;runId&#x60;); the sale appears in GET /v1/discounts/sales a moment later and its prices go back when it ends. Only marketplaces whose prices can be put back take part.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateDiscountSaleResponse, Integer, Hash)>] CreateDiscountSaleResponse data, response status code and response headers
+    def create_discount_sale_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.create_discount_sale ...'
+      end
+      # resource path
+      local_var_path = '/v1/discounts/sales'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateDiscountSaleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.create_discount_sale",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#create_discount_sale\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # End a sale now: a scheduled one is cancelled, a live one has every price put back on the spot.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateDiscountSaleEndResponse]
+    def create_discount_sale_end(id, opts = {})
+      data, _status_code, _headers = create_discount_sale_end_with_http_info(id, opts)
+      data
+    end
+
+    # End a sale now: a scheduled one is cancelled, a live one has every price put back on the spot.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateDiscountSaleEndResponse, Integer, Hash)>] CreateDiscountSaleEndResponse data, response status code and response headers
+    def create_discount_sale_end_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.create_discount_sale_end ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DiscountsApi.create_discount_sale_end"
+      end
+      # resource path
+      local_var_path = '/v1/discounts/sales/{id}/end'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateDiscountSaleEndResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.create_discount_sale_end",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#create_discount_sale_end\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Create a store promo rule.
+    # @param create_promo_rule_request [CreatePromoRuleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [PromoRuleResponse]
+    def create_promo_rule(create_promo_rule_request, opts = {})
+      data, _status_code, _headers = create_promo_rule_with_http_info(create_promo_rule_request, opts)
+      data
+    end
+
+    # Create a store promo rule.
+    # @param create_promo_rule_request [CreatePromoRuleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(PromoRuleResponse, Integer, Hash)>] PromoRuleResponse data, response status code and response headers
+    def create_promo_rule_with_http_info(create_promo_rule_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.create_promo_rule ...'
+      end
+      # verify the required parameter 'create_promo_rule_request' is set
+      if @api_client.config.client_side_validation && create_promo_rule_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_promo_rule_request' when calling DiscountsApi.create_promo_rule"
+      end
+      # resource path
+      local_var_path = '/v1/promo-rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_promo_rule_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'PromoRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.create_promo_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#create_promo_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Preview a hypothetical cart of your listings against your promo rules (or one unsaved draft): what each line gets, free shipping, and why each rule did or did not apply.
+    # @param create_promo_rule_preview_request [CreatePromoRulePreviewRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreatePromoRulePreviewResponse]
+    def create_promo_rule_preview(create_promo_rule_preview_request, opts = {})
+      data, _status_code, _headers = create_promo_rule_preview_with_http_info(create_promo_rule_preview_request, opts)
+      data
+    end
+
+    # Preview a hypothetical cart of your listings against your promo rules (or one unsaved draft): what each line gets, free shipping, and why each rule did or did not apply.
+    # @param create_promo_rule_preview_request [CreatePromoRulePreviewRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreatePromoRulePreviewResponse, Integer, Hash)>] CreatePromoRulePreviewResponse data, response status code and response headers
+    def create_promo_rule_preview_with_http_info(create_promo_rule_preview_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.create_promo_rule_preview ...'
+      end
+      # verify the required parameter 'create_promo_rule_preview_request' is set
+      if @api_client.config.client_side_validation && create_promo_rule_preview_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_promo_rule_preview_request' when calling DiscountsApi.create_promo_rule_preview"
+      end
+      # resource path
+      local_var_path = '/v1/promo-rules/preview'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_promo_rule_preview_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreatePromoRulePreviewResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.create_promo_rule_preview",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#create_promo_rule_preview\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Pause, resume or archive a store promo rule.
+    # @param id [String] 
+    # @param create_promo_rule_status_request [CreatePromoRuleStatusRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [PromoRuleResponse]
+    def create_promo_rule_status(id, create_promo_rule_status_request, opts = {})
+      data, _status_code, _headers = create_promo_rule_status_with_http_info(id, create_promo_rule_status_request, opts)
+      data
+    end
+
+    # Pause, resume or archive a store promo rule.
+    # @param id [String] 
+    # @param create_promo_rule_status_request [CreatePromoRuleStatusRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(PromoRuleResponse, Integer, Hash)>] PromoRuleResponse data, response status code and response headers
+    def create_promo_rule_status_with_http_info(id, create_promo_rule_status_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.create_promo_rule_status ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DiscountsApi.create_promo_rule_status"
+      end
+      # verify the required parameter 'create_promo_rule_status_request' is set
+      if @api_client.config.client_side_validation && create_promo_rule_status_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_promo_rule_status_request' when calling DiscountsApi.create_promo_rule_status"
+      end
+      # resource path
+      local_var_path = '/v1/promo-rules/{id}/status'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_promo_rule_status_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'PromoRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.create_promo_rule_status",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#create_promo_rule_status\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete an automatic discount.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_automatic_discount(id, opts = {})
       data, _status_code, _headers = delete_automatic_discount_with_http_info(id, opts)
       data
@@ -494,7 +1050,7 @@ module Crossly
     # Delete an automatic discount.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_automatic_discount_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DiscountsApi.delete_automatic_discount ...'
@@ -521,7 +1077,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -600,6 +1156,67 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DiscountsApi#delete_discount_holder\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a store promo rule; carts stop getting it at once.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteLiveClipResponse]
+    def delete_promo_rule(id, opts = {})
+      data, _status_code, _headers = delete_promo_rule_with_http_info(id, opts)
+      data
+    end
+
+    # Delete a store promo rule; carts stop getting it at once.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
+    def delete_promo_rule_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.delete_promo_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DiscountsApi.delete_promo_rule"
+      end
+      # resource path
+      local_var_path = '/v1/promo-rules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.delete_promo_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#delete_promo_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -726,6 +1343,61 @@ module Crossly
       return data, status_code, headers
     end
 
+    # The store’s gift card settings: whether it sells them, preset amounts, custom min/max and expiry (null = never).
+    # @param [Hash] opts the optional parameters
+    # @return [GetDiscountGiftCardSettingResponse]
+    def get_discount_gift_card_setting(opts = {})
+      data, _status_code, _headers = get_discount_gift_card_setting_with_http_info(opts)
+      data
+    end
+
+    # The store’s gift card settings: whether it sells them, preset amounts, custom min/max and expiry (null &#x3D; never).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetDiscountGiftCardSettingResponse, Integer, Hash)>] GetDiscountGiftCardSettingResponse data, response status code and response headers
+    def get_discount_gift_card_setting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.get_discount_gift_card_setting ...'
+      end
+      # resource path
+      local_var_path = '/v1/discounts/gift-cards/settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetDiscountGiftCardSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.get_discount_gift_card_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#get_discount_gift_card_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # One Collection holders deal with its usage (uses, cents given).
     # @param id [String] 
     # @param [Hash] opts the optional parameters
@@ -787,8 +1459,128 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Your \"send offers to interested buyers\" rules: price bands, exclusions, per-marketplace switches and minimums, follow-ups.
+    # @param [Hash] opts the optional parameters
+    # @return [GetDiscountOfferRuleResponse]
+    def get_discount_offer_rule(opts = {})
+      data, _status_code, _headers = get_discount_offer_rule_with_http_info(opts)
+      data
+    end
+
+    # Your \&quot;send offers to interested buyers\&quot; rules: price bands, exclusions, per-marketplace switches and minimums, follow-ups.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetDiscountOfferRuleResponse, Integer, Hash)>] GetDiscountOfferRuleResponse data, response status code and response headers
+    def get_discount_offer_rule_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.get_discount_offer_rule ...'
+      end
+      # resource path
+      local_var_path = '/v1/discounts/offer-rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetDiscountOfferRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.get_discount_offer_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#get_discount_offer_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # One store promo rule.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [PromoRuleResponse]
+    def get_promo_rule(id, opts = {})
+      data, _status_code, _headers = get_promo_rule_with_http_info(id, opts)
+      data
+    end
+
+    # One store promo rule.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(PromoRuleResponse, Integer, Hash)>] PromoRuleResponse data, response status code and response headers
+    def get_promo_rule_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.get_promo_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DiscountsApi.get_promo_rule"
+      end
+      # resource path
+      local_var_path = '/v1/promo-rules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'PromoRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.get_promo_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#get_promo_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Your automatic discounts (buy more, save more): quantity and mixed-item tiers, scope, channels and schedule.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :status 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
     # @return [ListAutomaticDiscountsResponse]
     def list_automatic_discounts(opts = {})
       data, _status_code, _headers = list_automatic_discounts_with_http_info(opts)
@@ -797,6 +1589,10 @@ module Crossly
 
     # Your automatic discounts (buy more, save more): quantity and mixed-item tiers, scope, channels and schedule.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :status 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
     # @return [Array<(ListAutomaticDiscountsResponse, Integer, Hash)>] ListAutomaticDiscountsResponse data, response status code and response headers
     def list_automatic_discounts_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -807,6 +1603,10 @@ module Crossly
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'pageSize'] = opts[:'page_size'] if !opts[:'page_size'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -911,7 +1711,10 @@ module Crossly
 
     # Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :archived 
+    # @option opts [String] :q 
+    # @option opts [String] :status 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
     # @return [ListDiscountCodesResponse]
     def list_discount_codes(opts = {})
       data, _status_code, _headers = list_discount_codes_with_http_info(opts)
@@ -920,22 +1723,24 @@ module Crossly
 
     # Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :archived 
+    # @option opts [String] :q 
+    # @option opts [String] :status 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
     # @return [Array<(ListDiscountCodesResponse, Integer, Hash)>] ListDiscountCodesResponse data, response status code and response headers
     def list_discount_codes_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DiscountsApi.list_discount_codes ...'
-      end
-      allowable_values = ["true", "false"]
-      if @api_client.config.client_side_validation && opts[:'archived'] && !allowable_values.include?(opts[:'archived'])
-        fail ArgumentError, "invalid value for \"archived\", must be one of #{allowable_values}"
       end
       # resource path
       local_var_path = '/v1/discount-codes'
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'archived'] = opts[:'archived'] if !opts[:'archived'].nil?
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'pageSize'] = opts[:'page_size'] if !opts[:'page_size'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -971,8 +1776,67 @@ module Crossly
       return data, status_code, headers
     end
 
+    # The store’s own gift cards (sold on its site, issued, or live-show prizes), newest first, with `meta.summary`: sold, issued, redeemed and the balance outstanding. Codes are never returned.
+    # @param [Hash] opts the optional parameters
+    # @return [ListDiscountGiftCardsResponse]
+    def list_discount_gift_cards(opts = {})
+      data, _status_code, _headers = list_discount_gift_cards_with_http_info(opts)
+      data
+    end
+
+    # The store’s own gift cards (sold on its site, issued, or live-show prizes), newest first, with &#x60;meta.summary&#x60;: sold, issued, redeemed and the balance outstanding. Codes are never returned.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListDiscountGiftCardsResponse, Integer, Hash)>] ListDiscountGiftCardsResponse data, response status code and response headers
+    def list_discount_gift_cards_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.list_discount_gift_cards ...'
+      end
+      # resource path
+      local_var_path = '/v1/discounts/gift-cards'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListDiscountGiftCardsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.list_discount_gift_cards",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#list_discount_gift_cards\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # The store’s Collection holders deals: a percent off for buyers holding any token of a collection (by chain + contract), with scope, channels, schedule, stacking and limits.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :status 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
     # @return [ListDiscountHoldersResponse]
     def list_discount_holders(opts = {})
       data, _status_code, _headers = list_discount_holders_with_http_info(opts)
@@ -981,6 +1845,10 @@ module Crossly
 
     # The store’s Collection holders deals: a percent off for buyers holding any token of a collection (by chain + contract), with scope, channels, schedule, stacking and limits.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :status 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
     # @return [Array<(ListDiscountHoldersResponse, Integer, Hash)>] ListDiscountHoldersResponse data, response status code and response headers
     def list_discount_holders_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -991,6 +1859,10 @@ module Crossly
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'pageSize'] = opts[:'page_size'] if !opts[:'page_size'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -1022,6 +1894,181 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DiscountsApi#list_discount_holders\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Run history of the offer-rule workflows (`page`, `pageSize`).
+    # @param [Hash] opts the optional parameters
+    # @return [ListWorkflowRunsResponse]
+    def list_discount_offer_rule_activity(opts = {})
+      data, _status_code, _headers = list_discount_offer_rule_activity_with_http_info(opts)
+      data
+    end
+
+    # Run history of the offer-rule workflows (&#x60;page&#x60;, &#x60;pageSize&#x60;).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListWorkflowRunsResponse, Integer, Hash)>] ListWorkflowRunsResponse data, response status code and response headers
+    def list_discount_offer_rule_activity_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.list_discount_offer_rule_activity ...'
+      end
+      # resource path
+      local_var_path = '/v1/discounts/offer-rules/activity'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListWorkflowRunsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.list_discount_offer_rule_activity",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#list_discount_offer_rule_activity\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Your timed sales, newest first: live, scheduled or ended (`status` filters), with the workflow that runs each.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :status 
+    # @return [ListDiscountSalesResponse]
+    def list_discount_sales(opts = {})
+      data, _status_code, _headers = list_discount_sales_with_http_info(opts)
+      data
+    end
+
+    # Your timed sales, newest first: live, scheduled or ended (&#x60;status&#x60; filters), with the workflow that runs each.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :status 
+    # @return [Array<(ListDiscountSalesResponse, Integer, Hash)>] ListDiscountSalesResponse data, response status code and response headers
+    def list_discount_sales_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.list_discount_sales ...'
+      end
+      allowable_values = ["live", "scheduled", "ended"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/discounts/sales'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListDiscountSalesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.list_discount_sales",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#list_discount_sales\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Your store promo rules: tiered bundles, buy one get one, free gifts, spend thresholds and free shipping over a threshold, with conditions, reward, schedule, priority and stacking.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :archived 
+    # @return [ListPromoRulesResponse]
+    def list_promo_rules(opts = {})
+      data, _status_code, _headers = list_promo_rules_with_http_info(opts)
+      data
+    end
+
+    # Your store promo rules: tiered bundles, buy one get one, free gifts, spend thresholds and free shipping over a threshold, with conditions, reward, schedule, priority and stacking.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :archived 
+    # @return [Array<(ListPromoRulesResponse, Integer, Hash)>] ListPromoRulesResponse data, response status code and response headers
+    def list_promo_rules_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.list_promo_rules ...'
+      end
+      # resource path
+      local_var_path = '/v1/promo-rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'archived'] = opts[:'archived'] if !opts[:'archived'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListPromoRulesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.list_promo_rules",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#list_promo_rules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1170,6 +2217,61 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Patch the store’s gift card settings: `{ enabled?, presetsCents?, allowCustom?, minCents?, maxCents?, expiryMonths? (60|84|120|null), headline? }`.
+    # @param [Hash] opts the optional parameters
+    # @return [GetDiscountGiftCardSettingResponse]
+    def update_discount_gift_card_setting(opts = {})
+      data, _status_code, _headers = update_discount_gift_card_setting_with_http_info(opts)
+      data
+    end
+
+    # Patch the store’s gift card settings: &#x60;{ enabled?, presetsCents?, allowCustom?, minCents?, maxCents?, expiryMonths? (60|84|120|null), headline? }&#x60;.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetDiscountGiftCardSettingResponse, Integer, Hash)>] GetDiscountGiftCardSettingResponse data, response status code and response headers
+    def update_discount_gift_card_setting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.update_discount_gift_card_setting ...'
+      end
+      # resource path
+      local_var_path = '/v1/discounts/gift-cards/settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetDiscountGiftCardSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.update_discount_gift_card_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#update_discount_gift_card_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Replace a Collection holders deal.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
@@ -1227,6 +2329,135 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DiscountsApi#update_discount_holder\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Save the offer rules.
+    # Body `{ bands: [{ minCents, maxCents|null, percentOff }], exclusions?: { nwt?, categories?, listedUnderHours?, labels?, skus? }, platforms: [{ platform, enabled, minPercent? }], followUps?: [{ afterDays, extraPercent }] (up to 2, within 7 days), minInterested? }`. Each marketplace's own minimum applies (Poshmark and Mercari 10%, eBay 5% to 50%, Crossly 1% to 50%); no offer goes under the seller's offer floor (net payout floor and break-even). Saved as one workflow per marketplace, active when enabled; their runs are in Automation run history.
+    # @param [Hash] opts the optional parameters
+    # @return [GetDiscountOfferRuleResponse]
+    def update_discount_offer_rule(opts = {})
+      data, _status_code, _headers = update_discount_offer_rule_with_http_info(opts)
+      data
+    end
+
+    # Save the offer rules.
+    # Body &#x60;{ bands: [{ minCents, maxCents|null, percentOff }], exclusions?: { nwt?, categories?, listedUnderHours?, labels?, skus? }, platforms: [{ platform, enabled, minPercent? }], followUps?: [{ afterDays, extraPercent }] (up to 2, within 7 days), minInterested? }&#x60;. Each marketplace&#39;s own minimum applies (Poshmark and Mercari 10%, eBay 5% to 50%, Crossly 1% to 50%); no offer goes under the seller&#39;s offer floor (net payout floor and break-even). Saved as one workflow per marketplace, active when enabled; their runs are in Automation run history.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetDiscountOfferRuleResponse, Integer, Hash)>] GetDiscountOfferRuleResponse data, response status code and response headers
+    def update_discount_offer_rule_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.update_discount_offer_rule ...'
+      end
+      # resource path
+      local_var_path = '/v1/discounts/offer-rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetDiscountOfferRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.update_discount_offer_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#update_discount_offer_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Replace a store promo rule.
+    # @param id [String] 
+    # @param create_promo_rule_request [CreatePromoRuleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [PromoRuleResponse]
+    def update_promo_rule(id, create_promo_rule_request, opts = {})
+      data, _status_code, _headers = update_promo_rule_with_http_info(id, create_promo_rule_request, opts)
+      data
+    end
+
+    # Replace a store promo rule.
+    # @param id [String] 
+    # @param create_promo_rule_request [CreatePromoRuleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(PromoRuleResponse, Integer, Hash)>] PromoRuleResponse data, response status code and response headers
+    def update_promo_rule_with_http_info(id, create_promo_rule_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DiscountsApi.update_promo_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DiscountsApi.update_promo_rule"
+      end
+      # verify the required parameter 'create_promo_rule_request' is set
+      if @api_client.config.client_side_validation && create_promo_rule_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_promo_rule_request' when calling DiscountsApi.update_promo_rule"
+      end
+      # resource path
+      local_var_path = '/v1/promo-rules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_promo_rule_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'PromoRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"DiscountsApi.update_promo_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DiscountsApi#update_promo_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

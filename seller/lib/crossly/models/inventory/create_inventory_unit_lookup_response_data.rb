@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -15,15 +15,57 @@ require 'time'
 
 module Crossly
   class CreateInventoryUnitLookupResponseData
+    attr_accessor :unit_id
+
+    attr_accessor :inventory_item_id
+
+    attr_accessor :order_id
+
+    attr_accessor :status
+
+    attr_accessor :matched_by
+
+    # The unit's serial (or IMEI, ...) as recorded, for the packer to read; null when it has none.
+    attr_accessor :serial
+
+    # The unit's live passport code, when it has one.
+    attr_accessor :passport_code
+
     attr_accessor :found
 
-    attr_accessor :reason
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'found' => :'found',
-        :'reason' => :'reason'
+        :'unit_id' => :'unitId',
+        :'inventory_item_id' => :'inventoryItemId',
+        :'order_id' => :'orderId',
+        :'status' => :'status',
+        :'matched_by' => :'matchedBy',
+        :'serial' => :'serial',
+        :'passport_code' => :'passportCode',
+        :'found' => :'found'
       }
     end
 
@@ -35,14 +77,23 @@ module Crossly
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'found' => :'Boolean',
-        :'reason' => :'String'
+        :'unit_id' => :'String',
+        :'inventory_item_id' => :'String',
+        :'order_id' => :'String',
+        :'status' => :'String',
+        :'matched_by' => :'String',
+        :'serial' => :'String',
+        :'passport_code' => :'String',
+        :'found' => :'Boolean'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'order_id',
+        :'serial',
+        :'passport_code',
       ])
     end
 
@@ -61,12 +112,36 @@ module Crossly
         h[k.to_sym] = v
       }
 
-      if attributes.key?(:'found')
-        self.found = attributes[:'found']
+      if attributes.key?(:'unit_id')
+        self.unit_id = attributes[:'unit_id']
       end
 
-      if attributes.key?(:'reason')
-        self.reason = attributes[:'reason']
+      if attributes.key?(:'inventory_item_id')
+        self.inventory_item_id = attributes[:'inventory_item_id']
+      end
+
+      if attributes.key?(:'order_id')
+        self.order_id = attributes[:'order_id']
+      end
+
+      if attributes.key?(:'status')
+        self.status = attributes[:'status']
+      end
+
+      if attributes.key?(:'matched_by')
+        self.matched_by = attributes[:'matched_by']
+      end
+
+      if attributes.key?(:'serial')
+        self.serial = attributes[:'serial']
+      end
+
+      if attributes.key?(:'passport_code')
+        self.passport_code = attributes[:'passport_code']
+      end
+
+      if attributes.key?(:'found')
+        self.found = attributes[:'found']
       end
     end
 
@@ -78,19 +153,26 @@ module Crossly
         invalid_properties.push('invalid value for "found", found cannot be nil.')
       end
 
-      if @reason.nil?
-        invalid_properties.push('invalid value for "reason", reason cannot be nil.')
-      end
-
       invalid_properties
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
+      matched_by_validator = EnumAttributeValidator.new('String', ["passport", "serial"])
+      return false unless matched_by_validator.valid?(@matched_by)
       return false if @found.nil?
-      return false if @reason.nil?
       true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] matched_by Object to be assigned
+    def matched_by=(matched_by)
+      validator = EnumAttributeValidator.new('String', ["passport", "serial"])
+      unless validator.valid?(matched_by)
+        fail ArgumentError, "invalid value for \"matched_by\", must be one of #{validator.allowable_values}."
+      end
+      @matched_by = matched_by
     end
 
     # Checks equality by comparing each attribute.
@@ -98,8 +180,14 @@ module Crossly
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          found == o.found &&
-          reason == o.reason
+          unit_id == o.unit_id &&
+          inventory_item_id == o.inventory_item_id &&
+          order_id == o.order_id &&
+          status == o.status &&
+          matched_by == o.matched_by &&
+          serial == o.serial &&
+          passport_code == o.passport_code &&
+          found == o.found
     end
 
     # @see the `==` method
@@ -111,7 +199,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [found, reason].hash
+      [unit_id, inventory_item_id, order_id, status, matched_by, serial, passport_code, found].hash
     end
 
     # Builds the object from hash

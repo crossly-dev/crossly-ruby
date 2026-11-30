@@ -33,7 +33,7 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::GroupBuysApi.new
-create_group_buy_request = Crossly::CreateGroupBuyRequest.new({listing_slug: 'listing_slug_example', tiers: [Crossly::CreateGroupBuyRequestTiers.new({min_buyers: 3.56, price_cents: 3.56})], min_buyers: 3.56, days: 3.56}) # CreateGroupBuyRequest | 
+create_group_buy_request = Crossly::CreateGroupBuyRequest.new({listing_slug: 'listing_slug_example', tiers: [Crossly::MinQtyPriceCents.new({min_qty: 3.56, price_cents: 3.56})]}) # CreateGroupBuyRequest | 
 
 begin
   # Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
@@ -558,7 +558,7 @@ This endpoint does not need any parameter.
 
 ## update_group_buy
 
-> <UpdateGroupBuyResponse> update_group_buy(id, opts)
+> <DeleteLiveClipResponse> update_group_buy(id, opts)
 
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
 
@@ -592,7 +592,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> update_group_buy_with_http_info(id, opts)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> update_group_buy_with_http_info(id, opts)
 
 ```ruby
 begin
@@ -600,7 +600,7 @@ begin
   data, status_code, headers = api_instance.update_group_buy_with_http_info(id, opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling GroupBuysApi->update_group_buy_with_http_info: #{e}"
 end
@@ -615,7 +615,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 

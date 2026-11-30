@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -256,7 +256,7 @@ module Crossly
       return false if @actor.nil?
       actor_validator = EnumAttributeValidator.new('String', ["seller", "auto"])
       return false unless actor_validator.valid?(@actor)
-      mode_validator = EnumAttributeValidator.new('String', ["auto", "off", "review_all"])
+      mode_validator = EnumAttributeValidator.new('String', ["off", "auto", "review_all"])
       return false unless mode_validator.valid?(@mode)
       verdict_validator = EnumAttributeValidator.new('String', ["accept", "none", "review"])
       return false unless verdict_validator.valid?(@verdict)
@@ -279,7 +279,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] mode Object to be assigned
     def mode=(mode)
-      validator = EnumAttributeValidator.new('String', ["auto", "off", "review_all"])
+      validator = EnumAttributeValidator.new('String', ["off", "auto", "review_all"])
       unless validator.valid?(mode)
         fail ArgumentError, "invalid value for \"mode\", must be one of #{validator.allowable_values}."
       end

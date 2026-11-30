@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -21,13 +21,13 @@ module Crossly
 
     attr_accessor :user_id
 
+    attr_accessor :fired_at
+
     attr_accessor :threshold_cents
 
     attr_accessor :book_key
 
     attr_accessor :direction
-
-    attr_accessor :fired_at
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -35,10 +35,10 @@ module Crossly
         :'id' => :'id',
         :'created_at' => :'createdAt',
         :'user_id' => :'userId',
+        :'fired_at' => :'firedAt',
         :'threshold_cents' => :'thresholdCents',
         :'book_key' => :'bookKey',
-        :'direction' => :'direction',
-        :'fired_at' => :'firedAt'
+        :'direction' => :'direction'
       }
     end
 
@@ -53,17 +53,17 @@ module Crossly
         :'id' => :'String',
         :'created_at' => :'Time',
         :'user_id' => :'String',
+        :'fired_at' => :'Time',
         :'threshold_cents' => :'Float',
         :'book_key' => :'String',
-        :'direction' => :'String',
-        :'fired_at' => :'Time'
+        :'direction' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'fired_at'
+        :'fired_at',
       ])
     end
 
@@ -94,6 +94,10 @@ module Crossly
         self.user_id = attributes[:'user_id']
       end
 
+      if attributes.key?(:'fired_at')
+        self.fired_at = attributes[:'fired_at']
+      end
+
       if attributes.key?(:'threshold_cents')
         self.threshold_cents = attributes[:'threshold_cents']
       end
@@ -104,10 +108,6 @@ module Crossly
 
       if attributes.key?(:'direction')
         self.direction = attributes[:'direction']
-      end
-
-      if attributes.key?(:'fired_at')
-        self.fired_at = attributes[:'fired_at']
       end
     end
 
@@ -162,10 +162,10 @@ module Crossly
           id == o.id &&
           created_at == o.created_at &&
           user_id == o.user_id &&
+          fired_at == o.fired_at &&
           threshold_cents == o.threshold_cents &&
           book_key == o.book_key &&
-          direction == o.direction &&
-          fired_at == o.fired_at
+          direction == o.direction
     end
 
     # @see the `==` method
@@ -177,7 +177,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, user_id, threshold_cents, book_key, direction, fired_at].hash
+      [id, created_at, user_id, fired_at, threshold_cents, book_key, direction].hash
     end
 
     # Builds the object from hash

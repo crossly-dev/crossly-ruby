@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -41,6 +41,9 @@ module Crossly
     # Whether \"Visit our website\" links to the site (only when the site is published).
     attr_accessor :link_website
 
+    # Load the published website's pixels (and its cookie banner) on this Crossly Shop page too. Off by default.
+    attr_accessor :use_site_tracking
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -54,7 +57,8 @@ module Crossly
         :'shelves' => :'shelves',
         :'blocks' => :'blocks',
         :'all_items' => :'allItems',
-        :'link_website' => :'linkWebsite'
+        :'link_website' => :'linkWebsite',
+        :'use_site_tracking' => :'useSiteTracking'
       }
     end
 
@@ -76,7 +80,8 @@ module Crossly
         :'shelves' => :'Array<GetStorefrontProfileResponseDataProfileShelves>',
         :'blocks' => :'Array<GetStorefrontProfileResponseDataProfileBlocks>',
         :'all_items' => :'GetStorefrontProfileResponseDataProfileAllItems',
-        :'link_website' => :'Boolean'
+        :'link_website' => :'Boolean',
+        :'use_site_tracking' => :'Boolean'
       }
     end
 
@@ -150,6 +155,10 @@ module Crossly
       if attributes.key?(:'link_website')
         self.link_website = attributes[:'link_website']
       end
+
+      if attributes.key?(:'use_site_tracking')
+        self.use_site_tracking = attributes[:'use_site_tracking']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -192,6 +201,10 @@ module Crossly
         invalid_properties.push('invalid value for "link_website", link_website cannot be nil.')
       end
 
+      if @use_site_tracking.nil?
+        invalid_properties.push('invalid value for "use_site_tracking", use_site_tracking cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -207,6 +220,7 @@ module Crossly
       return false if @blocks.nil?
       return false if @all_items.nil?
       return false if @link_website.nil?
+      return false if @use_site_tracking.nil?
       true
     end
 
@@ -225,7 +239,8 @@ module Crossly
           shelves == o.shelves &&
           blocks == o.blocks &&
           all_items == o.all_items &&
-          link_website == o.link_website
+          link_website == o.link_website &&
+          use_site_tracking == o.use_site_tracking
     end
 
     # @see the `==` method
@@ -237,7 +252,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [version, banner_image_url, logo_image_url, tagline, bio, accent, announcement, shelves, blocks, all_items, link_website].hash
+      [version, banner_image_url, logo_image_url, tagline, bio, accent, announcement, shelves, blocks, all_items, link_website, use_site_tracking].hash
     end
 
     # Builds the object from hash

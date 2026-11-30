@@ -281,7 +281,7 @@ module CrosslyBuyer
       return false if @expiry_day.nil?
       return false if @expires_at.nil?
       return false if @cycle.nil?
-      cycle_validator = EnumAttributeValidator.new('String', ["monthly", "weekly"])
+      cycle_validator = EnumAttributeValidator.new('String', ["weekly", "monthly"])
       return false unless cycle_validator.valid?(@cycle)
       return false if @status.nil?
       status_validator = EnumAttributeValidator.new('String', ["expired", "open", "delisted", "settled", "frozen"])
@@ -310,7 +310,7 @@ module CrosslyBuyer
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] cycle Object to be assigned
     def cycle=(cycle)
-      validator = EnumAttributeValidator.new('String', ["monthly", "weekly"])
+      validator = EnumAttributeValidator.new('String', ["weekly", "monthly"])
       unless validator.valid?(cycle)
         fail ArgumentError, "invalid value for \"cycle\", must be one of #{validator.allowable_values}."
       end

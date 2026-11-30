@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,6 +19,127 @@ module Crossly
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
+    # Pause every automation of the store.
+    # Runs still start and queue, but every step that shares, follows, relists, sends offers or changes prices skips with \"Paused\". `until` (ISO time) lifts the pause by itself; without it the pause holds until resumed.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateAutomationPauseRequest] :create_automation_pause_request 
+    # @return [AutomationResponse]
+    def create_automation_pause(opts = {})
+      data, _status_code, _headers = create_automation_pause_with_http_info(opts)
+      data
+    end
+
+    # Pause every automation of the store.
+    # Runs still start and queue, but every step that shares, follows, relists, sends offers or changes prices skips with \&quot;Paused\&quot;. &#x60;until&#x60; (ISO time) lifts the pause by itself; without it the pause holds until resumed.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateAutomationPauseRequest] :create_automation_pause_request 
+    # @return [Array<(AutomationResponse, Integer, Hash)>] AutomationResponse data, response status code and response headers
+    def create_automation_pause_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.create_automation_pause ...'
+      end
+      # resource path
+      local_var_path = '/v1/automation/pause'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_automation_pause_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AutomationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.create_automation_pause",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#create_automation_pause\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Resume the store's automations.
+    # Lifts the pause.
+    # @param [Hash] opts the optional parameters
+    # @return [AutomationResponse]
+    def create_automation_resume(opts = {})
+      data, _status_code, _headers = create_automation_resume_with_http_info(opts)
+      data
+    end
+
+    # Resume the store&#39;s automations.
+    # Lifts the pause.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(AutomationResponse, Integer, Hash)>] AutomationResponse data, response status code and response headers
+    def create_automation_resume_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.create_automation_resume ...'
+      end
+      # resource path
+      local_var_path = '/v1/automation/resume'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AutomationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.create_automation_resume",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#create_automation_resume\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create an automation rule.
     # Deprecated: automation rules are workflows now. Use /v1/workflows.
     # @param [Hash] opts the optional parameters
@@ -341,6 +462,129 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Create a sharing schedule for one marketplace: action (share | bump), source (closet | party with partyIds), order, pace, perRunCap, dailyCap, window { start, end }, days (0 = Sunday), roundsPerDay, timezone, filters, followBack, returnShare. Unsent settings default; it starts on unless enabled is false.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateAutomationSharingScheduleRequest] :create_automation_sharing_schedule_request 
+    # @return [AutomationSharingScheduleResponse]
+    def create_automation_sharing_schedule(opts = {})
+      data, _status_code, _headers = create_automation_sharing_schedule_with_http_info(opts)
+      data
+    end
+
+    # Create a sharing schedule for one marketplace: action (share | bump), source (closet | party with partyIds), order, pace, perRunCap, dailyCap, window { start, end }, days (0 &#x3D; Sunday), roundsPerDay, timezone, filters, followBack, returnShare. Unsent settings default; it starts on unless enabled is false.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateAutomationSharingScheduleRequest] :create_automation_sharing_schedule_request 
+    # @return [Array<(AutomationSharingScheduleResponse, Integer, Hash)>] AutomationSharingScheduleResponse data, response status code and response headers
+    def create_automation_sharing_schedule_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.create_automation_sharing_schedule ...'
+      end
+      # resource path
+      local_var_path = '/v1/automation/sharing-schedules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_automation_sharing_schedule_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AutomationSharingScheduleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.create_automation_sharing_schedule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#create_automation_sharing_schedule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Share now: run one round of the schedule right away (the store's automation guardrails still apply).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateAutomationSharingScheduleRunResponse]
+    def create_automation_sharing_schedule_run(id, opts = {})
+      data, _status_code, _headers = create_automation_sharing_schedule_run_with_http_info(id, opts)
+      data
+    end
+
+    # Share now: run one round of the schedule right away (the store&#39;s automation guardrails still apply).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateAutomationSharingScheduleRunResponse, Integer, Hash)>] CreateAutomationSharingScheduleRunResponse data, response status code and response headers
+    def create_automation_sharing_schedule_run_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.create_automation_sharing_schedule_run ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AutomationApi.create_automation_sharing_schedule_run"
+      end
+      # resource path
+      local_var_path = '/v1/automation/sharing-schedules/{id}/run'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateAutomationSharingScheduleRunResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.create_automation_sharing_schedule_run",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#create_automation_sharing_schedule_run\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Apply a pending reprice proposal: the recorded price goes to the recorded platform listing. Proposals older than three days expire instead.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
@@ -588,6 +832,67 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Remove a sharing schedule. Its workflow is archived; its runs stay readable.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteStoryResponse]
+    def delete_automation_sharing_schedule(id, opts = {})
+      data, _status_code, _headers = delete_automation_sharing_schedule_with_http_info(id, opts)
+      data
+    end
+
+    # Remove a sharing schedule. Its workflow is archived; its runs stay readable.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteStoryResponse, Integer, Hash)>] DeleteStoryResponse data, response status code and response headers
+    def delete_automation_sharing_schedule_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.delete_automation_sharing_schedule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AutomationApi.delete_automation_sharing_schedule"
+      end
+      # resource path
+      local_var_path = '/v1/automation/sharing-schedules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteStoryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.delete_automation_sharing_schedule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#delete_automation_sharing_schedule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
@@ -649,6 +954,134 @@ module Crossly
       return data, status_code, headers
     end
 
+    # What your sharing and engagement bots did, what runs next, and today's cap usage.
+    # `summary`: per marketplace, how many closet / community / party shares, relists, bumps, offers sent, follows and unfollows went out in the range (`counts`), with `failed` and `skipped`. `next`: the next scheduled fires of the workflows that take those actions. `caps`: today's counters against the daily limits (`used` / `cap`). `summary.partial` is true when the range held more steps than one read covers.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :range The window: last 24 hours, 7 days or 30 days. (default to '24h')
+    # @return [GetAutomationActivityResponse]
+    def get_automation_activity(opts = {})
+      data, _status_code, _headers = get_automation_activity_with_http_info(opts)
+      data
+    end
+
+    # What your sharing and engagement bots did, what runs next, and today&#39;s cap usage.
+    # &#x60;summary&#x60;: per marketplace, how many closet / community / party shares, relists, bumps, offers sent, follows and unfollows went out in the range (&#x60;counts&#x60;), with &#x60;failed&#x60; and &#x60;skipped&#x60;. &#x60;next&#x60;: the next scheduled fires of the workflows that take those actions. &#x60;caps&#x60;: today&#39;s counters against the daily limits (&#x60;used&#x60; / &#x60;cap&#x60;). &#x60;summary.partial&#x60; is true when the range held more steps than one read covers.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :range The window: last 24 hours, 7 days or 30 days.
+    # @return [Array<(GetAutomationActivityResponse, Integer, Hash)>] GetAutomationActivityResponse data, response status code and response headers
+    def get_automation_activity_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.get_automation_activity ...'
+      end
+      allowable_values = ["24h", "7d", "30d"]
+      if @api_client.config.client_side_validation && opts[:'range'] && !allowable_values.include?(opts[:'range'])
+        fail ArgumentError, "invalid value for \"range\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/automation/activity'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'range'] = opts[:'range'] if !opts[:'range'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAutomationActivityResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.get_automation_activity",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#get_automation_activity\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # What sharing and relisting earned: likes, offers and sales in the 72 hours after.
+    # `treated`: listings shared, relisted or bumped in the range, with likes, offers and sales `per` action in the 72 hours after it (`byKind` splits share / relist / bump). `untreated`: listings live somewhere with none of those in the range, `per` listing per 72 hours. `lift` = treated ÷ untreated (null when there is nothing to compare).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :range The window: last 24 hours, 7 days or 30 days. (default to '24h')
+    # @return [GetAutomationActivityOutcomeResponse]
+    def get_automation_activity_outcome(opts = {})
+      data, _status_code, _headers = get_automation_activity_outcome_with_http_info(opts)
+      data
+    end
+
+    # What sharing and relisting earned: likes, offers and sales in the 72 hours after.
+    # &#x60;treated&#x60;: listings shared, relisted or bumped in the range, with likes, offers and sales &#x60;per&#x60; action in the 72 hours after it (&#x60;byKind&#x60; splits share / relist / bump). &#x60;untreated&#x60;: listings live somewhere with none of those in the range, &#x60;per&#x60; listing per 72 hours. &#x60;lift&#x60; &#x3D; treated ÷ untreated (null when there is nothing to compare).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :range The window: last 24 hours, 7 days or 30 days.
+    # @return [Array<(GetAutomationActivityOutcomeResponse, Integer, Hash)>] GetAutomationActivityOutcomeResponse data, response status code and response headers
+    def get_automation_activity_outcome_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.get_automation_activity_outcome ...'
+      end
+      allowable_values = ["24h", "7d", "30d"]
+      if @api_client.config.client_side_validation && opts[:'range'] && !allowable_values.include?(opts[:'range'])
+        fail ArgumentError, "invalid value for \"range\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/automation/activity/outcomes'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'range'] = opts[:'range'] if !opts[:'range'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAutomationActivityOutcomeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.get_automation_activity_outcome",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#get_automation_activity_outcome\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Supported triggerType / actionType / conditionType values for automation rules.
     # @param [Hash] opts the optional parameters
     # @return [GetAutomationCatalogResponse]
@@ -700,6 +1133,120 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AutomationApi#get_automation_catalog\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get the store's automation guardrails.
+    # `paused` / `pausedUntil` (and `pausedNow`, whether the pause is in force), `quietHours` ({ start, end, tz, days }), `platformCaps` (the seller's own daily limits; missing = recommended), `limits` (every daily limit in force with its recommended value), and price safety: `maxSingleDropBps`, `maxDropPer30dBps`, `protectedTags`, `minMarginBps` (basis points; null = off). `timezone` is the zone days and quiet hours are counted in.
+    # @param [Hash] opts the optional parameters
+    # @return [AutomationResponse]
+    def get_automation_guardrail(opts = {})
+      data, _status_code, _headers = get_automation_guardrail_with_http_info(opts)
+      data
+    end
+
+    # Get the store&#39;s automation guardrails.
+    # &#x60;paused&#x60; / &#x60;pausedUntil&#x60; (and &#x60;pausedNow&#x60;, whether the pause is in force), &#x60;quietHours&#x60; ({ start, end, tz, days }), &#x60;platformCaps&#x60; (the seller&#39;s own daily limits; missing &#x3D; recommended), &#x60;limits&#x60; (every daily limit in force with its recommended value), and price safety: &#x60;maxSingleDropBps&#x60;, &#x60;maxDropPer30dBps&#x60;, &#x60;protectedTags&#x60;, &#x60;minMarginBps&#x60; (basis points; null &#x3D; off). &#x60;timezone&#x60; is the zone days and quiet hours are counted in.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(AutomationResponse, Integer, Hash)>] AutomationResponse data, response status code and response headers
+    def get_automation_guardrail_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.get_automation_guardrail ...'
+      end
+      # resource path
+      local_var_path = '/v1/automation/guardrails'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AutomationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.get_automation_guardrail",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#get_automation_guardrail\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get today's automation usage against the daily limits.
+    # One row per marketplace and action (`shares`, `follows`, `relists`, `offers`, `price_changes`) with `used` today, the `cap` in force and the `recommended` value. `day` is the local day in `timezone`; counters reset at local midnight.
+    # @param [Hash] opts the optional parameters
+    # @return [GetAutomationGuardrailUsageResponse]
+    def get_automation_guardrail_usage(opts = {})
+      data, _status_code, _headers = get_automation_guardrail_usage_with_http_info(opts)
+      data
+    end
+
+    # Get today&#39;s automation usage against the daily limits.
+    # One row per marketplace and action (&#x60;shares&#x60;, &#x60;follows&#x60;, &#x60;relists&#x60;, &#x60;offers&#x60;, &#x60;price_changes&#x60;) with &#x60;used&#x60; today, the &#x60;cap&#x60; in force and the &#x60;recommended&#x60; value. &#x60;day&#x60; is the local day in &#x60;timezone&#x60;; counters reset at local midnight.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetAutomationGuardrailUsageResponse, Integer, Hash)>] GetAutomationGuardrailUsageResponse data, response status code and response headers
+    def get_automation_guardrail_usage_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.get_automation_guardrail_usage ...'
+      end
+      # resource path
+      local_var_path = '/v1/automation/guardrails/usage'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAutomationGuardrailUsageResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.get_automation_guardrail_usage",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#get_automation_guardrail_usage\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -887,6 +1434,67 @@ module Crossly
       return data, status_code, headers
     end
 
+    # One sharing schedule.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [AutomationSharingScheduleResponse]
+    def get_automation_sharing_schedule(id, opts = {})
+      data, _status_code, _headers = get_automation_sharing_schedule_with_http_info(id, opts)
+      data
+    end
+
+    # One sharing schedule.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(AutomationSharingScheduleResponse, Integer, Hash)>] AutomationSharingScheduleResponse data, response status code and response headers
+    def get_automation_sharing_schedule_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.get_automation_sharing_schedule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AutomationApi.get_automation_sharing_schedule"
+      end
+      # resource path
+      local_var_path = '/v1/automation/sharing-schedules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AutomationSharingScheduleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.get_automation_sharing_schedule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#get_automation_sharing_schedule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
     # @param [Hash] opts the optional parameters
     # @return [GetRepricingStrategyResponse]
@@ -938,6 +1546,119 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AutomationApi#get_repricing_strategy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The activity tracker: every share, relist, bump, offer and follow your automations made.
+    # Newest first. Each row: `at`, `platform`, `action`, `status` (done | failed | skipped), the `listingId` and `listingTitle` (or the follow `target`), `reason` + `reasonLabel` when skipped (excluded by filter, daily cap reached, likers got an offer recently…), `error` when failed, and the workflow and run.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :range The window: last 24 hours, 7 days or 30 days. (default to '24h')
+    # @option opts [String] :view Only one family of actions.
+    # @option opts [String] :action 
+    # @option opts [String] :platform A marketplace id, e.g. poshmark.
+    # @option opts [String] :status 
+    # @option opts [String] :workflow_id 
+    # @option opts [Integer] :page  (default to 1)
+    # @option opts [Integer] :limit  (default to 25)
+    # @return [ListAutomationActivityEventsResponse]
+    def list_automation_activity_events(opts = {})
+      data, _status_code, _headers = list_automation_activity_events_with_http_info(opts)
+      data
+    end
+
+    # The activity tracker: every share, relist, bump, offer and follow your automations made.
+    # Newest first. Each row: &#x60;at&#x60;, &#x60;platform&#x60;, &#x60;action&#x60;, &#x60;status&#x60; (done | failed | skipped), the &#x60;listingId&#x60; and &#x60;listingTitle&#x60; (or the follow &#x60;target&#x60;), &#x60;reason&#x60; + &#x60;reasonLabel&#x60; when skipped (excluded by filter, daily cap reached, likers got an offer recently…), &#x60;error&#x60; when failed, and the workflow and run.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :range The window: last 24 hours, 7 days or 30 days.
+    # @option opts [String] :view Only one family of actions.
+    # @option opts [String] :action 
+    # @option opts [String] :platform A marketplace id, e.g. poshmark.
+    # @option opts [String] :status 
+    # @option opts [String] :workflow_id 
+    # @option opts [Integer] :page 
+    # @option opts [Integer] :limit 
+    # @return [Array<(ListAutomationActivityEventsResponse, Integer, Hash)>] ListAutomationActivityEventsResponse data, response status code and response headers
+    def list_automation_activity_events_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.list_automation_activity_events ...'
+      end
+      allowable_values = ["24h", "7d", "30d"]
+      if @api_client.config.client_side_validation && opts[:'range'] && !allowable_values.include?(opts[:'range'])
+        fail ArgumentError, "invalid value for \"range\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["shares", "relists", "offers", "follows"]
+      if @api_client.config.client_side_validation && opts[:'view'] && !allowable_values.include?(opts[:'view'])
+        fail ArgumentError, "invalid value for \"view\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["self_share", "community_share", "party_share", "relist", "bump", "offer_sent", "follow", "unfollow"]
+      if @api_client.config.client_side_validation && opts[:'action'] && !allowable_values.include?(opts[:'action'])
+        fail ArgumentError, "invalid value for \"action\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'platform'].nil? && opts[:'platform'].to_s.length > 40
+        fail ArgumentError, 'invalid value for "opts[:"platform"]" when calling AutomationApi.list_automation_activity_events, the character length must be smaller than or equal to 40.'
+      end
+
+      allowable_values = ["done", "failed", "skipped"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AutomationApi.list_automation_activity_events, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AutomationApi.list_automation_activity_events, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AutomationApi.list_automation_activity_events, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/v1/automation/activity/events'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'range'] = opts[:'range'] if !opts[:'range'].nil?
+      query_params[:'view'] = opts[:'view'] if !opts[:'view'].nil?
+      query_params[:'action'] = opts[:'action'] if !opts[:'action'].nil?
+      query_params[:'platform'] = opts[:'platform'] if !opts[:'platform'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'workflowId'] = opts[:'workflow_id'] if !opts[:'workflow_id'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListAutomationActivityEventsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.list_automation_activity_events",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#list_automation_activity_events\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1073,6 +1794,116 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Every marketplace a sharing schedule can run on, with what it supports: share and/or bump, parties, follow-back and return shares.
+    # @param [Hash] opts the optional parameters
+    # @return [ListAutomationSharingScheduleOptionsResponse]
+    def list_automation_sharing_schedule_options(opts = {})
+      data, _status_code, _headers = list_automation_sharing_schedule_options_with_http_info(opts)
+      data
+    end
+
+    # Every marketplace a sharing schedule can run on, with what it supports: share and/or bump, parties, follow-back and return shares.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListAutomationSharingScheduleOptionsResponse, Integer, Hash)>] ListAutomationSharingScheduleOptionsResponse data, response status code and response headers
+    def list_automation_sharing_schedule_options_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.list_automation_sharing_schedule_options ...'
+      end
+      # resource path
+      local_var_path = '/v1/automation/sharing-schedules/options'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListAutomationSharingScheduleOptionsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.list_automation_sharing_schedule_options",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#list_automation_sharing_schedule_options\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
+    # @param [Hash] opts the optional parameters
+    # @return [ListAutomationSharingSchedulesResponse]
+    def list_automation_sharing_schedules(opts = {})
+      data, _status_code, _headers = list_automation_sharing_schedules_with_http_info(opts)
+      data
+    end
+
+    # Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListAutomationSharingSchedulesResponse, Integer, Hash)>] ListAutomationSharingSchedulesResponse data, response status code and response headers
+    def list_automation_sharing_schedules_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.list_automation_sharing_schedules ...'
+      end
+      # resource path
+      local_var_path = '/v1/automation/sharing-schedules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListAutomationSharingSchedulesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.list_automation_sharing_schedules",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#list_automation_sharing_schedules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Reprice decisions, newest first: applied, held at a floor, or pending approval (pending=true for only those waiting).
     # @param [Hash] opts the optional parameters
     # @option opts [String] :pending 
@@ -1196,6 +2027,70 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Update the store's automation guardrails.
+    # Only the fields sent change. `platformCaps` replaces the seller's own daily limits (`{ poshmark: { shares: 6000 } }`; a missing action uses the recommended limit, max 100000). `quietHours` is `{ start: \"HH:MM\", end: \"HH:MM\", tz?, days? }` (days 0 = Sunday) or null. Price safety is in basis points (2500 = 25%), null = off. Returns the guardrails.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateAutomationGuardrailRequest] :update_automation_guardrail_request 
+    # @return [AutomationResponse]
+    def update_automation_guardrail(opts = {})
+      data, _status_code, _headers = update_automation_guardrail_with_http_info(opts)
+      data
+    end
+
+    # Update the store&#39;s automation guardrails.
+    # Only the fields sent change. &#x60;platformCaps&#x60; replaces the seller&#39;s own daily limits (&#x60;{ poshmark: { shares: 6000 } }&#x60;; a missing action uses the recommended limit, max 100000). &#x60;quietHours&#x60; is &#x60;{ start: \&quot;HH:MM\&quot;, end: \&quot;HH:MM\&quot;, tz?, days? }&#x60; (days 0 &#x3D; Sunday) or null. Price safety is in basis points (2500 &#x3D; 25%), null &#x3D; off. Returns the guardrails.
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateAutomationGuardrailRequest] :update_automation_guardrail_request 
+    # @return [Array<(AutomationResponse, Integer, Hash)>] AutomationResponse data, response status code and response headers
+    def update_automation_guardrail_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.update_automation_guardrail ...'
+      end
+      # resource path
+      local_var_path = '/v1/automation/guardrails'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_automation_guardrail_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AutomationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.update_automation_guardrail",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#update_automation_guardrail\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Update an automation rule (full replace).
     # Deprecated: automation rules are workflows now. Use /v1/workflows.
     # @param id [String] 
@@ -1255,6 +2150,74 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AutomationApi#update_automation_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateAutomationSharingScheduleRequest] :update_automation_sharing_schedule_request 
+    # @return [AutomationSharingScheduleResponse]
+    def update_automation_sharing_schedule(id, opts = {})
+      data, _status_code, _headers = update_automation_sharing_schedule_with_http_info(id, opts)
+      data
+    end
+
+    # Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateAutomationSharingScheduleRequest] :update_automation_sharing_schedule_request 
+    # @return [Array<(AutomationSharingScheduleResponse, Integer, Hash)>] AutomationSharingScheduleResponse data, response status code and response headers
+    def update_automation_sharing_schedule_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutomationApi.update_automation_sharing_schedule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AutomationApi.update_automation_sharing_schedule"
+      end
+      # resource path
+      local_var_path = '/v1/automation/sharing-schedules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_automation_sharing_schedule_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AutomationSharingScheduleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"AutomationApi.update_automation_sharing_schedule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutomationApi#update_automation_sharing_schedule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

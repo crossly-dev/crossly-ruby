@@ -10,6 +10,7 @@ All URIs are relative to *https://crossly.net/api*
 | [**create_connection_email_imap**](AccountsApi.md#create_connection_email_imap) | **POST** /v1/connections/email/imap | Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null &#x3D; all). |
 | [**create_connection_email_imap_test**](AccountsApi.md#create_connection_email_imap_test) | **POST** /v1/connections/email/imap/test | Check IMAP credentials without saving them. A failure is a 400 with a plain reason. |
 | [**create_connection_lightspeed_x_token**](AccountsApi.md#create_connection_lightspeed_x_token) | **POST** /v1/connections/lightspeed_x/token | Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix. |
+| [**create_connection_setting_action**](AccountsApi.md#create_connection_setting_action) | **POST** /v1/connections/{accountId}/settings/{panelId}/actions/{actionId} | Run a settings panel&#39;s action (sync_business_policies: import the eBay account&#39;s business policies as Crossly policies). |
 | [**create_connection_store_attach**](AccountsApi.md#create_connection_store_attach) | **POST** /v1/connections/stores/attach | Let this store (X-Storefront-Id) use one of your marketplace accounts. |
 | [**create_connection_store_copy**](AccountsApi.md#create_connection_store_copy) | **POST** /v1/connections/stores/copy | Let several of your stores use a marketplace account at once. |
 | [**create_connection_store_detach**](AccountsApi.md#create_connection_store_detach) | **POST** /v1/connections/stores/detach | Stop this store using a marketplace account. The account stays connected for your other stores. |
@@ -26,12 +27,14 @@ All URIs are relative to *https://crossly.net/api*
 | [**get_connection_email**](AccountsApi.md#get_connection_email) | **GET** /v1/connections/email/{id} | One email connection: health, last scan, the marketplaces it watches and its 7-day counts. |
 | [**get_connection_extension_online**](AccountsApi.md#get_connection_extension_online) | **GET** /v1/connections/extension-online | Check if the browser extension is online. |
 | [**get_connection_policy_management_option**](AccountsApi.md#get_connection_policy_management_option) | **GET** /v1/connections/policy-management/{connectionId}/options/{source} | List the live options a marketplace policy field offers (e.g. Allegro delivery methods). |
+| [**get_connection_setting**](AccountsApi.md#get_connection_setting) | **GET** /v1/connections/{accountId}/settings/{panelId} | One of a marketplace account&#39;s settings panels: every field&#39;s saved value, else its default. |
 | [**get_connection_store**](AccountsApi.md#get_connection_store) | **GET** /v1/connections/stores | Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from). |
 | [**get_oauth_init**](AccountsApi.md#get_oauth_init) | **GET** /v1/oauth/{platform}/init | Return the OAuth authorize URL for an API-track platform. |
 | [**get_platform_limit**](AccountsApi.md#get_platform_limit) | **GET** /v1/platforms/limits | eBay free-tier + Etsy fees aggregate. |
 | [**list_accounts**](AccountsApi.md#list_accounts) | **GET** /v1/accounts | List your connected platform accounts. |
 | [**list_connection_email**](AccountsApi.md#list_connection_email) | **GET** /v1/connections/email | List email connections (mailboxes Crossly reads marketplace email from). |
 | [**list_connection_email_emails**](AccountsApi.md#list_connection_email_emails) | **GET** /v1/connections/email/{id}/emails | An email connection&#39;s inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor. |
+| [**list_connection_health**](AccountsApi.md#list_connection_health) | **GET** /v1/connections/health | Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk). |
 | [**list_connection_own_apps**](AccountsApi.md#list_connection_own_apps) | **GET** /v1/connections/own-apps | List the marketplaces you can connect with your own developer app, and what you&#39;ve saved. |
 | [**list_connection_policy_management**](AccountsApi.md#list_connection_policy_management) | **GET** /v1/connections/policy-management | List eBay and Etsy accounts with whether Crossly manages their policies. |
 | [**list_connections**](AccountsApi.md#list_connections) | **GET** /v1/connections | List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it. |
@@ -41,6 +44,7 @@ All URIs are relative to *https://crossly.net/api*
 | [**update_connection_email_imap**](AccountsApi.md#update_connection_email_imap) | **PATCH** /v1/connections/email/imap/{id} | Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first). |
 | [**update_connection_own_app**](AccountsApi.md#update_connection_own_app) | **PUT** /v1/connections/own-apps/{platform} | Save your own developer app for a marketplace (client id, secret and any required parameters). |
 | [**update_connection_policy_management**](AccountsApi.md#update_connection_policy_management) | **PUT** /v1/connections/policy-management/{connectionId} | Turn Crossly policy management on or off for one eBay or Etsy account. |
+| [**update_connection_setting**](AccountsApi.md#update_connection_setting) | **PATCH** /v1/connections/{accountId}/settings/{panelId} | Change some fields of a marketplace account&#39;s settings panel (null puts a field back to its default). |
 | [**update_platform_preference**](AccountsApi.md#update_platform_preference) | **PATCH** /v1/platforms/{platform}/preferences | Update per-platform connection preferences. |
 
 
@@ -443,6 +447,77 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_connection_setting_action
+
+> <CreateConnectionSettingActionResponse> create_connection_setting_action(account_id, panel_id, action_id)
+
+Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AccountsApi.new
+account_id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | A marketplace account id (browser-session account or OAuth / key connection).
+panel_id = 'offer_defaults' # String | The settings panel; which ones an account has depends on its marketplace.
+action_id = 'sync_business_policies' # String | 
+
+begin
+  # Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+  result = api_instance.create_connection_setting_action(account_id, panel_id, action_id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AccountsApi->create_connection_setting_action: #{e}"
+end
+```
+
+#### Using the create_connection_setting_action_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateConnectionSettingActionResponse>, Integer, Hash)> create_connection_setting_action_with_http_info(account_id, panel_id, action_id)
+
+```ruby
+begin
+  # Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+  data, status_code, headers = api_instance.create_connection_setting_action_with_http_info(account_id, panel_id, action_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateConnectionSettingActionResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AccountsApi->create_connection_setting_action_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | A marketplace account id (browser-session account or OAuth / key connection). |  |
+| **panel_id** | **String** | The settings panel; which ones an account has depends on its marketplace. |  |
+| **action_id** | **String** |  |  |
+
+### Return type
+
+**CreateConnectionSettingActionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
@@ -1528,6 +1603,75 @@ end
 - **Accept**: application/json
 
 
+## get_connection_setting
+
+> <GetConnectionSettingResponse> get_connection_setting(account_id, panel_id)
+
+One of a marketplace account's settings panels: every field's saved value, else its default.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AccountsApi.new
+account_id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | A marketplace account id (browser-session account or OAuth / key connection).
+panel_id = 'offer_defaults' # String | The settings panel; which ones an account has depends on its marketplace.
+
+begin
+  # One of a marketplace account's settings panels: every field's saved value, else its default.
+  result = api_instance.get_connection_setting(account_id, panel_id)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AccountsApi->get_connection_setting: #{e}"
+end
+```
+
+#### Using the get_connection_setting_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetConnectionSettingResponse>, Integer, Hash)> get_connection_setting_with_http_info(account_id, panel_id)
+
+```ruby
+begin
+  # One of a marketplace account's settings panels: every field's saved value, else its default.
+  data, status_code, headers = api_instance.get_connection_setting_with_http_info(account_id, panel_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetConnectionSettingResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AccountsApi->get_connection_setting_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | A marketplace account id (browser-session account or OAuth / key connection). |  |
+| **panel_id** | **String** | The settings panel; which ones an account has depends on its marketplace. |  |
+
+### Return type
+
+**GetConnectionSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_connection_store
 
 > <GetConnectionStoreResponse> get_connection_store
@@ -1935,6 +2079,70 @@ end
 ### Return type
 
 **ListConnectionEmailEmailsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_connection_health
+
+> <ListConnectionHealthResponse> list_connection_health
+
+Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AccountsApi.new
+
+begin
+  # Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+  result = api_instance.list_connection_health
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AccountsApi->list_connection_health: #{e}"
+end
+```
+
+#### Using the list_connection_health_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListConnectionHealthResponse>, Integer, Hash)> list_connection_health_with_http_info
+
+```ruby
+begin
+  # Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+  data, status_code, headers = api_instance.list_connection_health_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListConnectionHealthResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AccountsApi->list_connection_health_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListConnectionHealthResponse**
 
 ### Authorization
 
@@ -2540,6 +2748,77 @@ end
 ### Return type
 
 **ListConnectionPolicyManagementItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_connection_setting
+
+> <GetConnectionSettingResponse> update_connection_setting(account_id, panel_id, request_body)
+
+Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AccountsApi.new
+account_id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | A marketplace account id (browser-session account or OAuth / key connection).
+panel_id = 'offer_defaults' # String | The settings panel; which ones an account has depends on its marketplace.
+request_body = { key: 3.56} # Hash<String, Object> | 
+
+begin
+  # Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+  result = api_instance.update_connection_setting(account_id, panel_id, request_body)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AccountsApi->update_connection_setting: #{e}"
+end
+```
+
+#### Using the update_connection_setting_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetConnectionSettingResponse>, Integer, Hash)> update_connection_setting_with_http_info(account_id, panel_id, request_body)
+
+```ruby
+begin
+  # Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+  data, status_code, headers = api_instance.update_connection_setting_with_http_info(account_id, panel_id, request_body)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetConnectionSettingResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AccountsApi->update_connection_setting_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | A marketplace account id (browser-session account or OAuth / key connection). |  |
+| **panel_id** | **String** | The settings panel; which ones an account has depends on its marketplace. |  |
+| **request_body** | **Hash&lt;String, Object&gt;** |  |  |
+
+### Return type
+
+**GetConnectionSettingResponse**
 
 ### Authorization
 

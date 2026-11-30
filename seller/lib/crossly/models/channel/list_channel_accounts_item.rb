@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -42,10 +42,12 @@ module Crossly
 
     attr_accessor :restock
 
+    attr_accessor :stock_push
+
     # True when the account has no row of its own (its values are inherited, or the hard defaults).
     attr_accessor :is_default
 
-    # True when, having no row, the account takes the store's existing choice (inherit.ts): the most common settings across the store's accounts of this platform, and the old switch when it was off. Saving writes them as its own.
+    # True when, having no row, the account takes the store's existing choice (inherit.ts): the most common settings across the store's accounts of this platform. Saving writes them as its own.
     attr_accessor :inherited
 
     attr_accessor :updated_at
@@ -86,6 +88,7 @@ module Crossly
         :'exclusions' => :'exclusions',
         :'capabilities' => :'capabilities',
         :'restock' => :'restock',
+        :'stock_push' => :'stockPush',
         :'is_default' => :'isDefault',
         :'inherited' => :'inherited',
         :'updated_at' => :'updatedAt'
@@ -111,6 +114,7 @@ module Crossly
         :'exclusions' => :'ListChannelAccountsItemExclusions',
         :'capabilities' => :'ListChannelAccountsItemCapabilities',
         :'restock' => :'ListChannelAccountsItemRestock',
+        :'stock_push' => :'ListChannelAccountsItemStockPush',
         :'is_default' => :'Boolean',
         :'inherited' => :'Boolean',
         :'updated_at' => :'Time'
@@ -186,6 +190,10 @@ module Crossly
         self.restock = attributes[:'restock']
       end
 
+      if attributes.key?(:'stock_push')
+        self.stock_push = attributes[:'stock_push']
+      end
+
       if attributes.key?(:'is_default')
         self.is_default = attributes[:'is_default']
       end
@@ -235,6 +243,10 @@ module Crossly
         invalid_properties.push('invalid value for "restock", restock cannot be nil.')
       end
 
+      if @stock_push.nil?
+        invalid_properties.push('invalid value for "stock_push", stock_push cannot be nil.')
+      end
+
       if @is_default.nil?
         invalid_properties.push('invalid value for "is_default", is_default cannot be nil.')
       end
@@ -259,6 +271,7 @@ module Crossly
       return false if @exclusions.nil?
       return false if @capabilities.nil?
       return false if @restock.nil?
+      return false if @stock_push.nil?
       return false if @is_default.nil?
       return false if @inherited.nil?
       true
@@ -290,6 +303,7 @@ module Crossly
           exclusions == o.exclusions &&
           capabilities == o.capabilities &&
           restock == o.restock &&
+          stock_push == o.stock_push &&
           is_default == o.is_default &&
           inherited == o.inherited &&
           updated_at == o.updated_at
@@ -304,7 +318,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [account_id, platform, account_slot, storefront_id, label, connected, policy, effective_out_of_stock_action, exclusions, capabilities, restock, is_default, inherited, updated_at].hash
+      [account_id, platform, account_slot, storefront_id, label, connected, policy, effective_out_of_stock_action, exclusions, capabilities, restock, stock_push, is_default, inherited, updated_at].hash
     end
 
     # Builds the object from hash

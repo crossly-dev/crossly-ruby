@@ -350,7 +350,7 @@ end
 
 ## create_sandbox_simulate_order_cancelled
 
-> <CreateSandboxSimulateOrderCancelledResponse> create_sandbox_simulate_order_cancelled(order_id_reason_request)
+> <CreateSandboxSimulateOrderCancelledResponse> create_sandbox_simulate_order_cancelled(create_sandbox_simulate_order_cancelled_request)
 
 The buyer or the marketplace cancels an order (order.cancelled).
 
@@ -366,11 +366,11 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::SandboxApi.new
-order_id_reason_request = Crossly::OrderIdReasonRequest.new({order_id: 'order_id_example'}) # OrderIdReasonRequest | 
+create_sandbox_simulate_order_cancelled_request = Crossly::CreateSandboxSimulateOrderCancelledRequest.new({order_id: 'order_id_example'}) # CreateSandboxSimulateOrderCancelledRequest | 
 
 begin
   # The buyer or the marketplace cancels an order (order.cancelled).
-  result = api_instance.create_sandbox_simulate_order_cancelled(order_id_reason_request)
+  result = api_instance.create_sandbox_simulate_order_cancelled(create_sandbox_simulate_order_cancelled_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling SandboxApi->create_sandbox_simulate_order_cancelled: #{e}"
@@ -381,12 +381,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateSandboxSimulateOrderCancelledResponse>, Integer, Hash)> create_sandbox_simulate_order_cancelled_with_http_info(order_id_reason_request)
+> <Array(<CreateSandboxSimulateOrderCancelledResponse>, Integer, Hash)> create_sandbox_simulate_order_cancelled_with_http_info(create_sandbox_simulate_order_cancelled_request)
 
 ```ruby
 begin
   # The buyer or the marketplace cancels an order (order.cancelled).
-  data, status_code, headers = api_instance.create_sandbox_simulate_order_cancelled_with_http_info(order_id_reason_request)
+  data, status_code, headers = api_instance.create_sandbox_simulate_order_cancelled_with_http_info(create_sandbox_simulate_order_cancelled_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CreateSandboxSimulateOrderCancelledResponse>
@@ -399,7 +399,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **order_id_reason_request** | **OrderIdReasonRequest** |  |  |
+| **create_sandbox_simulate_order_cancelled_request** | **CreateSandboxSimulateOrderCancelledRequest** |  |  |
 
 ### Return type
 
@@ -417,7 +417,7 @@ end
 
 ## create_sandbox_simulate_order_delivered
 
-> <CreateSandboxSimulateOrderDeliveredResponse> create_sandbox_simulate_order_delivered(order_id_reason_request)
+> <CreateSandboxSimulateOrderDeliveredResponse> create_sandbox_simulate_order_delivered(create_sandbox_simulate_order_cancelled_request)
 
 The carrier delivers a shipped order (order.delivered).
 
@@ -433,11 +433,11 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::SandboxApi.new
-order_id_reason_request = Crossly::OrderIdReasonRequest.new({order_id: 'order_id_example'}) # OrderIdReasonRequest | 
+create_sandbox_simulate_order_cancelled_request = Crossly::CreateSandboxSimulateOrderCancelledRequest.new({order_id: 'order_id_example'}) # CreateSandboxSimulateOrderCancelledRequest | 
 
 begin
   # The carrier delivers a shipped order (order.delivered).
-  result = api_instance.create_sandbox_simulate_order_delivered(order_id_reason_request)
+  result = api_instance.create_sandbox_simulate_order_delivered(create_sandbox_simulate_order_cancelled_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling SandboxApi->create_sandbox_simulate_order_delivered: #{e}"
@@ -448,12 +448,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateSandboxSimulateOrderDeliveredResponse>, Integer, Hash)> create_sandbox_simulate_order_delivered_with_http_info(order_id_reason_request)
+> <Array(<CreateSandboxSimulateOrderDeliveredResponse>, Integer, Hash)> create_sandbox_simulate_order_delivered_with_http_info(create_sandbox_simulate_order_cancelled_request)
 
 ```ruby
 begin
   # The carrier delivers a shipped order (order.delivered).
-  data, status_code, headers = api_instance.create_sandbox_simulate_order_delivered_with_http_info(order_id_reason_request)
+  data, status_code, headers = api_instance.create_sandbox_simulate_order_delivered_with_http_info(create_sandbox_simulate_order_cancelled_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CreateSandboxSimulateOrderDeliveredResponse>
@@ -466,7 +466,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **order_id_reason_request** | **OrderIdReasonRequest** |  |  |
+| **create_sandbox_simulate_order_cancelled_request** | **CreateSandboxSimulateOrderCancelledRequest** |  |  |
 
 ### Return type
 

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -31,6 +31,9 @@ module Crossly
 
     # \"Republish automatically when stock returns\" for this account.
     attr_accessor :auto_republish
+
+    # \"Push stock changes\" for a manual stock edit on this account; null = follow the store default.
+    attr_accessor :stock_push
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -64,7 +67,8 @@ module Crossly
         :'excluded_listing_ids' => :'excludedListingIds',
         :'excluded_categories' => :'excludedCategories',
         :'excluded_set_ids' => :'excludedSetIds',
-        :'auto_republish' => :'autoRepublish'
+        :'auto_republish' => :'autoRepublish',
+        :'stock_push' => :'stockPush'
       }
     end
 
@@ -83,7 +87,8 @@ module Crossly
         :'excluded_listing_ids' => :'Array<String>',
         :'excluded_categories' => :'Array<String>',
         :'excluded_set_ids' => :'Array<String>',
-        :'auto_republish' => :'Boolean'
+        :'auto_republish' => :'Boolean',
+        :'stock_push' => :'String'
       }
     end
 
@@ -91,6 +96,7 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'quantity_cap',
+        :'stock_push'
       ])
     end
 
@@ -146,6 +152,10 @@ module Crossly
       if attributes.key?(:'auto_republish')
         self.auto_republish = attributes[:'auto_republish']
       end
+
+      if attributes.key?(:'stock_push')
+        self.stock_push = attributes[:'stock_push']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -160,6 +170,8 @@ module Crossly
     def valid?
       out_of_stock_action_validator = EnumAttributeValidator.new('String', ["delete", "end", "zero"])
       return false unless out_of_stock_action_validator.valid?(@out_of_stock_action)
+      stock_push_validator = EnumAttributeValidator.new('String', ["always", "never", "ask"])
+      return false unless stock_push_validator.valid?(@stock_push)
       true
     end
 
@@ -171,6 +183,16 @@ module Crossly
         fail ArgumentError, "invalid value for \"out_of_stock_action\", must be one of #{validator.allowable_values}."
       end
       @out_of_stock_action = out_of_stock_action
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] stock_push Object to be assigned
+    def stock_push=(stock_push)
+      validator = EnumAttributeValidator.new('String', ["always", "never", "ask"])
+      unless validator.valid?(stock_push)
+        fail ArgumentError, "invalid value for \"stock_push\", must be one of #{validator.allowable_values}."
+      end
+      @stock_push = stock_push
     end
 
     # Checks equality by comparing each attribute.
@@ -185,7 +207,8 @@ module Crossly
           excluded_listing_ids == o.excluded_listing_ids &&
           excluded_categories == o.excluded_categories &&
           excluded_set_ids == o.excluded_set_ids &&
-          auto_republish == o.auto_republish
+          auto_republish == o.auto_republish &&
+          stock_push == o.stock_push
     end
 
     # @see the `==` method
@@ -197,7 +220,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [quantity_cap, quantity_buffer, sync_quantity, out_of_stock_action, excluded_listing_ids, excluded_categories, excluded_set_ids, auto_republish].hash
+      [quantity_cap, quantity_buffer, sync_quantity, out_of_stock_action, excluded_listing_ids, excluded_categories, excluded_set_ids, auto_republish, stock_push].hash
     end
 
     # Builds the object from hash

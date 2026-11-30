@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -41,6 +41,8 @@ module Crossly
 
     attr_accessor :buyer_username
 
+    attr_accessor :order_id
+
     attr_accessor :platform_conversation_id
 
     attr_accessor :buyer_platform_id
@@ -67,6 +69,12 @@ module Crossly
 
     attr_accessor :is_starred
 
+    attr_accessor :assignee_user_id
+
+    attr_accessor :snoozed_until
+
+    attr_accessor :first_unanswered_at
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -83,6 +91,7 @@ module Crossly
         :'listing_id' => :'listingId',
         :'platform_listing_id' => :'platformListingId',
         :'buyer_username' => :'buyerUsername',
+        :'order_id' => :'orderId',
         :'platform_conversation_id' => :'platformConversationId',
         :'buyer_platform_id' => :'buyerPlatformId',
         :'buyer_avatar_url' => :'buyerAvatarUrl',
@@ -95,7 +104,10 @@ module Crossly
         :'platform_conversation_url' => :'platformConversationUrl',
         :'last_message_at' => :'lastMessageAt',
         :'superseded_at' => :'supersededAt',
-        :'is_starred' => :'isStarred'
+        :'is_starred' => :'isStarred',
+        :'assignee_user_id' => :'assigneeUserId',
+        :'snoozed_until' => :'snoozedUntil',
+        :'first_unanswered_at' => :'firstUnansweredAt'
       }
     end
 
@@ -120,6 +132,7 @@ module Crossly
         :'listing_id' => :'String',
         :'platform_listing_id' => :'String',
         :'buyer_username' => :'String',
+        :'order_id' => :'String',
         :'platform_conversation_id' => :'String',
         :'buyer_platform_id' => :'String',
         :'buyer_avatar_url' => :'String',
@@ -132,7 +145,10 @@ module Crossly
         :'platform_conversation_url' => :'String',
         :'last_message_at' => :'Time',
         :'superseded_at' => :'Time',
-        :'is_starred' => :'Boolean'
+        :'is_starred' => :'Boolean',
+        :'assignee_user_id' => :'String',
+        :'snoozed_until' => :'Time',
+        :'first_unanswered_at' => :'Time'
       }
     end
 
@@ -144,6 +160,7 @@ module Crossly
         :'listing_id',
         :'platform_listing_id',
         :'buyer_username',
+        :'order_id',
         :'buyer_platform_id',
         :'buyer_avatar_url',
         :'subject',
@@ -152,6 +169,9 @@ module Crossly
         :'platform_conversation_url',
         :'last_message_at',
         :'superseded_at',
+        :'assignee_user_id',
+        :'snoozed_until',
+        :'first_unanswered_at'
       ])
     end
 
@@ -224,6 +244,10 @@ module Crossly
         self.buyer_username = attributes[:'buyer_username']
       end
 
+      if attributes.key?(:'order_id')
+        self.order_id = attributes[:'order_id']
+      end
+
       if attributes.key?(:'platform_conversation_id')
         self.platform_conversation_id = attributes[:'platform_conversation_id']
       end
@@ -274,6 +298,18 @@ module Crossly
 
       if attributes.key?(:'is_starred')
         self.is_starred = attributes[:'is_starred']
+      end
+
+      if attributes.key?(:'assignee_user_id')
+        self.assignee_user_id = attributes[:'assignee_user_id']
+      end
+
+      if attributes.key?(:'snoozed_until')
+        self.snoozed_until = attributes[:'snoozed_until']
+      end
+
+      if attributes.key?(:'first_unanswered_at')
+        self.first_unanswered_at = attributes[:'first_unanswered_at']
       end
     end
 
@@ -373,6 +409,7 @@ module Crossly
           listing_id == o.listing_id &&
           platform_listing_id == o.platform_listing_id &&
           buyer_username == o.buyer_username &&
+          order_id == o.order_id &&
           platform_conversation_id == o.platform_conversation_id &&
           buyer_platform_id == o.buyer_platform_id &&
           buyer_avatar_url == o.buyer_avatar_url &&
@@ -385,7 +422,10 @@ module Crossly
           platform_conversation_url == o.platform_conversation_url &&
           last_message_at == o.last_message_at &&
           superseded_at == o.superseded_at &&
-          is_starred == o.is_starred
+          is_starred == o.is_starred &&
+          assignee_user_id == o.assignee_user_id &&
+          snoozed_until == o.snoozed_until &&
+          first_unanswered_at == o.first_unanswered_at
     end
 
     # @see the `==` method
@@ -397,7 +437,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [can_send_offer, id, created_at, user_id, platform, account_slot, status, source, labels, inventory_item_id, listing_id, platform_listing_id, buyer_username, platform_conversation_id, buyer_platform_id, buyer_avatar_url, subject, is_read, is_hidden, has_offer, offer_amount, offer_status, platform_conversation_url, last_message_at, superseded_at, is_starred].hash
+      [can_send_offer, id, created_at, user_id, platform, account_slot, status, source, labels, inventory_item_id, listing_id, platform_listing_id, buyer_username, order_id, platform_conversation_id, buyer_platform_id, buyer_avatar_url, subject, is_read, is_hidden, has_offer, offer_amount, offer_status, platform_conversation_url, last_message_at, superseded_at, is_starred, assignee_user_id, snoozed_until, first_unanswered_at].hash
     end
 
     # Builds the object from hash

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -21,9 +21,9 @@ module Crossly
 
     attr_accessor :sort_key
 
-    attr_accessor :sku_id
-
     attr_accessor :external_id
+
+    attr_accessor :sku_id
 
     attr_accessor :external_source
 
@@ -45,8 +45,8 @@ module Crossly
         :'id' => :'id',
         :'label' => :'label',
         :'sort_key' => :'sortKey',
-        :'sku_id' => :'skuId',
         :'external_id' => :'externalId',
+        :'sku_id' => :'skuId',
         :'external_source' => :'externalSource',
         :'external_synced_at' => :'externalSyncedAt',
         :'last_sale_cents' => :'lastSaleCents',
@@ -68,8 +68,8 @@ module Crossly
         :'id' => :'String',
         :'label' => :'String',
         :'sort_key' => :'Float',
-        :'sku_id' => :'String',
         :'external_id' => :'String',
+        :'sku_id' => :'String',
         :'external_source' => :'String',
         :'external_synced_at' => :'Time',
         :'last_sale_cents' => :'Float',
@@ -120,12 +120,12 @@ module Crossly
         self.sort_key = attributes[:'sort_key']
       end
 
-      if attributes.key?(:'sku_id')
-        self.sku_id = attributes[:'sku_id']
-      end
-
       if attributes.key?(:'external_id')
         self.external_id = attributes[:'external_id']
+      end
+
+      if attributes.key?(:'sku_id')
+        self.sku_id = attributes[:'sku_id']
       end
 
       if attributes.key?(:'external_source')
@@ -203,8 +203,8 @@ module Crossly
           id == o.id &&
           label == o.label &&
           sort_key == o.sort_key &&
-          sku_id == o.sku_id &&
           external_id == o.external_id &&
+          sku_id == o.sku_id &&
           external_source == o.external_source &&
           external_synced_at == o.external_synced_at &&
           last_sale_cents == o.last_sale_cents &&
@@ -223,7 +223,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, label, sort_key, sku_id, external_id, external_source, external_synced_at, last_sale_cents, trades_count, last_sale_at, best_bid_cents, best_ask_cents].hash
+      [id, label, sort_key, external_id, sku_id, external_source, external_synced_at, last_sale_cents, trades_count, last_sale_at, best_bid_cents, best_ask_cents].hash
     end
 
     # Builds the object from hash

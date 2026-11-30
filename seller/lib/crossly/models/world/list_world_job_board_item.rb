@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -39,13 +39,13 @@ module Crossly
 
     attr_accessor :ends_at
 
+    attr_accessor :visibility
+
     attr_accessor :target
 
     attr_accessor :starts_at
 
     attr_accessor :timezone
-
-    attr_accessor :visibility
 
     attr_accessor :recurrence
 
@@ -100,10 +100,10 @@ module Crossly
         :'role' => :'role',
         :'title' => :'title',
         :'ends_at' => :'endsAt',
+        :'visibility' => :'visibility',
         :'target' => :'target',
         :'starts_at' => :'startsAt',
         :'timezone' => :'timezone',
-        :'visibility' => :'visibility',
         :'recurrence' => :'recurrence',
         :'check_in' => :'checkIn',
         :'breaks' => :'breaks',
@@ -135,10 +135,10 @@ module Crossly
         :'role' => :'String',
         :'title' => :'String',
         :'ends_at' => :'String',
+        :'visibility' => :'String',
         :'target' => :'WorldStaffPostingResponseDataTarget',
         :'starts_at' => :'String',
         :'timezone' => :'String',
-        :'visibility' => :'String',
         :'recurrence' => :'WorldStaffPostingResponseDataRecurrence',
         :'check_in' => :'WorldStaffPostingResponseDataCheckIn',
         :'breaks' => :'WorldStaffPostingResponseDataBreaks',
@@ -225,6 +225,10 @@ module Crossly
         self.ends_at = attributes[:'ends_at']
       end
 
+      if attributes.key?(:'visibility')
+        self.visibility = attributes[:'visibility']
+      end
+
       if attributes.key?(:'target')
         self.target = attributes[:'target']
       end
@@ -235,10 +239,6 @@ module Crossly
 
       if attributes.key?(:'timezone')
         self.timezone = attributes[:'timezone']
-      end
-
-      if attributes.key?(:'visibility')
-        self.visibility = attributes[:'visibility']
       end
 
       if attributes.key?(:'recurrence')
@@ -312,6 +312,10 @@ module Crossly
         invalid_properties.push('invalid value for "ends_at", ends_at cannot be nil.')
       end
 
+      if @visibility.nil?
+        invalid_properties.push('invalid value for "visibility", visibility cannot be nil.')
+      end
+
       if @target.nil?
         invalid_properties.push('invalid value for "target", target cannot be nil.')
       end
@@ -322,10 +326,6 @@ module Crossly
 
       if @timezone.nil?
         invalid_properties.push('invalid value for "timezone", timezone cannot be nil.')
-      end
-
-      if @visibility.nil?
-        invalid_properties.push('invalid value for "visibility", visibility cannot be nil.')
       end
 
       if @recurrence.nil?
@@ -368,12 +368,12 @@ module Crossly
       return false if @role.nil?
       return false if @title.nil?
       return false if @ends_at.nil?
+      return false if @visibility.nil?
+      visibility_validator = EnumAttributeValidator.new('String', ["private", "public"])
+      return false unless visibility_validator.valid?(@visibility)
       return false if @target.nil?
       return false if @starts_at.nil?
       return false if @timezone.nil?
-      return false if @visibility.nil?
-      visibility_validator = EnumAttributeValidator.new('String', ["public", "private"])
-      return false unless visibility_validator.valid?(@visibility)
       return false if @recurrence.nil?
       return false if @check_in.nil?
       return false if @pay.nil?
@@ -396,7 +396,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] visibility Object to be assigned
     def visibility=(visibility)
-      validator = EnumAttributeValidator.new('String', ["public", "private"])
+      validator = EnumAttributeValidator.new('String', ["private", "public"])
       unless validator.valid?(visibility)
         fail ArgumentError, "invalid value for \"visibility\", must be one of #{validator.allowable_values}."
       end
@@ -420,10 +420,10 @@ module Crossly
           role == o.role &&
           title == o.title &&
           ends_at == o.ends_at &&
+          visibility == o.visibility &&
           target == o.target &&
           starts_at == o.starts_at &&
           timezone == o.timezone &&
-          visibility == o.visibility &&
           recurrence == o.recurrence &&
           check_in == o.check_in &&
           breaks == o.breaks &&
@@ -443,7 +443,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [employer, next_shift, open_seats, my_application, id, created_at, description, status, storefront_id, role, title, ends_at, target, starts_at, timezone, visibility, recurrence, check_in, breaks, pay, no_show, min_worker_rep, required_badges, max_staff].hash
+      [employer, next_shift, open_seats, my_application, id, created_at, description, status, storefront_id, role, title, ends_at, visibility, target, starts_at, timezone, recurrence, check_in, breaks, pay, no_show, min_worker_rep, required_badges, max_staff].hash
     end
 
     # Builds the object from hash

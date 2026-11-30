@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -17,88 +17,16 @@ module Crossly
   class CreateWebhookRotateSecretResponse
     attr_accessor :secret
 
-    attr_accessor :id
+    attr_accessor :rotated_at
 
-    attr_accessor :name
-
-    attr_accessor :created_at
-
-    attr_accessor :description
-
-    # The store it belongs to (1500); null = the default store, hearing every store's events for one release.
-    attr_accessor :storefront_id
-
-    attr_accessor :kind
-
-    attr_accessor :enabled
-
-    attr_accessor :consecutive_failures
-
-    attr_accessor :last_error
-
-    attr_accessor :last_error_at
-
-    attr_accessor :events
-
-    attr_accessor :url
-
-    attr_accessor :last_delivery_at
-
-    attr_accessor :oauth_app_id
-
-    attr_accessor :destination
-
-    attr_accessor :event_delivery
-
-    attr_accessor :has_bot_token
-
-    # json: the custom header NAMES (values are credentials and never leave the api).
-    attr_accessor :header_names
-
-    class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
-
-      def initialize(datatype, allowable_values)
-        @allowable_values = allowable_values.map do |value|
-          case datatype.to_s
-          when /Integer/i
-            value.to_i
-          when /Float/i
-            value.to_f
-          else
-            value
-          end
-        end
-      end
-
-      def valid?(value)
-        !value || allowable_values.include?(value)
-      end
-    end
+    attr_accessor :previous_valid_until
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'secret' => :'secret',
-        :'id' => :'id',
-        :'name' => :'name',
-        :'created_at' => :'createdAt',
-        :'description' => :'description',
-        :'storefront_id' => :'storefrontId',
-        :'kind' => :'kind',
-        :'enabled' => :'enabled',
-        :'consecutive_failures' => :'consecutiveFailures',
-        :'last_error' => :'lastError',
-        :'last_error_at' => :'lastErrorAt',
-        :'events' => :'events',
-        :'url' => :'url',
-        :'last_delivery_at' => :'lastDeliveryAt',
-        :'oauth_app_id' => :'oauthAppId',
-        :'destination' => :'destination',
-        :'event_delivery' => :'eventDelivery',
-        :'has_bot_token' => :'hasBotToken',
-        :'header_names' => :'headerNames'
+        :'rotated_at' => :'rotatedAt',
+        :'previous_valid_until' => :'previousValidUntil'
       }
     end
 
@@ -111,37 +39,14 @@ module Crossly
     def self.openapi_types
       {
         :'secret' => :'String',
-        :'id' => :'String',
-        :'name' => :'String',
-        :'created_at' => :'Time',
-        :'description' => :'String',
-        :'storefront_id' => :'String',
-        :'kind' => :'String',
-        :'enabled' => :'Boolean',
-        :'consecutive_failures' => :'Float',
-        :'last_error' => :'String',
-        :'last_error_at' => :'Time',
-        :'events' => :'Array<String>',
-        :'url' => :'String',
-        :'last_delivery_at' => :'Time',
-        :'oauth_app_id' => :'String',
-        :'destination' => :'Hash<String, Object>',
-        :'event_delivery' => :'Boolean',
-        :'has_bot_token' => :'Boolean',
-        :'header_names' => :'Array<String>'
+        :'rotated_at' => :'String',
+        :'previous_valid_until' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'name',
-        :'description',
-        :'storefront_id',
-        :'last_error',
-        :'last_error_at',
-        :'last_delivery_at',
-        :'oauth_app_id',
       ])
     end
 
@@ -164,82 +69,12 @@ module Crossly
         self.secret = attributes[:'secret']
       end
 
-      if attributes.key?(:'id')
-        self.id = attributes[:'id']
+      if attributes.key?(:'rotated_at')
+        self.rotated_at = attributes[:'rotated_at']
       end
 
-      if attributes.key?(:'name')
-        self.name = attributes[:'name']
-      end
-
-      if attributes.key?(:'created_at')
-        self.created_at = attributes[:'created_at']
-      end
-
-      if attributes.key?(:'description')
-        self.description = attributes[:'description']
-      end
-
-      if attributes.key?(:'storefront_id')
-        self.storefront_id = attributes[:'storefront_id']
-      end
-
-      if attributes.key?(:'kind')
-        self.kind = attributes[:'kind']
-      end
-
-      if attributes.key?(:'enabled')
-        self.enabled = attributes[:'enabled']
-      end
-
-      if attributes.key?(:'consecutive_failures')
-        self.consecutive_failures = attributes[:'consecutive_failures']
-      end
-
-      if attributes.key?(:'last_error')
-        self.last_error = attributes[:'last_error']
-      end
-
-      if attributes.key?(:'last_error_at')
-        self.last_error_at = attributes[:'last_error_at']
-      end
-
-      if attributes.key?(:'events')
-        if (value = attributes[:'events']).is_a?(Array)
-          self.events = value
-        end
-      end
-
-      if attributes.key?(:'url')
-        self.url = attributes[:'url']
-      end
-
-      if attributes.key?(:'last_delivery_at')
-        self.last_delivery_at = attributes[:'last_delivery_at']
-      end
-
-      if attributes.key?(:'oauth_app_id')
-        self.oauth_app_id = attributes[:'oauth_app_id']
-      end
-
-      if attributes.key?(:'destination')
-        if (value = attributes[:'destination']).is_a?(Hash)
-          self.destination = value
-        end
-      end
-
-      if attributes.key?(:'event_delivery')
-        self.event_delivery = attributes[:'event_delivery']
-      end
-
-      if attributes.key?(:'has_bot_token')
-        self.has_bot_token = attributes[:'has_bot_token']
-      end
-
-      if attributes.key?(:'header_names')
-        if (value = attributes[:'header_names']).is_a?(Array)
-          self.header_names = value
-        end
+      if attributes.key?(:'previous_valid_until')
+        self.previous_valid_until = attributes[:'previous_valid_until']
       end
     end
 
@@ -251,48 +86,12 @@ module Crossly
         invalid_properties.push('invalid value for "secret", secret cannot be nil.')
       end
 
-      if @id.nil?
-        invalid_properties.push('invalid value for "id", id cannot be nil.')
+      if @rotated_at.nil?
+        invalid_properties.push('invalid value for "rotated_at", rotated_at cannot be nil.')
       end
 
-      if @created_at.nil?
-        invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
-      end
-
-      if @kind.nil?
-        invalid_properties.push('invalid value for "kind", kind cannot be nil.')
-      end
-
-      if @enabled.nil?
-        invalid_properties.push('invalid value for "enabled", enabled cannot be nil.')
-      end
-
-      if @consecutive_failures.nil?
-        invalid_properties.push('invalid value for "consecutive_failures", consecutive_failures cannot be nil.')
-      end
-
-      if @events.nil?
-        invalid_properties.push('invalid value for "events", events cannot be nil.')
-      end
-
-      if @url.nil?
-        invalid_properties.push('invalid value for "url", url cannot be nil.')
-      end
-
-      if @destination.nil?
-        invalid_properties.push('invalid value for "destination", destination cannot be nil.')
-      end
-
-      if @event_delivery.nil?
-        invalid_properties.push('invalid value for "event_delivery", event_delivery cannot be nil.')
-      end
-
-      if @has_bot_token.nil?
-        invalid_properties.push('invalid value for "has_bot_token", has_bot_token cannot be nil.')
-      end
-
-      if @header_names.nil?
-        invalid_properties.push('invalid value for "header_names", header_names cannot be nil.')
+      if @previous_valid_until.nil?
+        invalid_properties.push('invalid value for "previous_valid_until", previous_valid_until cannot be nil.')
       end
 
       invalid_properties
@@ -302,30 +101,9 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @secret.nil?
-      return false if @id.nil?
-      return false if @created_at.nil?
-      return false if @kind.nil?
-      kind_validator = EnumAttributeValidator.new('String', ["json", "teams", "discord", "slack", "telegram", "google_chat", "mattermost", "zapier"])
-      return false unless kind_validator.valid?(@kind)
-      return false if @enabled.nil?
-      return false if @consecutive_failures.nil?
-      return false if @events.nil?
-      return false if @url.nil?
-      return false if @destination.nil?
-      return false if @event_delivery.nil?
-      return false if @has_bot_token.nil?
-      return false if @header_names.nil?
+      return false if @rotated_at.nil?
+      return false if @previous_valid_until.nil?
       true
-    end
-
-    # Custom attribute writer method checking allowed values (enum).
-    # @param [Object] kind Object to be assigned
-    def kind=(kind)
-      validator = EnumAttributeValidator.new('String', ["json", "teams", "discord", "slack", "telegram", "google_chat", "mattermost", "zapier"])
-      unless validator.valid?(kind)
-        fail ArgumentError, "invalid value for \"kind\", must be one of #{validator.allowable_values}."
-      end
-      @kind = kind
     end
 
     # Checks equality by comparing each attribute.
@@ -334,24 +112,8 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           secret == o.secret &&
-          id == o.id &&
-          name == o.name &&
-          created_at == o.created_at &&
-          description == o.description &&
-          storefront_id == o.storefront_id &&
-          kind == o.kind &&
-          enabled == o.enabled &&
-          consecutive_failures == o.consecutive_failures &&
-          last_error == o.last_error &&
-          last_error_at == o.last_error_at &&
-          events == o.events &&
-          url == o.url &&
-          last_delivery_at == o.last_delivery_at &&
-          oauth_app_id == o.oauth_app_id &&
-          destination == o.destination &&
-          event_delivery == o.event_delivery &&
-          has_bot_token == o.has_bot_token &&
-          header_names == o.header_names
+          rotated_at == o.rotated_at &&
+          previous_valid_until == o.previous_valid_until
     end
 
     # @see the `==` method
@@ -363,7 +125,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [secret, id, name, created_at, description, storefront_id, kind, enabled, consecutive_failures, last_error, last_error_at, events, url, last_delivery_at, oauth_app_id, destination, event_delivery, has_bot_token, header_names].hash
+      [secret, rotated_at, previous_valid_until].hash
     end
 
     # Builds the object from hash

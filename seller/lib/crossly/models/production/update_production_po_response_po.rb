@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -27,9 +27,9 @@ module Crossly
 
     attr_accessor :supplier_name
 
-    attr_accessor :tracking_code
-
     attr_accessor :merchant_id
+
+    attr_accessor :tracking_code
 
     attr_accessor :candidate_id
 
@@ -70,8 +70,8 @@ module Crossly
         :'status' => :'status',
         :'notes' => :'notes',
         :'supplier_name' => :'supplierName',
-        :'tracking_code' => :'trackingCode',
         :'merchant_id' => :'merchantId',
+        :'tracking_code' => :'trackingCode',
         :'candidate_id' => :'candidateId',
         :'supplier_contact' => :'supplierContact',
         :'freight_mode' => :'freightMode',
@@ -104,8 +104,8 @@ module Crossly
         :'status' => :'String',
         :'notes' => :'String',
         :'supplier_name' => :'String',
-        :'tracking_code' => :'String',
         :'merchant_id' => :'String',
+        :'tracking_code' => :'String',
         :'candidate_id' => :'String',
         :'supplier_contact' => :'String',
         :'freight_mode' => :'String',
@@ -185,12 +185,12 @@ module Crossly
         self.supplier_name = attributes[:'supplier_name']
       end
 
-      if attributes.key?(:'tracking_code')
-        self.tracking_code = attributes[:'tracking_code']
-      end
-
       if attributes.key?(:'merchant_id')
         self.merchant_id = attributes[:'merchant_id']
+      end
+
+      if attributes.key?(:'tracking_code')
+        self.tracking_code = attributes[:'tracking_code']
       end
 
       if attributes.key?(:'candidate_id')
@@ -313,8 +313,8 @@ module Crossly
           status == o.status &&
           notes == o.notes &&
           supplier_name == o.supplier_name &&
-          tracking_code == o.tracking_code &&
           merchant_id == o.merchant_id &&
+          tracking_code == o.tracking_code &&
           candidate_id == o.candidate_id &&
           supplier_contact == o.supplier_contact &&
           freight_mode == o.freight_mode &&
@@ -341,7 +341,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, updated_at, status, notes, supplier_name, tracking_code, merchant_id, candidate_id, supplier_contact, freight_mode, estimate_landed_cents, actual_unit_fob_cents, actual_tooling_cents, actual_samples_cents, actual_freight_cents, actual_duty_cents, actual_qc_cents, actual_threepl_cents, actual_landed_cents, sample_rounds, qc_status, qc_notes].hash
+      [id, created_at, updated_at, status, notes, supplier_name, merchant_id, tracking_code, candidate_id, supplier_contact, freight_mode, estimate_landed_cents, actual_unit_fob_cents, actual_tooling_cents, actual_samples_cents, actual_freight_cents, actual_duty_cents, actual_qc_cents, actual_threepl_cents, actual_landed_cents, sample_rounds, qc_status, qc_notes].hash
     end
 
     # Builds the object from hash

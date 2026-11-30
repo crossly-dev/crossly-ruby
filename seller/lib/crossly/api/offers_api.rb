@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -87,6 +87,201 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OffersApi#create_offer_respond\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Make offer rules for a marketplace.
+    # Bands are price ranges in cents (`toCents` exclusive, null = unlimited on the last band) with a discount each; `basis` \"original\" prices the band and the offer off the listing's first recorded price. Every offer respects the seller's offer floor. 400 with the reason when bands overlap, a follow-up comes sooner than the marketplace allows or the total discount is too deep; 409 `offer_rule_set_exists` when the marketplace already has rules in this store; 402 at the plan's automation limit.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateOfferRuleRequest] :create_offer_rule_request 
+    # @return [CreateOfferRuleResponse]
+    def create_offer_rule(opts = {})
+      data, _status_code, _headers = create_offer_rule_with_http_info(opts)
+      data
+    end
+
+    # Make offer rules for a marketplace.
+    # Bands are price ranges in cents (&#x60;toCents&#x60; exclusive, null &#x3D; unlimited on the last band) with a discount each; &#x60;basis&#x60; \&quot;original\&quot; prices the band and the offer off the listing&#39;s first recorded price. Every offer respects the seller&#39;s offer floor. 400 with the reason when bands overlap, a follow-up comes sooner than the marketplace allows or the total discount is too deep; 409 &#x60;offer_rule_set_exists&#x60; when the marketplace already has rules in this store; 402 at the plan&#39;s automation limit.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateOfferRuleRequest] :create_offer_rule_request 
+    # @return [Array<(CreateOfferRuleResponse, Integer, Hash)>] CreateOfferRuleResponse data, response status code and response headers
+    def create_offer_rule_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OffersApi.create_offer_rule ...'
+      end
+      # resource path
+      local_var_path = '/v1/offer-rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_offer_rule_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateOfferRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OffersApi.create_offer_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OffersApi#create_offer_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Copy offer rules to other marketplaces.
+    # Each platform reports `created` (new rules, off), `updated` (with overwrite), `exists`, `unsupported` or `invalid` (with the reason: e.g. a follow-up sooner than that marketplace allows).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateOfferRuleCopyRequest] :create_offer_rule_copy_request 
+    # @return [CreateOfferRuleCopyResponse]
+    def create_offer_rule_copy(id, opts = {})
+      data, _status_code, _headers = create_offer_rule_copy_with_http_info(id, opts)
+      data
+    end
+
+    # Copy offer rules to other marketplaces.
+    # Each platform reports &#x60;created&#x60; (new rules, off), &#x60;updated&#x60; (with overwrite), &#x60;exists&#x60;, &#x60;unsupported&#x60; or &#x60;invalid&#x60; (with the reason: e.g. a follow-up sooner than that marketplace allows).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateOfferRuleCopyRequest] :create_offer_rule_copy_request 
+    # @return [Array<(CreateOfferRuleCopyResponse, Integer, Hash)>] CreateOfferRuleCopyResponse data, response status code and response headers
+    def create_offer_rule_copy_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OffersApi.create_offer_rule_copy ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling OffersApi.create_offer_rule_copy"
+      end
+      # resource path
+      local_var_path = '/v1/offer-rules/{id}/copy'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_offer_rule_copy_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateOfferRuleCopyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OffersApi.create_offer_rule_copy",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OffersApi#create_offer_rule_copy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Remove offer rules. Their past runs stay in the workflow history.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteStoryResponse]
+    def delete_offer_rule(id, opts = {})
+      data, _status_code, _headers = delete_offer_rule_with_http_info(id, opts)
+      data
+    end
+
+    # Remove offer rules. Their past runs stay in the workflow history.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteStoryResponse, Integer, Hash)>] DeleteStoryResponse data, response status code and response headers
+    def delete_offer_rule_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OffersApi.delete_offer_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling OffersApi.delete_offer_rule"
+      end
+      # resource path
+      local_var_path = '/v1/offer-rules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteStoryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OffersApi.delete_offer_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OffersApi#delete_offer_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -228,6 +423,255 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OffersApi#get_offer\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # One offer rule set.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetOfferRuleResponse]
+    def get_offer_rule(id, opts = {})
+      data, _status_code, _headers = get_offer_rule_with_http_info(id, opts)
+      data
+    end
+
+    # One offer rule set.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetOfferRuleResponse, Integer, Hash)>] GetOfferRuleResponse data, response status code and response headers
+    def get_offer_rule_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OffersApi.get_offer_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling OffersApi.get_offer_rule"
+      end
+      # resource path
+      local_var_path = '/v1/offer-rules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetOfferRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OffersApi.get_offer_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OffersApi#get_offer_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # What the offer rules did, newest first: one row per like or watch, with the offer sent or why it was skipped.
+    # `outcome` is sent, skipped, waiting or failed; `step` names the check that decided it and `reason` says why in plain words (an excluded condition, outside every band, under the floor, offered recently…).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :rule_set_id 
+    # @option opts [Float] :limit 
+    # @return [ListOfferRuleActivityResponse]
+    def list_offer_rule_activity(opts = {})
+      data, _status_code, _headers = list_offer_rule_activity_with_http_info(opts)
+      data
+    end
+
+    # What the offer rules did, newest first: one row per like or watch, with the offer sent or why it was skipped.
+    # &#x60;outcome&#x60; is sent, skipped, waiting or failed; &#x60;step&#x60; names the check that decided it and &#x60;reason&#x60; says why in plain words (an excluded condition, outside every band, under the floor, offered recently…).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :rule_set_id 
+    # @option opts [Float] :limit 
+    # @return [Array<(ListOfferRuleActivityResponse, Integer, Hash)>] ListOfferRuleActivityResponse data, response status code and response headers
+    def list_offer_rule_activity_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OffersApi.list_offer_rule_activity ...'
+      end
+      # resource path
+      local_var_path = '/v1/offer-rules/activity'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'ruleSetId'] = opts[:'rule_set_id'] if !opts[:'rule_set_id'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListOfferRuleActivityResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OffersApi.list_offer_rule_activity",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OffersApi#list_offer_rule_activity\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List offer rules: one rule set per marketplace with its price bands, exclusions, delay and follow-ups.
+    # `active` is the rule set's workflow switch. `meta.platforms` lists the marketplaces a rule set can be made for, who it offers to there (`likers` or `watchers`), the shortest follow-up gap and the deepest total discount.
+    # @param [Hash] opts the optional parameters
+    # @return [ListOfferRulesResponse]
+    def list_offer_rules(opts = {})
+      data, _status_code, _headers = list_offer_rules_with_http_info(opts)
+      data
+    end
+
+    # List offer rules: one rule set per marketplace with its price bands, exclusions, delay and follow-ups.
+    # &#x60;active&#x60; is the rule set&#39;s workflow switch. &#x60;meta.platforms&#x60; lists the marketplaces a rule set can be made for, who it offers to there (&#x60;likers&#x60; or &#x60;watchers&#x60;), the shortest follow-up gap and the deepest total discount.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListOfferRulesResponse, Integer, Hash)>] ListOfferRulesResponse data, response status code and response headers
+    def list_offer_rules_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OffersApi.list_offer_rules ...'
+      end
+      # resource path
+      local_var_path = '/v1/offer-rules'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListOfferRulesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OffersApi.list_offer_rules",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OffersApi#list_offer_rules\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Change offer rules (name, the whole config) or turn them on / off with `active`.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateOfferRuleRequest] :update_offer_rule_request 
+    # @return [CreateOfferRuleResponse]
+    def update_offer_rule(id, opts = {})
+      data, _status_code, _headers = update_offer_rule_with_http_info(id, opts)
+      data
+    end
+
+    # Change offer rules (name, the whole config) or turn them on / off with &#x60;active&#x60;.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateOfferRuleRequest] :update_offer_rule_request 
+    # @return [Array<(CreateOfferRuleResponse, Integer, Hash)>] CreateOfferRuleResponse data, response status code and response headers
+    def update_offer_rule_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OffersApi.update_offer_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling OffersApi.update_offer_rule"
+      end
+      # resource path
+      local_var_path = '/v1/offer-rules/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_offer_rule_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateOfferRuleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OffersApi.update_offer_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OffersApi#update_offer_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

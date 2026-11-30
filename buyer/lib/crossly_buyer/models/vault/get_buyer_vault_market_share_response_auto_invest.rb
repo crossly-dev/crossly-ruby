@@ -280,7 +280,7 @@ module CrosslyBuyer
       return false if @targets.nil?
       return false if @amount_cents.nil?
       return false if @every.nil?
-      every_validator = EnumAttributeValidator.new('String', ["monthly", "weekly"])
+      every_validator = EnumAttributeValidator.new('String', ["weekly", "monthly"])
       return false unless every_validator.valid?(@every)
       return false if @carry_cents.nil?
       return false if @max_premium_bps.nil?
@@ -306,7 +306,7 @@ module CrosslyBuyer
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] every Object to be assigned
     def every=(every)
-      validator = EnumAttributeValidator.new('String', ["monthly", "weekly"])
+      validator = EnumAttributeValidator.new('String', ["weekly", "monthly"])
       unless validator.valid?(every)
         fail ArgumentError, "invalid value for \"every\", must be one of #{validator.allowable_values}."
       end

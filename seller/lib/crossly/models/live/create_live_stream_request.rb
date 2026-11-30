@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -27,6 +27,11 @@ module Crossly
 
     attr_accessor :platform_listing_ids
 
+    # Which of those ship from your Crossly vault (each listing's item needs a unit you sent in).
+    attr_accessor :from_vault
+
+    attr_accessor :promote
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -35,7 +40,9 @@ module Crossly
         :'description' => :'description',
         :'cover_image_url' => :'coverImageUrl',
         :'category' => :'category',
-        :'platform_listing_ids' => :'platformListingIds'
+        :'platform_listing_ids' => :'platformListingIds',
+        :'from_vault' => :'fromVault',
+        :'promote' => :'promote'
       }
     end
 
@@ -52,7 +59,9 @@ module Crossly
         :'description' => :'String',
         :'cover_image_url' => :'String',
         :'category' => :'String',
-        :'platform_listing_ids' => :'Array<String>'
+        :'platform_listing_ids' => :'Array<String>',
+        :'from_vault' => :'Array<CreateLiveStreamRequestFromVault>',
+        :'promote' => :'UpdateLiveStreamPromoteRequest'
       }
     end
 
@@ -102,6 +111,16 @@ module Crossly
           self.platform_listing_ids = value
         end
       end
+
+      if attributes.key?(:'from_vault')
+        if (value = attributes[:'from_vault']).is_a?(Array)
+          self.from_vault = value
+        end
+      end
+
+      if attributes.key?(:'promote')
+        self.promote = attributes[:'promote']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -137,7 +156,9 @@ module Crossly
           description == o.description &&
           cover_image_url == o.cover_image_url &&
           category == o.category &&
-          platform_listing_ids == o.platform_listing_ids
+          platform_listing_ids == o.platform_listing_ids &&
+          from_vault == o.from_vault &&
+          promote == o.promote
     end
 
     # @see the `==` method
@@ -149,7 +170,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [title, scheduled_at, description, cover_image_url, category, platform_listing_ids].hash
+      [title, scheduled_at, description, cover_image_url, category, platform_listing_ids, from_vault, promote].hash
     end
 
     # Builds the object from hash

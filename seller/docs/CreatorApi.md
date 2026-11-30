@@ -301,7 +301,7 @@ end
 
 api_instance = Crossly::CreatorApi.new
 opts = {
-  include_revoked: 'true', # String | 
+  include_revoked: true, # Boolean | 
   experience_id: 'experience_id_example' # String | 
 }
 
@@ -336,7 +336,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **include_revoked** | **String** |  | [optional] |
+| **include_revoked** | **Boolean** |  | [optional] |
 | **experience_id** | **String** |  | [optional] |
 
 ### Return type

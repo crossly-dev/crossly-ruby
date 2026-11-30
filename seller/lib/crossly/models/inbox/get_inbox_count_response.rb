@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -22,12 +22,15 @@ module Crossly
     # Live offers (open, not past their deadline).
     attr_accessor :open_offers
 
+    attr_accessor :triage
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'unread' => :'unread',
         :'needs_reply' => :'needsReply',
-        :'open_offers' => :'openOffers'
+        :'open_offers' => :'openOffers',
+        :'triage' => :'triage'
       }
     end
 
@@ -41,7 +44,8 @@ module Crossly
       {
         :'unread' => :'GetInboxCountResponseUnread',
         :'needs_reply' => :'GetInboxCountResponseNeedsReply',
-        :'open_offers' => :'Float'
+        :'open_offers' => :'Float',
+        :'triage' => :'GetInboxCountResponseTriage'
       }
     end
 
@@ -77,6 +81,10 @@ module Crossly
       if attributes.key?(:'open_offers')
         self.open_offers = attributes[:'open_offers']
       end
+
+      if attributes.key?(:'triage')
+        self.triage = attributes[:'triage']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -95,6 +103,10 @@ module Crossly
         invalid_properties.push('invalid value for "open_offers", open_offers cannot be nil.')
       end
 
+      if @triage.nil?
+        invalid_properties.push('invalid value for "triage", triage cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -104,6 +116,7 @@ module Crossly
       return false if @unread.nil?
       return false if @needs_reply.nil?
       return false if @open_offers.nil?
+      return false if @triage.nil?
       true
     end
 
@@ -114,7 +127,8 @@ module Crossly
       self.class == o.class &&
           unread == o.unread &&
           needs_reply == o.needs_reply &&
-          open_offers == o.open_offers
+          open_offers == o.open_offers &&
+          triage == o.triage
     end
 
     # @see the `==` method
@@ -126,7 +140,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [unread, needs_reply, open_offers].hash
+      [unread, needs_reply, open_offers, triage].hash
     end
 
     # Builds the object from hash

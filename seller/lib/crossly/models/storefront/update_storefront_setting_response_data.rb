@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -51,13 +51,13 @@ module Crossly
 
     attr_accessor :bundle_discount_bps
 
+    attr_accessor :ship_from_zip
+
     attr_accessor :featured_listing_ids
 
     attr_accessor :ship_from_city
 
     attr_accessor :ship_from_state
-
-    attr_accessor :ship_from_zip
 
     attr_accessor :ship_from_country
 
@@ -168,10 +168,10 @@ module Crossly
         :'tagline' => :'tagline',
         :'banner_image_url' => :'bannerImageUrl',
         :'bundle_discount_bps' => :'bundleDiscountBps',
+        :'ship_from_zip' => :'shipFromZip',
         :'featured_listing_ids' => :'featuredListingIds',
         :'ship_from_city' => :'shipFromCity',
         :'ship_from_state' => :'shipFromState',
-        :'ship_from_zip' => :'shipFromZip',
         :'ship_from_country' => :'shipFromCountry',
         :'accepts_custom_orders' => :'acceptsCustomOrders',
         :'custom_domain' => :'customDomain',
@@ -234,10 +234,10 @@ module Crossly
         :'tagline' => :'String',
         :'banner_image_url' => :'String',
         :'bundle_discount_bps' => :'Float',
+        :'ship_from_zip' => :'String',
         :'featured_listing_ids' => :'Array<String>',
         :'ship_from_city' => :'String',
         :'ship_from_state' => :'String',
-        :'ship_from_zip' => :'String',
         :'ship_from_country' => :'String',
         :'accepts_custom_orders' => :'Boolean',
         :'custom_domain' => :'String',
@@ -290,10 +290,10 @@ module Crossly
         :'bio',
         :'tagline',
         :'banner_image_url',
+        :'ship_from_zip',
         :'featured_listing_ids',
         :'ship_from_city',
         :'ship_from_state',
-        :'ship_from_zip',
         :'ship_from_country',
         :'custom_domain',
         :'custom_domain_verified_at',
@@ -412,6 +412,10 @@ module Crossly
         self.bundle_discount_bps = attributes[:'bundle_discount_bps']
       end
 
+      if attributes.key?(:'ship_from_zip')
+        self.ship_from_zip = attributes[:'ship_from_zip']
+      end
+
       if attributes.key?(:'featured_listing_ids')
         if (value = attributes[:'featured_listing_ids']).is_a?(Array)
           self.featured_listing_ids = value
@@ -424,10 +428,6 @@ module Crossly
 
       if attributes.key?(:'ship_from_state')
         self.ship_from_state = attributes[:'ship_from_state']
-      end
-
-      if attributes.key?(:'ship_from_zip')
-        self.ship_from_zip = attributes[:'ship_from_zip']
       end
 
       if attributes.key?(:'ship_from_country')
@@ -683,10 +683,10 @@ module Crossly
           tagline == o.tagline &&
           banner_image_url == o.banner_image_url &&
           bundle_discount_bps == o.bundle_discount_bps &&
+          ship_from_zip == o.ship_from_zip &&
           featured_listing_ids == o.featured_listing_ids &&
           ship_from_city == o.ship_from_city &&
           ship_from_state == o.ship_from_state &&
-          ship_from_zip == o.ship_from_zip &&
           ship_from_country == o.ship_from_country &&
           accepts_custom_orders == o.accepts_custom_orders &&
           custom_domain == o.custom_domain &&
@@ -731,7 +731,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [store_policies, offers_free_shipping, free_shipping_threshold_cents, offers_local_pickup, local_courier_enabled, accepts_layaway, seller_protections, request_arrival_condition, arrival_condition_window_hours, theme, updated_at, storefront_id, published, published_at, bio, tagline, banner_image_url, bundle_discount_bps, featured_listing_ids, ship_from_city, ship_from_state, ship_from_zip, ship_from_country, accepts_custom_orders, custom_domain, custom_domain_verified_at, logo_image_url, seo_title, seo_description, auto_share_hours, last_shared_at, return_name, return_street1, return_street2, return_city, return_state, return_zip, return_country, ship_from_address_id, return_address_id, match_own_prices, shipping_preset_id, return_preset_id, payment_preset_id, site_published_at, site_draft_updated_at, site_enabled, branding_defaults, trade_site_published_at, trade_site_draft_updated_at, trade_site_enabled, trade_site_gating, policy_summary, policy_source, uses_own_policy].hash
+      [store_policies, offers_free_shipping, free_shipping_threshold_cents, offers_local_pickup, local_courier_enabled, accepts_layaway, seller_protections, request_arrival_condition, arrival_condition_window_hours, theme, updated_at, storefront_id, published, published_at, bio, tagline, banner_image_url, bundle_discount_bps, ship_from_zip, featured_listing_ids, ship_from_city, ship_from_state, ship_from_country, accepts_custom_orders, custom_domain, custom_domain_verified_at, logo_image_url, seo_title, seo_description, auto_share_hours, last_shared_at, return_name, return_street1, return_street2, return_city, return_state, return_zip, return_country, ship_from_address_id, return_address_id, match_own_prices, shipping_preset_id, return_preset_id, payment_preset_id, site_published_at, site_draft_updated_at, site_enabled, branding_defaults, trade_site_published_at, trade_site_draft_updated_at, trade_site_enabled, trade_site_gating, policy_summary, policy_source, uses_own_policy].hash
     end
 
     # Builds the object from hash

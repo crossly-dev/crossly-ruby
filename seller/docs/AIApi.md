@@ -23,6 +23,7 @@ All URIs are relative to *https://crossly.net/api*
 | [**delete_ai_key**](AIApi.md#delete_ai_key) | **DELETE** /v1/ai/key | Remove the store&#39;s BYO-key for a provider. |
 | [**delete_ai_key_by_id**](AIApi.md#delete_ai_key_by_id) | **DELETE** /v1/ai/keys/{id} | Disconnect an AI provider key. |
 | [**get_ai_key**](AIApi.md#get_ai_key) | **GET** /v1/ai/keys | The store&#39;s AI provider keys with their scopes and priority (never the key). |
+| [**get_ai_key_resolution**](AIApi.md#get_ai_key_resolution) | **GET** /v1/ai/keys/resolution | Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days. |
 | [**get_ai_provider**](AIApi.md#get_ai_provider) | **GET** /v1/ai/providers | Static catalog of supported AI providers. |
 | [**get_ai_routing**](AIApi.md#get_ai_routing) | **GET** /v1/ai/routing | Which AI provider serves each feature of the store, in order, and whether it is on. |
 | [**get_ai_status**](AIApi.md#get_ai_status) | **GET** /v1/ai/status | BYO-key state for the calling user. |
@@ -1303,6 +1304,70 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetAiKeyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_ai_key_resolution
+
+> <GetAiKeyResolutionResponse> get_ai_key_resolution
+
+Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::AIApi.new
+
+begin
+  # Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+  result = api_instance.get_ai_key_resolution
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling AIApi->get_ai_key_resolution: #{e}"
+end
+```
+
+#### Using the get_ai_key_resolution_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetAiKeyResolutionResponse>, Integer, Hash)> get_ai_key_resolution_with_http_info
+
+```ruby
+begin
+  # Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+  data, status_code, headers = api_instance.get_ai_key_resolution_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetAiKeyResolutionResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling AIApi->get_ai_key_resolution_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAiKeyResolutionResponse**
 
 ### Authorization
 

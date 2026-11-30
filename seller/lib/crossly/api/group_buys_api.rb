@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -524,7 +524,7 @@ module Crossly
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [UpdateGroupBuyRequest] :update_group_buy_request 
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def update_group_buy(id, opts = {})
       data, _status_code, _headers = update_group_buy_with_http_info(id, opts)
       data
@@ -534,7 +534,7 @@ module Crossly
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [UpdateGroupBuyRequest] :update_group_buy_request 
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def update_group_buy_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: GroupBuysApi.update_group_buy ...'
@@ -566,7 +566,7 @@ module Crossly
       post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_group_buy_request'])
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']

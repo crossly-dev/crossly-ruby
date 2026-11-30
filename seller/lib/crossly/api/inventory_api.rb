@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -207,26 +207,100 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Adjust stock with a reason.
+    # Send `delta` (signed) or `setTo`, and a `reason`: received, recount, damaged, lost, found, written_off, returned, transfer or correction. `note` is kept on the ledger row. `unitIds` (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (`adjustment`), the new counters and, when the marketplaces were updated, `cascade`. 400 `stock_adjustment_direction` when the reason runs the other way, `stock_adjustment_insufficient` when removing more than is available, `stock_adjustment_noop` for no change, `stock_adjustment_units_invalid` for units that are not on the shelf for this item.
+    # @param id [String] 
+    # @param create_inventory_adjust_request [CreateInventoryAdjustRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateInventoryAdjustResponse]
+    def create_inventory_adjust(id, create_inventory_adjust_request, opts = {})
+      data, _status_code, _headers = create_inventory_adjust_with_http_info(id, create_inventory_adjust_request, opts)
+      data
+    end
+
+    # Adjust stock with a reason.
+    # Send &#x60;delta&#x60; (signed) or &#x60;setTo&#x60;, and a &#x60;reason&#x60;: received, recount, damaged, lost, found, written_off, returned, transfer or correction. &#x60;note&#x60; is kept on the ledger row. &#x60;unitIds&#x60; (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (&#x60;adjustment&#x60;), the new counters and, when the marketplaces were updated, &#x60;cascade&#x60;. 400 &#x60;stock_adjustment_direction&#x60; when the reason runs the other way, &#x60;stock_adjustment_insufficient&#x60; when removing more than is available, &#x60;stock_adjustment_noop&#x60; for no change, &#x60;stock_adjustment_units_invalid&#x60; for units that are not on the shelf for this item.
+    # @param id [String] 
+    # @param create_inventory_adjust_request [CreateInventoryAdjustRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateInventoryAdjustResponse, Integer, Hash)>] CreateInventoryAdjustResponse data, response status code and response headers
+    def create_inventory_adjust_with_http_info(id, create_inventory_adjust_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.create_inventory_adjust ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.create_inventory_adjust"
+      end
+      # verify the required parameter 'create_inventory_adjust_request' is set
+      if @api_client.config.client_side_validation && create_inventory_adjust_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_inventory_adjust_request' when calling InventoryApi.create_inventory_adjust"
+      end
+      # resource path
+      local_var_path = '/v1/inventory/{id}/adjust'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_inventory_adjust_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateInventoryAdjustResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.create_inventory_adjust",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#create_inventory_adjust\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Bulk archive inventory items (soft).
-    # @param create_listing_by_id_request [CreateListingByIdRequest] 
+    # @param create_sale_bulk_delete_request [CreateSaleBulkDeleteRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateInventoryBulkArchiveResponse]
-    def create_inventory_bulk_archive(create_listing_by_id_request, opts = {})
-      data, _status_code, _headers = create_inventory_bulk_archive_with_http_info(create_listing_by_id_request, opts)
+    def create_inventory_bulk_archive(create_sale_bulk_delete_request, opts = {})
+      data, _status_code, _headers = create_inventory_bulk_archive_with_http_info(create_sale_bulk_delete_request, opts)
       data
     end
 
     # Bulk archive inventory items (soft).
-    # @param create_listing_by_id_request [CreateListingByIdRequest] 
+    # @param create_sale_bulk_delete_request [CreateSaleBulkDeleteRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateInventoryBulkArchiveResponse, Integer, Hash)>] CreateInventoryBulkArchiveResponse data, response status code and response headers
-    def create_inventory_bulk_archive_with_http_info(create_listing_by_id_request, opts = {})
+    def create_inventory_bulk_archive_with_http_info(create_sale_bulk_delete_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: InventoryApi.create_inventory_bulk_archive ...'
       end
-      # verify the required parameter 'create_listing_by_id_request' is set
-      if @api_client.config.client_side_validation && create_listing_by_id_request.nil?
-        fail ArgumentError, "Missing the required parameter 'create_listing_by_id_request' when calling InventoryApi.create_inventory_bulk_archive"
+      # verify the required parameter 'create_sale_bulk_delete_request' is set
+      if @api_client.config.client_side_validation && create_sale_bulk_delete_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_sale_bulk_delete_request' when calling InventoryApi.create_inventory_bulk_archive"
       end
       # resource path
       local_var_path = '/v1/inventory/bulk-archive'
@@ -248,7 +322,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_by_id_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_sale_bulk_delete_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'CreateInventoryBulkArchiveResponse'
@@ -342,7 +416,7 @@ module Crossly
     # Bulk add/remove labels on inventory items.
     # @param create_inventory_bulk_label_request [CreateInventoryBulkLabelRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [CreateListingBulkUpdateResponse]
+    # @return [CreateInventoryBulkLabelResponse]
     def create_inventory_bulk_label(create_inventory_bulk_label_request, opts = {})
       data, _status_code, _headers = create_inventory_bulk_label_with_http_info(create_inventory_bulk_label_request, opts)
       data
@@ -351,7 +425,7 @@ module Crossly
     # Bulk add/remove labels on inventory items.
     # @param create_inventory_bulk_label_request [CreateInventoryBulkLabelRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(CreateListingBulkUpdateResponse, Integer, Hash)>] CreateListingBulkUpdateResponse data, response status code and response headers
+    # @return [Array<(CreateInventoryBulkLabelResponse, Integer, Hash)>] CreateInventoryBulkLabelResponse data, response status code and response headers
     def create_inventory_bulk_label_with_http_info(create_inventory_bulk_label_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: InventoryApi.create_inventory_bulk_label ...'
@@ -383,7 +457,7 @@ module Crossly
       post_body = opts[:debug_body] || @api_client.object_to_http_body(create_inventory_bulk_label_request)
 
       # return_type
-      return_type = opts[:debug_return_type] || 'CreateListingBulkUpdateResponse'
+      return_type = opts[:debug_return_type] || 'CreateInventoryBulkLabelResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -463,25 +537,25 @@ module Crossly
     end
 
     # Restore archived inventory items (status returns to active, or sold_out when no stock).
-    # @param create_listing_by_id_request [CreateListingByIdRequest] 
+    # @param create_sale_bulk_delete_request [CreateSaleBulkDeleteRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateInventoryBulkRestoreResponse]
-    def create_inventory_bulk_restore(create_listing_by_id_request, opts = {})
-      data, _status_code, _headers = create_inventory_bulk_restore_with_http_info(create_listing_by_id_request, opts)
+    def create_inventory_bulk_restore(create_sale_bulk_delete_request, opts = {})
+      data, _status_code, _headers = create_inventory_bulk_restore_with_http_info(create_sale_bulk_delete_request, opts)
       data
     end
 
     # Restore archived inventory items (status returns to active, or sold_out when no stock).
-    # @param create_listing_by_id_request [CreateListingByIdRequest] 
+    # @param create_sale_bulk_delete_request [CreateSaleBulkDeleteRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateInventoryBulkRestoreResponse, Integer, Hash)>] CreateInventoryBulkRestoreResponse data, response status code and response headers
-    def create_inventory_bulk_restore_with_http_info(create_listing_by_id_request, opts = {})
+    def create_inventory_bulk_restore_with_http_info(create_sale_bulk_delete_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: InventoryApi.create_inventory_bulk_restore ...'
       end
-      # verify the required parameter 'create_listing_by_id_request' is set
-      if @api_client.config.client_side_validation && create_listing_by_id_request.nil?
-        fail ArgumentError, "Missing the required parameter 'create_listing_by_id_request' when calling InventoryApi.create_inventory_bulk_restore"
+      # verify the required parameter 'create_sale_bulk_delete_request' is set
+      if @api_client.config.client_side_validation && create_sale_bulk_delete_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_sale_bulk_delete_request' when calling InventoryApi.create_inventory_bulk_restore"
       end
       # resource path
       local_var_path = '/v1/inventory/bulk-restore'
@@ -503,7 +577,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_listing_by_id_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_sale_bulk_delete_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'CreateInventoryBulkRestoreResponse'
@@ -615,7 +689,7 @@ module Crossly
       # header parameters
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      header_params['Accept'] = @api_client.select_header_accept(['text/csv', 'application/json'])
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -787,6 +861,70 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+    # Send `itemIds` OR `locationIds` (up to 500), optionally `template`, `fields` and `copies` (1-10); a missing template or field list is the store's default. Every label carries a QR of the item's (or location's) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: `{ mode: \"agent\", jobId, pdfUrl }`; otherwise, or with `pdfOnly`, `{ mode: \"pdf\", url, reason }`, a signed PDF link valid 10 minutes. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`. 404 when an id is not yours.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateInventoryLabelPrintRequest] :create_inventory_label_print_request 
+    # @return [CreateInventoryLabelPrintResponse]
+    def create_inventory_label_print(opts = {})
+      data, _status_code, _headers = create_inventory_label_print_with_http_info(opts)
+      data
+    end
+
+    # Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+    # Send &#x60;itemIds&#x60; OR &#x60;locationIds&#x60; (up to 500), optionally &#x60;template&#x60;, &#x60;fields&#x60; and &#x60;copies&#x60; (1-10); a missing template or field list is the store&#39;s default. Every label carries a QR of the item&#39;s (or location&#39;s) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: &#x60;{ mode: \&quot;agent\&quot;, jobId, pdfUrl }&#x60;; otherwise, or with &#x60;pdfOnly&#x60;, &#x60;{ mode: \&quot;pdf\&quot;, url, reason }&#x60;, a signed PDF link valid 10 minutes. Templates: &#x60;sku_qr_2x1&#x60; (2 × 1 in roll, QR + text), &#x60;sku_barcode_2x1&#x60; (2 × 1 in roll, Code 128 of the SKU), &#x60;bin_4x6&#x60; (4 × 6 in: code large, QR, barcode), &#x60;avery_5160&#x60; (Letter sheet of 30). Fields: &#x60;title&#x60;, &#x60;sku&#x60;, &#x60;price&#x60;, &#x60;location&#x60;, &#x60;size&#x60;. 404 when an id is not yours.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateInventoryLabelPrintRequest] :create_inventory_label_print_request 
+    # @return [Array<(CreateInventoryLabelPrintResponse, Integer, Hash)>] CreateInventoryLabelPrintResponse data, response status code and response headers
+    def create_inventory_label_print_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.create_inventory_label_print ...'
+      end
+      # resource path
+      local_var_path = '/v1/inventory/labels/print'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_inventory_label_print_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateInventoryLabelPrintResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.create_inventory_label_print",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#create_inventory_label_print\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Rename a label across every inventory item.
     # @param create_listing_tag_rename_request [CreateListingTagRenameRequest] 
     # @param [Hash] opts the optional parameters
@@ -919,6 +1057,144 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Move inventory items to a location.
+    # Sets each item's location and its storage bin to the location's code; identified units that sat with the item move too. `unitIds` places single units (copies kept in another bin). `locationId: null` clears the location. Ids that are not yours come back in `skipped`. At most 500 of each.
+    # @param create_inventory_move_request [CreateInventoryMoveRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateInventoryMoveResponse]
+    def create_inventory_move(create_inventory_move_request, opts = {})
+      data, _status_code, _headers = create_inventory_move_with_http_info(create_inventory_move_request, opts)
+      data
+    end
+
+    # Move inventory items to a location.
+    # Sets each item&#39;s location and its storage bin to the location&#39;s code; identified units that sat with the item move too. &#x60;unitIds&#x60; places single units (copies kept in another bin). &#x60;locationId: null&#x60; clears the location. Ids that are not yours come back in &#x60;skipped&#x60;. At most 500 of each.
+    # @param create_inventory_move_request [CreateInventoryMoveRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateInventoryMoveResponse, Integer, Hash)>] CreateInventoryMoveResponse data, response status code and response headers
+    def create_inventory_move_with_http_info(create_inventory_move_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.create_inventory_move ...'
+      end
+      # verify the required parameter 'create_inventory_move_request' is set
+      if @api_client.config.client_side_validation && create_inventory_move_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_inventory_move_request' when calling InventoryApi.create_inventory_move"
+      end
+      # resource path
+      local_var_path = '/v1/inventory/move'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_inventory_move_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateInventoryMoveResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.create_inventory_move",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#create_inventory_move\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Apply a stock count as a recount.
+    # Moves each counted item by counted minus expected and closes the count (`applied`). `summary` says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 `stock_count_closed` for one already applied or cancelled.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateInventoryStockCountApplyRequest] :create_inventory_stock_count_apply_request 
+    # @return [CreateInventoryStockCountApplyResponse]
+    def create_inventory_stock_count_apply(id, opts = {})
+      data, _status_code, _headers = create_inventory_stock_count_apply_with_http_info(id, opts)
+      data
+    end
+
+    # Apply a stock count as a recount.
+    # Moves each counted item by counted minus expected and closes the count (&#x60;applied&#x60;). &#x60;summary&#x60; says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 &#x60;stock_count_closed&#x60; for one already applied or cancelled.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateInventoryStockCountApplyRequest] :create_inventory_stock_count_apply_request 
+    # @return [Array<(CreateInventoryStockCountApplyResponse, Integer, Hash)>] CreateInventoryStockCountApplyResponse data, response status code and response headers
+    def create_inventory_stock_count_apply_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.create_inventory_stock_count_apply ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.create_inventory_stock_count_apply"
+      end
+      # resource path
+      local_var_path = '/v1/inventory/stock-counts/{id}/apply'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_inventory_stock_count_apply_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateInventoryStockCountApplyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.create_inventory_stock_count_apply",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#create_inventory_stock_count_apply\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Record a serial, IMEI, or licence key against an inventory item.
     # Creates the unit lazily if no `unitId` is given. Recording BEFORE the item sells is what makes the identifier usable as evidence on a return — one first recorded after a dispute opens is graded `weak` and says so.
     # @param id [String] 
@@ -993,8 +1269,8 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Find a unit by identifier.
-    # \"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock.
+    # Find a unit by identifier, or by any scanned code.
+    # \"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit's status, order, serial and passport code.
     # @param create_inventory_unit_lookup_request [CreateInventoryUnitLookupRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateInventoryUnitLookupResponse]
@@ -1003,8 +1279,8 @@ module Crossly
       data
     end
 
-    # Find a unit by identifier.
-    # \&quot;Have I ever seen this serial?\&quot; — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller&#39;s stock.
+    # Find a unit by identifier, or by any scanned code.
+    # \&quot;Have I ever seen this serial?\&quot; — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller&#39;s stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit&#39;s status, order, serial and passport code.
     # @param create_inventory_unit_lookup_request [CreateInventoryUnitLookupRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateInventoryUnitLookupResponse, Integer, Hash)>] CreateInventoryUnitLookupResponse data, response status code and response headers
@@ -1057,6 +1333,290 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: InventoryApi#create_inventory_unit_lookup\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Create an inventory location.
+    # `code` is what is printed on the shelf (A-3), unique among its live siblings (409 `location_code_taken`). `parentId` nests it (null = a root); `kind` defaults to one level below its parent (warehouse › zone › shelf › bin). `capacity` = units it holds at most. Trees nest at most 6 deep.
+    # @param create_location_request [CreateLocationRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [LocationResponse]
+    def create_location(create_location_request, opts = {})
+      data, _status_code, _headers = create_location_with_http_info(create_location_request, opts)
+      data
+    end
+
+    # Create an inventory location.
+    # &#x60;code&#x60; is what is printed on the shelf (A-3), unique among its live siblings (409 &#x60;location_code_taken&#x60;). &#x60;parentId&#x60; nests it (null &#x3D; a root); &#x60;kind&#x60; defaults to one level below its parent (warehouse › zone › shelf › bin). &#x60;capacity&#x60; &#x3D; units it holds at most. Trees nest at most 6 deep.
+    # @param create_location_request [CreateLocationRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(LocationResponse, Integer, Hash)>] LocationResponse data, response status code and response headers
+    def create_location_with_http_info(create_location_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.create_location ...'
+      end
+      # verify the required parameter 'create_location_request' is set
+      if @api_client.config.client_side_validation && create_location_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_location_request' when calling InventoryApi.create_location"
+      end
+      # resource path
+      local_var_path = '/v1/locations'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_location_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'LocationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.create_location",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#create_location\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Create a restock purchase order.
+    # A supplier, `lines` (each an existing `inventoryItemId` or a `newItem` { title, sku }, with `qty` and `unitCostCents`), optional `shippingCents` (split over the lines by value into the landed cost), `reference`, `expectedAt` and `note`. `status: ordered` creates it already sent; default `draft`.
+    # @param create_restock_order_request [CreateRestockOrderRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateRestockOrderResponse]
+    def create_restock_order(create_restock_order_request, opts = {})
+      data, _status_code, _headers = create_restock_order_with_http_info(create_restock_order_request, opts)
+      data
+    end
+
+    # Create a restock purchase order.
+    # A supplier, &#x60;lines&#x60; (each an existing &#x60;inventoryItemId&#x60; or a &#x60;newItem&#x60; { title, sku }, with &#x60;qty&#x60; and &#x60;unitCostCents&#x60;), optional &#x60;shippingCents&#x60; (split over the lines by value into the landed cost), &#x60;reference&#x60;, &#x60;expectedAt&#x60; and &#x60;note&#x60;. &#x60;status: ordered&#x60; creates it already sent; default &#x60;draft&#x60;.
+    # @param create_restock_order_request [CreateRestockOrderRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateRestockOrderResponse, Integer, Hash)>] CreateRestockOrderResponse data, response status code and response headers
+    def create_restock_order_with_http_info(create_restock_order_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.create_restock_order ...'
+      end
+      # verify the required parameter 'create_restock_order_request' is set
+      if @api_client.config.client_side_validation && create_restock_order_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_restock_order_request' when calling InventoryApi.create_restock_order"
+      end
+      # resource path
+      local_var_path = '/v1/restock-orders'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_restock_order_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateRestockOrderResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.create_restock_order",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#create_restock_order\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Pay a restock purchase order with Crossly Funding.
+    # Draws the order total on the Crossly Funding line at `acceptedAprBps` (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see `draw.stage`); any other supplier needs `invoiceRef` or `invoiceUrl`. One draw per order (409 `restock_order_already_paid`).
+    # @param id [String] 
+    # @param create_restock_order_pay_with_funding_request [CreateRestockOrderPayWithFundingRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateRestockOrderPayWithFundingResponse]
+    def create_restock_order_pay_with_funding(id, create_restock_order_pay_with_funding_request, opts = {})
+      data, _status_code, _headers = create_restock_order_pay_with_funding_with_http_info(id, create_restock_order_pay_with_funding_request, opts)
+      data
+    end
+
+    # Pay a restock purchase order with Crossly Funding.
+    # Draws the order total on the Crossly Funding line at &#x60;acceptedAprBps&#x60; (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see &#x60;draw.stage&#x60;); any other supplier needs &#x60;invoiceRef&#x60; or &#x60;invoiceUrl&#x60;. One draw per order (409 &#x60;restock_order_already_paid&#x60;).
+    # @param id [String] 
+    # @param create_restock_order_pay_with_funding_request [CreateRestockOrderPayWithFundingRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateRestockOrderPayWithFundingResponse, Integer, Hash)>] CreateRestockOrderPayWithFundingResponse data, response status code and response headers
+    def create_restock_order_pay_with_funding_with_http_info(id, create_restock_order_pay_with_funding_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.create_restock_order_pay_with_funding ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.create_restock_order_pay_with_funding"
+      end
+      # verify the required parameter 'create_restock_order_pay_with_funding_request' is set
+      if @api_client.config.client_side_validation && create_restock_order_pay_with_funding_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_restock_order_pay_with_funding_request' when calling InventoryApi.create_restock_order_pay_with_funding"
+      end
+      # resource path
+      local_var_path = '/v1/restock-orders/{id}/pay-with-funding'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_restock_order_pay_with_funding_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateRestockOrderPayWithFundingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.create_restock_order_pay_with_funding",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#create_restock_order_pay_with_funding\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Receive units of a restock purchase order into stock.
+    # `lines: [{ lineId, qty }]`, never more than a line still has due (400 `restock_order_receive_invalid`). Units come into Available, a new-item line creates its item, each item's cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (`booksPosted`). The order is `received` once nothing is due.
+    # @param id [String] 
+    # @param create_restock_order_receive_request [CreateRestockOrderReceiveRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateRestockOrderReceiveResponse]
+    def create_restock_order_receive(id, create_restock_order_receive_request, opts = {})
+      data, _status_code, _headers = create_restock_order_receive_with_http_info(id, create_restock_order_receive_request, opts)
+      data
+    end
+
+    # Receive units of a restock purchase order into stock.
+    # &#x60;lines: [{ lineId, qty }]&#x60;, never more than a line still has due (400 &#x60;restock_order_receive_invalid&#x60;). Units come into Available, a new-item line creates its item, each item&#39;s cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (&#x60;booksPosted&#x60;). The order is &#x60;received&#x60; once nothing is due.
+    # @param id [String] 
+    # @param create_restock_order_receive_request [CreateRestockOrderReceiveRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateRestockOrderReceiveResponse, Integer, Hash)>] CreateRestockOrderReceiveResponse data, response status code and response headers
+    def create_restock_order_receive_with_http_info(id, create_restock_order_receive_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.create_restock_order_receive ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.create_restock_order_receive"
+      end
+      # verify the required parameter 'create_restock_order_receive_request' is set
+      if @api_client.config.client_side_validation && create_restock_order_receive_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_restock_order_receive_request' when calling InventoryApi.create_restock_order_receive"
+      end
+      # resource path
+      local_var_path = '/v1/restock-orders/{id}/receive'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_restock_order_receive_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateRestockOrderReceiveResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.create_restock_order_receive",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#create_restock_order_receive\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -2012,6 +2572,132 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Archive an inventory location.
+    # Hides it from pickers; its history stays. 409 `location_not_empty` while items, units or live child locations are in it: move them first.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [LocationResponse]
+    def delete_location(id, opts = {})
+      data, _status_code, _headers = delete_location_with_http_info(id, opts)
+      data
+    end
+
+    # Archive an inventory location.
+    # Hides it from pickers; its history stays. 409 &#x60;location_not_empty&#x60; while items, units or live child locations are in it: move them first.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(LocationResponse, Integer, Hash)>] LocationResponse data, response status code and response headers
+    def delete_location_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.delete_location ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.delete_location"
+      end
+      # resource path
+      local_var_path = '/v1/locations/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'LocationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.delete_location",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#delete_location\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a draft restock purchase order.
+    # A sent order is closed instead (409 `restock_order_locked`).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteWorldOutfitResponse]
+    def delete_restock_order(id, opts = {})
+      data, _status_code, _headers = delete_restock_order_with_http_info(id, opts)
+      data
+    end
+
+    # Delete a draft restock purchase order.
+    # A sent order is closed instead (409 &#x60;restock_order_locked&#x60;).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteWorldOutfitResponse, Integer, Hash)>] DeleteWorldOutfitResponse data, response status code and response headers
+    def delete_restock_order_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.delete_restock_order ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.delete_restock_order"
+      end
+      # resource path
+      local_var_path = '/v1/restock-orders/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteWorldOutfitResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.delete_restock_order",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#delete_restock_order\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Take your shop off a street.
     # The plot goes vacant and its address may be taken by another shop. `left: false` when your shop was not on it.
     # @param slug [String] 
@@ -2608,6 +3294,69 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Get an inventory kit's contents.
+    # A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). `isKit` says whether this item is one; `components` lists each item with its `qty` per kit, its `available` stock, the `kitsPossible` it alone allows and whether it is the `limiting` one. `available` is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns `isKit: false` and no components. 404 when the item is not yours.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetInventoryKitResponse]
+    def get_inventory_kit(id, opts = {})
+      data, _status_code, _headers = get_inventory_kit_with_http_info(id, opts)
+      data
+    end
+
+    # Get an inventory kit&#39;s contents.
+    # A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). &#x60;isKit&#x60; says whether this item is one; &#x60;components&#x60; lists each item with its &#x60;qty&#x60; per kit, its &#x60;available&#x60; stock, the &#x60;kitsPossible&#x60; it alone allows and whether it is the &#x60;limiting&#x60; one. &#x60;available&#x60; is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns &#x60;isKit: false&#x60; and no components. 404 when the item is not yours.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetInventoryKitResponse, Integer, Hash)>] GetInventoryKitResponse data, response status code and response headers
+    def get_inventory_kit_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.get_inventory_kit ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.get_inventory_kit"
+      end
+      # resource path
+      local_var_path = '/v1/inventory/{id}/kit'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetInventoryKitResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.get_inventory_kit",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#get_inventory_kit\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List every distinct label across this user's inventory.
     # @param [Hash] opts the optional parameters
     # @return [GetInventoryLabelResponse]
@@ -2659,6 +3408,63 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: InventoryApi#get_inventory_label\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The store's default label template and fields, and every template.
+    # What Print labels starts with when a print names no template or fields. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+    # @param [Hash] opts the optional parameters
+    # @return [GetInventoryLabelPrintSettingResponse]
+    def get_inventory_label_print_setting(opts = {})
+      data, _status_code, _headers = get_inventory_label_print_setting_with_http_info(opts)
+      data
+    end
+
+    # The store&#39;s default label template and fields, and every template.
+    # What Print labels starts with when a print names no template or fields. Templates: &#x60;sku_qr_2x1&#x60; (2 × 1 in roll, QR + text), &#x60;sku_barcode_2x1&#x60; (2 × 1 in roll, Code 128 of the SKU), &#x60;bin_4x6&#x60; (4 × 6 in: code large, QR, barcode), &#x60;avery_5160&#x60; (Letter sheet of 30). Fields: &#x60;title&#x60;, &#x60;sku&#x60;, &#x60;price&#x60;, &#x60;location&#x60;, &#x60;size&#x60;.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetInventoryLabelPrintSettingResponse, Integer, Hash)>] GetInventoryLabelPrintSettingResponse data, response status code and response headers
+    def get_inventory_label_print_setting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.get_inventory_label_print_setting ...'
+      end
+      # resource path
+      local_var_path = '/v1/inventory/labels/print-settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetInventoryLabelPrintSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.get_inventory_label_print_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#get_inventory_label_print_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -2841,6 +3647,196 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :days 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [GetInventoryStaleResponse]
+    def get_inventory_stale(opts = {})
+      data, _status_code, _headers = get_inventory_stale_with_http_info(opts)
+      data
+    end
+
+    # Stale listings: active listings live at least &#x60;days&#x60; (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :days 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
+    # @return [Array<(GetInventoryStaleResponse, Integer, Hash)>] GetInventoryStaleResponse data, response status code and response headers
+    def get_inventory_stale_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.get_inventory_stale ...'
+      end
+      # resource path
+      local_var_path = '/v1/inventory/stale'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'days'] = opts[:'days'] if !opts[:'days'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'pageSize'] = opts[:'page_size'] if !opts[:'page_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetInventoryStaleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.get_inventory_stale",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#get_inventory_stale\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get a stock count with its lines.
+    # One line per item (`unitId` null) with `expectedQty` (units the books expected in the scope when the count opened) and `countedQty`, plus one line per identified unit (`unitId` set, expected 1). `unexpected` lines were scanned here but are outside the scope: reported, never applied.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetInventoryStockCountResponse]
+    def get_inventory_stock_count(id, opts = {})
+      data, _status_code, _headers = get_inventory_stock_count_with_http_info(id, opts)
+      data
+    end
+
+    # Get a stock count with its lines.
+    # One line per item (&#x60;unitId&#x60; null) with &#x60;expectedQty&#x60; (units the books expected in the scope when the count opened) and &#x60;countedQty&#x60;, plus one line per identified unit (&#x60;unitId&#x60; set, expected 1). &#x60;unexpected&#x60; lines were scanned here but are outside the scope: reported, never applied.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetInventoryStockCountResponse, Integer, Hash)>] GetInventoryStockCountResponse data, response status code and response headers
+    def get_inventory_stock_count_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.get_inventory_stock_count ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.get_inventory_stock_count"
+      end
+      # resource path
+      local_var_path = '/v1/inventory/stock-counts/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetInventoryStockCountResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.get_inventory_stock_count",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#get_inventory_stock_count\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get what a stock count found against the books.
+    # Item lines worst first with `variance` (counted minus expected) and `kind`: missing, short, over, unexpected, uncounted or match; `missingUnits` lists identified units expected and not scanned; `totals` sums them. Applying the count moves each item by its variance.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetInventoryStockCountVarianceResponse]
+    def get_inventory_stock_count_variance(id, opts = {})
+      data, _status_code, _headers = get_inventory_stock_count_variance_with_http_info(id, opts)
+      data
+    end
+
+    # Get what a stock count found against the books.
+    # Item lines worst first with &#x60;variance&#x60; (counted minus expected) and &#x60;kind&#x60;: missing, short, over, unexpected, uncounted or match; &#x60;missingUnits&#x60; lists identified units expected and not scanned; &#x60;totals&#x60; sums them. Applying the count moves each item by its variance.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetInventoryStockCountVarianceResponse, Integer, Hash)>] GetInventoryStockCountVarianceResponse data, response status code and response headers
+    def get_inventory_stock_count_variance_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.get_inventory_stock_count_variance ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.get_inventory_stock_count_variance"
+      end
+      # resource path
+      local_var_path = '/v1/inventory/stock-counts/{id}/variance'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetInventoryStockCountVarianceResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.get_inventory_stock_count_variance",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#get_inventory_stock_count_variance\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
     # @param [Hash] opts the optional parameters
     # @option opts [Float] :days 
@@ -2895,6 +3891,69 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: InventoryApi#get_inventory_value_history\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get what is stored in one inventory location.
+    # The location, its `path` of codes from the root, its live `children`, the `items` whose location it is (with `quantity` and how many of their identified units sit elsewhere), the identified `units` placed there whose item lives elsewhere, and `fill` (used of capacity, null without a capacity). 404 for a location that is not yours.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetLocationContentResponse]
+    def get_location_content(id, opts = {})
+      data, _status_code, _headers = get_location_content_with_http_info(id, opts)
+      data
+    end
+
+    # Get what is stored in one inventory location.
+    # The location, its &#x60;path&#x60; of codes from the root, its live &#x60;children&#x60;, the &#x60;items&#x60; whose location it is (with &#x60;quantity&#x60; and how many of their identified units sit elsewhere), the identified &#x60;units&#x60; placed there whose item lives elsewhere, and &#x60;fill&#x60; (used of capacity, null without a capacity). 404 for a location that is not yours.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetLocationContentResponse, Integer, Hash)>] GetLocationContentResponse data, response status code and response headers
+    def get_location_content_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.get_location_content ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.get_location_content"
+      end
+      # resource path
+      local_var_path = '/v1/locations/{id}/contents'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetLocationContentResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.get_location_content",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#get_location_content\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -3121,6 +4180,69 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: InventoryApi#get_reputation_mine\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get a restock purchase order with its lines and receipts.
+    # Each line is an existing item (`inventoryItemId`) or a new one (`newItem`, created on its first receipt), with `qty`, `unitCostCents`, `receivedQty`, its share of the shipping and `landedUnitCostCents`, the cost each unit is received at. `receipts` lists what came in, newest first.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetRestockOrderResponse]
+    def get_restock_order(id, opts = {})
+      data, _status_code, _headers = get_restock_order_with_http_info(id, opts)
+      data
+    end
+
+    # Get a restock purchase order with its lines and receipts.
+    # Each line is an existing item (&#x60;inventoryItemId&#x60;) or a new one (&#x60;newItem&#x60;, created on its first receipt), with &#x60;qty&#x60;, &#x60;unitCostCents&#x60;, &#x60;receivedQty&#x60;, its share of the shipping and &#x60;landedUnitCostCents&#x60;, the cost each unit is received at. &#x60;receipts&#x60; lists what came in, newest first.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetRestockOrderResponse, Integer, Hash)>] GetRestockOrderResponse data, response status code and response headers
+    def get_restock_order_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.get_restock_order ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.get_restock_order"
+      end
+      # resource path
+      local_var_path = '/v1/restock-orders/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetRestockOrderResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.get_restock_order",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#get_restock_order\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -4725,6 +5847,7 @@ module Crossly
     # @option opts [String] :kind Physical goods or Web3 assets (NFTs). Omit for both.
     # @option opts [String] :platforms Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them.
     # @option opts [String] :platform_mode \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;.
+    # @option opts [String] :kits \&quot;true\&quot; &#x3D; only kits (items made of other items), \&quot;false\&quot; &#x3D; only plain items. Omit for both.
     # @option opts [String] :assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id.
     # @option opts [String] :sku Exact SKU match: look up the row a supplier product maps to.
     # @option opts [Time] :updated_since Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
@@ -4743,6 +5866,7 @@ module Crossly
     # @option opts [String] :kind Physical goods or Web3 assets (NFTs). Omit for both.
     # @option opts [String] :platforms Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them.
     # @option opts [String] :platform_mode \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;.
+    # @option opts [String] :kits \&quot;true\&quot; &#x3D; only kits (items made of other items), \&quot;false\&quot; &#x3D; only plain items. Omit for both.
     # @option opts [String] :assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id.
     # @option opts [String] :sku Exact SKU match: look up the row a supplier product maps to.
     # @option opts [Time] :updated_since Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
@@ -4771,6 +5895,10 @@ module Crossly
       if @api_client.config.client_side_validation && opts[:'platform_mode'] && !allowable_values.include?(opts[:'platform_mode'])
         fail ArgumentError, "invalid value for \"platform_mode\", must be one of #{allowable_values}"
       end
+      allowable_values = ["true", "false"]
+      if @api_client.config.client_side_validation && opts[:'kits'] && !allowable_values.include?(opts[:'kits'])
+        fail ArgumentError, "invalid value for \"kits\", must be one of #{allowable_values}"
+      end
       if @api_client.config.client_side_validation && !opts[:'sku'].nil? && opts[:'sku'].to_s.length > 200
         fail ArgumentError, 'invalid value for "opts[:"sku"]" when calling InventoryApi.list_inventory, the character length must be smaller than or equal to 200.'
       end
@@ -4787,6 +5915,7 @@ module Crossly
       query_params[:'kind'] = opts[:'kind'] if !opts[:'kind'].nil?
       query_params[:'platforms'] = opts[:'platforms'] if !opts[:'platforms'].nil?
       query_params[:'platformMode'] = opts[:'platform_mode'] if !opts[:'platform_mode'].nil?
+      query_params[:'kits'] = opts[:'kits'] if !opts[:'kits'].nil?
       query_params[:'assignee'] = opts[:'assignee'] if !opts[:'assignee'].nil?
       query_params[:'sku'] = opts[:'sku'] if !opts[:'sku'].nil?
       query_params[:'updatedSince'] = opts[:'updated_since'] if !opts[:'updated_since'].nil?
@@ -4897,6 +6026,85 @@ module Crossly
       return data, status_code, headers
     end
 
+    # List stock adjustments (the adjustments ledger).
+    # Every stock move newest first: `delta` with `quantityBefore` / `quantityAfter`, `reason` (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), `note`, `actorUserId` and `writeOffCents` (lost / written off at cost, the amount Books posts). Filter with `reason`, `from` / `to` (UTC days, YYYY-MM-DD, inclusive) and `itemId`. Pages by keyset: pass `meta.nextBefore` as `before`; absent on the last page.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :reason 
+    # @option opts [String] :from 
+    # @option opts [String] :to 
+    # @option opts [String] :item_id 
+    # @option opts [Float] :limit 
+    # @option opts [String] :before 
+    # @return [ListInventoryAdjustmentsResponse]
+    def list_inventory_adjustments(opts = {})
+      data, _status_code, _headers = list_inventory_adjustments_with_http_info(opts)
+      data
+    end
+
+    # List stock adjustments (the adjustments ledger).
+    # Every stock move newest first: &#x60;delta&#x60; with &#x60;quantityBefore&#x60; / &#x60;quantityAfter&#x60;, &#x60;reason&#x60; (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), &#x60;note&#x60;, &#x60;actorUserId&#x60; and &#x60;writeOffCents&#x60; (lost / written off at cost, the amount Books posts). Filter with &#x60;reason&#x60;, &#x60;from&#x60; / &#x60;to&#x60; (UTC days, YYYY-MM-DD, inclusive) and &#x60;itemId&#x60;. Pages by keyset: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60;; absent on the last page.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :reason 
+    # @option opts [String] :from 
+    # @option opts [String] :to 
+    # @option opts [String] :item_id 
+    # @option opts [Float] :limit 
+    # @option opts [String] :before 
+    # @return [Array<(ListInventoryAdjustmentsResponse, Integer, Hash)>] ListInventoryAdjustmentsResponse data, response status code and response headers
+    def list_inventory_adjustments_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.list_inventory_adjustments ...'
+      end
+      allowable_values = ["sold", "lost", "received", "released", "found", "reserved", "returned", "recount", "damaged", "written_off", "transfer", "correction"]
+      if @api_client.config.client_side_validation && opts[:'reason'] && !allowable_values.include?(opts[:'reason'])
+        fail ArgumentError, "invalid value for \"reason\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/inventory/adjustments'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'reason'] = opts[:'reason'] if !opts[:'reason'].nil?
+      query_params[:'from'] = opts[:'from'] if !opts[:'from'].nil?
+      query_params[:'to'] = opts[:'to'] if !opts[:'to'].nil?
+      query_params[:'itemId'] = opts[:'item_id'] if !opts[:'item_id'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'before'] = opts[:'before'] if !opts[:'before'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListInventoryAdjustmentsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.list_inventory_adjustments",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#list_inventory_adjustments\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List the stock problems the holds ledger finds.
     # `held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.
     # @param [Hash] opts the optional parameters
@@ -4958,7 +6166,7 @@ module Crossly
     # Each hold names the program that set units aside (`sourceKind`: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (`sourceId`), how many units and until when. `state` is `active`, `lapsed` (past its expiry, not released yet) or `released`. Holds in force by default; `history=true` adds released ones.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :history 
+    # @option opts [Boolean] :history 
     # @return [ListInventoryHoldsResponse]
     def list_inventory_holds(id, opts = {})
       data, _status_code, _headers = list_inventory_holds_with_http_info(id, opts)
@@ -4969,7 +6177,7 @@ module Crossly
     # Each hold names the program that set units aside (&#x60;sourceKind&#x60;: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (&#x60;sourceId&#x60;), how many units and until when. &#x60;state&#x60; is &#x60;active&#x60;, &#x60;lapsed&#x60; (past its expiry, not released yet) or &#x60;released&#x60;. Holds in force by default; &#x60;history&#x3D;true&#x60; adds released ones.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :history 
+    # @option opts [Boolean] :history 
     # @return [Array<(ListInventoryHoldsResponse, Integer, Hash)>] ListInventoryHoldsResponse data, response status code and response headers
     def list_inventory_holds_with_http_info(id, opts = {})
       if @api_client.config.debugging
@@ -4978,10 +6186,6 @@ module Crossly
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.list_inventory_holds"
-      end
-      allowable_values = ["true", "false"]
-      if @api_client.config.client_side_validation && opts[:'history'] && !allowable_values.include?(opts[:'history'])
-        fail ArgumentError, "invalid value for \"history\", must be one of #{allowable_values}"
       end
       # resource path
       local_var_path = '/v1/inventory/{id}/holds'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
@@ -5026,6 +6230,13 @@ module Crossly
 
     # Filter inventory → return matching id list.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :status Exact inventory status (e.g. active, archived).
+    # @option opts [String] :search Matches the title or brand (case-insensitive substring).
+    # @option opts [String] :category Top-level category of a listing the item is on (category.main).
+    # @option opts [String] :platform Only items with a platform listing on this platform.
+    # @option opts [String] :labels Comma-separated labels; an item needs at least one of them.
+    # @option opts [String] :kind &#39;physical&#39; or &#39;web3&#39; (NFTs). Omit, or any other value, for both.
+    # @option opts [String] :assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id.
     # @return [ListListingIdsResponse]
     def list_inventory_ids(opts = {})
       data, _status_code, _headers = list_inventory_ids_with_http_info(opts)
@@ -5034,6 +6245,13 @@ module Crossly
 
     # Filter inventory → return matching id list.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :status Exact inventory status (e.g. active, archived).
+    # @option opts [String] :search Matches the title or brand (case-insensitive substring).
+    # @option opts [String] :category Top-level category of a listing the item is on (category.main).
+    # @option opts [String] :platform Only items with a platform listing on this platform.
+    # @option opts [String] :labels Comma-separated labels; an item needs at least one of them.
+    # @option opts [String] :kind &#39;physical&#39; or &#39;web3&#39; (NFTs). Omit, or any other value, for both.
+    # @option opts [String] :assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id.
     # @return [Array<(ListListingIdsResponse, Integer, Hash)>] ListListingIdsResponse data, response status code and response headers
     def list_inventory_ids_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -5044,6 +6262,13 @@ module Crossly
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
+      query_params[:'category'] = opts[:'category'] if !opts[:'category'].nil?
+      query_params[:'platform'] = opts[:'platform'] if !opts[:'platform'].nil?
+      query_params[:'labels'] = opts[:'labels'] if !opts[:'labels'].nil?
+      query_params[:'kind'] = opts[:'kind'] if !opts[:'kind'].nil?
+      query_params[:'assignee'] = opts[:'assignee'] if !opts[:'assignee'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -5075,6 +6300,133 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: InventoryApi#list_inventory_ids\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List items due a restock (at or below their reorder point).
+    # Items whose `available` stock is at or below their `reorderPoint`, most urgent first (fewest `daysOfCover`, then furthest below the point). `suggestedQty` is `parLevel` minus available (null without a par level), `sold30d` / `dailyVelocity` count live sales of the last 30 days, `lastCostCents` is the unit cost of goods and `preferredSupplier` who the seller reorders from. `meta.total` is every due item; `limit` (1-500, default 100) caps the page.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :limit 
+    # @return [ListInventoryReorderResponse]
+    def list_inventory_reorder(opts = {})
+      data, _status_code, _headers = list_inventory_reorder_with_http_info(opts)
+      data
+    end
+
+    # List items due a restock (at or below their reorder point).
+    # Items whose &#x60;available&#x60; stock is at or below their &#x60;reorderPoint&#x60;, most urgent first (fewest &#x60;daysOfCover&#x60;, then furthest below the point). &#x60;suggestedQty&#x60; is &#x60;parLevel&#x60; minus available (null without a par level), &#x60;sold30d&#x60; / &#x60;dailyVelocity&#x60; count live sales of the last 30 days, &#x60;lastCostCents&#x60; is the unit cost of goods and &#x60;preferredSupplier&#x60; who the seller reorders from. &#x60;meta.total&#x60; is every due item; &#x60;limit&#x60; (1-500, default 100) caps the page.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :limit 
+    # @return [Array<(ListInventoryReorderResponse, Integer, Hash)>] ListInventoryReorderResponse data, response status code and response headers
+    def list_inventory_reorder_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.list_inventory_reorder ...'
+      end
+      # resource path
+      local_var_path = '/v1/inventory/reorder'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListInventoryReorderResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.list_inventory_reorder",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#list_inventory_reorder\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List stock counts.
+    # Cycle counts of one location, one label or the whole store, newest first. `status` is `open` (scanning), `reviewing`, `applied` or `cancelled`. `itemLines` is how many items the count covers and `countedLines` how many of them were scanned or typed so far.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :status 
+    # @option opts [Float] :limit 
+    # @return [ListInventoryStockCountsResponse]
+    def list_inventory_stock_counts(opts = {})
+      data, _status_code, _headers = list_inventory_stock_counts_with_http_info(opts)
+      data
+    end
+
+    # List stock counts.
+    # Cycle counts of one location, one label or the whole store, newest first. &#x60;status&#x60; is &#x60;open&#x60; (scanning), &#x60;reviewing&#x60;, &#x60;applied&#x60; or &#x60;cancelled&#x60;. &#x60;itemLines&#x60; is how many items the count covers and &#x60;countedLines&#x60; how many of them were scanned or typed so far.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :status 
+    # @option opts [Float] :limit 
+    # @return [Array<(ListInventoryStockCountsResponse, Integer, Hash)>] ListInventoryStockCountsResponse data, response status code and response headers
+    def list_inventory_stock_counts_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.list_inventory_stock_counts ...'
+      end
+      allowable_values = ["cancelled", "open", "applied", "reviewing"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/inventory/stock-counts'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListInventoryStockCountsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.list_inventory_stock_counts",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#list_inventory_stock_counts\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -5277,6 +6629,66 @@ module Crossly
       return data, status_code, headers
     end
 
+    # List the store's inventory locations (warehouses, zones, shelves, bins).
+    # Flat, each with `parentId` (null = a root), `kind` (warehouse, zone, shelf, bin), `code` (what is printed on the shelf), `capacity` (units it holds at most, or null) and what is there now: `itemCount`, `unitCount` (identified units placed there) and `used` (units). Siblings come in pick-path order (`sortOrder`, then code). `archived=true` adds archived locations.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :archived true &#x3D; archived locations too.
+    # @return [ListLocationsResponse]
+    def list_locations(opts = {})
+      data, _status_code, _headers = list_locations_with_http_info(opts)
+      data
+    end
+
+    # List the store&#39;s inventory locations (warehouses, zones, shelves, bins).
+    # Flat, each with &#x60;parentId&#x60; (null &#x3D; a root), &#x60;kind&#x60; (warehouse, zone, shelf, bin), &#x60;code&#x60; (what is printed on the shelf), &#x60;capacity&#x60; (units it holds at most, or null) and what is there now: &#x60;itemCount&#x60;, &#x60;unitCount&#x60; (identified units placed there) and &#x60;used&#x60; (units). Siblings come in pick-path order (&#x60;sortOrder&#x60;, then code). &#x60;archived&#x3D;true&#x60; adds archived locations.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :archived true &#x3D; archived locations too.
+    # @return [Array<(ListLocationsResponse, Integer, Hash)>] ListLocationsResponse data, response status code and response headers
+    def list_locations_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.list_locations ...'
+      end
+      # resource path
+      local_var_path = '/v1/locations'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'archived'] = opts[:'archived'] if !opts[:'archived'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListLocationsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.list_locations",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#list_locations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
     # @param [Hash] opts the optional parameters
     # @return [ListMainStageEventsResponse]
@@ -5328,6 +6740,73 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: InventoryApi#list_main_stage_events\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List restock purchase orders.
+    # Purchase orders to restock from a supplier, newest first. `status` is `draft`, `ordered`, `received` or `closed`. `totalCents` is the lines plus `shippingCents`; `unitsReceived` of `unitsOrdered` have come in; `fundingDrawId` is set once it was paid with Crossly Funding.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :status 
+    # @option opts [Float] :limit 
+    # @return [ListRestockOrdersResponse]
+    def list_restock_orders(opts = {})
+      data, _status_code, _headers = list_restock_orders_with_http_info(opts)
+      data
+    end
+
+    # List restock purchase orders.
+    # Purchase orders to restock from a supplier, newest first. &#x60;status&#x60; is &#x60;draft&#x60;, &#x60;ordered&#x60;, &#x60;received&#x60; or &#x60;closed&#x60;. &#x60;totalCents&#x60; is the lines plus &#x60;shippingCents&#x60;; &#x60;unitsReceived&#x60; of &#x60;unitsOrdered&#x60; have come in; &#x60;fundingDrawId&#x60; is set once it was paid with Crossly Funding.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :status 
+    # @option opts [Float] :limit 
+    # @return [Array<(ListRestockOrdersResponse, Integer, Hash)>] ListRestockOrdersResponse data, response status code and response headers
+    def list_restock_orders_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.list_restock_orders ...'
+      end
+      allowable_values = ["draft", "closed", "received", "ordered"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/restock-orders'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListRestockOrdersResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.list_restock_orders",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#list_restock_orders\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -6440,6 +7919,85 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Search the identified units of your store (serials, IMEIs) across every item.
+    # `q` matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with `status` (available, reserved, sold, returned, written_off), `locationId` (units placed there) and `itemId`. Newest change first; `limit` 1-100 (default 50) and `offset`. `meta.total` is the match count, `meta.nextOffset` the next page (absent on the last). Each identifier carries its `strength` (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the `X-Storefront-Id` header names (the default store without one).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :status 
+    # @option opts [String] :location_id 
+    # @option opts [String] :item_id 
+    # @option opts [Float] :limit 
+    # @option opts [Float] :offset 
+    # @return [SearchInventoryUnitsResponse]
+    def search_inventory_units(opts = {})
+      data, _status_code, _headers = search_inventory_units_with_http_info(opts)
+      data
+    end
+
+    # Search the identified units of your store (serials, IMEIs) across every item.
+    # &#x60;q&#x60; matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with &#x60;status&#x60; (available, reserved, sold, returned, written_off), &#x60;locationId&#x60; (units placed there) and &#x60;itemId&#x60;. Newest change first; &#x60;limit&#x60; 1-100 (default 50) and &#x60;offset&#x60;. &#x60;meta.total&#x60; is the match count, &#x60;meta.nextOffset&#x60; the next page (absent on the last). Each identifier carries its &#x60;strength&#x60; (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the &#x60;X-Storefront-Id&#x60; header names (the default store without one).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [String] :status 
+    # @option opts [String] :location_id 
+    # @option opts [String] :item_id 
+    # @option opts [Float] :limit 
+    # @option opts [Float] :offset 
+    # @return [Array<(SearchInventoryUnitsResponse, Integer, Hash)>] SearchInventoryUnitsResponse data, response status code and response headers
+    def search_inventory_units_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.search_inventory_units ...'
+      end
+      allowable_values = ["available", "sold", "reserved", "returned", "written_off"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v1/inventory/units'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'locationId'] = opts[:'location_id'] if !opts[:'location_id'].nil?
+      query_params[:'itemId'] = opts[:'item_id'] if !opts[:'item_id'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SearchInventoryUnitsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.search_inventory_units",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#search_inventory_units\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Update an inventory item (partial).
     # @param id [String] 
     # @param update_inventory_request [UpdateInventoryRequest] 
@@ -6624,6 +8182,281 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: InventoryApi#update_inventory_assignee_by_id\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set an inventory kit's contents.
+    # Send `components`: `[{ componentItemId, qty }]`, the full contents (qty = units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (`kit`, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, `cascade`. 400 `inventory_kit_self` (a kit cannot contain itself), `inventory_kit_duplicate`, `inventory_kit_qty`, `inventory_kit_too_many`, `inventory_kit_nested` (a kit inside a kit, or this item is already in a kit), `inventory_kit_component_not_found`. A kit's stock cannot be adjusted directly: `inventory_kit_stock_derived`.
+    # @param id [String] 
+    # @param update_inventory_kit_request [UpdateInventoryKitRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [UpdateInventoryKitResponse]
+    def update_inventory_kit(id, update_inventory_kit_request, opts = {})
+      data, _status_code, _headers = update_inventory_kit_with_http_info(id, update_inventory_kit_request, opts)
+      data
+    end
+
+    # Set an inventory kit&#39;s contents.
+    # Send &#x60;components&#x60;: &#x60;[{ componentItemId, qty }]&#x60;, the full contents (qty &#x3D; units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (&#x60;kit&#x60;, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, &#x60;cascade&#x60;. 400 &#x60;inventory_kit_self&#x60; (a kit cannot contain itself), &#x60;inventory_kit_duplicate&#x60;, &#x60;inventory_kit_qty&#x60;, &#x60;inventory_kit_too_many&#x60;, &#x60;inventory_kit_nested&#x60; (a kit inside a kit, or this item is already in a kit), &#x60;inventory_kit_component_not_found&#x60;. A kit&#39;s stock cannot be adjusted directly: &#x60;inventory_kit_stock_derived&#x60;.
+    # @param id [String] 
+    # @param update_inventory_kit_request [UpdateInventoryKitRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(UpdateInventoryKitResponse, Integer, Hash)>] UpdateInventoryKitResponse data, response status code and response headers
+    def update_inventory_kit_with_http_info(id, update_inventory_kit_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.update_inventory_kit ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.update_inventory_kit"
+      end
+      # verify the required parameter 'update_inventory_kit_request' is set
+      if @api_client.config.client_side_validation && update_inventory_kit_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_inventory_kit_request' when calling InventoryApi.update_inventory_kit"
+      end
+      # resource path
+      local_var_path = '/v1/inventory/{id}/kit'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_inventory_kit_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpdateInventoryKitResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.update_inventory_kit",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#update_inventory_kit\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set the store's default label template and fields.
+    # Send `template` and/or `fields` (the full list); unknown keys are a 400. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+    # @param [Hash] opts the optional parameters
+    # @return [GetInventoryLabelPrintSettingResponse]
+    def update_inventory_label_print_setting(opts = {})
+      data, _status_code, _headers = update_inventory_label_print_setting_with_http_info(opts)
+      data
+    end
+
+    # Set the store&#39;s default label template and fields.
+    # Send &#x60;template&#x60; and/or &#x60;fields&#x60; (the full list); unknown keys are a 400. Templates: &#x60;sku_qr_2x1&#x60; (2 × 1 in roll, QR + text), &#x60;sku_barcode_2x1&#x60; (2 × 1 in roll, Code 128 of the SKU), &#x60;bin_4x6&#x60; (4 × 6 in: code large, QR, barcode), &#x60;avery_5160&#x60; (Letter sheet of 30). Fields: &#x60;title&#x60;, &#x60;sku&#x60;, &#x60;price&#x60;, &#x60;location&#x60;, &#x60;size&#x60;.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetInventoryLabelPrintSettingResponse, Integer, Hash)>] GetInventoryLabelPrintSettingResponse data, response status code and response headers
+    def update_inventory_label_print_setting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.update_inventory_label_print_setting ...'
+      end
+      # resource path
+      local_var_path = '/v1/inventory/labels/print-settings'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetInventoryLabelPrintSettingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.update_inventory_label_print_setting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#update_inventory_label_print_setting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Change an inventory location.
+    # Any of `code`, `name`, `kind`, `capacity` (null = no limit), `parentId` (null = top level; never inside itself or another store) and `sortOrder`. A new code is written onto every item there (their storage bin) at once.
+    # @param id [String] 
+    # @param update_location_request [UpdateLocationRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [LocationResponse]
+    def update_location(id, update_location_request, opts = {})
+      data, _status_code, _headers = update_location_with_http_info(id, update_location_request, opts)
+      data
+    end
+
+    # Change an inventory location.
+    # Any of &#x60;code&#x60;, &#x60;name&#x60;, &#x60;kind&#x60;, &#x60;capacity&#x60; (null &#x3D; no limit), &#x60;parentId&#x60; (null &#x3D; top level; never inside itself or another store) and &#x60;sortOrder&#x60;. A new code is written onto every item there (their storage bin) at once.
+    # @param id [String] 
+    # @param update_location_request [UpdateLocationRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(LocationResponse, Integer, Hash)>] LocationResponse data, response status code and response headers
+    def update_location_with_http_info(id, update_location_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.update_location ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.update_location"
+      end
+      # verify the required parameter 'update_location_request' is set
+      if @api_client.config.client_side_validation && update_location_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_location_request' when calling InventoryApi.update_location"
+      end
+      # resource path
+      local_var_path = '/v1/locations/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_location_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'LocationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.update_location",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#update_location\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a restock purchase order, send it or close it.
+    # Lines and the supplier change only on a `draft` (409 `restock_order_locked` after); shipping until the first receipt. `status: ordered` sends a draft; `status: closed` finishes any open order, received in part or not at all. 409 `restock_order_closed` once closed.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateRestockOrderRequest] :update_restock_order_request 
+    # @return [CreateRestockOrderResponse]
+    def update_restock_order(id, opts = {})
+      data, _status_code, _headers = update_restock_order_with_http_info(id, opts)
+      data
+    end
+
+    # Update a restock purchase order, send it or close it.
+    # Lines and the supplier change only on a &#x60;draft&#x60; (409 &#x60;restock_order_locked&#x60; after); shipping until the first receipt. &#x60;status: ordered&#x60; sends a draft; &#x60;status: closed&#x60; finishes any open order, received in part or not at all. 409 &#x60;restock_order_closed&#x60; once closed.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [UpdateRestockOrderRequest] :update_restock_order_request 
+    # @return [Array<(CreateRestockOrderResponse, Integer, Hash)>] CreateRestockOrderResponse data, response status code and response headers
+    def update_restock_order_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: InventoryApi.update_restock_order ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling InventoryApi.update_restock_order"
+      end
+      # resource path
+      local_var_path = '/v1/restock-orders/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_restock_order_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateRestockOrderResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"InventoryApi.update_restock_order",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: InventoryApi#update_restock_order\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -3263,7 +3263,7 @@ module Crossly
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CreatorStudioApi.list_creator_reviews ...'
       end
-      allowable_values = ["item", "interactive", "classic_game", "card_game", "model", "toolbox"]
+      allowable_values = ["item", "interactive", "classic_game", "card_game", "model", "toolbox", "notification", "game_media"]
       if @api_client.config.client_side_validation && opts[:'kind'] && !allowable_values.include?(opts[:'kind'])
         fail ArgumentError, "invalid value for \"kind\", must be one of #{allowable_values}"
       end

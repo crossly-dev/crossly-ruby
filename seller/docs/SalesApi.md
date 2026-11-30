@@ -10,7 +10,7 @@ All URIs are relative to *https://crossly.net/api*
 
 ## create_sale_bulk_delete
 
-> <CreateSaleBulkDeleteResponse> create_sale_bulk_delete(create_listing_by_id_request)
+> <CreateSaleBulkDeleteResponse> create_sale_bulk_delete(create_sale_bulk_delete_request)
 
 Bulk soft-delete sales rows.
 
@@ -26,11 +26,11 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::SalesApi.new
-create_listing_by_id_request = Crossly::CreateListingByIdRequest.new({ids: ['ids_example']}) # CreateListingByIdRequest | 
+create_sale_bulk_delete_request = Crossly::CreateSaleBulkDeleteRequest.new({ids: ['ids_example']}) # CreateSaleBulkDeleteRequest | 
 
 begin
   # Bulk soft-delete sales rows.
-  result = api_instance.create_sale_bulk_delete(create_listing_by_id_request)
+  result = api_instance.create_sale_bulk_delete(create_sale_bulk_delete_request)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling SalesApi->create_sale_bulk_delete: #{e}"
@@ -41,12 +41,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateSaleBulkDeleteResponse>, Integer, Hash)> create_sale_bulk_delete_with_http_info(create_listing_by_id_request)
+> <Array(<CreateSaleBulkDeleteResponse>, Integer, Hash)> create_sale_bulk_delete_with_http_info(create_sale_bulk_delete_request)
 
 ```ruby
 begin
   # Bulk soft-delete sales rows.
-  data, status_code, headers = api_instance.create_sale_bulk_delete_with_http_info(create_listing_by_id_request)
+  data, status_code, headers = api_instance.create_sale_bulk_delete_with_http_info(create_sale_bulk_delete_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CreateSaleBulkDeleteResponse>
@@ -59,7 +59,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **create_listing_by_id_request** | **CreateListingByIdRequest** |  |  |
+| **create_sale_bulk_delete_request** | **CreateSaleBulkDeleteRequest** |  |  |
 
 ### Return type
 

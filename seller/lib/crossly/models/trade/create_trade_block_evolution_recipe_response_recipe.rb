@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -27,11 +27,11 @@ module Crossly
 
     attr_accessor :note
 
+    attr_accessor :merchant_id
+
     attr_accessor :version
 
     attr_accessor :reviewed_at
-
-    attr_accessor :merchant_id
 
     attr_accessor :creator_subject_id
 
@@ -60,9 +60,9 @@ module Crossly
         :'created_at' => :'createdAt',
         :'updated_at' => :'updatedAt',
         :'note' => :'note',
+        :'merchant_id' => :'merchantId',
         :'version' => :'version',
         :'reviewed_at' => :'reviewedAt',
-        :'merchant_id' => :'merchantId',
         :'creator_subject_id' => :'creatorSubjectId',
         :'output_cosmetic_id' => :'outputCosmeticId',
         :'input_a_variant_id' => :'inputAVariantId',
@@ -89,9 +89,9 @@ module Crossly
         :'created_at' => :'Time',
         :'updated_at' => :'Time',
         :'note' => :'String',
+        :'merchant_id' => :'String',
         :'version' => :'Float',
         :'reviewed_at' => :'Time',
-        :'merchant_id' => :'String',
         :'creator_subject_id' => :'String',
         :'output_cosmetic_id' => :'String',
         :'input_a_variant_id' => :'String',
@@ -157,16 +157,16 @@ module Crossly
         self.note = attributes[:'note']
       end
 
+      if attributes.key?(:'merchant_id')
+        self.merchant_id = attributes[:'merchant_id']
+      end
+
       if attributes.key?(:'version')
         self.version = attributes[:'version']
       end
 
       if attributes.key?(:'reviewed_at')
         self.reviewed_at = attributes[:'reviewed_at']
-      end
-
-      if attributes.key?(:'merchant_id')
-        self.merchant_id = attributes[:'merchant_id']
       end
 
       if attributes.key?(:'creator_subject_id')
@@ -230,12 +230,12 @@ module Crossly
         invalid_properties.push('invalid value for "updated_at", updated_at cannot be nil.')
       end
 
-      if @version.nil?
-        invalid_properties.push('invalid value for "version", version cannot be nil.')
-      end
-
       if @merchant_id.nil?
         invalid_properties.push('invalid value for "merchant_id", merchant_id cannot be nil.')
+      end
+
+      if @version.nil?
+        invalid_properties.push('invalid value for "version", version cannot be nil.')
       end
 
       if @creator_subject_id.nil?
@@ -261,8 +261,8 @@ module Crossly
       return false if @active.nil?
       return false if @created_at.nil?
       return false if @updated_at.nil?
-      return false if @version.nil?
       return false if @merchant_id.nil?
+      return false if @version.nil?
       return false if @creator_subject_id.nil?
       return false if @output_cosmetic_id.nil?
       return false if @input_a_variant_id.nil?
@@ -280,9 +280,9 @@ module Crossly
           created_at == o.created_at &&
           updated_at == o.updated_at &&
           note == o.note &&
+          merchant_id == o.merchant_id &&
           version == o.version &&
           reviewed_at == o.reviewed_at &&
-          merchant_id == o.merchant_id &&
           creator_subject_id == o.creator_subject_id &&
           output_cosmetic_id == o.output_cosmetic_id &&
           input_a_variant_id == o.input_a_variant_id &&
@@ -303,7 +303,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, active, created_at, updated_at, note, version, reviewed_at, merchant_id, creator_subject_id, output_cosmetic_id, input_a_variant_id, input_a_condition, input_a_grade_key, input_b_variant_id, input_b_condition, input_b_grade_key, frozen_at].hash
+      [id, name, active, created_at, updated_at, note, merchant_id, version, reviewed_at, creator_subject_id, output_cosmetic_id, input_a_variant_id, input_a_condition, input_a_grade_key, input_b_variant_id, input_b_condition, input_b_grade_key, frozen_at].hash
     end
 
     # Builds the object from hash

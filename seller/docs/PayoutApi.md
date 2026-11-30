@@ -291,7 +291,7 @@ This endpoint does not need any parameter.
 
 ## get_payout_estimate
 
-> <GetPayoutEstimateResponse> get_payout_estimate
+> <GetPayoutEstimateResponse> get_payout_estimate(platform, price_cents, opts)
 
 What one platform nets at a given price, after fees and shipping.
 
@@ -307,10 +307,17 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::PayoutApi.new
+platform = 'platform_example' # String | The platform id (e.g. ebay, poshmark).
+price_cents = 8.14 # Float | The sale price, in cents.
+opts = {
+  shipping_cents: 8.14, # Float | Shipping charged or paid, in cents.
+  shipping_paid_by: 'buyer', # String | 
+  weight_oz: 8.14 # Float | Package weight in ounces, for platforms whose label cost depends on it.
+}
 
 begin
   # What one platform nets at a given price, after fees and shipping.
-  result = api_instance.get_payout_estimate
+  result = api_instance.get_payout_estimate(platform, price_cents, opts)
   p result
 rescue Crossly::ApiError => e
   puts "Error when calling PayoutApi->get_payout_estimate: #{e}"
@@ -321,12 +328,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<GetPayoutEstimateResponse>, Integer, Hash)> get_payout_estimate_with_http_info
+> <Array(<GetPayoutEstimateResponse>, Integer, Hash)> get_payout_estimate_with_http_info(platform, price_cents, opts)
 
 ```ruby
 begin
   # What one platform nets at a given price, after fees and shipping.
-  data, status_code, headers = api_instance.get_payout_estimate_with_http_info
+  data, status_code, headers = api_instance.get_payout_estimate_with_http_info(platform, price_cents, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <GetPayoutEstimateResponse>
@@ -337,7 +344,13 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** | The platform id (e.g. ebay, poshmark). |  |
+| **price_cents** | **Float** | The sale price, in cents. |  |
+| **shipping_cents** | **Float** | Shipping charged or paid, in cents. | [optional] |
+| **shipping_paid_by** | **String** |  | [optional] |
+| **weight_oz** | **Float** | Package weight in ounces, for platforms whose label cost depends on it. | [optional] |
 
 ### Return type
 

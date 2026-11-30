@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -79,6 +79,8 @@ module Crossly
 
     attr_accessor :grading
 
+    attr_accessor :first_listed_at
+
     attr_accessor :price_floor_cents
 
     attr_accessor :floor_is_net
@@ -143,6 +145,8 @@ module Crossly
 
     attr_accessor :duplicate_of_listing_id
 
+    attr_accessor :duplicated_from_id
+
     attr_accessor :client_draft_id
 
     attr_accessor :attributed_oauth_app_id
@@ -150,6 +154,10 @@ module Crossly
     attr_accessor :attributed_grant_id
 
     attr_accessor :quota_bucket
+
+    attr_accessor :last_price_change_at
+
+    attr_accessor :quality_score
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -208,6 +216,7 @@ module Crossly
         :'tags' => :'tags',
         :'grade_key' => :'gradeKey',
         :'grading' => :'grading',
+        :'first_listed_at' => :'firstListedAt',
         :'price_floor_cents' => :'priceFloorCents',
         :'floor_is_net' => :'floorIsNet',
         :'weight_lb' => :'weightLb',
@@ -240,10 +249,13 @@ module Crossly
         :'sold_at' => :'soldAt',
         :'ebay_attributes_enriched_at' => :'ebayAttributesEnrichedAt',
         :'duplicate_of_listing_id' => :'duplicateOfListingId',
+        :'duplicated_from_id' => :'duplicatedFromId',
         :'client_draft_id' => :'clientDraftId',
         :'attributed_oauth_app_id' => :'attributedOauthAppId',
         :'attributed_grant_id' => :'attributedGrantId',
-        :'quota_bucket' => :'quotaBucket'
+        :'quota_bucket' => :'quotaBucket',
+        :'last_price_change_at' => :'lastPriceChangeAt',
+        :'quality_score' => :'qualityScore'
       }
     end
 
@@ -287,6 +299,7 @@ module Crossly
         :'tags' => :'Array<String>',
         :'grade_key' => :'String',
         :'grading' => :'CreateBulkBatchItemResponseGrading',
+        :'first_listed_at' => :'Time',
         :'price_floor_cents' => :'Float',
         :'floor_is_net' => :'Boolean',
         :'weight_lb' => :'String',
@@ -319,10 +332,13 @@ module Crossly
         :'sold_at' => :'Time',
         :'ebay_attributes_enriched_at' => :'Time',
         :'duplicate_of_listing_id' => :'String',
+        :'duplicated_from_id' => :'String',
         :'client_draft_id' => :'String',
         :'attributed_oauth_app_id' => :'String',
         :'attributed_grant_id' => :'String',
-        :'quota_bucket' => :'String'
+        :'quota_bucket' => :'String',
+        :'last_price_change_at' => :'Time',
+        :'quality_score' => :'Float'
       }
     end
 
@@ -348,6 +364,7 @@ module Crossly
         :'video_url',
         :'grade_key',
         :'grading',
+        :'first_listed_at',
         :'price_floor_cents',
         :'weight_lb',
         :'weight_oz',
@@ -368,10 +385,13 @@ module Crossly
         :'sold_at',
         :'ebay_attributes_enriched_at',
         :'duplicate_of_listing_id',
+        :'duplicated_from_id',
         :'client_draft_id',
         :'attributed_oauth_app_id',
         :'attributed_grant_id',
-        :'quota_bucket'
+        :'quota_bucket',
+        :'last_price_change_at',
+        :'quality_score'
       ])
     end
 
@@ -526,6 +546,10 @@ module Crossly
         self.grading = attributes[:'grading']
       end
 
+      if attributes.key?(:'first_listed_at')
+        self.first_listed_at = attributes[:'first_listed_at']
+      end
+
       if attributes.key?(:'price_floor_cents')
         self.price_floor_cents = attributes[:'price_floor_cents']
       end
@@ -672,6 +696,10 @@ module Crossly
         self.duplicate_of_listing_id = attributes[:'duplicate_of_listing_id']
       end
 
+      if attributes.key?(:'duplicated_from_id')
+        self.duplicated_from_id = attributes[:'duplicated_from_id']
+      end
+
       if attributes.key?(:'client_draft_id')
         self.client_draft_id = attributes[:'client_draft_id']
       end
@@ -686,6 +714,14 @@ module Crossly
 
       if attributes.key?(:'quota_bucket')
         self.quota_bucket = attributes[:'quota_bucket']
+      end
+
+      if attributes.key?(:'last_price_change_at')
+        self.last_price_change_at = attributes[:'last_price_change_at']
+      end
+
+      if attributes.key?(:'quality_score')
+        self.quality_score = attributes[:'quality_score']
       end
     end
 
@@ -876,6 +912,7 @@ module Crossly
           tags == o.tags &&
           grade_key == o.grade_key &&
           grading == o.grading &&
+          first_listed_at == o.first_listed_at &&
           price_floor_cents == o.price_floor_cents &&
           floor_is_net == o.floor_is_net &&
           weight_lb == o.weight_lb &&
@@ -908,10 +945,13 @@ module Crossly
           sold_at == o.sold_at &&
           ebay_attributes_enriched_at == o.ebay_attributes_enriched_at &&
           duplicate_of_listing_id == o.duplicate_of_listing_id &&
+          duplicated_from_id == o.duplicated_from_id &&
           client_draft_id == o.client_draft_id &&
           attributed_oauth_app_id == o.attributed_oauth_app_id &&
           attributed_grant_id == o.attributed_grant_id &&
-          quota_bucket == o.quota_bucket
+          quota_bucket == o.quota_bucket &&
+          last_price_change_at == o.last_price_change_at &&
+          quality_score == o.quality_score
     end
 
     # @see the `==` method
@@ -923,7 +963,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [ai_media, ai_media_detected, platform_listings, id, brand, name, created_at, updated_at, user_id, description, status, currency, storefront_id, source, images, sku, quantity, quantity_available, condition, size, material, style, pattern, department, gender, item_type, size_system, color, video_url, tags, grade_key, grading, price_floor_cents, floor_is_net, weight_lb, weight_oz, dimension_lin, dimension_win, dimension_hin, assignee_member_id, title, description_html, price, ai_media_urls, ai_media_declared, ai_media_detected_urls, is_digital, publish_at, scheduled_platforms, parent_listing_id, group_kind, is_bundle, automation_assigned_rule_ids, automation_blocked_rule_ids, automation_assigned_chain_ids, automation_blocked_chain_ids, workflow_blocked_ids, workflow_assigned_ids, hs_code, country_of_origin, delisted_at, sold_at, ebay_attributes_enriched_at, duplicate_of_listing_id, client_draft_id, attributed_oauth_app_id, attributed_grant_id, quota_bucket].hash
+      [ai_media, ai_media_detected, platform_listings, id, brand, name, created_at, updated_at, user_id, description, status, currency, storefront_id, source, images, sku, quantity, quantity_available, condition, size, material, style, pattern, department, gender, item_type, size_system, color, video_url, tags, grade_key, grading, first_listed_at, price_floor_cents, floor_is_net, weight_lb, weight_oz, dimension_lin, dimension_win, dimension_hin, assignee_member_id, title, description_html, price, ai_media_urls, ai_media_declared, ai_media_detected_urls, is_digital, publish_at, scheduled_platforms, parent_listing_id, group_kind, is_bundle, automation_assigned_rule_ids, automation_blocked_rule_ids, automation_assigned_chain_ids, automation_blocked_chain_ids, workflow_blocked_ids, workflow_assigned_ids, hs_code, country_of_origin, delisted_at, sold_at, ebay_attributes_enriched_at, duplicate_of_listing_id, duplicated_from_id, client_draft_id, attributed_oauth_app_id, attributed_grant_id, quota_bucket, last_price_change_at, quality_score].hash
     end
 
     # Builds the object from hash

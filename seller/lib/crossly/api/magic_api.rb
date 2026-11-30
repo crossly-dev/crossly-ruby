@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -655,25 +655,25 @@ module Crossly
     end
 
     # Set the Magic List automated-matching mode (off | auto | review_all).
-    # @param update_magic_auto_setting_request [UpdateMagicAutoSettingRequest] 
+    # @param get_magic_auto_setting_response [GetMagicAutoSettingResponse] 
     # @param [Hash] opts the optional parameters
     # @return [GetMagicAutoSettingResponse]
-    def update_magic_auto_setting(update_magic_auto_setting_request, opts = {})
-      data, _status_code, _headers = update_magic_auto_setting_with_http_info(update_magic_auto_setting_request, opts)
+    def update_magic_auto_setting(get_magic_auto_setting_response, opts = {})
+      data, _status_code, _headers = update_magic_auto_setting_with_http_info(get_magic_auto_setting_response, opts)
       data
     end
 
     # Set the Magic List automated-matching mode (off | auto | review_all).
-    # @param update_magic_auto_setting_request [UpdateMagicAutoSettingRequest] 
+    # @param get_magic_auto_setting_response [GetMagicAutoSettingResponse] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetMagicAutoSettingResponse, Integer, Hash)>] GetMagicAutoSettingResponse data, response status code and response headers
-    def update_magic_auto_setting_with_http_info(update_magic_auto_setting_request, opts = {})
+    def update_magic_auto_setting_with_http_info(get_magic_auto_setting_response, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: MagicApi.update_magic_auto_setting ...'
       end
-      # verify the required parameter 'update_magic_auto_setting_request' is set
-      if @api_client.config.client_side_validation && update_magic_auto_setting_request.nil?
-        fail ArgumentError, "Missing the required parameter 'update_magic_auto_setting_request' when calling MagicApi.update_magic_auto_setting"
+      # verify the required parameter 'get_magic_auto_setting_response' is set
+      if @api_client.config.client_side_validation && get_magic_auto_setting_response.nil?
+        fail ArgumentError, "Missing the required parameter 'get_magic_auto_setting_response' when calling MagicApi.update_magic_auto_setting"
       end
       # resource path
       local_var_path = '/v1/magic/auto/settings'
@@ -695,7 +695,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_magic_auto_setting_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(get_magic_auto_setting_response)
 
       # return_type
       return_type = opts[:debug_return_type] || 'GetMagicAutoSettingResponse'

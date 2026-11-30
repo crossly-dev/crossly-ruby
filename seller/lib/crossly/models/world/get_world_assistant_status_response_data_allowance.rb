@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -176,7 +176,7 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @ok.nil?
-      reason_validator = EnumAttributeValidator.new('String', ["monthly", "plan", "daily"])
+      reason_validator = EnumAttributeValidator.new('String', ["daily", "monthly", "plan"])
       return false unless reason_validator.valid?(@reason)
       return false if @requests_per_day.nil?
       return false if @remaining_today.nil?
@@ -188,7 +188,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] reason Object to be assigned
     def reason=(reason)
-      validator = EnumAttributeValidator.new('String', ["monthly", "plan", "daily"])
+      validator = EnumAttributeValidator.new('String', ["daily", "monthly", "plan"])
       unless validator.valid?(reason)
         fail ArgumentError, "invalid value for \"reason\", must be one of #{validator.allowable_values}."
       end

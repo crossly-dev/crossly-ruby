@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -1379,7 +1379,7 @@ module Crossly
     # Switch a buyer's account terms off. Invoices already issued are unaffected.
     # @param buyer_user_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_wholesale_buyer_term(buyer_user_id, opts = {})
       data, _status_code, _headers = delete_wholesale_buyer_term_with_http_info(buyer_user_id, opts)
       data
@@ -1388,7 +1388,7 @@ module Crossly
     # Switch a buyer&#39;s account terms off. Invoices already issued are unaffected.
     # @param buyer_user_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_wholesale_buyer_term_with_http_info(buyer_user_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: WholesaleApi.delete_wholesale_buyer_term ...'
@@ -1415,7 +1415,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -1440,7 +1440,7 @@ module Crossly
     # Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_wholesale_catalog(id, opts = {})
       data, _status_code, _headers = delete_wholesale_catalog_with_http_info(id, opts)
       data
@@ -1449,7 +1449,7 @@ module Crossly
     # Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_wholesale_catalog_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: WholesaleApi.delete_wholesale_catalog ...'
@@ -1476,7 +1476,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -1569,7 +1569,7 @@ module Crossly
     # @param id [String] 
     # @param platform_listing_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_wholesale_catalog_item(id, platform_listing_id, opts = {})
       data, _status_code, _headers = delete_wholesale_catalog_item_with_http_info(id, platform_listing_id, opts)
       data
@@ -1579,7 +1579,7 @@ module Crossly
     # @param id [String] 
     # @param platform_listing_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_wholesale_catalog_item_with_http_info(id, platform_listing_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: WholesaleApi.delete_wholesale_catalog_item ...'
@@ -1610,7 +1610,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -1635,7 +1635,7 @@ module Crossly
     # Delete a customer group. Its members keep any other group or account rate.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_wholesale_group(id, opts = {})
       data, _status_code, _headers = delete_wholesale_group_with_http_info(id, opts)
       data
@@ -1644,7 +1644,7 @@ module Crossly
     # Delete a customer group. Its members keep any other group or account rate.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_wholesale_group_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: WholesaleApi.delete_wholesale_group ...'
@@ -1671,7 +1671,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -1697,7 +1697,7 @@ module Crossly
     # @param id [String] 
     # @param buyer_user_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_wholesale_group_member(id, buyer_user_id, opts = {})
       data, _status_code, _headers = delete_wholesale_group_member_with_http_info(id, buyer_user_id, opts)
       data
@@ -1707,7 +1707,7 @@ module Crossly
     # @param id [String] 
     # @param buyer_user_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_wholesale_group_member_with_http_info(id, buyer_user_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: WholesaleApi.delete_wholesale_group_member ...'
@@ -1738,7 +1738,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -2719,7 +2719,7 @@ module Crossly
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: WholesaleApi.list_wholesale_invoices ...'
       end
-      allowable_values = ["partial", "open", "void", "paid", "overdue", "unpaid", "written_off"]
+      allowable_values = ["partial", "open", "void", "paid", "written_off", "overdue", "unpaid"]
       if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
         fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
       end
@@ -3202,7 +3202,7 @@ module Crossly
     # @param platform_listing_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [UpdateWholesaleCatalogItemByPlatformListingIdRequest] :update_wholesale_catalog_item_by_platform_listing_id_request 
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def update_wholesale_catalog_item_by_platform_listing_id(id, platform_listing_id, opts = {})
       data, _status_code, _headers = update_wholesale_catalog_item_by_platform_listing_id_with_http_info(id, platform_listing_id, opts)
       data
@@ -3213,7 +3213,7 @@ module Crossly
     # @param platform_listing_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [UpdateWholesaleCatalogItemByPlatformListingIdRequest] :update_wholesale_catalog_item_by_platform_listing_id_request 
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def update_wholesale_catalog_item_by_platform_listing_id_with_http_info(id, platform_listing_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: WholesaleApi.update_wholesale_catalog_item_by_platform_listing_id ...'
@@ -3249,7 +3249,7 @@ module Crossly
       post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_wholesale_catalog_item_by_platform_listing_id_request'])
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -3274,7 +3274,7 @@ module Crossly
     # Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @option opts [UpdateLiveStreamLineupRequest] :update_live_stream_lineup_request 
+    # @option opts [CreateSponsoredAdBoostRemoveRequest] :create_sponsored_ad_boost_remove_request 
     # @return [ListWholesaleCatalogItemsResponse]
     def update_wholesale_catalog_item_order(id, opts = {})
       data, _status_code, _headers = update_wholesale_catalog_item_order_with_http_info(id, opts)
@@ -3284,7 +3284,7 @@ module Crossly
     # Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @option opts [UpdateLiveStreamLineupRequest] :update_live_stream_lineup_request 
+    # @option opts [CreateSponsoredAdBoostRemoveRequest] :create_sponsored_ad_boost_remove_request 
     # @return [Array<(ListWholesaleCatalogItemsResponse, Integer, Hash)>] ListWholesaleCatalogItemsResponse data, response status code and response headers
     def update_wholesale_catalog_item_order_with_http_info(id, opts = {})
       if @api_client.config.debugging
@@ -3314,7 +3314,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_live_stream_lineup_request'])
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_sponsored_ad_boost_remove_request'])
 
       # return_type
       return_type = opts[:debug_return_type] || 'ListWholesaleCatalogItemsResponse'

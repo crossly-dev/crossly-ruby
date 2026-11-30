@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -23,13 +23,13 @@ module Crossly
 
     attr_accessor :storefront_id
 
-    attr_accessor :buyer_user_id
-
-    attr_accessor :price_cents
-
     attr_accessor :seller_user_id
 
     attr_accessor :closed_at
+
+    attr_accessor :buyer_user_id
+
+    attr_accessor :price_cents
 
     attr_accessor :deed_id
 
@@ -40,10 +40,10 @@ module Crossly
         :'created_at' => :'createdAt',
         :'status' => :'status',
         :'storefront_id' => :'storefrontId',
-        :'buyer_user_id' => :'buyerUserId',
-        :'price_cents' => :'priceCents',
         :'seller_user_id' => :'sellerUserId',
         :'closed_at' => :'closedAt',
+        :'buyer_user_id' => :'buyerUserId',
+        :'price_cents' => :'priceCents',
         :'deed_id' => :'deedId'
       }
     end
@@ -60,10 +60,10 @@ module Crossly
         :'created_at' => :'Time',
         :'status' => :'String',
         :'storefront_id' => :'String',
-        :'buyer_user_id' => :'String',
-        :'price_cents' => :'Float',
         :'seller_user_id' => :'String',
         :'closed_at' => :'Time',
+        :'buyer_user_id' => :'String',
+        :'price_cents' => :'Float',
         :'deed_id' => :'String'
       }
     end
@@ -72,8 +72,8 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'storefront_id',
-        :'buyer_user_id',
         :'closed_at',
+        :'buyer_user_id',
       ])
     end
 
@@ -108,20 +108,20 @@ module Crossly
         self.storefront_id = attributes[:'storefront_id']
       end
 
-      if attributes.key?(:'buyer_user_id')
-        self.buyer_user_id = attributes[:'buyer_user_id']
-      end
-
-      if attributes.key?(:'price_cents')
-        self.price_cents = attributes[:'price_cents']
-      end
-
       if attributes.key?(:'seller_user_id')
         self.seller_user_id = attributes[:'seller_user_id']
       end
 
       if attributes.key?(:'closed_at')
         self.closed_at = attributes[:'closed_at']
+      end
+
+      if attributes.key?(:'buyer_user_id')
+        self.buyer_user_id = attributes[:'buyer_user_id']
+      end
+
+      if attributes.key?(:'price_cents')
+        self.price_cents = attributes[:'price_cents']
       end
 
       if attributes.key?(:'deed_id')
@@ -145,12 +145,12 @@ module Crossly
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
-      if @price_cents.nil?
-        invalid_properties.push('invalid value for "price_cents", price_cents cannot be nil.')
-      end
-
       if @seller_user_id.nil?
         invalid_properties.push('invalid value for "seller_user_id", seller_user_id cannot be nil.')
+      end
+
+      if @price_cents.nil?
+        invalid_properties.push('invalid value for "price_cents", price_cents cannot be nil.')
       end
 
       if @deed_id.nil?
@@ -166,8 +166,8 @@ module Crossly
       return false if @id.nil?
       return false if @created_at.nil?
       return false if @status.nil?
-      return false if @price_cents.nil?
       return false if @seller_user_id.nil?
+      return false if @price_cents.nil?
       return false if @deed_id.nil?
       true
     end
@@ -181,10 +181,10 @@ module Crossly
           created_at == o.created_at &&
           status == o.status &&
           storefront_id == o.storefront_id &&
-          buyer_user_id == o.buyer_user_id &&
-          price_cents == o.price_cents &&
           seller_user_id == o.seller_user_id &&
           closed_at == o.closed_at &&
+          buyer_user_id == o.buyer_user_id &&
+          price_cents == o.price_cents &&
           deed_id == o.deed_id
     end
 
@@ -197,7 +197,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, status, storefront_id, buyer_user_id, price_cents, seller_user_id, closed_at, deed_id].hash
+      [id, created_at, status, storefront_id, seller_user_id, closed_at, buyer_user_id, price_cents, deed_id].hash
     end
 
     # Builds the object from hash

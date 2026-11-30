@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -152,6 +152,72 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+    # @param create_order_bulk_cancel_request [CreateOrderBulkCancelRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateOrderBulkCancelResponse]
+    def create_order_bulk_cancel(create_order_bulk_cancel_request, opts = {})
+      data, _status_code, _headers = create_order_bulk_cancel_with_http_info(create_order_bulk_cancel_request, opts)
+      data
+    end
+
+    # Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+    # @param create_order_bulk_cancel_request [CreateOrderBulkCancelRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateOrderBulkCancelResponse, Integer, Hash)>] CreateOrderBulkCancelResponse data, response status code and response headers
+    def create_order_bulk_cancel_with_http_info(create_order_bulk_cancel_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.create_order_bulk_cancel ...'
+      end
+      # verify the required parameter 'create_order_bulk_cancel_request' is set
+      if @api_client.config.client_side_validation && create_order_bulk_cancel_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_order_bulk_cancel_request' when calling OrdersApi.create_order_bulk_cancel"
+      end
+      # resource path
+      local_var_path = '/v1/orders/bulk-cancel'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_order_bulk_cancel_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateOrderBulkCancelResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.create_order_bulk_cancel",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#create_order_bulk_cancel\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Bulk soft- or hard-delete orders by id.
     # @param create_order_bulk_delete_request [CreateOrderBulkDeleteRequest] 
     # @param [Hash] opts the optional parameters
@@ -248,7 +314,7 @@ module Crossly
       # header parameters
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      header_params['Accept'] = @api_client.select_header_accept(['text/csv', 'application/json'])
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -280,6 +346,138 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OrdersApi#create_order_bulk_export\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+    # @param create_order_bulk_export_request [CreateOrderBulkExportRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateOrderBulkMarkCompletedResponse]
+    def create_order_bulk_mark_completed(create_order_bulk_export_request, opts = {})
+      data, _status_code, _headers = create_order_bulk_mark_completed_with_http_info(create_order_bulk_export_request, opts)
+      data
+    end
+
+    # Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+    # @param create_order_bulk_export_request [CreateOrderBulkExportRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateOrderBulkMarkCompletedResponse, Integer, Hash)>] CreateOrderBulkMarkCompletedResponse data, response status code and response headers
+    def create_order_bulk_mark_completed_with_http_info(create_order_bulk_export_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.create_order_bulk_mark_completed ...'
+      end
+      # verify the required parameter 'create_order_bulk_export_request' is set
+      if @api_client.config.client_side_validation && create_order_bulk_export_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_order_bulk_export_request' when calling OrdersApi.create_order_bulk_mark_completed"
+      end
+      # resource path
+      local_var_path = '/v1/orders/bulk-mark-completed'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_order_bulk_export_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateOrderBulkMarkCompletedResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.create_order_bulk_mark_completed",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#create_order_bulk_mark_completed\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+    # @param create_order_bulk_export_request [CreateOrderBulkExportRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateOrderBulkMarkCompletedResponse]
+    def create_order_bulk_mark_delivered(create_order_bulk_export_request, opts = {})
+      data, _status_code, _headers = create_order_bulk_mark_delivered_with_http_info(create_order_bulk_export_request, opts)
+      data
+    end
+
+    # Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+    # @param create_order_bulk_export_request [CreateOrderBulkExportRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateOrderBulkMarkCompletedResponse, Integer, Hash)>] CreateOrderBulkMarkCompletedResponse data, response status code and response headers
+    def create_order_bulk_mark_delivered_with_http_info(create_order_bulk_export_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.create_order_bulk_mark_delivered ...'
+      end
+      # verify the required parameter 'create_order_bulk_export_request' is set
+      if @api_client.config.client_side_validation && create_order_bulk_export_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_order_bulk_export_request' when calling OrdersApi.create_order_bulk_mark_delivered"
+      end
+      # resource path
+      local_var_path = '/v1/orders/bulk-mark-delivered'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_order_bulk_export_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateOrderBulkMarkCompletedResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.create_order_bulk_mark_delivered",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#create_order_bulk_mark_delivered\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -416,6 +614,72 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
+    # @param create_order_bulk_message_request [CreateOrderBulkMessageRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateOrderBulkMessageResponse]
+    def create_order_bulk_message(create_order_bulk_message_request, opts = {})
+      data, _status_code, _headers = create_order_bulk_message_with_http_info(create_order_bulk_message_request, opts)
+      data
+    end
+
+    # Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order&#39;s channel or its existing conversation. Per-order results.
+    # @param create_order_bulk_message_request [CreateOrderBulkMessageRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateOrderBulkMessageResponse, Integer, Hash)>] CreateOrderBulkMessageResponse data, response status code and response headers
+    def create_order_bulk_message_with_http_info(create_order_bulk_message_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.create_order_bulk_message ...'
+      end
+      # verify the required parameter 'create_order_bulk_message_request' is set
+      if @api_client.config.client_side_validation && create_order_bulk_message_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_order_bulk_message_request' when calling OrdersApi.create_order_bulk_message"
+      end
+      # resource path
+      local_var_path = '/v1/orders/bulk-message'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_order_bulk_message_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateOrderBulkMessageResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.create_order_bulk_message",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#create_order_bulk_message\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Bulk packing slips PDF.
     # @param create_order_bulk_export_request [CreateOrderBulkExportRequest] 
     # @param [Hash] opts the optional parameters
@@ -478,6 +742,72 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OrdersApi#create_order_bulk_packing_slip\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+    # @param create_order_bulk_reprint_label_request [CreateOrderBulkReprintLabelRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [File]
+    def create_order_bulk_reprint_label(create_order_bulk_reprint_label_request, opts = {})
+      data, _status_code, _headers = create_order_bulk_reprint_label_with_http_info(create_order_bulk_reprint_label_request, opts)
+      data
+    end
+
+    # One PDF of the selected orders&#39; existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+    # @param create_order_bulk_reprint_label_request [CreateOrderBulkReprintLabelRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
+    def create_order_bulk_reprint_label_with_http_info(create_order_bulk_reprint_label_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.create_order_bulk_reprint_label ...'
+      end
+      # verify the required parameter 'create_order_bulk_reprint_label_request' is set
+      if @api_client.config.client_side_validation && create_order_bulk_reprint_label_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_order_bulk_reprint_label_request' when calling OrdersApi.create_order_bulk_reprint_label"
+      end
+      # resource path
+      local_var_path = '/v1/orders/bulk-reprint-labels'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/pdf', 'application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_order_bulk_reprint_label_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'File'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.create_order_bulk_reprint_label",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#create_order_bulk_reprint_label\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -546,6 +876,74 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OrdersApi#create_order_cancel\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateOrderCancelRequestRespondRequest] :create_order_cancel_request_respond_request 
+    # @return [CreateOrderCancelRequestRespondResponse]
+    def create_order_cancel_request_respond(id, opts = {})
+      data, _status_code, _headers = create_order_cancel_request_respond_with_http_info(id, opts)
+      data
+    end
+
+    # Approve or decline the buyer&#39;s cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateOrderCancelRequestRespondRequest] :create_order_cancel_request_respond_request 
+    # @return [Array<(CreateOrderCancelRequestRespondResponse, Integer, Hash)>] CreateOrderCancelRequestRespondResponse data, response status code and response headers
+    def create_order_cancel_request_respond_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.create_order_cancel_request_respond ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling OrdersApi.create_order_cancel_request_respond"
+      end
+      # resource path
+      local_var_path = '/v1/orders/{id}/cancel-request/respond'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_order_cancel_request_respond_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateOrderCancelRequestRespondResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.create_order_cancel_request_respond",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#create_order_cancel_request_respond\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1179,7 +1577,7 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+    # Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [CreateOrderPackScanRequest] :create_order_pack_scan_request 
@@ -1189,7 +1587,7 @@ module Crossly
       data
     end
 
-    # Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+    # Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [CreateOrderPackScanRequest] :create_order_pack_scan_request 
@@ -1748,6 +2146,7 @@ module Crossly
     end
 
     # Crossly Shipping rate quote for an order.
+    # Optional add-ons, priced into every quoted rate and carried by the label bought from one: `insurance` ({ amountCents }, null = none), `signature` (none | standard | adult) and, for a label that crosses a border, `customs` ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
     # @param id [String] 
     # @param create_order_rate_request [CreateOrderRateRequest] 
     # @param [Hash] opts the optional parameters
@@ -1758,6 +2157,7 @@ module Crossly
     end
 
     # Crossly Shipping rate quote for an order.
+    # Optional add-ons, priced into every quoted rate and carried by the label bought from one: &#x60;insurance&#x60; ({ amountCents }, null &#x3D; none), &#x60;signature&#x60; (none | standard | adult) and, for a label that crosses a border, &#x60;customs&#x60; ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
     # @param id [String] 
     # @param create_order_rate_request [CreateOrderRateRequest] 
     # @param [Hash] opts the optional parameters
@@ -2087,6 +2487,74 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OrdersApi#create_order_scan_form\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+    # @param key [String] The group key from GET /v1/orders/ship-groups (a-… or b-…).
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateOrderShipGroupLabelRequest] :create_order_ship_group_label_request 
+    # @return [CreateOrderShipGroupLabelResponse]
+    def create_order_ship_group_label(key, opts = {})
+      data, _status_code, _headers = create_order_ship_group_label_with_http_info(key, opts)
+      data
+    end
+
+    # Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member&#39;s marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+    # @param key [String] The group key from GET /v1/orders/ship-groups (a-… or b-…).
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateOrderShipGroupLabelRequest] :create_order_ship_group_label_request 
+    # @return [Array<(CreateOrderShipGroupLabelResponse, Integer, Hash)>] CreateOrderShipGroupLabelResponse data, response status code and response headers
+    def create_order_ship_group_label_with_http_info(key, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.create_order_ship_group_label ...'
+      end
+      # verify the required parameter 'key' is set
+      if @api_client.config.client_side_validation && key.nil?
+        fail ArgumentError, "Missing the required parameter 'key' when calling OrdersApi.create_order_ship_group_label"
+      end
+      # resource path
+      local_var_path = '/v1/orders/ship-groups/{key}/label'.sub('{' + 'key' + '}', CGI.escape(key.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_order_ship_group_label_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateOrderShipGroupLabelResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.create_order_ship_group_label",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#create_order_ship_group_label\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -3334,6 +3802,67 @@ module Crossly
       return data, status_code, headers
     end
 
+    # The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetOrderCancelRequestResponse]
+    def get_order_cancel_request(id, opts = {})
+      data, _status_code, _headers = get_order_cancel_request_with_http_info(id, opts)
+      data
+    end
+
+    # The buyer&#39;s cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetOrderCancelRequestResponse, Integer, Hash)>] GetOrderCancelRequestResponse data, response status code and response headers
+    def get_order_cancel_request_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.get_order_cancel_request ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling OrdersApi.get_order_cancel_request"
+      end
+      # resource path
+      local_var_path = '/v1/orders/{id}/cancel-request'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetOrderCancelRequestResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.get_order_cancel_request",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#get_order_cancel_request\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Tab badge counts by status.
     # @param [Hash] opts the optional parameters
     # @return [Hash<String, Float>]
@@ -4271,6 +4800,67 @@ module Crossly
       return data, status_code, headers
     end
 
+    # One ship-together group. 404 once a member shipped or was cancelled.
+    # @param key [String] The group key from GET /v1/orders/ship-groups (a-… or b-…).
+    # @param [Hash] opts the optional parameters
+    # @return [GetOrderShipGroupResponse]
+    def get_order_ship_group(key, opts = {})
+      data, _status_code, _headers = get_order_ship_group_with_http_info(key, opts)
+      data
+    end
+
+    # One ship-together group. 404 once a member shipped or was cancelled.
+    # @param key [String] The group key from GET /v1/orders/ship-groups (a-… or b-…).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetOrderShipGroupResponse, Integer, Hash)>] GetOrderShipGroupResponse data, response status code and response headers
+    def get_order_ship_group_with_http_info(key, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.get_order_ship_group ...'
+      end
+      # verify the required parameter 'key' is set
+      if @api_client.config.client_side_validation && key.nil?
+        fail ArgumentError, "Missing the required parameter 'key' when calling OrdersApi.get_order_ship_group"
+      end
+      # resource path
+      local_var_path = '/v1/orders/ship-groups/{key}'.sub('{' + 'key' + '}', CGI.escape(key.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetOrderShipGroupResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.get_order_ship_group",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#get_order_ship_group\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List the parcels an order shipped in.
     # An order can ship in more than one box: eBay allows a second label, Poshmark sells up to ten additional ones, and a bundle can need two. The order record carries only the PRIMARY parcel, so this is the only place the rest are visible. totalLabelCostCents sums every non-voided parcel — reading label cost off the order understates a multi-parcel order by a whole label.
     # @param id [String] 
@@ -4330,6 +4920,69 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OrdersApi#get_order_shipment\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Insurance, signature and customs starting values for a Crossly Shipping label.
+    # The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetOrderShippingProtectionResponse]
+    def get_order_shipping_protection(id, opts = {})
+      data, _status_code, _headers = get_order_shipping_protection_with_http_info(id, opts)
+      data
+    end
+
+    # Insurance, signature and customs starting values for a Crossly Shipping label.
+    # The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetOrderShippingProtectionResponse, Integer, Hash)>] GetOrderShippingProtectionResponse data, response status code and response headers
+    def get_order_shipping_protection_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.get_order_shipping_protection ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling OrdersApi.get_order_shipping_protection"
+      end
+      # resource path
+      local_var_path = '/v1/orders/{id}/shipping-protection'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetOrderShippingProtectionResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.get_order_shipping_protection",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#get_order_shipping_protection\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -4831,6 +5484,122 @@ module Crossly
       return data, status_code, headers
     end
 
+    # A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListLiveStreamVaultFulfilmentResponse]
+    def list_live_stream_vault_fulfilment(id, opts = {})
+      data, _status_code, _headers = list_live_stream_vault_fulfilment_with_http_info(id, opts)
+      data
+    end
+
+    # A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListLiveStreamVaultFulfilmentResponse, Integer, Hash)>] ListLiveStreamVaultFulfilmentResponse data, response status code and response headers
+    def list_live_stream_vault_fulfilment_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.list_live_stream_vault_fulfilment ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling OrdersApi.list_live_stream_vault_fulfilment"
+      end
+      # resource path
+      local_var_path = '/v1/live-streams/{id}/vault-fulfilment'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListLiveStreamVaultFulfilmentResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.list_live_stream_vault_fulfilment",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#list_live_stream_vault_fulfilment\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Buyer cancel requests still waiting on you, newest first.
+    # @param [Hash] opts the optional parameters
+    # @return [ListOrderCancelRequestsResponse]
+    def list_order_cancel_requests(opts = {})
+      data, _status_code, _headers = list_order_cancel_requests_with_http_info(opts)
+      data
+    end
+
+    # Buyer cancel requests still waiting on you, newest first.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListOrderCancelRequestsResponse, Integer, Hash)>] ListOrderCancelRequestsResponse data, response status code and response headers
+    def list_order_cancel_requests_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.list_order_cancel_requests ...'
+      end
+      # resource path
+      local_var_path = '/v1/orders/cancel-requests'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListOrderCancelRequestsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.list_order_cancel_requests",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#list_order_cancel_requests\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
     # @param [Hash] opts the optional parameters
     # @return [ListOrderPickupReadyResponse]
@@ -5053,6 +5822,61 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OrdersApi#list_order_scan_forms\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+    # @param [Hash] opts the optional parameters
+    # @return [ListOrderShipGroupsResponse]
+    def list_order_ship_groups(opts = {})
+      data, _status_code, _headers = list_order_ship_groups_with_http_info(opts)
+      data
+    end
+
+    # Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListOrderShipGroupsResponse, Integer, Hash)>] ListOrderShipGroupsResponse data, response status code and response headers
+    def list_order_ship_groups_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OrdersApi.list_order_ship_groups ...'
+      end
+      # resource path
+      local_var_path = '/v1/orders/ship-groups'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListOrderShipGroupsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"OrdersApi.list_order_ship_groups",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OrdersApi#list_order_ship_groups\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

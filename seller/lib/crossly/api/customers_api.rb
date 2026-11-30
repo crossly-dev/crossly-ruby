@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -208,6 +208,78 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: CustomersApi#create_customer_refresh_profile\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Make a single-use coupon for a customer (a quick % off, or a copy of one of your codes) and send it in the buyer's thread.
+    # @param handle [String] 
+    # @param create_customer_send_coupon_request [CreateCustomerSendCouponRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateCustomerSendCouponResponse]
+    def create_customer_send_coupon(handle, create_customer_send_coupon_request, opts = {})
+      data, _status_code, _headers = create_customer_send_coupon_with_http_info(handle, create_customer_send_coupon_request, opts)
+      data
+    end
+
+    # Make a single-use coupon for a customer (a quick % off, or a copy of one of your codes) and send it in the buyer&#39;s thread.
+    # @param handle [String] 
+    # @param create_customer_send_coupon_request [CreateCustomerSendCouponRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateCustomerSendCouponResponse, Integer, Hash)>] CreateCustomerSendCouponResponse data, response status code and response headers
+    def create_customer_send_coupon_with_http_info(handle, create_customer_send_coupon_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CustomersApi.create_customer_send_coupon ...'
+      end
+      # verify the required parameter 'handle' is set
+      if @api_client.config.client_side_validation && handle.nil?
+        fail ArgumentError, "Missing the required parameter 'handle' when calling CustomersApi.create_customer_send_coupon"
+      end
+      # verify the required parameter 'create_customer_send_coupon_request' is set
+      if @api_client.config.client_side_validation && create_customer_send_coupon_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_customer_send_coupon_request' when calling CustomersApi.create_customer_send_coupon"
+      end
+      # resource path
+      local_var_path = '/v1/customers/{handle}/send-coupon'.sub('{' + 'handle' + '}', CGI.escape(handle.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_customer_send_coupon_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateCustomerSendCouponResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"CustomersApi.create_customer_send_coupon",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CustomersApi#create_customer_send_coupon\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -732,10 +804,126 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Issue store credit to a buyer who has bought from you: amountCents, reason (goodwill, return, loyalty_reward, gift_card), an optional note and expiry (else the store policy). Idempotency-Key makes a retry issue once.
+    # @param [Hash] opts the optional parameters
+    # @return [CreateStoreCreditResponse]
+    def create_store_credit(opts = {})
+      data, _status_code, _headers = create_store_credit_with_http_info(opts)
+      data
+    end
+
+    # Issue store credit to a buyer who has bought from you: amountCents, reason (goodwill, return, loyalty_reward, gift_card), an optional note and expiry (else the store policy). Idempotency-Key makes a retry issue once.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateStoreCreditResponse, Integer, Hash)>] CreateStoreCreditResponse data, response status code and response headers
+    def create_store_credit_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CustomersApi.create_store_credit ...'
+      end
+      # resource path
+      local_var_path = '/v1/store-credit'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateStoreCreditResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"CustomersApi.create_store_credit",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CustomersApi#create_store_credit\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Adjust a store credit balance up or down (deltaCents, never below 0) with a note. Idempotency-Key makes a retry apply once.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateStoreCreditResponse]
+    def create_store_credit_account_adjust(id, opts = {})
+      data, _status_code, _headers = create_store_credit_account_adjust_with_http_info(id, opts)
+      data
+    end
+
+    # Adjust a store credit balance up or down (deltaCents, never below 0) with a note. Idempotency-Key makes a retry apply once.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateStoreCreditResponse, Integer, Hash)>] CreateStoreCreditResponse data, response status code and response headers
+    def create_store_credit_account_adjust_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CustomersApi.create_store_credit_account_adjust ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling CustomersApi.create_store_credit_account_adjust"
+      end
+      # resource path
+      local_var_path = '/v1/store-credit/accounts/{id}/adjust'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateStoreCreditResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"CustomersApi.create_store_credit_account_adjust",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CustomersApi#create_store_credit_account_adjust\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Take a reward off the shelf. Perks already redeemed stay with their buyers.
     # @param reward_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_loyalty_reward(reward_id, opts = {})
       data, _status_code, _headers = delete_loyalty_reward_with_http_info(reward_id, opts)
       data
@@ -744,7 +932,7 @@ module Crossly
     # Take a reward off the shelf. Perks already redeemed stay with their buyers.
     # @param reward_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_loyalty_reward_with_http_info(reward_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CustomersApi.delete_loyalty_reward ...'
@@ -771,7 +959,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -796,7 +984,7 @@ module Crossly
     # Delete a tier; its members are re-evaluated.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateGroupBuyResponse]
+    # @return [DeleteLiveClipResponse]
     def delete_loyalty_tier(id, opts = {})
       data, _status_code, _headers = delete_loyalty_tier_with_http_info(id, opts)
       data
@@ -805,7 +993,7 @@ module Crossly
     # Delete a tier; its members are re-evaluated.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateGroupBuyResponse, Integer, Hash)>] UpdateGroupBuyResponse data, response status code and response headers
+    # @return [Array<(DeleteLiveClipResponse, Integer, Hash)>] DeleteLiveClipResponse data, response status code and response headers
     def delete_loyalty_tier_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CustomersApi.delete_loyalty_tier ...'
@@ -832,7 +1020,7 @@ module Crossly
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateGroupBuyResponse'
+      return_type = opts[:debug_return_type] || 'DeleteLiveClipResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -972,6 +1160,83 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: CustomersApi#get_customer_note\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The buyer panel for one buyer handle: lifetime orders and spend across platforms, returns, disputes, last order, loyalty tier and points, open offers, notes and VIP / Problem flags.
+    # @param handle [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :platform The platform the buyer is on in this thread / order.
+    # @return [GetCustomerResolveResponse]
+    def get_customer_resolve(handle, opts = {})
+      data, _status_code, _headers = get_customer_resolve_with_http_info(handle, opts)
+      data
+    end
+
+    # The buyer panel for one buyer handle: lifetime orders and spend across platforms, returns, disputes, last order, loyalty tier and points, open offers, notes and VIP / Problem flags.
+    # @param handle [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :platform The platform the buyer is on in this thread / order.
+    # @return [Array<(GetCustomerResolveResponse, Integer, Hash)>] GetCustomerResolveResponse data, response status code and response headers
+    def get_customer_resolve_with_http_info(handle, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CustomersApi.get_customer_resolve ...'
+      end
+      # verify the required parameter 'handle' is set
+      if @api_client.config.client_side_validation && handle.nil?
+        fail ArgumentError, "Missing the required parameter 'handle' when calling CustomersApi.get_customer_resolve"
+      end
+      if @api_client.config.client_side_validation && handle.to_s.length > 200
+        fail ArgumentError, 'invalid value for "handle" when calling CustomersApi.get_customer_resolve, the character length must be smaller than or equal to 200.'
+      end
+
+      if @api_client.config.client_side_validation && handle.to_s.length < 1
+        fail ArgumentError, 'invalid value for "handle" when calling CustomersApi.get_customer_resolve, the character length must be great than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'platform'].nil? && opts[:'platform'].to_s.length > 40
+        fail ArgumentError, 'invalid value for "opts[:"platform"]" when calling CustomersApi.get_customer_resolve, the character length must be smaller than or equal to 40.'
+      end
+
+      # resource path
+      local_var_path = '/v1/customers/resolve'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'handle'] = handle
+      query_params[:'platform'] = opts[:'platform'] if !opts[:'platform'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetCustomerResolveResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"CustomersApi.get_customer_resolve",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CustomersApi#get_customer_resolve\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1208,8 +1473,249 @@ module Crossly
       return data, status_code, headers
     end
 
+    # One buyer’s store credit account with its entry history: issued, spent at checkout, returned on refunds, expired and adjusted.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetStoreCreditAccountResponse]
+    def get_store_credit_account(id, opts = {})
+      data, _status_code, _headers = get_store_credit_account_with_http_info(id, opts)
+      data
+    end
+
+    # One buyer’s store credit account with its entry history: issued, spent at checkout, returned on refunds, expired and adjusted.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetStoreCreditAccountResponse, Integer, Hash)>] GetStoreCreditAccountResponse data, response status code and response headers
+    def get_store_credit_account_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CustomersApi.get_store_credit_account ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling CustomersApi.get_store_credit_account"
+      end
+      # resource path
+      local_var_path = '/v1/store-credit/accounts/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStoreCreditAccountResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"CustomersApi.get_store_credit_account",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CustomersApi#get_store_credit_account\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A customer’s store credit account at your store, or null when they hold none.
+    # @param buyer_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetStoreCreditCustomerResponse]
+    def get_store_credit_customer(buyer_id, opts = {})
+      data, _status_code, _headers = get_store_credit_customer_with_http_info(buyer_id, opts)
+      data
+    end
+
+    # A customer’s store credit account at your store, or null when they hold none.
+    # @param buyer_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetStoreCreditCustomerResponse, Integer, Hash)>] GetStoreCreditCustomerResponse data, response status code and response headers
+    def get_store_credit_customer_with_http_info(buyer_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CustomersApi.get_store_credit_customer ...'
+      end
+      # verify the required parameter 'buyer_id' is set
+      if @api_client.config.client_side_validation && buyer_id.nil?
+        fail ArgumentError, "Missing the required parameter 'buyer_id' when calling CustomersApi.get_store_credit_customer"
+      end
+      # resource path
+      local_var_path = '/v1/store-credit/customers/{buyerId}'.sub('{' + 'buyerId' + '}', CGI.escape(buyer_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStoreCreditCustomerResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"CustomersApi.get_store_credit_customer",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CustomersApi#get_store_credit_customer\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The Crossly buyer behind a customer handle (from your Crossly orders under it) and their store credit account; nulls when the handle has no single Crossly buyer.
+    # @param handle [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetStoreCreditCustomerByHandleResponse]
+    def get_store_credit_customer_by_handle(handle, opts = {})
+      data, _status_code, _headers = get_store_credit_customer_by_handle_with_http_info(handle, opts)
+      data
+    end
+
+    # The Crossly buyer behind a customer handle (from your Crossly orders under it) and their store credit account; nulls when the handle has no single Crossly buyer.
+    # @param handle [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetStoreCreditCustomerByHandleResponse, Integer, Hash)>] GetStoreCreditCustomerByHandleResponse data, response status code and response headers
+    def get_store_credit_customer_by_handle_with_http_info(handle, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CustomersApi.get_store_credit_customer_by_handle ...'
+      end
+      # verify the required parameter 'handle' is set
+      if @api_client.config.client_side_validation && handle.nil?
+        fail ArgumentError, "Missing the required parameter 'handle' when calling CustomersApi.get_store_credit_customer_by_handle"
+      end
+      # resource path
+      local_var_path = '/v1/store-credit/customers/by-handle/{handle}'.sub('{' + 'handle' + '}', CGI.escape(handle.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStoreCreditCustomerByHandleResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"CustomersApi.get_store_credit_customer_by_handle",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CustomersApi#get_store_credit_customer_by_handle\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Your store credit policy: how many days newly issued credit lasts (null = never expires) and the bonus on returns refunded as credit (basis points).
+    # @param [Hash] opts the optional parameters
+    # @return [GetStoreCreditPolicyResponse]
+    def get_store_credit_policy(opts = {})
+      data, _status_code, _headers = get_store_credit_policy_with_http_info(opts)
+      data
+    end
+
+    # Your store credit policy: how many days newly issued credit lasts (null &#x3D; never expires) and the bonus on returns refunded as credit (basis points).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetStoreCreditPolicyResponse, Integer, Hash)>] GetStoreCreditPolicyResponse data, response status code and response headers
+    def get_store_credit_policy_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CustomersApi.get_store_credit_policy ...'
+      end
+      # resource path
+      local_var_path = '/v1/store-credit/policy'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStoreCreditPolicyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"CustomersApi.get_store_credit_policy",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CustomersApi#get_store_credit_policy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List aggregated customers (group-by lower(buyer_username)), each with its best avatar, display name and star rating.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :search Match on the buyer handle.
+    # @option opts [Integer] :page  (default to 1)
+    # @option opts [Integer] :limit Page size; values above 100 are clamped to 100. (default to 25)
     # @return [ListCustomersResponse]
     def list_customers(opts = {})
       data, _status_code, _headers = list_customers_with_http_info(opts)
@@ -1218,16 +1724,34 @@ module Crossly
 
     # List aggregated customers (group-by lower(buyer_username)), each with its best avatar, display name and star rating.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :search Match on the buyer handle.
+    # @option opts [Integer] :page 
+    # @option opts [Integer] :limit Page size; values above 100 are clamped to 100.
     # @return [Array<(ListCustomersResponse, Integer, Hash)>] ListCustomersResponse data, response status code and response headers
     def list_customers_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CustomersApi.list_customers ...'
       end
+      if @api_client.config.client_side_validation && !opts[:'search'].nil? && opts[:'search'].to_s.length > 200
+        fail ArgumentError, 'invalid value for "opts[:"search"]" when calling CustomersApi.list_customers, the character length must be smaller than or equal to 200.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling CustomersApi.list_customers, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling CustomersApi.list_customers, must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/v1/customers'
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -1267,6 +1791,9 @@ module Crossly
     # @param [Hash] opts the optional parameters
     # @option opts [String] :status 
     # @option opts [Float] :limit 
+    # @option opts [String] :q 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
     # @return [ListLoyaltyAirdropsResponse]
     def list_loyalty_airdrops(opts = {})
       data, _status_code, _headers = list_loyalty_airdrops_with_http_info(opts)
@@ -1277,6 +1804,9 @@ module Crossly
     # @param [Hash] opts the optional parameters
     # @option opts [String] :status 
     # @option opts [Float] :limit 
+    # @option opts [String] :q 
+    # @option opts [Float] :page 
+    # @option opts [Float] :page_size 
     # @return [Array<(ListLoyaltyAirdropsResponse, Integer, Hash)>] ListLoyaltyAirdropsResponse data, response status code and response headers
     def list_loyalty_airdrops_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -1293,6 +1823,9 @@ module Crossly
       query_params = opts[:query_params] || {}
       query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
       query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'pageSize'] = opts[:'page_size'] if !opts[:'page_size'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -1605,6 +2138,142 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: CustomersApi#list_loyalty_rewards\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Your store’s buyers with store credit: balance, the soonest expiry, newest movement; biggest balance first. `meta.totalCents` is the credit outstanding.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [Float] :limit 
+    # @option opts [Float] :offset 
+    # @return [ListStoreCreditResponse]
+    def list_store_credit(opts = {})
+      data, _status_code, _headers = list_store_credit_with_http_info(opts)
+      data
+    end
+
+    # Your store’s buyers with store credit: balance, the soonest expiry, newest movement; biggest balance first. &#x60;meta.totalCents&#x60; is the credit outstanding.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :q 
+    # @option opts [Float] :limit 
+    # @option opts [Float] :offset 
+    # @return [Array<(ListStoreCreditResponse, Integer, Hash)>] ListStoreCreditResponse data, response status code and response headers
+    def list_store_credit_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CustomersApi.list_store_credit ...'
+      end
+      # resource path
+      local_var_path = '/v1/store-credit'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListStoreCreditResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"CustomersApi.list_store_credit",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CustomersApi#list_store_credit\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Flag a customer VIP and/or Problem buyer (one flag covers them on every marketplace).
+    # @param handle [String] 
+    # @param update_customer_flag_request [UpdateCustomerFlagRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [UpdateCustomerFlagRequest]
+    def update_customer_flag(handle, update_customer_flag_request, opts = {})
+      data, _status_code, _headers = update_customer_flag_with_http_info(handle, update_customer_flag_request, opts)
+      data
+    end
+
+    # Flag a customer VIP and/or Problem buyer (one flag covers them on every marketplace).
+    # @param handle [String] 
+    # @param update_customer_flag_request [UpdateCustomerFlagRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(UpdateCustomerFlagRequest, Integer, Hash)>] UpdateCustomerFlagRequest data, response status code and response headers
+    def update_customer_flag_with_http_info(handle, update_customer_flag_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CustomersApi.update_customer_flag ...'
+      end
+      # verify the required parameter 'handle' is set
+      if @api_client.config.client_side_validation && handle.nil?
+        fail ArgumentError, "Missing the required parameter 'handle' when calling CustomersApi.update_customer_flag"
+      end
+      # verify the required parameter 'update_customer_flag_request' is set
+      if @api_client.config.client_side_validation && update_customer_flag_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_customer_flag_request' when calling CustomersApi.update_customer_flag"
+      end
+      # resource path
+      local_var_path = '/v1/customers/{handle}/flags'.sub('{' + 'handle' + '}', CGI.escape(handle.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_customer_flag_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpdateCustomerFlagRequest'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"CustomersApi.update_customer_flag",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CustomersApi#update_customer_flag\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1986,6 +2655,61 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: CustomersApi#update_loyalty_tier\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Replace the store credit policy: expiryDays (1-3650 or null) and returnBonusBps (0-5000). Applies to credit issued from now on.
+    # @param [Hash] opts the optional parameters
+    # @return [GetStoreCreditPolicyResponse]
+    def update_store_credit_policy(opts = {})
+      data, _status_code, _headers = update_store_credit_policy_with_http_info(opts)
+      data
+    end
+
+    # Replace the store credit policy: expiryDays (1-3650 or null) and returnBonusBps (0-5000). Applies to credit issued from now on.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetStoreCreditPolicyResponse, Integer, Hash)>] GetStoreCreditPolicyResponse data, response status code and response headers
+    def update_store_credit_policy_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CustomersApi.update_store_credit_policy ...'
+      end
+      # resource path
+      local_var_path = '/v1/store-credit/policy'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStoreCreditPolicyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"CustomersApi.update_store_credit_policy",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CustomersApi#update_store_credit_policy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

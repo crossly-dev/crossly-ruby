@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -27,13 +27,13 @@ module Crossly
 
     attr_accessor :confirmation
 
+    attr_accessor :instructions
+
     attr_accessor :order_ids
 
     attr_accessor :min_time
 
     attr_accessor :max_time
-
-    attr_accessor :instructions
 
     attr_accessor :shippo_pickup_id
 
@@ -52,10 +52,10 @@ module Crossly
         :'status' => :'status',
         :'carrier' => :'carrier',
         :'confirmation' => :'confirmation',
+        :'instructions' => :'instructions',
         :'order_ids' => :'orderIds',
         :'min_time' => :'minTime',
         :'max_time' => :'maxTime',
-        :'instructions' => :'instructions',
         :'shippo_pickup_id' => :'shippoPickupId',
         :'pickup_date' => :'pickupDate',
         :'confirmed_start' => :'confirmedStart',
@@ -77,10 +77,10 @@ module Crossly
         :'status' => :'String',
         :'carrier' => :'String',
         :'confirmation' => :'String',
+        :'instructions' => :'String',
         :'order_ids' => :'Array<String>',
         :'min_time' => :'String',
         :'max_time' => :'String',
-        :'instructions' => :'String',
         :'shippo_pickup_id' => :'String',
         :'pickup_date' => :'String',
         :'confirmed_start' => :'Time',
@@ -137,6 +137,10 @@ module Crossly
         self.confirmation = attributes[:'confirmation']
       end
 
+      if attributes.key?(:'instructions')
+        self.instructions = attributes[:'instructions']
+      end
+
       if attributes.key?(:'order_ids')
         if (value = attributes[:'order_ids']).is_a?(Array)
           self.order_ids = value
@@ -149,10 +153,6 @@ module Crossly
 
       if attributes.key?(:'max_time')
         self.max_time = attributes[:'max_time']
-      end
-
-      if attributes.key?(:'instructions')
-        self.instructions = attributes[:'instructions']
       end
 
       if attributes.key?(:'shippo_pickup_id')
@@ -246,10 +246,10 @@ module Crossly
           status == o.status &&
           carrier == o.carrier &&
           confirmation == o.confirmation &&
+          instructions == o.instructions &&
           order_ids == o.order_ids &&
           min_time == o.min_time &&
           max_time == o.max_time &&
-          instructions == o.instructions &&
           shippo_pickup_id == o.shippo_pickup_id &&
           pickup_date == o.pickup_date &&
           confirmed_start == o.confirmed_start &&
@@ -265,7 +265,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, user_id, status, carrier, confirmation, order_ids, min_time, max_time, instructions, shippo_pickup_id, pickup_date, confirmed_start, confirmed_end].hash
+      [id, created_at, user_id, status, carrier, confirmation, instructions, order_ids, min_time, max_time, shippo_pickup_id, pickup_date, confirmed_start, confirmed_end].hash
     end
 
     # Builds the object from hash

@@ -31,6 +31,8 @@ module CrosslyBuyer
 
     attr_accessor :pinned
 
+    attr_accessor :from_vault
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -41,7 +43,8 @@ module CrosslyBuyer
         :'price_cents' => :'priceCents',
         :'image_url' => :'imageUrl',
         :'available' => :'available',
-        :'pinned' => :'pinned'
+        :'pinned' => :'pinned',
+        :'from_vault' => :'fromVault'
       }
     end
 
@@ -60,7 +63,8 @@ module CrosslyBuyer
         :'price_cents' => :'Float',
         :'image_url' => :'String',
         :'available' => :'Boolean',
-        :'pinned' => :'Boolean'
+        :'pinned' => :'Boolean',
+        :'from_vault' => :'Boolean'
       }
     end
 
@@ -119,6 +123,10 @@ module CrosslyBuyer
       if attributes.key?(:'pinned')
         self.pinned = attributes[:'pinned']
       end
+
+      if attributes.key?(:'from_vault')
+        self.from_vault = attributes[:'from_vault']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -145,6 +153,10 @@ module CrosslyBuyer
         invalid_properties.push('invalid value for "pinned", pinned cannot be nil.')
       end
 
+      if @from_vault.nil?
+        invalid_properties.push('invalid value for "from_vault", from_vault cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -156,6 +168,7 @@ module CrosslyBuyer
       return false if @price_cents.nil?
       return false if @available.nil?
       return false if @pinned.nil?
+      return false if @from_vault.nil?
       true
     end
 
@@ -171,7 +184,8 @@ module CrosslyBuyer
           price_cents == o.price_cents &&
           image_url == o.image_url &&
           available == o.available &&
-          pinned == o.pinned
+          pinned == o.pinned &&
+          from_vault == o.from_vault
     end
 
     # @see the `==` method
@@ -183,7 +197,7 @@ module CrosslyBuyer
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [platform_listing_id, position, slug, title, price_cents, image_url, available, pinned].hash
+      [platform_listing_id, position, slug, title, price_cents, image_url, available, pinned, from_vault].hash
     end
 
     # Builds the object from hash

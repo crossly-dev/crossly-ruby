@@ -25,11 +25,11 @@ module CrosslyBuyer
 
     attr_accessor :kind
 
+    attr_accessor :token
+
     attr_accessor :message
 
     attr_accessor :wishlist_id
-
-    attr_accessor :token
 
     attr_accessor :event_date
 
@@ -43,9 +43,9 @@ module CrosslyBuyer
         :'updated_at' => :'updatedAt',
         :'owner_user_id' => :'ownerUserId',
         :'kind' => :'kind',
+        :'token' => :'token',
         :'message' => :'message',
         :'wishlist_id' => :'wishlistId',
-        :'token' => :'token',
         :'event_date' => :'eventDate',
         :'ship_address_id' => :'shipAddressId'
       }
@@ -64,9 +64,9 @@ module CrosslyBuyer
         :'updated_at' => :'Time',
         :'owner_user_id' => :'String',
         :'kind' => :'String',
+        :'token' => :'String',
         :'message' => :'String',
         :'wishlist_id' => :'String',
-        :'token' => :'String',
         :'event_date' => :'String',
         :'ship_address_id' => :'String'
       }
@@ -116,16 +116,16 @@ module CrosslyBuyer
         self.kind = attributes[:'kind']
       end
 
+      if attributes.key?(:'token')
+        self.token = attributes[:'token']
+      end
+
       if attributes.key?(:'message')
         self.message = attributes[:'message']
       end
 
       if attributes.key?(:'wishlist_id')
         self.wishlist_id = attributes[:'wishlist_id']
-      end
-
-      if attributes.key?(:'token')
-        self.token = attributes[:'token']
       end
 
       if attributes.key?(:'event_date')
@@ -161,12 +161,12 @@ module CrosslyBuyer
         invalid_properties.push('invalid value for "kind", kind cannot be nil.')
       end
 
-      if @wishlist_id.nil?
-        invalid_properties.push('invalid value for "wishlist_id", wishlist_id cannot be nil.')
-      end
-
       if @token.nil?
         invalid_properties.push('invalid value for "token", token cannot be nil.')
+      end
+
+      if @wishlist_id.nil?
+        invalid_properties.push('invalid value for "wishlist_id", wishlist_id cannot be nil.')
       end
 
       invalid_properties
@@ -180,8 +180,8 @@ module CrosslyBuyer
       return false if @updated_at.nil?
       return false if @owner_user_id.nil?
       return false if @kind.nil?
-      return false if @wishlist_id.nil?
       return false if @token.nil?
+      return false if @wishlist_id.nil?
       true
     end
 
@@ -195,9 +195,9 @@ module CrosslyBuyer
           updated_at == o.updated_at &&
           owner_user_id == o.owner_user_id &&
           kind == o.kind &&
+          token == o.token &&
           message == o.message &&
           wishlist_id == o.wishlist_id &&
-          token == o.token &&
           event_date == o.event_date &&
           ship_address_id == o.ship_address_id
     end
@@ -211,7 +211,7 @@ module CrosslyBuyer
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, updated_at, owner_user_id, kind, message, wishlist_id, token, event_date, ship_address_id].hash
+      [id, created_at, updated_at, owner_user_id, kind, token, message, wishlist_id, event_date, ship_address_id].hash
     end
 
     # Builds the object from hash

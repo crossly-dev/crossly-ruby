@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -35,7 +35,7 @@ module Crossly
 
     attr_accessor :values
 
-    attr_accessor :__async_iterator5980
+    attr_accessor :__async_iterator6143
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -47,7 +47,7 @@ module Crossly
         :'pipe_to' => :'pipeTo',
         :'tee' => :'tee',
         :'values' => :'values',
-        :'__async_iterator5980' => :'__@asyncIterator@5980'
+        :'__async_iterator6143' => :'__@asyncIterator@6143'
       }
     end
 
@@ -66,7 +66,7 @@ module Crossly
         :'pipe_to' => :'Hash<String, Object>',
         :'tee' => :'Hash<String, Object>',
         :'values' => :'Hash<String, Object>',
-        :'__async_iterator5980' => :'Hash<String, Object>'
+        :'__async_iterator6143' => :'Hash<String, Object>'
       }
     end
 
@@ -131,9 +131,9 @@ module Crossly
         end
       end
 
-      if attributes.key?(:'__async_iterator5980')
-        if (value = attributes[:'__async_iterator5980']).is_a?(Hash)
-          self.__async_iterator5980 = value
+      if attributes.key?(:'__async_iterator6143')
+        if (value = attributes[:'__async_iterator6143']).is_a?(Hash)
+          self.__async_iterator6143 = value
         end
       end
     end
@@ -170,8 +170,8 @@ module Crossly
         invalid_properties.push('invalid value for "values", values cannot be nil.')
       end
 
-      if @__async_iterator5980.nil?
-        invalid_properties.push('invalid value for "__async_iterator5980", __async_iterator5980 cannot be nil.')
+      if @__async_iterator6143.nil?
+        invalid_properties.push('invalid value for "__async_iterator6143", __async_iterator6143 cannot be nil.')
       end
 
       invalid_properties
@@ -187,7 +187,7 @@ module Crossly
       return false if @pipe_to.nil?
       return false if @tee.nil?
       return false if @values.nil?
-      return false if @__async_iterator5980.nil?
+      return false if @__async_iterator6143.nil?
       true
     end
 
@@ -203,7 +203,7 @@ module Crossly
           pipe_to == o.pipe_to &&
           tee == o.tee &&
           values == o.values &&
-          __async_iterator5980 == o.__async_iterator5980
+          __async_iterator6143 == o.__async_iterator6143
     end
 
     # @see the `==` method
@@ -215,7 +215,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [locked, cancel, get_reader, pipe_through, pipe_to, tee, values, __async_iterator5980].hash
+      [locked, cancel, get_reader, pipe_through, pipe_to, tee, values, __async_iterator6143].hash
     end
 
     # Builds the object from hash

@@ -100,7 +100,7 @@ end
 
 api_instance = Crossly::ProductSetsApi.new
 id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
-create_product_set_bulk_request = Crossly::CreateProductSetBulkRequest.new({action: 'delist'}) # CreateProductSetBulkRequest | 
+create_product_set_bulk_request = Crossly::CreateProductSetBulkRequest.new({action: 'relist'}) # CreateProductSetBulkRequest | 
 
 begin
   # Run a bulk action (delist / relist / check-status) against the set's current members.

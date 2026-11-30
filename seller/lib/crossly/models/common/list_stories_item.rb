@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -43,6 +43,9 @@ module Crossly
 
     attr_accessor :created_at
 
+    # Scheduled: when it goes up (ISO); null once it is up.
+    attr_accessor :publish_at
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -59,7 +62,8 @@ module Crossly
         :'position' => :'position',
         :'view_count' => :'viewCount',
         :'expires_at' => :'expiresAt',
-        :'created_at' => :'createdAt'
+        :'created_at' => :'createdAt',
+        :'publish_at' => :'publishAt'
       }
     end
 
@@ -84,7 +88,8 @@ module Crossly
         :'position' => :'Float',
         :'view_count' => :'Float',
         :'expires_at' => :'String',
-        :'created_at' => :'String'
+        :'created_at' => :'String',
+        :'publish_at' => :'String'
       }
     end
 
@@ -93,6 +98,7 @@ module Crossly
       Set.new([
         :'caption',
         :'batch_id',
+        :'publish_at'
       ])
     end
 
@@ -169,6 +175,10 @@ module Crossly
 
       if attributes.key?(:'created_at')
         self.created_at = attributes[:'created_at']
+      end
+
+      if attributes.key?(:'publish_at')
+        self.publish_at = attributes[:'publish_at']
       end
     end
 
@@ -263,7 +273,8 @@ module Crossly
           position == o.position &&
           view_count == o.view_count &&
           expires_at == o.expires_at &&
-          created_at == o.created_at
+          created_at == o.created_at &&
+          publish_at == o.publish_at
     end
 
     # @see the `==` method
@@ -275,7 +286,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, media_url, media_kind, caption, tagged_listing_ids, overlays, fit, media_transform, audience, batch_id, position, view_count, expires_at, created_at].hash
+      [id, media_url, media_kind, caption, tagged_listing_ids, overlays, fit, media_transform, audience, batch_id, position, view_count, expires_at, created_at, publish_at].hash
     end
 
     # Builds the object from hash

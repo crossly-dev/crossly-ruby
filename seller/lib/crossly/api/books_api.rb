@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -20,19 +20,25 @@ module Crossly
       @api_client = api_client
     end
     # Log a business expense: date, amountCents, a Schedule C category, vendor, description, receipt link, optionally recurring monthly or yearly.
+    # @param create_book_expense_request [CreateBookExpenseRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateBookExpenseResponse]
-    def create_book_expense(opts = {})
-      data, _status_code, _headers = create_book_expense_with_http_info(opts)
+    def create_book_expense(create_book_expense_request, opts = {})
+      data, _status_code, _headers = create_book_expense_with_http_info(create_book_expense_request, opts)
       data
     end
 
     # Log a business expense: date, amountCents, a Schedule C category, vendor, description, receipt link, optionally recurring monthly or yearly.
+    # @param create_book_expense_request [CreateBookExpenseRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateBookExpenseResponse, Integer, Hash)>] CreateBookExpenseResponse data, response status code and response headers
-    def create_book_expense_with_http_info(opts = {})
+    def create_book_expense_with_http_info(create_book_expense_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BooksApi.create_book_expense ...'
+      end
+      # verify the required parameter 'create_book_expense_request' is set
+      if @api_client.config.client_side_validation && create_book_expense_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_book_expense_request' when calling BooksApi.create_book_expense"
       end
       # resource path
       local_var_path = '/v1/books/expenses'
@@ -44,12 +50,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_book_expense_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'CreateBookExpenseResponse'
@@ -70,6 +81,183 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BooksApi#create_book_expense\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Import expenses from CSV text (`csv`; headers date, amount, category, vendor, note). With commit false (default) answers a preview: each row with its errors and whether it repeats an expense already in the books (same date, amount and vendor) or an earlier row; commit true imports the valid new rows as source csv.
+    # @param [Hash] opts the optional parameters
+    # @return [CreateBookExpenseImportResponse]
+    def create_book_expense_import(opts = {})
+      data, _status_code, _headers = create_book_expense_import_with_http_info(opts)
+      data
+    end
+
+    # Import expenses from CSV text (&#x60;csv&#x60;; headers date, amount, category, vendor, note). With commit false (default) answers a preview: each row with its errors and whether it repeats an expense already in the books (same date, amount and vendor) or an earlier row; commit true imports the valid new rows as source csv.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateBookExpenseImportResponse, Integer, Hash)>] CreateBookExpenseImportResponse data, response status code and response headers
+    def create_book_expense_import_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BooksApi.create_book_expense_import ...'
+      end
+      # resource path
+      local_var_path = '/v1/books/expenses/import'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateBookExpenseImportResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"BooksApi.create_book_expense_import",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BooksApi#create_book_expense_import\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Book a pending receipt as one expense (source email, the attachment as its receipt). Fields given (date, amountCents, category, vendor, description) replace the pre-fill. Accepting twice answers the same expense.
+    # @param id [String] The receipt id (from GET /v1/books/receipt-inbox/receipts).
+    # @param [Hash] opts the optional parameters
+    # @return [CreateBookReceiptInboxReceiptAcceptResponse]
+    def create_book_receipt_inbox_receipt_accept(id, opts = {})
+      data, _status_code, _headers = create_book_receipt_inbox_receipt_accept_with_http_info(id, opts)
+      data
+    end
+
+    # Book a pending receipt as one expense (source email, the attachment as its receipt). Fields given (date, amountCents, category, vendor, description) replace the pre-fill. Accepting twice answers the same expense.
+    # @param id [String] The receipt id (from GET /v1/books/receipt-inbox/receipts).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateBookReceiptInboxReceiptAcceptResponse, Integer, Hash)>] CreateBookReceiptInboxReceiptAcceptResponse data, response status code and response headers
+    def create_book_receipt_inbox_receipt_accept_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BooksApi.create_book_receipt_inbox_receipt_accept ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling BooksApi.create_book_receipt_inbox_receipt_accept"
+      end
+      # resource path
+      local_var_path = '/v1/books/receipt-inbox/receipts/{id}/accept'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateBookReceiptInboxReceiptAcceptResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"BooksApi.create_book_receipt_inbox_receipt_accept",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BooksApi#create_book_receipt_inbox_receipt_accept\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Dismiss a pending receipt: it never reaches the books.
+    # @param id [String] The receipt id (from GET /v1/books/receipt-inbox/receipts).
+    # @param [Hash] opts the optional parameters
+    # @return [CreateBookReceiptInboxReceiptDismissResponse]
+    def create_book_receipt_inbox_receipt_dismiss(id, opts = {})
+      data, _status_code, _headers = create_book_receipt_inbox_receipt_dismiss_with_http_info(id, opts)
+      data
+    end
+
+    # Dismiss a pending receipt: it never reaches the books.
+    # @param id [String] The receipt id (from GET /v1/books/receipt-inbox/receipts).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateBookReceiptInboxReceiptDismissResponse, Integer, Hash)>] CreateBookReceiptInboxReceiptDismissResponse data, response status code and response headers
+    def create_book_receipt_inbox_receipt_dismiss_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BooksApi.create_book_receipt_inbox_receipt_dismiss ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling BooksApi.create_book_receipt_inbox_receipt_dismiss"
+      end
+      # resource path
+      local_var_path = '/v1/books/receipt-inbox/receipts/{id}/dismiss'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateBookReceiptInboxReceiptDismissResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"BooksApi.create_book_receipt_inbox_receipt_dismiss",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BooksApi#create_book_receipt_inbox_receipt_dismiss\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -371,6 +559,196 @@ module Crossly
       return data, status_code, headers
     end
 
+    # Sales-tax economic nexus for your direct channels (Crossly storefront, wholesale, POS, live, your own web stores): taxable sales and transactions per ship-to state over the trailing 12 months and the calendar year to date, against the state threshold (as of 2026), with progress and status (below, approaching at 80%, over). Marketplace-facilitated sales, exempt (resale certificate) sales and sales outside the US are reported beside the totals, not in them. Money in cents. Not tax advice.
+    # @param [Hash] opts the optional parameters
+    # @return [GetBookNexusResponse]
+    def get_book_nexus(opts = {})
+      data, _status_code, _headers = get_book_nexus_with_http_info(opts)
+      data
+    end
+
+    # Sales-tax economic nexus for your direct channels (Crossly storefront, wholesale, POS, live, your own web stores): taxable sales and transactions per ship-to state over the trailing 12 months and the calendar year to date, against the state threshold (as of 2026), with progress and status (below, approaching at 80%, over). Marketplace-facilitated sales, exempt (resale certificate) sales and sales outside the US are reported beside the totals, not in them. Money in cents. Not tax advice.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetBookNexusResponse, Integer, Hash)>] GetBookNexusResponse data, response status code and response headers
+    def get_book_nexus_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BooksApi.get_book_nexus ...'
+      end
+      # resource path
+      local_var_path = '/v1/books/nexus'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetBookNexusResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"BooksApi.get_book_nexus",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BooksApi#get_book_nexus\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Your receipt inbox: the receipts+<token>@email.crossly.net address to email or forward receipts to, whether it is on, how many receipts wait, and when the last one arrived.
+    # @param [Hash] opts the optional parameters
+    # @return [GetBookReceiptInboxResponse]
+    def get_book_receipt_inbox(opts = {})
+      data, _status_code, _headers = get_book_receipt_inbox_with_http_info(opts)
+      data
+    end
+
+    # Your receipt inbox: the receipts+&lt;token&gt;@email.crossly.net address to email or forward receipts to, whether it is on, how many receipts wait, and when the last one arrived.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetBookReceiptInboxResponse, Integer, Hash)>] GetBookReceiptInboxResponse data, response status code and response headers
+    def get_book_receipt_inbox_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BooksApi.get_book_receipt_inbox ...'
+      end
+      # resource path
+      local_var_path = '/v1/books/receipt-inbox'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetBookReceiptInboxResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"BooksApi.get_book_receipt_inbox",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BooksApi#get_book_receipt_inbox\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Receipts emailed to your receipt inbox, newest first, with the pre-filled vendor, amount (cents), date, suggested Schedule C category and the attachment link. status pending (default), accepted or dismissed. Paged.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :status 
+    # @option opts [Integer] :page 
+    # @option opts [Integer] :size 
+    # @return [GetBookReceiptInboxReceiptResponse]
+    def get_book_receipt_inbox_receipt(opts = {})
+      data, _status_code, _headers = get_book_receipt_inbox_receipt_with_http_info(opts)
+      data
+    end
+
+    # Receipts emailed to your receipt inbox, newest first, with the pre-filled vendor, amount (cents), date, suggested Schedule C category and the attachment link. status pending (default), accepted or dismissed. Paged.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :status 
+    # @option opts [Integer] :page 
+    # @option opts [Integer] :size 
+    # @return [Array<(GetBookReceiptInboxReceiptResponse, Integer, Hash)>] GetBookReceiptInboxReceiptResponse data, response status code and response headers
+    def get_book_receipt_inbox_receipt_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BooksApi.get_book_receipt_inbox_receipt ...'
+      end
+      allowable_values = ["pending", "accepted", "dismissed"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling BooksApi.get_book_receipt_inbox_receipt, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'size'].nil? && opts[:'size'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"size"]" when calling BooksApi.get_book_receipt_inbox_receipt, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'size'].nil? && opts[:'size'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"size"]" when calling BooksApi.get_book_receipt_inbox_receipt, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/v1/books/receipt-inbox/receipts'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'size'] = opts[:'size'] if !opts[:'size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetBookReceiptInboxReceiptResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"BooksApi.get_book_receipt_inbox_receipt",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BooksApi#get_book_receipt_inbox_receipt\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
     # @param [Hash] opts the optional parameters
     # @return [GetBookTaxProfileResponse]
@@ -531,19 +909,25 @@ module Crossly
     end
 
     # Record what a marketplace reported on its 1099-K for a year (gross in cents, transactions, notes). Answers the year's reconciliation, as GET /v1/books/1099k does.
+    # @param update_book1099k_request [UpdateBook1099kRequest] 
     # @param [Hash] opts the optional parameters
     # @return [GetBook1099kResponse]
-    def update_book1099k(opts = {})
-      data, _status_code, _headers = update_book1099k_with_http_info(opts)
+    def update_book1099k(update_book1099k_request, opts = {})
+      data, _status_code, _headers = update_book1099k_with_http_info(update_book1099k_request, opts)
       data
     end
 
     # Record what a marketplace reported on its 1099-K for a year (gross in cents, transactions, notes). Answers the year&#39;s reconciliation, as GET /v1/books/1099k does.
+    # @param update_book1099k_request [UpdateBook1099kRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetBook1099kResponse, Integer, Hash)>] GetBook1099kResponse data, response status code and response headers
-    def update_book1099k_with_http_info(opts = {})
+    def update_book1099k_with_http_info(update_book1099k_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BooksApi.update_book1099k ...'
+      end
+      # verify the required parameter 'update_book1099k_request' is set
+      if @api_client.config.client_side_validation && update_book1099k_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_book1099k_request' when calling BooksApi.update_book1099k"
       end
       # resource path
       local_var_path = '/v1/books/1099k'
@@ -555,12 +939,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_book1099k_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'GetBook1099kResponse'
@@ -587,24 +976,30 @@ module Crossly
 
     # Change a logged expense.
     # @param id [String] The expense id.
+    # @param update_book_expense_request [UpdateBookExpenseRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateBookExpenseResponse]
-    def update_book_expense(id, opts = {})
-      data, _status_code, _headers = update_book_expense_with_http_info(id, opts)
+    def update_book_expense(id, update_book_expense_request, opts = {})
+      data, _status_code, _headers = update_book_expense_with_http_info(id, update_book_expense_request, opts)
       data
     end
 
     # Change a logged expense.
     # @param id [String] The expense id.
+    # @param update_book_expense_request [UpdateBookExpenseRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateBookExpenseResponse, Integer, Hash)>] CreateBookExpenseResponse data, response status code and response headers
-    def update_book_expense_with_http_info(id, opts = {})
+    def update_book_expense_with_http_info(id, update_book_expense_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BooksApi.update_book_expense ...'
       end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling BooksApi.update_book_expense"
+      end
+      # verify the required parameter 'update_book_expense_request' is set
+      if @api_client.config.client_side_validation && update_book_expense_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_book_expense_request' when calling BooksApi.update_book_expense"
       end
       # resource path
       local_var_path = '/v1/books/expenses/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
@@ -616,12 +1011,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_book_expense_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'CreateBookExpenseResponse'
@@ -647,19 +1047,25 @@ module Crossly
     end
 
     # Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
+    # @param update_book_tax_profile_request [UpdateBookTaxProfileRequest] 
     # @param [Hash] opts the optional parameters
     # @return [GetBookTaxProfileResponse]
-    def update_book_tax_profile(opts = {})
-      data, _status_code, _headers = update_book_tax_profile_with_http_info(opts)
+    def update_book_tax_profile(update_book_tax_profile_request, opts = {})
+      data, _status_code, _headers = update_book_tax_profile_with_http_info(update_book_tax_profile_request, opts)
       data
     end
 
     # Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
+    # @param update_book_tax_profile_request [UpdateBookTaxProfileRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetBookTaxProfileResponse, Integer, Hash)>] GetBookTaxProfileResponse data, response status code and response headers
-    def update_book_tax_profile_with_http_info(opts = {})
+    def update_book_tax_profile_with_http_info(update_book_tax_profile_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: BooksApi.update_book_tax_profile ...'
+      end
+      # verify the required parameter 'update_book_tax_profile_request' is set
+      if @api_client.config.client_side_validation && update_book_tax_profile_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_book_tax_profile_request' when calling BooksApi.update_book_tax_profile"
       end
       # resource path
       local_var_path = '/v1/books/tax-profile'
@@ -671,12 +1077,17 @@ module Crossly
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_book_tax_profile_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'GetBookTaxProfileResponse'

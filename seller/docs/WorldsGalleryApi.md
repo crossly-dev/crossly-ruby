@@ -385,7 +385,7 @@ end
 api_instance = Crossly::WorldsGalleryApi.new
 experience_id = 'experience_id_example' # String | 
 opts = {
-  create_listing_by_id_request: Crossly::CreateListingByIdRequest.new({ids: ['ids_example']}) # CreateListingByIdRequest | 
+  create_sale_bulk_delete_request: Crossly::CreateSaleBulkDeleteRequest.new({ids: ['ids_example']}) # CreateSaleBulkDeleteRequest | 
 }
 
 begin
@@ -420,7 +420,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **experience_id** | **String** |  |  |
-| **create_listing_by_id_request** | **CreateListingByIdRequest** |  | [optional] |
+| **create_sale_bulk_delete_request** | **CreateSaleBulkDeleteRequest** |  | [optional] |
 
 ### Return type
 

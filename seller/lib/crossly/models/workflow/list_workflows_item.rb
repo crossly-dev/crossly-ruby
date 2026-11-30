@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -33,6 +33,9 @@ module Crossly
 
     # Bumps on every save; a save names the version it edited (optimistic concurrency).
     attr_accessor :version
+
+    # The surface that owns the graph ('offer-rules': an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null = drawn by the seller.
+    attr_accessor :managed_by
 
     # Template the workflow was created from, for \"update available\" and analytics.
     attr_accessor :template_id
@@ -84,6 +87,7 @@ module Crossly
         :'tags' => :'tags',
         :'last_run_at' => :'lastRunAt',
         :'version' => :'version',
+        :'managed_by' => :'managedBy',
         :'template_id' => :'templateId',
         :'last_run_status' => :'lastRunStatus',
         :'trigger_types' => :'triggerTypes',
@@ -111,6 +115,7 @@ module Crossly
         :'tags' => :'Array<String>',
         :'last_run_at' => :'String',
         :'version' => :'Float',
+        :'managed_by' => :'String',
         :'template_id' => :'String',
         :'last_run_status' => :'String',
         :'trigger_types' => :'Array<String>',
@@ -126,6 +131,7 @@ module Crossly
       Set.new([
         :'description',
         :'last_run_at',
+        :'managed_by',
         :'template_id',
         :'last_run_status',
         :'legacy_ref',
@@ -183,6 +189,10 @@ module Crossly
 
       if attributes.key?(:'version')
         self.version = attributes[:'version']
+      end
+
+      if attributes.key?(:'managed_by')
+        self.managed_by = attributes[:'managed_by']
       end
 
       if attributes.key?(:'template_id')
@@ -314,6 +324,7 @@ module Crossly
           tags == o.tags &&
           last_run_at == o.last_run_at &&
           version == o.version &&
+          managed_by == o.managed_by &&
           template_id == o.template_id &&
           last_run_status == o.last_run_status &&
           trigger_types == o.trigger_types &&
@@ -332,7 +343,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, active, created_at, updated_at, description, tags, last_run_at, version, template_id, last_run_status, trigger_types, node_types, run_count, legacy_ref, sparkline].hash
+      [id, name, active, created_at, updated_at, description, tags, last_run_at, version, managed_by, template_id, last_run_status, trigger_types, node_types, run_count, legacy_ref, sparkline].hash
     end
 
     # Builds the object from hash

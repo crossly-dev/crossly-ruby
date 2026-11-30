@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -15,18 +15,29 @@ require 'time'
 
 module Crossly
   class CreateListingBulkUpdateResponse
-    attr_accessor :success
+    attr_accessor :skipped
+
+    attr_accessor :rows
 
     attr_accessor :updated
 
-    attr_accessor :bulk_job_id
+    # One coordinator job per group of rows sharing the same ops (the job each row's marketplace push runs in).
+    attr_accessor :bulk_job_ids
+
+    # The whole save's change set (one Undo), or null when none was recorded.
+    attr_accessor :change_set_id
+
+    attr_accessor :success
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'success' => :'success',
+        :'skipped' => :'skipped',
+        :'rows' => :'rows',
         :'updated' => :'updated',
-        :'bulk_job_id' => :'bulkJobId'
+        :'bulk_job_ids' => :'bulkJobIds',
+        :'change_set_id' => :'changeSetId',
+        :'success' => :'success'
       }
     end
 
@@ -38,15 +49,20 @@ module Crossly
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'success' => :'Boolean',
+        :'skipped' => :'CreateListingBulkUpdateResponseSkipped',
+        :'rows' => :'Array<CreateListingBulkUpdateResponseRows>',
         :'updated' => :'Float',
-        :'bulk_job_id' => :'String'
+        :'bulk_job_ids' => :'Array<String>',
+        :'change_set_id' => :'String',
+        :'success' => :'Boolean'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'skipped',
+        :'change_set_id',
       ])
     end
 
@@ -65,16 +81,32 @@ module Crossly
         h[k.to_sym] = v
       }
 
-      if attributes.key?(:'success')
-        self.success = attributes[:'success']
+      if attributes.key?(:'skipped')
+        self.skipped = attributes[:'skipped']
+      end
+
+      if attributes.key?(:'rows')
+        if (value = attributes[:'rows']).is_a?(Array)
+          self.rows = value
+        end
       end
 
       if attributes.key?(:'updated')
         self.updated = attributes[:'updated']
       end
 
-      if attributes.key?(:'bulk_job_id')
-        self.bulk_job_id = attributes[:'bulk_job_id']
+      if attributes.key?(:'bulk_job_ids')
+        if (value = attributes[:'bulk_job_ids']).is_a?(Array)
+          self.bulk_job_ids = value
+        end
+      end
+
+      if attributes.key?(:'change_set_id')
+        self.change_set_id = attributes[:'change_set_id']
+      end
+
+      if attributes.key?(:'success')
+        self.success = attributes[:'success']
       end
     end
 
@@ -82,16 +114,20 @@ module Crossly
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @success.nil?
-        invalid_properties.push('invalid value for "success", success cannot be nil.')
+      if @rows.nil?
+        invalid_properties.push('invalid value for "rows", rows cannot be nil.')
       end
 
       if @updated.nil?
         invalid_properties.push('invalid value for "updated", updated cannot be nil.')
       end
 
-      if @bulk_job_id.nil?
-        invalid_properties.push('invalid value for "bulk_job_id", bulk_job_id cannot be nil.')
+      if @bulk_job_ids.nil?
+        invalid_properties.push('invalid value for "bulk_job_ids", bulk_job_ids cannot be nil.')
+      end
+
+      if @success.nil?
+        invalid_properties.push('invalid value for "success", success cannot be nil.')
       end
 
       invalid_properties
@@ -100,9 +136,10 @@ module Crossly
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @success.nil?
+      return false if @rows.nil?
       return false if @updated.nil?
-      return false if @bulk_job_id.nil?
+      return false if @bulk_job_ids.nil?
+      return false if @success.nil?
       true
     end
 
@@ -111,9 +148,12 @@ module Crossly
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          success == o.success &&
+          skipped == o.skipped &&
+          rows == o.rows &&
           updated == o.updated &&
-          bulk_job_id == o.bulk_job_id
+          bulk_job_ids == o.bulk_job_ids &&
+          change_set_id == o.change_set_id &&
+          success == o.success
     end
 
     # @see the `==` method
@@ -125,7 +165,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [success, updated, bulk_job_id].hash
+      [skipped, rows, updated, bulk_job_ids, change_set_id, success].hash
     end
 
     # Builds the object from hash

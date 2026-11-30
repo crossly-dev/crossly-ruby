@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -46,6 +46,9 @@ module Crossly
 
     attr_accessor :node_types
 
+    # The surface that owns the graph ('offer-rules': an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null = drawn by the seller.
+    attr_accessor :managed_by
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -84,7 +87,8 @@ module Crossly
         :'last_run_at' => :'lastRunAt',
         :'last_run_status' => :'lastRunStatus',
         :'trigger_types' => :'triggerTypes',
-        :'node_types' => :'nodeTypes'
+        :'node_types' => :'nodeTypes',
+        :'managed_by' => :'managedBy'
       }
     end
 
@@ -109,7 +113,8 @@ module Crossly
         :'last_run_at' => :'String',
         :'last_run_status' => :'String',
         :'trigger_types' => :'Array<String>',
-        :'node_types' => :'Array<String>'
+        :'node_types' => :'Array<String>',
+        :'managed_by' => :'String'
       }
     end
 
@@ -120,6 +125,7 @@ module Crossly
         :'template_id',
         :'last_run_at',
         :'last_run_status',
+        :'managed_by'
       ])
     end
 
@@ -198,6 +204,10 @@ module Crossly
         if (value = attributes[:'node_types']).is_a?(Array)
           self.node_types = value
         end
+      end
+
+      if attributes.key?(:'managed_by')
+        self.managed_by = attributes[:'managed_by']
       end
     end
 
@@ -294,7 +304,8 @@ module Crossly
           last_run_at == o.last_run_at &&
           last_run_status == o.last_run_status &&
           trigger_types == o.trigger_types &&
-          node_types == o.node_types
+          node_types == o.node_types &&
+          managed_by == o.managed_by
     end
 
     # @see the `==` method
@@ -306,7 +317,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, description, active, graph, version, template_id, tags, created_at, updated_at, last_run_at, last_run_status, trigger_types, node_types].hash
+      [id, name, description, active, graph, version, template_id, tags, created_at, updated_at, last_run_at, last_run_status, trigger_types, node_types, managed_by].hash
     end
 
     # Builds the object from hash

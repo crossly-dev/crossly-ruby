@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -29,6 +29,12 @@ module Crossly
 
     # The host a pasted URL must be on (null = any https URL, private networks refused by the delivery guard).
     attr_accessor :hosts
+
+    # The URL path a pasted address must match, as a RegExp source (kept a string so the meta serializes).
+    attr_accessor :path_pattern
+
+    # What to tell the seller when the address is not of this type (default: names the hosts).
+    attr_accessor :url_error
 
     attr_accessor :fields
 
@@ -65,6 +71,8 @@ module Crossly
         :'signs' => :'signs',
         :'body' => :'body',
         :'hosts' => :'hosts',
+        :'path_pattern' => :'pathPattern',
+        :'url_error' => :'urlError',
         :'fields' => :'fields',
         :'help_url' => :'helpUrl'
       }
@@ -84,6 +92,8 @@ module Crossly
         :'signs' => :'Boolean',
         :'body' => :'String',
         :'hosts' => :'Array<String>',
+        :'path_pattern' => :'String',
+        :'url_error' => :'String',
         :'fields' => :'Array<ListWebhookTypesItemFields>',
         :'help_url' => :'String'
       }
@@ -93,6 +103,8 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'hosts',
+        :'path_pattern',
+        :'url_error',
         :'help_url'
       ])
     end
@@ -136,6 +148,14 @@ module Crossly
         if (value = attributes[:'hosts']).is_a?(Array)
           self.hosts = value
         end
+      end
+
+      if attributes.key?(:'path_pattern')
+        self.path_pattern = attributes[:'path_pattern']
+      end
+
+      if attributes.key?(:'url_error')
+        self.url_error = attributes[:'url_error']
       end
 
       if attributes.key?(:'fields')
@@ -184,7 +204,7 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @id.nil?
-      id_validator = EnumAttributeValidator.new('String', ["json", "teams", "discord", "slack", "telegram", "google_chat", "mattermost", "zapier"])
+      id_validator = EnumAttributeValidator.new('String', ["json", "teams", "discord", "slack", "telegram", "google_chat", "mattermost", "basecamp", "zapier"])
       return false unless id_validator.valid?(@id)
       return false if @label.nil?
       return false if @blurb.nil?
@@ -199,7 +219,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] id Object to be assigned
     def id=(id)
-      validator = EnumAttributeValidator.new('String', ["json", "teams", "discord", "slack", "telegram", "google_chat", "mattermost", "zapier"])
+      validator = EnumAttributeValidator.new('String', ["json", "teams", "discord", "slack", "telegram", "google_chat", "mattermost", "basecamp", "zapier"])
       unless validator.valid?(id)
         fail ArgumentError, "invalid value for \"id\", must be one of #{validator.allowable_values}."
       end
@@ -227,6 +247,8 @@ module Crossly
           signs == o.signs &&
           body == o.body &&
           hosts == o.hosts &&
+          path_pattern == o.path_pattern &&
+          url_error == o.url_error &&
           fields == o.fields &&
           help_url == o.help_url
     end
@@ -240,7 +262,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, label, blurb, signs, body, hosts, fields, help_url].hash
+      [id, label, blurb, signs, body, hosts, path_pattern, url_error, fields, help_url].hash
     end
 
     # Builds the object from hash

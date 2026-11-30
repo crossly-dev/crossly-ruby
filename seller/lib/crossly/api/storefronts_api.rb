@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,23 +19,34 @@ module Crossly
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
-    # Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
+    # Dismiss one step of the store's setup checklist (staying on Free, keeping the default detection rules). A dismissed step counts as handled. Idempotent. Answers the checklist again.
+    # @param step_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [StorefrontResponse]
-    def create_storefront(opts = {})
-      data, _status_code, _headers = create_storefront_with_http_info(opts)
+    # @return [GetSetupStoreResponse]
+    def create_setup_store_dismiss(step_id, opts = {})
+      data, _status_code, _headers = create_setup_store_dismiss_with_http_info(step_id, opts)
       data
     end
 
-    # Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
+    # Dismiss one step of the store&#39;s setup checklist (staying on Free, keeping the default detection rules). A dismissed step counts as handled. Idempotent. Answers the checklist again.
+    # @param step_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(StorefrontResponse, Integer, Hash)>] StorefrontResponse data, response status code and response headers
-    def create_storefront_with_http_info(opts = {})
+    # @return [Array<(GetSetupStoreResponse, Integer, Hash)>] GetSetupStoreResponse data, response status code and response headers
+    def create_setup_store_dismiss_with_http_info(step_id, opts = {})
       if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: StorefrontsApi.create_storefront ...'
+        @api_client.config.logger.debug 'Calling API: StorefrontsApi.create_setup_store_dismiss ...'
+      end
+      # verify the required parameter 'step_id' is set
+      if @api_client.config.client_side_validation && step_id.nil?
+        fail ArgumentError, "Missing the required parameter 'step_id' when calling StorefrontsApi.create_setup_store_dismiss"
+      end
+      # verify enum value
+      allowable_values = ["marketplace", "ship-from", "policies", "plan", "extension", "detected-events", "desktop", "email", "teammate"]
+      if @api_client.config.client_side_validation && !allowable_values.include?(step_id)
+        fail ArgumentError, "invalid value for \"step_id\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/v1/storefronts'
+      local_var_path = '/v1/setup/store/{stepId}/dismiss'.sub('{' + 'stepId' + '}', CGI.escape(step_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -50,6 +61,72 @@ module Crossly
 
       # http body (model)
       post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetSetupStoreResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontsApi.create_setup_store_dismiss",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontsApi#create_setup_store_dismiss\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
+    # @param create_storefront_request [CreateStorefrontRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [StorefrontResponse]
+    def create_storefront(create_storefront_request, opts = {})
+      data, _status_code, _headers = create_storefront_with_http_info(create_storefront_request, opts)
+      data
+    end
+
+    # Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
+    # @param create_storefront_request [CreateStorefrontRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(StorefrontResponse, Integer, Hash)>] StorefrontResponse data, response status code and response headers
+    def create_storefront_with_http_info(create_storefront_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontsApi.create_storefront ...'
+      end
+      # verify the required parameter 'create_storefront_request' is set
+      if @api_client.config.client_side_validation && create_storefront_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_storefront_request' when calling StorefrontsApi.create_storefront"
+      end
+      # resource path
+      local_var_path = '/v1/storefronts'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_storefront_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'StorefrontResponse'
@@ -678,6 +755,61 @@ module Crossly
       return data, status_code, headers
     end
 
+    # What is usable in the Hub right now, from real state: funding (the pool can lend, you have a line, your notify-me entry), staking (pool deposits open, you hold a position), invoiceAdvance (an advance can be drawn against a wholesale invoice) and decor (showroom decor is provisioned). A surface that is off is hidden in the apps, never shown as unavailable.
+    # @param [Hash] opts the optional parameters
+    # @return [GetHubCapabilityResponse]
+    def get_hub_capability(opts = {})
+      data, _status_code, _headers = get_hub_capability_with_http_info(opts)
+      data
+    end
+
+    # What is usable in the Hub right now, from real state: funding (the pool can lend, you have a line, your notify-me entry), staking (pool deposits open, you hold a position), invoiceAdvance (an advance can be drawn against a wholesale invoice) and decor (showroom decor is provisioned). A surface that is off is hidden in the apps, never shown as unavailable.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetHubCapabilityResponse, Integer, Hash)>] GetHubCapabilityResponse data, response status code and response headers
+    def get_hub_capability_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontsApi.get_hub_capability ...'
+      end
+      # resource path
+      local_var_path = '/v1/hub/capabilities'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetHubCapabilityResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontsApi.get_hub_capability",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontsApi#get_hub_capability\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # A Hub section's setup checklist: each step, whether it is done and the page that completes it. Derived from what exists, never stored.
     # @param section [String] 
     # @param [Hash] opts the optional parameters
@@ -700,7 +832,7 @@ module Crossly
         fail ArgumentError, "Missing the required parameter 'section' when calling StorefrontsApi.get_hub_setup"
       end
       # verify enum value
-      allowable_values = ["storefront", "wholesale", "ads", "rentals", "funding", "world", "vault", "discounts", "branding", "drops", "events", "market", "payouts"]
+      allowable_values = ["storefront", "wholesale", "ads", "rentals", "funding", "world", "vault", "discounts", "branding", "drops", "events", "market", "payouts", "live"]
       if @api_client.config.client_side_validation && !allowable_values.include?(section)
         fail ArgumentError, "invalid value for \"section\", must be one of #{allowable_values}"
       end
@@ -740,6 +872,122 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: StorefrontsApi#get_hub_setup\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The store's setup checklist: each step (marketplace connected, ship-from, default policies, plan, extension, detected-events rules, and the optional desktop app, email inbox and teammate) with whether it is done, dismissed, optional, and the page that completes it. Derived from live state; `complete` once every required step is done or dismissed.
+    # @param [Hash] opts the optional parameters
+    # @return [GetSetupStoreResponse]
+    def get_setup_store(opts = {})
+      data, _status_code, _headers = get_setup_store_with_http_info(opts)
+      data
+    end
+
+    # The store&#39;s setup checklist: each step (marketplace connected, ship-from, default policies, plan, extension, detected-events rules, and the optional desktop app, email inbox and teammate) with whether it is done, dismissed, optional, and the page that completes it. Derived from live state; &#x60;complete&#x60; once every required step is done or dismissed.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetSetupStoreResponse, Integer, Hash)>] GetSetupStoreResponse data, response status code and response headers
+    def get_setup_store_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontsApi.get_setup_store ...'
+      end
+      # resource path
+      local_var_path = '/v1/setup/store'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetSetupStoreResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontsApi.get_setup_store",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontsApi#get_setup_store\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A store's brand kit: kit (what you saved: logoUrl, markUrl, colors { primary, accent, ink, paper }, fonts { heading, body }, voice { tone, use, avoid, signOff }, packagingNote; null = not set) and effective (the kit with unset logo/colours filled from the store's theme and Shop profile: what its site, profile, lookbooks, stories and Write with AI start from).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetStorefrontBrandKitResponse]
+    def get_storefront_brand_kit(id, opts = {})
+      data, _status_code, _headers = get_storefront_brand_kit_with_http_info(id, opts)
+      data
+    end
+
+    # A store&#39;s brand kit: kit (what you saved: logoUrl, markUrl, colors { primary, accent, ink, paper }, fonts { heading, body }, voice { tone, use, avoid, signOff }, packagingNote; null &#x3D; not set) and effective (the kit with unset logo/colours filled from the store&#39;s theme and Shop profile: what its site, profile, lookbooks, stories and Write with AI start from).
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetStorefrontBrandKitResponse, Integer, Hash)>] GetStorefrontBrandKitResponse data, response status code and response headers
+    def get_storefront_brand_kit_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontsApi.get_storefront_brand_kit ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontsApi.get_storefront_brand_kit"
+      end
+      # resource path
+      local_var_path = '/v1/storefronts/{id}/brand-kit'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStorefrontBrandKitResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontsApi.get_storefront_brand_kit",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontsApi#get_storefront_brand_kit\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1223,7 +1471,7 @@ module Crossly
 
     # Your stores (default first). includeArchived=true adds archived ones.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :include_archived 
+    # @option opts [Boolean] :include_archived 
     # @return [ListStorefrontsResponse]
     def list_storefronts(opts = {})
       data, _status_code, _headers = list_storefronts_with_http_info(opts)
@@ -1232,15 +1480,11 @@ module Crossly
 
     # Your stores (default first). includeArchived&#x3D;true adds archived ones.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :include_archived 
+    # @option opts [Boolean] :include_archived 
     # @return [Array<(ListStorefrontsResponse, Integer, Hash)>] ListStorefrontsResponse data, response status code and response headers
     def list_storefronts_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: StorefrontsApi.list_storefronts ...'
-      end
-      allowable_values = ["true", "false"]
-      if @api_client.config.client_side_validation && opts[:'include_archived'] && !allowable_values.include?(opts[:'include_archived'])
-        fail ArgumentError, "invalid value for \"include_archived\", must be one of #{allowable_values}"
       end
       # resource path
       local_var_path = '/v1/storefronts'
@@ -1283,29 +1527,29 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Rename a store. Never changes the slug or your @handle.
+    # Change a store's brand kit (any subset; null clears a field; colors, fonts and voice merge). Colours are hex (#1a2b3c); fonts one of the curated list (inter, dm-sans, manrope, poppins, montserrat, space-grotesk, syne, playfair, cormorant, fraunces, dm-serif, libre-baskerville, bebas-neue, archivo-black, caveat, jetbrains-mono); voice.tone friendly | professional | playful | minimal; voice.use / voice.avoid up to 20 phrases each.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [StorefrontResponse]
-    def update_storefront_by_id(id, opts = {})
-      data, _status_code, _headers = update_storefront_by_id_with_http_info(id, opts)
+    # @return [GetStorefrontBrandKitResponse]
+    def update_storefront_brand_kit(id, opts = {})
+      data, _status_code, _headers = update_storefront_brand_kit_with_http_info(id, opts)
       data
     end
 
-    # Rename a store. Never changes the slug or your @handle.
+    # Change a store&#39;s brand kit (any subset; null clears a field; colors, fonts and voice merge). Colours are hex (#1a2b3c); fonts one of the curated list (inter, dm-sans, manrope, poppins, montserrat, space-grotesk, syne, playfair, cormorant, fraunces, dm-serif, libre-baskerville, bebas-neue, archivo-black, caveat, jetbrains-mono); voice.tone friendly | professional | playful | minimal; voice.use / voice.avoid up to 20 phrases each.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(StorefrontResponse, Integer, Hash)>] StorefrontResponse data, response status code and response headers
-    def update_storefront_by_id_with_http_info(id, opts = {})
+    # @return [Array<(GetStorefrontBrandKitResponse, Integer, Hash)>] GetStorefrontBrandKitResponse data, response status code and response headers
+    def update_storefront_brand_kit_with_http_info(id, opts = {})
       if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: StorefrontsApi.update_storefront_by_id ...'
+        @api_client.config.logger.debug 'Calling API: StorefrontsApi.update_storefront_brand_kit ...'
       end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
-        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontsApi.update_storefront_by_id"
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontsApi.update_storefront_brand_kit"
       end
       # resource path
-      local_var_path = '/v1/storefronts/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/v1/storefronts/{id}/brand-kit'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1320,6 +1564,78 @@ module Crossly
 
       # http body (model)
       post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetStorefrontBrandKitResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"StorefrontsApi.update_storefront_brand_kit",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: StorefrontsApi#update_storefront_brand_kit\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Rename a store. Never changes the slug or your @handle.
+    # @param id [String] 
+    # @param update_storefront_by_id_request [UpdateStorefrontByIdRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [StorefrontResponse]
+    def update_storefront_by_id(id, update_storefront_by_id_request, opts = {})
+      data, _status_code, _headers = update_storefront_by_id_with_http_info(id, update_storefront_by_id_request, opts)
+      data
+    end
+
+    # Rename a store. Never changes the slug or your @handle.
+    # @param id [String] 
+    # @param update_storefront_by_id_request [UpdateStorefrontByIdRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(StorefrontResponse, Integer, Hash)>] StorefrontResponse data, response status code and response headers
+    def update_storefront_by_id_with_http_info(id, update_storefront_by_id_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: StorefrontsApi.update_storefront_by_id ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling StorefrontsApi.update_storefront_by_id"
+      end
+      # verify the required parameter 'update_storefront_by_id_request' is set
+      if @api_client.config.client_side_validation && update_storefront_by_id_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_storefront_by_id_request' when calling StorefrontsApi.update_storefront_by_id"
+      end
+      # resource path
+      local_var_path = '/v1/storefronts/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_storefront_by_id_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'StorefrontResponse'

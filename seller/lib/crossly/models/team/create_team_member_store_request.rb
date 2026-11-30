@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -15,18 +15,23 @@ require 'time'
 
 module Crossly
   class CreateTeamMemberStoreRequest
-    attr_accessor :permissions
-
     attr_accessor :store
 
+    # The permissions they hold here. Following a role: the role's are always held, these add to them (overrides).
+    attr_accessor :permissions
+
     attr_accessor :limits
+
+    # A saved team role to follow (team-custom-roles): its later edits reach this grant. null/absent = custom.
+    attr_accessor :role_id
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'permissions' => :'permissions',
         :'store' => :'store',
-        :'limits' => :'limits'
+        :'permissions' => :'permissions',
+        :'limits' => :'limits',
+        :'role_id' => :'roleId'
       }
     end
 
@@ -38,15 +43,17 @@ module Crossly
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'permissions' => :'Array<String>',
         :'store' => :'String',
-        :'limits' => :'TeamMemberStoreResponseDataAccessLimits'
+        :'permissions' => :'Array<String>',
+        :'limits' => :'TeamMemberStoreResponseDataAccessLimits',
+        :'role_id' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'role_id'
       ])
     end
 
@@ -65,18 +72,22 @@ module Crossly
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'store')
+        self.store = attributes[:'store']
+      end
+
       if attributes.key?(:'permissions')
         if (value = attributes[:'permissions']).is_a?(Array)
           self.permissions = value
         end
       end
 
-      if attributes.key?(:'store')
-        self.store = attributes[:'store']
-      end
-
       if attributes.key?(:'limits')
         self.limits = attributes[:'limits']
+      end
+
+      if attributes.key?(:'role_id')
+        self.role_id = attributes[:'role_id']
       end
     end
 
@@ -84,10 +95,6 @@ module Crossly
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @permissions.nil?
-        invalid_properties.push('invalid value for "permissions", permissions cannot be nil.')
-      end
-
       if @store.nil?
         invalid_properties.push('invalid value for "store", store cannot be nil.')
       end
@@ -98,7 +105,6 @@ module Crossly
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @permissions.nil?
       return false if @store.nil?
       true
     end
@@ -108,9 +114,10 @@ module Crossly
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          permissions == o.permissions &&
           store == o.store &&
-          limits == o.limits
+          permissions == o.permissions &&
+          limits == o.limits &&
+          role_id == o.role_id
     end
 
     # @see the `==` method
@@ -122,7 +129,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [permissions, store, limits].hash
+      [store, permissions, limits, role_id].hash
     end
 
     # Builds the object from hash

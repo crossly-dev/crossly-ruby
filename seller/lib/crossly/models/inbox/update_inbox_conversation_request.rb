@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -18,6 +18,12 @@ module Crossly
     attr_accessor :is_read
 
     attr_accessor :status
+
+    # Assign to the owner or an active teammate; null = unassign (team permission inbox.assign).
+    attr_accessor :assignee_user_id
+
+    # Snooze until then (at most SNOOZE_MAX_DAYS ahead); null = bring it back now.
+    attr_accessor :snoozed_until
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -45,7 +51,9 @@ module Crossly
     def self.attribute_map
       {
         :'is_read' => :'isRead',
-        :'status' => :'status'
+        :'status' => :'status',
+        :'assignee_user_id' => :'assigneeUserId',
+        :'snoozed_until' => :'snoozedUntil'
       }
     end
 
@@ -58,13 +66,17 @@ module Crossly
     def self.openapi_types
       {
         :'is_read' => :'Boolean',
-        :'status' => :'String'
+        :'status' => :'String',
+        :'assignee_user_id' => :'String',
+        :'snoozed_until' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'assignee_user_id',
+        :'snoozed_until'
       ])
     end
 
@@ -89,6 +101,14 @@ module Crossly
 
       if attributes.key?(:'status')
         self.status = attributes[:'status']
+      end
+
+      if attributes.key?(:'assignee_user_id')
+        self.assignee_user_id = attributes[:'assignee_user_id']
+      end
+
+      if attributes.key?(:'snoozed_until')
+        self.snoozed_until = attributes[:'snoozed_until']
       end
     end
 
@@ -123,7 +143,9 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           is_read == o.is_read &&
-          status == o.status
+          status == o.status &&
+          assignee_user_id == o.assignee_user_id &&
+          snoozed_until == o.snoozed_until
     end
 
     # @see the `==` method
@@ -135,7 +157,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [is_read, status].hash
+      [is_read, status, assignee_user_id, snoozed_until].hash
     end
 
     # Builds the object from hash

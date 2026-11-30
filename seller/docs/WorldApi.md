@@ -2883,7 +2883,7 @@ end
 
 ## create_world_convention_paid
 
-> <UpdateGroupBuyResponse> create_world_convention_paid(id, opts)
+> <DeleteLiveClipResponse> create_world_convention_paid(id, opts)
 
 As host, record that a seller (username) paid their table fee off-platform. Moves no money.
 
@@ -2917,7 +2917,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> create_world_convention_paid_with_http_info(id, opts)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> create_world_convention_paid_with_http_info(id, opts)
 
 ```ruby
 begin
@@ -2925,7 +2925,7 @@ begin
   data, status_code, headers = api_instance.create_world_convention_paid_with_http_info(id, opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling WorldApi->create_world_convention_paid_with_http_info: #{e}"
 end
@@ -2940,7 +2940,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3096,7 +3096,7 @@ end
 
 ## create_world_convention_withdraw
 
-> <UpdateGroupBuyResponse> create_world_convention_withdraw(id, opts)
+> <DeleteLiveClipResponse> create_world_convention_withdraw(id, opts)
 
 Withdraw your table or decline your invitation; as host, decline someone (username).
 
@@ -3130,7 +3130,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateGroupBuyResponse>, Integer, Hash)> create_world_convention_withdraw_with_http_info(id, opts)
+> <Array(<DeleteLiveClipResponse>, Integer, Hash)> create_world_convention_withdraw_with_http_info(id, opts)
 
 ```ruby
 begin
@@ -3138,7 +3138,7 @@ begin
   data, status_code, headers = api_instance.create_world_convention_withdraw_with_http_info(id, opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateGroupBuyResponse>
+  p data # => <DeleteLiveClipResponse>
 rescue Crossly::ApiError => e
   puts "Error when calling WorldApi->create_world_convention_withdraw_with_http_info: #{e}"
 end
@@ -3153,7 +3153,7 @@ end
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -4621,7 +4621,7 @@ end
 api_instance = Crossly::WorldApi.new
 slug = 'slug_example' # String | 
 opts = {
-  create_world_home_ask_request: Crossly::CreateWorldHomeAskRequest.new({ref: Crossly::GetWorldHomePlaceableResponseDataItemsRef.new({kind: 'inventory', id: 'id_example'})}) # CreateWorldHomeAskRequest | 
+  create_world_home_ask_request: Crossly::CreateWorldHomeAskRequest.new({ref: Crossly::GetWorldHomePlaceableResponseDataItemsRef.new({kind: 'vault', id: 'id_example'})}) # CreateWorldHomeAskRequest | 
 }
 
 begin
@@ -7505,7 +7505,7 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::WorldApi.new
-create_world_staff_posting_request = Crossly::CreateWorldStaffPostingRequest.new({target_kind: 'showroom', target_id: 'target_id_example', role: 'host', title: 'title_example', visibility: 'public', pay: Crossly::CreateWorldStaffPostingRequestPay.new({rail: 'cash', basis: 'shift'}), timezone: 'timezone_example', recurrence: Crossly::CreateWorldStaffPostingRequestRecurrence.new({freq: 'none'}), starts_at: 'starts_at_example', ends_at: 'ends_at_example', max_staff: 3.56}) # CreateWorldStaffPostingRequest | 
+create_world_staff_posting_request = Crossly::CreateWorldStaffPostingRequest.new({target_kind: 'showroom', target_id: 'target_id_example', role: 'host', title: 'title_example', visibility: 'private', pay: Crossly::CreateWorldStaffPostingRequestPay.new({rail: 'cash', basis: 'shift'}), timezone: 'timezone_example', recurrence: Crossly::CreateWorldStaffPostingRequestRecurrence.new({freq: 'weekly'}), starts_at: 'starts_at_example', ends_at: 'ends_at_example', max_staff: 3.56}) # CreateWorldStaffPostingRequest | 
 
 begin
   # Post a job: a showroom, stall or convention, pay, recurrence and rules.
@@ -18428,7 +18428,7 @@ opts = {
   min_price: 8.14, # Float | 
   max_price: 8.14, # Float | 
   size: 'small', # String | 
-  traffic: 'quiet', # String | 
+  traffic: 'busy', # String | 
   sort: 'newest', # String | 
   offset: 8.14, # Float | 
   limit: 8.14 # Float | 
@@ -20485,7 +20485,7 @@ Crossly.configure do |config|
 end
 
 api_instance = Crossly::WorldApi.new
-update_showroom_request = Crossly::UpdateShowroomRequest.new({room: Crossly::UpdateShowroomRequestRoom.new({name: 'name_example', size: 'auto', ceiling: 3.56, look: Crossly::UpdateShowroomRequestRoomLook.new({theme: 'studio', wall: 'metal', floor: 'metal', cove_colour: 'cove_colour_example', cove_intensity: 3.56, shopfront: 'shopfront_example', shopfront_colour: 'shopfront_colour_example', facade: 'facade_example', sign_style: 'sign_style_example', sign_font: 'sign_font_example', window_mood: 'none'}), props: [Crossly::GetShowroomResponseDataRoomProps.new({model: 'model_example', position: [3.56]})]}), fixtures: [Crossly::UpdateShowroomRequestFixtures.new({id: 'id_example', display: 'display_example', label: 'label_example', hidden: false, position: [3.56], rotation: 3.56, units: 3.56})], placements: [Crossly::UpdateShowroomRequestPlacements.new({fixture_id: 'fixture_id_example', unit: 3.56, slot: 3.56, item_id: 'item_id_example', unit_id: 'unit_id_example'})], settings: Crossly::UpdateShowroomRequestSettings.new({visibility: 'unlisted', open_to_all: false, group_by: [Crossly::UpdateShowroomRequestSettingsGroupByItem::brand], sort_by: [Crossly::UpdateShowroomRequestSettingsSortByItem::brand], overlay: 'status'})}) # UpdateShowroomRequest | 
+update_showroom_request = Crossly::UpdateShowroomRequest.new({room: Crossly::UpdateShowroomRequestRoom.new({name: 'name_example', size: 'auto', ceiling: 3.56, look: Crossly::UpdateShowroomRequestRoomLook.new({theme: 'studio', wall: 'metal', floor: 'metal', cove_colour: 'cove_colour_example', cove_intensity: 3.56, shopfront: 'shopfront_example', shopfront_colour: 'shopfront_colour_example', facade: 'facade_example', sign_style: 'sign_style_example', sign_font: 'sign_font_example', window_mood: 'none'}), props: [Crossly::GetShowroomResponseDataRoomProps.new({model: 'model_example', position: [3.56]})]}), fixtures: [Crossly::UpdateShowroomRequestFixtures.new({id: 'id_example', display: 'display_example', label: 'label_example', hidden: false, position: [3.56], rotation: 3.56, units: 3.56})], placements: [Crossly::UpdateShowroomRequestPlacements.new({fixture_id: 'fixture_id_example', unit: 3.56, slot: 3.56, item_id: 'item_id_example', unit_id: 'unit_id_example'})], settings: Crossly::UpdateShowroomRequestSettings.new({visibility: 'private', open_to_all: false, group_by: [Crossly::UpdateShowroomRequestSettingsGroupByItem::brand], sort_by: [Crossly::UpdateShowroomRequestSettingsSortByItem::brand], overlay: 'status'})}) # UpdateShowroomRequest | 
 opts = {
   storefront_id: '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | Which store (else X-Storefront-Id, else your default store).
 }
@@ -20701,7 +20701,7 @@ end
 
 api_instance = Crossly::WorldApi.new
 id = 'id_example' # String | 
-update_showroom_request = Crossly::UpdateShowroomRequest.new({room: Crossly::UpdateShowroomRequestRoom.new({name: 'name_example', size: 'auto', ceiling: 3.56, look: Crossly::UpdateShowroomRequestRoomLook.new({theme: 'studio', wall: 'metal', floor: 'metal', cove_colour: 'cove_colour_example', cove_intensity: 3.56, shopfront: 'shopfront_example', shopfront_colour: 'shopfront_colour_example', facade: 'facade_example', sign_style: 'sign_style_example', sign_font: 'sign_font_example', window_mood: 'none'}), props: [Crossly::GetShowroomResponseDataRoomProps.new({model: 'model_example', position: [3.56]})]}), fixtures: [Crossly::UpdateShowroomRequestFixtures.new({id: 'id_example', display: 'display_example', label: 'label_example', hidden: false, position: [3.56], rotation: 3.56, units: 3.56})], placements: [Crossly::UpdateShowroomRequestPlacements.new({fixture_id: 'fixture_id_example', unit: 3.56, slot: 3.56, item_id: 'item_id_example', unit_id: 'unit_id_example'})], settings: Crossly::UpdateShowroomRequestSettings.new({visibility: 'unlisted', open_to_all: false, group_by: [Crossly::UpdateShowroomRequestSettingsGroupByItem::brand], sort_by: [Crossly::UpdateShowroomRequestSettingsSortByItem::brand], overlay: 'status'})}) # UpdateShowroomRequest | 
+update_showroom_request = Crossly::UpdateShowroomRequest.new({room: Crossly::UpdateShowroomRequestRoom.new({name: 'name_example', size: 'auto', ceiling: 3.56, look: Crossly::UpdateShowroomRequestRoomLook.new({theme: 'studio', wall: 'metal', floor: 'metal', cove_colour: 'cove_colour_example', cove_intensity: 3.56, shopfront: 'shopfront_example', shopfront_colour: 'shopfront_colour_example', facade: 'facade_example', sign_style: 'sign_style_example', sign_font: 'sign_font_example', window_mood: 'none'}), props: [Crossly::GetShowroomResponseDataRoomProps.new({model: 'model_example', position: [3.56]})]}), fixtures: [Crossly::UpdateShowroomRequestFixtures.new({id: 'id_example', display: 'display_example', label: 'label_example', hidden: false, position: [3.56], rotation: 3.56, units: 3.56})], placements: [Crossly::UpdateShowroomRequestPlacements.new({fixture_id: 'fixture_id_example', unit: 3.56, slot: 3.56, item_id: 'item_id_example', unit_id: 'unit_id_example'})], settings: Crossly::UpdateShowroomRequestSettings.new({visibility: 'private', open_to_all: false, group_by: [Crossly::UpdateShowroomRequestSettingsGroupByItem::brand], sort_by: [Crossly::UpdateShowroomRequestSettingsSortByItem::brand], overlay: 'status'})}) # UpdateShowroomRequest | 
 opts = {
   storefront_id: '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | Which store (else X-Storefront-Id, else your default store).
 }
@@ -23115,7 +23115,7 @@ end
 
 api_instance = Crossly::WorldApi.new
 id = 'id_example' # String | 
-create_world_staff_posting_request = Crossly::CreateWorldStaffPostingRequest.new({target_kind: 'showroom', target_id: 'target_id_example', role: 'host', title: 'title_example', visibility: 'public', pay: Crossly::CreateWorldStaffPostingRequestPay.new({rail: 'cash', basis: 'shift'}), timezone: 'timezone_example', recurrence: Crossly::CreateWorldStaffPostingRequestRecurrence.new({freq: 'none'}), starts_at: 'starts_at_example', ends_at: 'ends_at_example', max_staff: 3.56}) # CreateWorldStaffPostingRequest | 
+create_world_staff_posting_request = Crossly::CreateWorldStaffPostingRequest.new({target_kind: 'showroom', target_id: 'target_id_example', role: 'host', title: 'title_example', visibility: 'private', pay: Crossly::CreateWorldStaffPostingRequestPay.new({rail: 'cash', basis: 'shift'}), timezone: 'timezone_example', recurrence: Crossly::CreateWorldStaffPostingRequestRecurrence.new({freq: 'weekly'}), starts_at: 'starts_at_example', ends_at: 'ends_at_example', max_staff: 3.56}) # CreateWorldStaffPostingRequest | 
 
 begin
   # Replace a posting; its future unstaffed shifts are re-made.

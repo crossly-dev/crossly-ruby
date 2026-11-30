@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -144,6 +144,63 @@ module Crossly
       return data, status_code, headers
     end
 
+    # A store's usage policy: what happens at 100% of a monthly plan limit.
+    # `atLimit` is `notify` (tell me only, the default) or `pause_low_priority` (workflows tagged `low-priority` wait until the monthly count resets or the limit goes up). `pausedUntil` is set while they are held, with the limit that caused it in `pausedBy`. The store is `X-Storefront-Id` (omitted: the default store).
+    # @param [Hash] opts the optional parameters
+    # @return [GetBillingUsagePolicyResponse]
+    def get_billing_usage_policy(opts = {})
+      data, _status_code, _headers = get_billing_usage_policy_with_http_info(opts)
+      data
+    end
+
+    # A store&#39;s usage policy: what happens at 100% of a monthly plan limit.
+    # &#x60;atLimit&#x60; is &#x60;notify&#x60; (tell me only, the default) or &#x60;pause_low_priority&#x60; (workflows tagged &#x60;low-priority&#x60; wait until the monthly count resets or the limit goes up). &#x60;pausedUntil&#x60; is set while they are held, with the limit that caused it in &#x60;pausedBy&#x60;. The store is &#x60;X-Storefront-Id&#x60; (omitted: the default store).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetBillingUsagePolicyResponse, Integer, Hash)>] GetBillingUsagePolicyResponse data, response status code and response headers
+    def get_billing_usage_policy_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BillingApi.get_billing_usage_policy ...'
+      end
+      # resource path
+      local_var_path = '/v1/billing/usage-policy'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetBillingUsagePolicyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"BillingApi.get_billing_usage_policy",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BillingApi#get_billing_usage_policy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
     # Staff can let an OAuth app list above a seller's plan, counted apart from the plan's itemsPerMonth and only on the allowance's platforms. `label` is the sentence to show (12 of 10,000 managed by Infinity; ... this month via Infinity (resets Dec 1); or counts toward your plan for limitMode shared).
     # @param [Hash] opts the optional parameters
@@ -202,7 +259,7 @@ module Crossly
     end
 
     # List a store's plan invoices, newest first, with search and filters.
-    # The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `meta.nextCursor` of the previous page; null means the last page. Amounts are cents in `currency`.
+    # The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `pagination.nextCursor` (also in `meta.nextCursor`) of the previous page; null means the last page. Amounts are cents in `currency`.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :cursor 
     # @option opts [String] :status 
@@ -219,7 +276,7 @@ module Crossly
     end
 
     # List a store&#39;s plan invoices, newest first, with search and filters.
-    # The store is &#x60;X-Storefront-Id&#x60; (omitted: the default store). Filters: &#x60;status&#x60;, &#x60;from&#x60;/&#x60;to&#x60; (YYYY-MM-DD, inclusive, UTC), &#x60;min&#x60;/&#x60;max&#x60; (amount in cents), &#x60;q&#x60; (part of the invoice number). Paged by &#x60;cursor&#x60;: pass &#x60;meta.nextCursor&#x60; of the previous page; null means the last page. Amounts are cents in &#x60;currency&#x60;.
+    # The store is &#x60;X-Storefront-Id&#x60; (omitted: the default store). Filters: &#x60;status&#x60;, &#x60;from&#x60;/&#x60;to&#x60; (YYYY-MM-DD, inclusive, UTC), &#x60;min&#x60;/&#x60;max&#x60; (amount in cents), &#x60;q&#x60; (part of the invoice number). Paged by &#x60;cursor&#x60;: pass &#x60;pagination.nextCursor&#x60; (also in &#x60;meta.nextCursor&#x60;) of the previous page; null means the last page. Amounts are cents in &#x60;currency&#x60;.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :cursor 
     # @option opts [String] :status 
@@ -373,6 +430,74 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: BillingApi#list_billing_plans\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set a store's usage policy: what happens at 100% of a monthly plan limit.
+    # `notify` tells the seller only (75%, 90% and 100% notices and the `billing.usage_threshold` event); `pause_low_priority` also holds workflows tagged `low-priority` until the count resets on the 1st or the limit goes up. Switching to `notify` releases a hold at once. The store is `X-Storefront-Id`.
+    # @param update_billing_usage_policy_request [UpdateBillingUsagePolicyRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetBillingUsagePolicyResponse]
+    def update_billing_usage_policy(update_billing_usage_policy_request, opts = {})
+      data, _status_code, _headers = update_billing_usage_policy_with_http_info(update_billing_usage_policy_request, opts)
+      data
+    end
+
+    # Set a store&#39;s usage policy: what happens at 100% of a monthly plan limit.
+    # &#x60;notify&#x60; tells the seller only (75%, 90% and 100% notices and the &#x60;billing.usage_threshold&#x60; event); &#x60;pause_low_priority&#x60; also holds workflows tagged &#x60;low-priority&#x60; until the count resets on the 1st or the limit goes up. Switching to &#x60;notify&#x60; releases a hold at once. The store is &#x60;X-Storefront-Id&#x60;.
+    # @param update_billing_usage_policy_request [UpdateBillingUsagePolicyRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetBillingUsagePolicyResponse, Integer, Hash)>] GetBillingUsagePolicyResponse data, response status code and response headers
+    def update_billing_usage_policy_with_http_info(update_billing_usage_policy_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BillingApi.update_billing_usage_policy ...'
+      end
+      # verify the required parameter 'update_billing_usage_policy_request' is set
+      if @api_client.config.client_side_validation && update_billing_usage_policy_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_billing_usage_policy_request' when calling BillingApi.update_billing_usage_policy"
+      end
+      # resource path
+      local_var_path = '/v1/billing/usage-policy'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_billing_usage_policy_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetBillingUsagePolicyResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"BillingApi.update_billing_usage_policy",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BillingApi#update_billing_usage_policy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

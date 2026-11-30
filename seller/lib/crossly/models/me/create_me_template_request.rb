@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -65,6 +65,9 @@ module Crossly
 
     attr_accessor :is_default
 
+    # Apply this template to the empty fields of every new listing. Setting it clears the seller's previous one.
+    attr_accessor :default_for_all
+
     attr_accessor :extras
 
     attr_accessor :sort_order
@@ -119,6 +122,7 @@ module Crossly
         :'platform_overrides' => :'platformOverrides',
         :'default_for_category' => :'defaultForCategory',
         :'is_default' => :'isDefault',
+        :'default_for_all' => :'defaultForAll',
         :'extras' => :'extras',
         :'sort_order' => :'sortOrder'
       }
@@ -157,6 +161,7 @@ module Crossly
         :'platform_overrides' => :'Hash<String, Object>',
         :'default_for_category' => :'String',
         :'is_default' => :'Boolean',
+        :'default_for_all' => :'Boolean',
         :'extras' => :'Hash<String, Object>',
         :'sort_order' => :'Float'
       }
@@ -314,6 +319,10 @@ module Crossly
         self.is_default = attributes[:'is_default']
       end
 
+      if attributes.key?(:'default_for_all')
+        self.default_for_all = attributes[:'default_for_all']
+      end
+
       if attributes.key?(:'extras')
         if (value = attributes[:'extras']).is_a?(Hash)
           self.extras = value
@@ -337,7 +346,7 @@ module Crossly
     def valid?
       scope_validator = EnumAttributeValidator.new('String', ["description", "listing"])
       return false unless scope_validator.valid?(@scope)
-      condition_validator = EnumAttributeValidator.new('String', ["new", "good", "fair", "like_new", "poor"])
+      condition_validator = EnumAttributeValidator.new('String', ["new", "good", "like_new", "fair", "poor"])
       return false unless condition_validator.valid?(@condition)
       true
     end
@@ -355,7 +364,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] condition Object to be assigned
     def condition=(condition)
-      validator = EnumAttributeValidator.new('String', ["new", "good", "fair", "like_new", "poor"])
+      validator = EnumAttributeValidator.new('String', ["new", "good", "like_new", "fair", "poor"])
       unless validator.valid?(condition)
         fail ArgumentError, "invalid value for \"condition\", must be one of #{validator.allowable_values}."
       end
@@ -392,6 +401,7 @@ module Crossly
           platform_overrides == o.platform_overrides &&
           default_for_category == o.default_for_category &&
           is_default == o.is_default &&
+          default_for_all == o.default_for_all &&
           extras == o.extras &&
           sort_order == o.sort_order
     end
@@ -405,7 +415,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [scope, name, notes, description, description_variants, title, title_variants, brand, condition, color, material, size, size_system, weight_oz, dimensions, category_path, department, gender, style, pattern, item_type, tags, platform_overrides, default_for_category, is_default, extras, sort_order].hash
+      [scope, name, notes, description, description_variants, title, title_variants, brand, condition, color, material, size, size_system, weight_oz, dimensions, category_path, department, gender, style, pattern, item_type, tags, platform_overrides, default_for_category, is_default, default_for_all, extras, sort_order].hash
     end
 
     # Builds the object from hash

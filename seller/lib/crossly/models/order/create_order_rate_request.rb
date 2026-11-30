@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -17,6 +17,12 @@ module Crossly
   class CreateOrderRateRequest
     attr_accessor :weight_oz
 
+    attr_accessor :insurance
+
+    attr_accessor :signature
+
+    attr_accessor :customs
+
     attr_accessor :preset_id
 
     attr_accessor :length_in
@@ -25,10 +31,35 @@ module Crossly
 
     attr_accessor :height_in
 
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'weight_oz' => :'weightOz',
+        :'insurance' => :'insurance',
+        :'signature' => :'signature',
+        :'customs' => :'customs',
         :'preset_id' => :'presetId',
         :'length_in' => :'lengthIn',
         :'width_in' => :'widthIn',
@@ -45,6 +76,9 @@ module Crossly
     def self.openapi_types
       {
         :'weight_oz' => :'Float',
+        :'insurance' => :'CreateOrderRateRequestInsurance',
+        :'signature' => :'String',
+        :'customs' => :'CreateOrderRateRequestCustoms',
         :'preset_id' => :'String',
         :'length_in' => :'Float',
         :'width_in' => :'Float',
@@ -55,6 +89,7 @@ module Crossly
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'insurance',
       ])
     end
 
@@ -75,6 +110,18 @@ module Crossly
 
       if attributes.key?(:'weight_oz')
         self.weight_oz = attributes[:'weight_oz']
+      end
+
+      if attributes.key?(:'insurance')
+        self.insurance = attributes[:'insurance']
+      end
+
+      if attributes.key?(:'signature')
+        self.signature = attributes[:'signature']
+      end
+
+      if attributes.key?(:'customs')
+        self.customs = attributes[:'customs']
       end
 
       if attributes.key?(:'preset_id')
@@ -109,7 +156,19 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @weight_oz.nil?
+      signature_validator = EnumAttributeValidator.new('String', ["none", "standard", "adult"])
+      return false unless signature_validator.valid?(@signature)
       true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] signature Object to be assigned
+    def signature=(signature)
+      validator = EnumAttributeValidator.new('String', ["none", "standard", "adult"])
+      unless validator.valid?(signature)
+        fail ArgumentError, "invalid value for \"signature\", must be one of #{validator.allowable_values}."
+      end
+      @signature = signature
     end
 
     # Checks equality by comparing each attribute.
@@ -118,6 +177,9 @@ module Crossly
       return true if self.equal?(o)
       self.class == o.class &&
           weight_oz == o.weight_oz &&
+          insurance == o.insurance &&
+          signature == o.signature &&
+          customs == o.customs &&
           preset_id == o.preset_id &&
           length_in == o.length_in &&
           width_in == o.width_in &&
@@ -133,7 +195,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [weight_oz, preset_id, length_in, width_in, height_in].hash
+      [weight_oz, insurance, signature, customs, preset_id, length_in, width_in, height_in].hash
     end
 
     # Builds the object from hash

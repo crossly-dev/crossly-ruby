@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -15,26 +15,12 @@ require 'time'
 
 module Crossly
   class CreateListingBulkUpdateRequest
-    attr_accessor :listing_ids
-
-    attr_accessor :updates
-
-    # bulk-hard-delete only: also delete listings that are NOT archived/sold. They stay live on the marketplaces (delete never delists — archive does) and Crossly stops tracking them. Without it, such a request 409s with the counts a confirmation needs.
-    attr_accessor :allow_live
-
-    # bulk-hard-delete only: return the counts (found / live / per marketplace) without deleting — what the confirmation dialog shows.
-    attr_accessor :dry_run
-
-    attr_accessor :filters
+    attr_accessor :rows
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'listing_ids' => :'listingIds',
-        :'updates' => :'updates',
-        :'allow_live' => :'allowLive',
-        :'dry_run' => :'dryRun',
-        :'filters' => :'filters'
+        :'rows' => :'rows'
       }
     end
 
@@ -46,11 +32,7 @@ module Crossly
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'listing_ids' => :'Array<String>',
-        :'updates' => :'CreateListingBulkUpdateRequestUpdates',
-        :'allow_live' => :'Boolean',
-        :'dry_run' => :'Boolean',
-        :'filters' => :'CreateListingBulkDeleteRequestFilters'
+        :'rows' => :'Array<CreateListingBulkUpdateRequestRows>'
       }
     end
 
@@ -75,26 +57,10 @@ module Crossly
         h[k.to_sym] = v
       }
 
-      if attributes.key?(:'listing_ids')
-        if (value = attributes[:'listing_ids']).is_a?(Array)
-          self.listing_ids = value
+      if attributes.key?(:'rows')
+        if (value = attributes[:'rows']).is_a?(Array)
+          self.rows = value
         end
-      end
-
-      if attributes.key?(:'updates')
-        self.updates = attributes[:'updates']
-      end
-
-      if attributes.key?(:'allow_live')
-        self.allow_live = attributes[:'allow_live']
-      end
-
-      if attributes.key?(:'dry_run')
-        self.dry_run = attributes[:'dry_run']
-      end
-
-      if attributes.key?(:'filters')
-        self.filters = attributes[:'filters']
       end
     end
 
@@ -102,12 +68,8 @@ module Crossly
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @listing_ids.nil?
-        invalid_properties.push('invalid value for "listing_ids", listing_ids cannot be nil.')
-      end
-
-      if @updates.nil?
-        invalid_properties.push('invalid value for "updates", updates cannot be nil.')
+      if @rows.nil?
+        invalid_properties.push('invalid value for "rows", rows cannot be nil.')
       end
 
       invalid_properties
@@ -116,8 +78,7 @@ module Crossly
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @listing_ids.nil?
-      return false if @updates.nil?
+      return false if @rows.nil?
       true
     end
 
@@ -126,11 +87,7 @@ module Crossly
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          listing_ids == o.listing_ids &&
-          updates == o.updates &&
-          allow_live == o.allow_live &&
-          dry_run == o.dry_run &&
-          filters == o.filters
+          rows == o.rows
     end
 
     # @see the `==` method
@@ -142,7 +99,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [listing_ids, updates, allow_live, dry_run, filters].hash
+      [rows].hash
     end
 
     # Builds the object from hash

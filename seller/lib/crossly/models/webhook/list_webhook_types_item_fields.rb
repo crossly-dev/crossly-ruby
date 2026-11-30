@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -25,6 +25,9 @@ module Crossly
     attr_accessor :required
 
     attr_accessor :placeholder
+
+    # One line under the field: where to find the value.
+    attr_accessor :hint
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -55,7 +58,8 @@ module Crossly
         :'label' => :'label',
         :'secret' => :'secret',
         :'required' => :'required',
-        :'placeholder' => :'placeholder'
+        :'placeholder' => :'placeholder',
+        :'hint' => :'hint'
       }
     end
 
@@ -71,7 +75,8 @@ module Crossly
         :'label' => :'String',
         :'secret' => :'Boolean',
         :'required' => :'Boolean',
-        :'placeholder' => :'String'
+        :'placeholder' => :'String',
+        :'hint' => :'String'
       }
     end
 
@@ -79,7 +84,8 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'secret',
-        :'placeholder'
+        :'placeholder',
+        :'hint'
       ])
     end
 
@@ -116,6 +122,10 @@ module Crossly
 
       if attributes.key?(:'placeholder')
         self.placeholder = attributes[:'placeholder']
+      end
+
+      if attributes.key?(:'hint')
+        self.hint = attributes[:'hint']
       end
     end
 
@@ -168,7 +178,8 @@ module Crossly
           label == o.label &&
           secret == o.secret &&
           required == o.required &&
-          placeholder == o.placeholder
+          placeholder == o.placeholder &&
+          hint == o.hint
     end
 
     # @see the `==` method
@@ -180,7 +191,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [key, label, secret, required, placeholder].hash
+      [key, label, secret, required, placeholder, hint].hash
     end
 
     # Builds the object from hash

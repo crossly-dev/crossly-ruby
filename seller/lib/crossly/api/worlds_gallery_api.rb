@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -360,7 +360,7 @@ module Crossly
     # Set the order on the game's page: the ids you list first, the rest after in their current order.
     # @param experience_id [String] 
     # @param [Hash] opts the optional parameters
-    # @option opts [CreateListingByIdRequest] :create_listing_by_id_request 
+    # @option opts [CreateSaleBulkDeleteRequest] :create_sale_bulk_delete_request 
     # @return [UpdateWorldExperienceGalleryRoleResponse]
     def update_world_experience_gallery_order(experience_id, opts = {})
       data, _status_code, _headers = update_world_experience_gallery_order_with_http_info(experience_id, opts)
@@ -370,7 +370,7 @@ module Crossly
     # Set the order on the game&#39;s page: the ids you list first, the rest after in their current order.
     # @param experience_id [String] 
     # @param [Hash] opts the optional parameters
-    # @option opts [CreateListingByIdRequest] :create_listing_by_id_request 
+    # @option opts [CreateSaleBulkDeleteRequest] :create_sale_bulk_delete_request 
     # @return [Array<(UpdateWorldExperienceGalleryRoleResponse, Integer, Hash)>] UpdateWorldExperienceGalleryRoleResponse data, response status code and response headers
     def update_world_experience_gallery_order_with_http_info(experience_id, opts = {})
       if @api_client.config.debugging
@@ -400,7 +400,7 @@ module Crossly
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_listing_by_id_request'])
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_sale_bulk_delete_request'])
 
       # return_type
       return_type = opts[:debug_return_type] || 'UpdateWorldExperienceGalleryRoleResponse'

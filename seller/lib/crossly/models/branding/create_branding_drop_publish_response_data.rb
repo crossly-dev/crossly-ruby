@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -76,6 +76,12 @@ module Crossly
     # E5: the drop's Crossly listings with their stock now; only set by getSellerDrop.
     attr_accessor :restock_listings
 
+    # Drop everywhere: the other marketplaces the drop releases on (config.release.platforms).
+    attr_accessor :release_platforms
+
+    # Drop everywhere: each marketplace's release state from the publish results; only set by getSellerDrop.
+    attr_accessor :releases
+
     attr_accessor :created_at
 
     attr_accessor :updated_at
@@ -134,6 +140,8 @@ module Crossly
         :'href' => :'href',
         :'linked_group_buy' => :'linkedGroupBuy',
         :'restock_listings' => :'restockListings',
+        :'release_platforms' => :'releasePlatforms',
+        :'releases' => :'releases',
         :'created_at' => :'createdAt',
         :'updated_at' => :'updatedAt'
       }
@@ -176,6 +184,8 @@ module Crossly
         :'href' => :'String',
         :'linked_group_buy' => :'ListBrandingDropsItemLinkedGroupBuy',
         :'restock_listings' => :'Array<ListBrandingDropsItemRestockListings>',
+        :'release_platforms' => :'Array<String>',
+        :'releases' => :'Array<ListBrandingDropsItemReleases>',
         :'created_at' => :'String',
         :'updated_at' => :'String'
       }
@@ -202,6 +212,7 @@ module Crossly
         :'current_price_cents',
         :'linked_group_buy',
         :'restock_listings',
+        :'releases',
       ])
     end
 
@@ -342,6 +353,18 @@ module Crossly
         end
       end
 
+      if attributes.key?(:'release_platforms')
+        if (value = attributes[:'release_platforms']).is_a?(Array)
+          self.release_platforms = value
+        end
+      end
+
+      if attributes.key?(:'releases')
+        if (value = attributes[:'releases']).is_a?(Array)
+          self.releases = value
+        end
+      end
+
       if attributes.key?(:'created_at')
         self.created_at = attributes[:'created_at']
       end
@@ -399,6 +422,10 @@ module Crossly
         invalid_properties.push('invalid value for "href", href cannot be nil.')
       end
 
+      if @release_platforms.nil?
+        invalid_properties.push('invalid value for "release_platforms", release_platforms cannot be nil.')
+      end
+
       if @created_at.nil?
         invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
       end
@@ -417,7 +444,7 @@ module Crossly
       return false if @name.nil?
       return false if @status.nil?
       return false if @phase.nil?
-      phase_validator = EnumAttributeValidator.new('String', ["live", "paused", "hidden", "announced", "countdown", "over"])
+      phase_validator = EnumAttributeValidator.new('String', ["live", "paused", "over", "hidden", "announced", "countdown"])
       return false unless phase_validator.valid?(@phase)
       return false if @format.nil?
       return false if @placements.nil?
@@ -426,6 +453,7 @@ module Crossly
       return false if @waves.nil?
       return false if @counts.nil?
       return false if @href.nil?
+      return false if @release_platforms.nil?
       return false if @created_at.nil?
       return false if @updated_at.nil?
       true
@@ -434,7 +462,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] phase Object to be assigned
     def phase=(phase)
-      validator = EnumAttributeValidator.new('String', ["live", "paused", "hidden", "announced", "countdown", "over"])
+      validator = EnumAttributeValidator.new('String', ["live", "paused", "over", "hidden", "announced", "countdown"])
       unless validator.valid?(phase)
         fail ArgumentError, "invalid value for \"phase\", must be one of #{validator.allowable_values}."
       end
@@ -475,6 +503,8 @@ module Crossly
           href == o.href &&
           linked_group_buy == o.linked_group_buy &&
           restock_listings == o.restock_listings &&
+          release_platforms == o.release_platforms &&
+          releases == o.releases &&
           created_at == o.created_at &&
           updated_at == o.updated_at
     end
@@ -488,7 +518,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, description, cover_image_url, storefront_id, status, phase, format, placements, announce_at, countdown_at, drop_at, ends_at, paused_at, timezone, live_stream_id, event_id, spatial_drop_id, featured_status, partner_id, review_note, config, waves, counts, units_available, current_price_cents, href, linked_group_buy, restock_listings, created_at, updated_at].hash
+      [id, name, description, cover_image_url, storefront_id, status, phase, format, placements, announce_at, countdown_at, drop_at, ends_at, paused_at, timezone, live_stream_id, event_id, spatial_drop_id, featured_status, partner_id, review_note, config, waves, counts, units_available, current_price_cents, href, linked_group_buy, restock_listings, release_platforms, releases, created_at, updated_at].hash
     end
 
     # Builds the object from hash

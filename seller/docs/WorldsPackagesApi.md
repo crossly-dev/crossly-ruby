@@ -668,7 +668,7 @@ end
 
 api_instance = Crossly::WorldsPackagesApi.new
 opts = {
-  archived: 'true' # String | 
+  archived: true # Boolean | 
 }
 
 begin
@@ -702,7 +702,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **archived** | **String** |  | [optional] |
+| **archived** | **Boolean** |  | [optional] |
 
 ### Return type
 

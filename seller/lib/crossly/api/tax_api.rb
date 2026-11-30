@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -19,7 +19,7 @@ module Crossly
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
-    # Create a mileage entry.
+    # Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
     # @param create_mileage_request [CreateMileageRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CreateMileageResponse]
@@ -28,7 +28,7 @@ module Crossly
       data
     end
 
-    # Create a mileage entry.
+    # Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
     # @param create_mileage_request [CreateMileageRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateMileageResponse, Integer, Hash)>] CreateMileageResponse data, response status code and response headers
@@ -81,6 +81,134 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: TaxApi#create_mileage\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateMileageFromSourcingRequest] :create_mileage_from_sourcing_request 
+    # @return [CreateMileageFromSourcingResponse]
+    def create_mileage_from_sourcing(opts = {})
+      data, _status_code, _headers = create_mileage_from_sourcing_with_http_info(opts)
+      data
+    end
+
+    # Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+    # @param [Hash] opts the optional parameters
+    # @option opts [CreateMileageFromSourcingRequest] :create_mileage_from_sourcing_request 
+    # @return [Array<(CreateMileageFromSourcingResponse, Integer, Hash)>] CreateMileageFromSourcingResponse data, response status code and response headers
+    def create_mileage_from_sourcing_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TaxApi.create_mileage_from_sourcing ...'
+      end
+      # resource path
+      local_var_path = '/v1/mileage/from-sourcing'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'create_mileage_from_sourcing_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateMileageFromSourcingResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TaxApi.create_mileage_from_sourcing",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TaxApi#create_mileage_from_sourcing\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+    # @param create_mileage_place_request [CreateMileagePlaceRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListMileagePlacesItem]
+    def create_mileage_place(create_mileage_place_request, opts = {})
+      data, _status_code, _headers = create_mileage_place_with_http_info(create_mileage_place_request, opts)
+      data
+    end
+
+    # Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+    # @param create_mileage_place_request [CreateMileagePlaceRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListMileagePlacesItem, Integer, Hash)>] ListMileagePlacesItem data, response status code and response headers
+    def create_mileage_place_with_http_info(create_mileage_place_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TaxApi.create_mileage_place ...'
+      end
+      # verify the required parameter 'create_mileage_place_request' is set
+      if @api_client.config.client_side_validation && create_mileage_place_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_mileage_place_request' when calling TaxApi.create_mileage_place"
+      end
+      # resource path
+      local_var_path = '/v1/mileage/places'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_mileage_place_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListMileagePlacesItem'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TaxApi.create_mileage_place",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TaxApi#create_mileage_place\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -142,6 +270,197 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: TaxApi#delete_mileage\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a saved mileage place.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [OkResponse]
+    def delete_mileage_place(id, opts = {})
+      data, _status_code, _headers = delete_mileage_place_with_http_info(id, opts)
+      data
+    end
+
+    # Delete a saved mileage place.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(OkResponse, Integer, Hash)>] OkResponse data, response status code and response headers
+    def delete_mileage_place_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TaxApi.delete_mileage_place ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling TaxApi.delete_mileage_place"
+      end
+      # resource path
+      local_var_path = '/v1/mileage/places/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'OkResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TaxApi.delete_mileage_place",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TaxApi#delete_mileage_place\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # One saved mileage place.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListMileagePlacesItem]
+    def get_mileage_place(id, opts = {})
+      data, _status_code, _headers = get_mileage_place_with_http_info(id, opts)
+      data
+    end
+
+    # One saved mileage place.
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListMileagePlacesItem, Integer, Hash)>] ListMileagePlacesItem data, response status code and response headers
+    def get_mileage_place_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TaxApi.get_mileage_place ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling TaxApi.get_mileage_place"
+      end
+      # resource path
+      local_var_path = '/v1/mileage/places/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListMileagePlacesItem'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TaxApi.get_mileage_place",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TaxApi#get_mileage_place\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+    # @param from_place_id [String] 
+    # @param to_place_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetMileagePlaceRouteResponse]
+    def get_mileage_place_route(from_place_id, to_place_id, opts = {})
+      data, _status_code, _headers = get_mileage_place_route_with_http_info(from_place_id, to_place_id, opts)
+      data
+    end
+
+    # The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+    # @param from_place_id [String] 
+    # @param to_place_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetMileagePlaceRouteResponse, Integer, Hash)>] GetMileagePlaceRouteResponse data, response status code and response headers
+    def get_mileage_place_route_with_http_info(from_place_id, to_place_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TaxApi.get_mileage_place_route ...'
+      end
+      # verify the required parameter 'from_place_id' is set
+      if @api_client.config.client_side_validation && from_place_id.nil?
+        fail ArgumentError, "Missing the required parameter 'from_place_id' when calling TaxApi.get_mileage_place_route"
+      end
+      # verify the required parameter 'to_place_id' is set
+      if @api_client.config.client_side_validation && to_place_id.nil?
+        fail ArgumentError, "Missing the required parameter 'to_place_id' when calling TaxApi.get_mileage_place_route"
+      end
+      # resource path
+      local_var_path = '/v1/mileage/places/route'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'fromPlaceId'] = from_place_id
+      query_params[:'toPlaceId'] = to_place_id
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetMileagePlaceRouteResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TaxApi.get_mileage_place_route",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TaxApi#get_mileage_place_route\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -401,6 +720,61 @@ module Crossly
       return data, status_code, headers
     end
 
+    # List saved mileage places (home first).
+    # @param [Hash] opts the optional parameters
+    # @return [ListMileagePlacesResponse]
+    def list_mileage_places(opts = {})
+      data, _status_code, _headers = list_mileage_places_with_http_info(opts)
+      data
+    end
+
+    # List saved mileage places (home first).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListMileagePlacesResponse, Integer, Hash)>] ListMileagePlacesResponse data, response status code and response headers
+    def list_mileage_places_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TaxApi.list_mileage_places ...'
+      end
+      # resource path
+      local_var_path = '/v1/mileage/places'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListMileagePlacesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TaxApi.list_mileage_places",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TaxApi#list_mileage_places\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Where Crossly collects sales tax today (its active Stripe Tax registrations).
     # @param [Hash] opts the optional parameters
     # @return [ListTaxCrosslyCollectsResponse]
@@ -535,21 +909,21 @@ module Crossly
       return data, status_code, headers
     end
 
-    # Update a mileage entry.
+    # Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
     # @param id [String] 
     # @param update_mileage_request [UpdateMileageRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [CreateMileageResponse]
+    # @return [UpdateMileageResponse]
     def update_mileage(id, update_mileage_request, opts = {})
       data, _status_code, _headers = update_mileage_with_http_info(id, update_mileage_request, opts)
       data
     end
 
-    # Update a mileage entry.
+    # Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
     # @param id [String] 
     # @param update_mileage_request [UpdateMileageRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(CreateMileageResponse, Integer, Hash)>] CreateMileageResponse data, response status code and response headers
+    # @return [Array<(UpdateMileageResponse, Integer, Hash)>] UpdateMileageResponse data, response status code and response headers
     def update_mileage_with_http_info(id, update_mileage_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: TaxApi.update_mileage ...'
@@ -585,7 +959,7 @@ module Crossly
       post_body = opts[:debug_body] || @api_client.object_to_http_body(update_mileage_request)
 
       # return_type
-      return_type = opts[:debug_return_type] || 'CreateMileageResponse'
+      return_type = opts[:debug_return_type] || 'UpdateMileageResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
@@ -603,6 +977,78 @@ module Crossly
       data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: TaxApi#update_mileage\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a saved mileage place.
+    # @param id [String] 
+    # @param update_mileage_place_request [UpdateMileagePlaceRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListMileagePlacesItem]
+    def update_mileage_place(id, update_mileage_place_request, opts = {})
+      data, _status_code, _headers = update_mileage_place_with_http_info(id, update_mileage_place_request, opts)
+      data
+    end
+
+    # Update a saved mileage place.
+    # @param id [String] 
+    # @param update_mileage_place_request [UpdateMileagePlaceRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListMileagePlacesItem, Integer, Hash)>] ListMileagePlacesItem data, response status code and response headers
+    def update_mileage_place_with_http_info(id, update_mileage_place_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TaxApi.update_mileage_place ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling TaxApi.update_mileage_place"
+      end
+      # verify the required parameter 'update_mileage_place_request' is set
+      if @api_client.config.client_side_validation && update_mileage_place_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_mileage_place_request' when calling TaxApi.update_mileage_place"
+      end
+      # resource path
+      local_var_path = '/v1/mileage/places/{id}'.sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_mileage_place_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListMileagePlacesItem'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PersonalAccessToken']
+
+      new_options = opts.merge(
+        :operation => :"TaxApi.update_mileage_place",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TaxApi#update_mileage_place\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

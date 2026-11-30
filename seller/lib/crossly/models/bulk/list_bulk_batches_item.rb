@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -27,6 +27,8 @@ module Crossly
 
     attr_accessor :last_error
 
+    attr_accessor :stage
+
     attr_accessor :started_at
 
     attr_accessor :finished_at
@@ -45,8 +47,6 @@ module Crossly
 
     attr_accessor :identify_route
 
-    attr_accessor :stage
-
     attr_accessor :destinations
 
     attr_accessor :resolved_items
@@ -60,6 +60,7 @@ module Crossly
         :'user_id' => :'userId',
         :'status' => :'status',
         :'last_error' => :'lastError',
+        :'stage' => :'stage',
         :'started_at' => :'startedAt',
         :'finished_at' => :'finishedAt',
         :'total_items' => :'totalItems',
@@ -69,7 +70,6 @@ module Crossly
         :'vertical' => :'vertical',
         :'preset' => :'preset',
         :'identify_route' => :'identifyRoute',
-        :'stage' => :'stage',
         :'destinations' => :'destinations',
         :'resolved_items' => :'resolvedItems'
       }
@@ -89,6 +89,7 @@ module Crossly
         :'user_id' => :'String',
         :'status' => :'String',
         :'last_error' => :'String',
+        :'stage' => :'String',
         :'started_at' => :'Time',
         :'finished_at' => :'Time',
         :'total_items' => :'Float',
@@ -98,7 +99,6 @@ module Crossly
         :'vertical' => :'String',
         :'preset' => :'String',
         :'identify_route' => :'String',
-        :'stage' => :'String',
         :'destinations' => :'Array<String>',
         :'resolved_items' => :'Float'
       }
@@ -155,6 +155,10 @@ module Crossly
         self.last_error = attributes[:'last_error']
       end
 
+      if attributes.key?(:'stage')
+        self.stage = attributes[:'stage']
+      end
+
       if attributes.key?(:'started_at')
         self.started_at = attributes[:'started_at']
       end
@@ -189,10 +193,6 @@ module Crossly
 
       if attributes.key?(:'identify_route')
         self.identify_route = attributes[:'identify_route']
-      end
-
-      if attributes.key?(:'stage')
-        self.stage = attributes[:'stage']
       end
 
       if attributes.key?(:'destinations')
@@ -230,6 +230,10 @@ module Crossly
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
+      if @stage.nil?
+        invalid_properties.push('invalid value for "stage", stage cannot be nil.')
+      end
+
       if @total_items.nil?
         invalid_properties.push('invalid value for "total_items", total_items cannot be nil.')
       end
@@ -244,10 +248,6 @@ module Crossly
 
       if @identify_route.nil?
         invalid_properties.push('invalid value for "identify_route", identify_route cannot be nil.')
-      end
-
-      if @stage.nil?
-        invalid_properties.push('invalid value for "stage", stage cannot be nil.')
       end
 
       if @destinations.nil?
@@ -269,11 +269,11 @@ module Crossly
       return false if @created_at.nil?
       return false if @user_id.nil?
       return false if @status.nil?
+      return false if @stage.nil?
       return false if @total_items.nil?
       return false if @failed_items.nil?
       return false if @vertical.nil?
       return false if @identify_route.nil?
-      return false if @stage.nil?
       return false if @destinations.nil?
       return false if @resolved_items.nil?
       true
@@ -290,6 +290,7 @@ module Crossly
           user_id == o.user_id &&
           status == o.status &&
           last_error == o.last_error &&
+          stage == o.stage &&
           started_at == o.started_at &&
           finished_at == o.finished_at &&
           total_items == o.total_items &&
@@ -299,7 +300,6 @@ module Crossly
           vertical == o.vertical &&
           preset == o.preset &&
           identify_route == o.identify_route &&
-          stage == o.stage &&
           destinations == o.destinations &&
           resolved_items == o.resolved_items
     end
@@ -313,7 +313,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, mode, created_at, user_id, status, last_error, started_at, finished_at, total_items, failed_items, back_source_image_url, back_flip_axis, vertical, preset, identify_route, stage, destinations, resolved_items].hash
+      [id, mode, created_at, user_id, status, last_error, stage, started_at, finished_at, total_items, failed_items, back_source_image_url, back_flip_axis, vertical, preset, identify_route, destinations, resolved_items].hash
     end
 
     # Builds the object from hash

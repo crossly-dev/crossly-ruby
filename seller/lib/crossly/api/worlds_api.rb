@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -4144,7 +4144,7 @@ module Crossly
       # header parameters
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      header_params['Accept'] = @api_client.select_header_accept(['text/csv', 'application/json'])
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -6040,7 +6040,7 @@ module Crossly
     # Scheduled and live events (?includeEnded=true for history).
     # @param experience_id [String] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :include_ended 
+    # @option opts [Boolean] :include_ended 
     # @return [ListWorldExperienceEventsResponse]
     def list_world_experience_events(experience_id, opts = {})
       data, _status_code, _headers = list_world_experience_events_with_http_info(experience_id, opts)
@@ -6050,7 +6050,7 @@ module Crossly
     # Scheduled and live events (?includeEnded&#x3D;true for history).
     # @param experience_id [String] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :include_ended 
+    # @option opts [Boolean] :include_ended 
     # @return [Array<(ListWorldExperienceEventsResponse, Integer, Hash)>] ListWorldExperienceEventsResponse data, response status code and response headers
     def list_world_experience_events_with_http_info(experience_id, opts = {})
       if @api_client.config.debugging
@@ -6059,10 +6059,6 @@ module Crossly
       # verify the required parameter 'experience_id' is set
       if @api_client.config.client_side_validation && experience_id.nil?
         fail ArgumentError, "Missing the required parameter 'experience_id' when calling WorldsApi.list_world_experience_events"
-      end
-      allowable_values = ["true", "false"]
-      if @api_client.config.client_side_validation && opts[:'include_ended'] && !allowable_values.include?(opts[:'include_ended'])
-        fail ArgumentError, "invalid value for \"include_ended\", must be one of #{allowable_values}"
       end
       # resource path
       local_var_path = '/v1/worlds/experiences/{experienceId}/events'.sub('{' + 'experienceId' + '}', CGI.escape(experience_id.to_s))
@@ -6697,7 +6693,7 @@ module Crossly
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: WorldsApi.list_world_game_mine ...'
       end
-      allowable_values = ["active", "all", "draft", "archived", "unlisted", "public", "in_review", "changes_requested", "private", "friends", "deleted"]
+      allowable_values = ["active", "all", "draft", "archived", "private", "unlisted", "public", "in_review", "changes_requested", "friends", "deleted"]
       if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
         fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
       end
@@ -6713,7 +6709,7 @@ module Crossly
       if @api_client.config.client_side_validation && opts[:'flag'] && !allowable_values.include?(opts[:'flag'])
         fail ArgumentError, "invalid value for \"flag\", must be one of #{allowable_values}"
       end
-      allowable_values = ["name", "created", "updated", "players", "revenue"]
+      allowable_values = ["name", "revenue", "created", "updated", "players"]
       if @api_client.config.client_side_validation && opts[:'sort'] && !allowable_values.include?(opts[:'sort'])
         fail ArgumentError, "invalid value for \"sort\", must be one of #{allowable_values}"
       end

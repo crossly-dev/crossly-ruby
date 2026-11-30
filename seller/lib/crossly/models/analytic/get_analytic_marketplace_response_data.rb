@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -25,6 +25,9 @@ module Crossly
 
     attr_accessor :insights
 
+    # Why things came back: the period's returns (returns_records by requested_at, the same rows the returnRate reads) grouped by their order's platform, the sold listing's main category and the return's reason, most returns first (top 50). A marketplace-reported return carries the platform's reason in words (api-orders returns/platform-return.ts); a return with none is `reason: null`.
+    attr_accessor :return_reasons
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -32,7 +35,8 @@ module Crossly
         :'rows' => :'rows',
         :'head_to_head' => :'headToHead',
         :'health' => :'health',
-        :'insights' => :'insights'
+        :'insights' => :'insights',
+        :'return_reasons' => :'returnReasons'
       }
     end
 
@@ -48,7 +52,8 @@ module Crossly
         :'rows' => :'Array<GetAnalyticMarketplaceResponseDataRows>',
         :'head_to_head' => :'GetAnalyticMarketplaceResponseDataHeadToHead',
         :'health' => :'GetAnalyticInventoryResponseDataHealth',
-        :'insights' => :'Array<GetAnalyticMarketplaceResponseDataInsights>'
+        :'insights' => :'Array<GetAnalyticMarketplaceResponseDataInsights>',
+        :'return_reasons' => :'Array<GetAnalyticMarketplaceResponseDataReturnReasons>'
       }
     end
 
@@ -97,6 +102,12 @@ module Crossly
           self.insights = value
         end
       end
+
+      if attributes.key?(:'return_reasons')
+        if (value = attributes[:'return_reasons']).is_a?(Array)
+          self.return_reasons = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -119,6 +130,10 @@ module Crossly
         invalid_properties.push('invalid value for "insights", insights cannot be nil.')
       end
 
+      if @return_reasons.nil?
+        invalid_properties.push('invalid value for "return_reasons", return_reasons cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -129,6 +144,7 @@ module Crossly
       return false if @rows.nil?
       return false if @health.nil?
       return false if @insights.nil?
+      return false if @return_reasons.nil?
       true
     end
 
@@ -141,7 +157,8 @@ module Crossly
           rows == o.rows &&
           head_to_head == o.head_to_head &&
           health == o.health &&
-          insights == o.insights
+          insights == o.insights &&
+          return_reasons == o.return_reasons
     end
 
     # @see the `==` method
@@ -153,7 +170,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [period, rows, head_to_head, health, insights].hash
+      [period, rows, head_to_head, health, insights, return_reasons].hash
     end
 
     # Builds the object from hash

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -23,9 +23,9 @@ module Crossly
 
     attr_accessor :status
 
-    attr_accessor :sent_at
-
     attr_accessor :error
+
+    attr_accessor :sent_at
 
     attr_accessor :attempts
 
@@ -60,8 +60,8 @@ module Crossly
         :'name' => :'name',
         :'created_at' => :'createdAt',
         :'status' => :'status',
-        :'sent_at' => :'sentAt',
         :'error' => :'error',
+        :'sent_at' => :'sentAt',
         :'attempts' => :'attempts',
         :'email_lower' => :'emailLower',
         :'handle_lower' => :'handleLower',
@@ -90,8 +90,8 @@ module Crossly
         :'name' => :'String',
         :'created_at' => :'Time',
         :'status' => :'String',
-        :'sent_at' => :'Time',
         :'error' => :'String',
+        :'sent_at' => :'Time',
         :'attempts' => :'Float',
         :'email_lower' => :'String',
         :'handle_lower' => :'String',
@@ -112,8 +112,8 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'name',
-        :'sent_at',
         :'error',
+        :'sent_at',
         :'handle_lower',
         :'skip_reason',
         :'provider_message_id',
@@ -156,12 +156,12 @@ module Crossly
         self.status = attributes[:'status']
       end
 
-      if attributes.key?(:'sent_at')
-        self.sent_at = attributes[:'sent_at']
-      end
-
       if attributes.key?(:'error')
         self.error = attributes[:'error']
+      end
+
+      if attributes.key?(:'sent_at')
+        self.sent_at = attributes[:'sent_at']
       end
 
       if attributes.key?(:'attempts')
@@ -279,8 +279,8 @@ module Crossly
           name == o.name &&
           created_at == o.created_at &&
           status == o.status &&
-          sent_at == o.sent_at &&
           error == o.error &&
+          sent_at == o.sent_at &&
           attempts == o.attempts &&
           email_lower == o.email_lower &&
           handle_lower == o.handle_lower &&
@@ -305,7 +305,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, created_at, status, sent_at, error, attempts, email_lower, handle_lower, campaign_id, skip_reason, provider_message_id, first_opened_at, open_count, first_clicked_at, click_count, bounced_at, complained_at, unsubscribed_at].hash
+      [id, name, created_at, status, error, sent_at, attempts, email_lower, handle_lower, campaign_id, skip_reason, provider_message_id, first_opened_at, open_count, first_clicked_at, click_count, bounced_at, complained_at, unsubscribed_at].hash
     end
 
     # Builds the object from hash

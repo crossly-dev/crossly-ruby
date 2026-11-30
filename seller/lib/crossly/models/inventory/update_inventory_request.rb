@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -79,6 +79,14 @@ module Crossly
 
     attr_accessor :supplier
 
+    # Reorder point (\"Reorder at\"): due a restock once available stock is at or below it; on.inventory.low_stock fires once per crossing. Par level (\"Restock to\"): the suggested order is par minus available. null clears.
+    attr_accessor :reorder_point
+
+    attr_accessor :par_level
+
+    # Who the seller reorders from (free text; not `supplier`, the dropship source).
+    attr_accessor :preferred_supplier
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -112,7 +120,10 @@ module Crossly
         :'dimension_win' => :'dimensionWIn',
         :'dimension_hin' => :'dimensionHIn',
         :'cost_basis_cents' => :'costBasisCents',
-        :'supplier' => :'supplier'
+        :'supplier' => :'supplier',
+        :'reorder_point' => :'reorderPoint',
+        :'par_level' => :'parLevel',
+        :'preferred_supplier' => :'preferredSupplier'
       }
     end
 
@@ -154,7 +165,10 @@ module Crossly
         :'dimension_win' => :'Float',
         :'dimension_hin' => :'Float',
         :'cost_basis_cents' => :'Float',
-        :'supplier' => :'CreateInventoryRequestSupplier'
+        :'supplier' => :'CreateInventoryRequestSupplier',
+        :'reorder_point' => :'Float',
+        :'par_level' => :'Float',
+        :'preferred_supplier' => :'String'
       }
     end
 
@@ -164,7 +178,10 @@ module Crossly
         :'original_price',
         :'video_url',
         :'cost_basis_cents',
-        :'supplier'
+        :'supplier',
+        :'reorder_point',
+        :'par_level',
+        :'preferred_supplier'
       ])
     end
 
@@ -314,6 +331,18 @@ module Crossly
       if attributes.key?(:'supplier')
         self.supplier = attributes[:'supplier']
       end
+
+      if attributes.key?(:'reorder_point')
+        self.reorder_point = attributes[:'reorder_point']
+      end
+
+      if attributes.key?(:'par_level')
+        self.par_level = attributes[:'par_level']
+      end
+
+      if attributes.key?(:'preferred_supplier')
+        self.preferred_supplier = attributes[:'preferred_supplier']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -364,7 +393,10 @@ module Crossly
           dimension_win == o.dimension_win &&
           dimension_hin == o.dimension_hin &&
           cost_basis_cents == o.cost_basis_cents &&
-          supplier == o.supplier
+          supplier == o.supplier &&
+          reorder_point == o.reorder_point &&
+          par_level == o.par_level &&
+          preferred_supplier == o.preferred_supplier
     end
 
     # @see the `==` method
@@ -376,7 +408,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [default_title, original_price, brand, size, material, style, pattern, department, gender, item_type, size_system, condition, color, category, tags, labels, sku, quantity, images, video_url, notes, warehouse_location, storage_bin, storage_note, weight_lb, weight_oz, dimension_lin, dimension_win, dimension_hin, cost_basis_cents, supplier].hash
+      [default_title, original_price, brand, size, material, style, pattern, department, gender, item_type, size_system, condition, color, category, tags, labels, sku, quantity, images, video_url, notes, warehouse_location, storage_bin, storage_note, weight_lb, weight_oz, dimension_lin, dimension_win, dimension_hin, cost_basis_cents, supplier, reorder_point, par_level, preferred_supplier].hash
     end
 
     # Builds the object from hash

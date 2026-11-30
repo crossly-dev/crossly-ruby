@@ -6,9 +6,11 @@ All URIs are relative to *https://crossly.net/api*
 | ------ | ------------ | ----------- |
 | [**create_billing_upgrade**](BillingApi.md#create_billing_upgrade) | **POST** /v1/billing/upgrade | Start an upgrade of a store&#39;s plan. |
 | [**get_billing_usage**](BillingApi.md#get_billing_usage) | **GET** /v1/billing/usage | A store&#39;s plan and its usage against the plan&#39;s limits (used of limit, per metered limit). |
+| [**get_billing_usage_policy**](BillingApi.md#get_billing_usage_policy) | **GET** /v1/billing/usage-policy | A store&#39;s usage policy: what happens at 100% of a monthly plan limit. |
 | [**list_billing_app_allowances**](BillingApi.md#list_billing_app_allowances) | **GET** /v1/billing/app-allowances | Your listing allowances through OAuth apps (used of limit, per app, with its platform scope). |
 | [**list_billing_invoices**](BillingApi.md#list_billing_invoices) | **GET** /v1/billing/invoices | List a store&#39;s plan invoices, newest first, with search and filters. |
 | [**list_billing_plans**](BillingApi.md#list_billing_plans) | **GET** /v1/billing/plans | List the plans with their prices, limits and features. |
+| [**update_billing_usage_policy**](BillingApi.md#update_billing_usage_policy) | **PUT** /v1/billing/usage-policy | Set a store&#39;s usage policy: what happens at 100% of a monthly plan limit. |
 
 
 ## create_billing_upgrade
@@ -146,6 +148,72 @@ This endpoint does not need any parameter.
 - **Accept**: application/json
 
 
+## get_billing_usage_policy
+
+> <GetBillingUsagePolicyResponse> get_billing_usage_policy
+
+A store's usage policy: what happens at 100% of a monthly plan limit.
+
+`atLimit` is `notify` (tell me only, the default) or `pause_low_priority` (workflows tagged `low-priority` wait until the monthly count resets or the limit goes up). `pausedUntil` is set while they are held, with the limit that caused it in `pausedBy`. The store is `X-Storefront-Id` (omitted: the default store).
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::BillingApi.new
+
+begin
+  # A store's usage policy: what happens at 100% of a monthly plan limit.
+  result = api_instance.get_billing_usage_policy
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling BillingApi->get_billing_usage_policy: #{e}"
+end
+```
+
+#### Using the get_billing_usage_policy_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetBillingUsagePolicyResponse>, Integer, Hash)> get_billing_usage_policy_with_http_info
+
+```ruby
+begin
+  # A store's usage policy: what happens at 100% of a monthly plan limit.
+  data, status_code, headers = api_instance.get_billing_usage_policy_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetBillingUsagePolicyResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling BillingApi->get_billing_usage_policy_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetBillingUsagePolicyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## list_billing_app_allowances
 
 > <ListBillingAppAllowancesResponse> list_billing_app_allowances
@@ -218,7 +286,7 @@ This endpoint does not need any parameter.
 
 List a store's plan invoices, newest first, with search and filters.
 
-The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `meta.nextCursor` of the previous page; null means the last page. Amounts are cents in `currency`.
+The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `pagination.nextCursor` (also in `meta.nextCursor`) of the previous page; null means the last page. Amounts are cents in `currency`.
 
 ### Examples
 
@@ -360,5 +428,74 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## update_billing_usage_policy
+
+> <GetBillingUsagePolicyResponse> update_billing_usage_policy(update_billing_usage_policy_request)
+
+Set a store's usage policy: what happens at 100% of a monthly plan limit.
+
+`notify` tells the seller only (75%, 90% and 100% notices and the `billing.usage_threshold` event); `pause_low_priority` also holds workflows tagged `low-priority` until the count resets on the 1st or the limit goes up. Switching to `notify` releases a hold at once. The store is `X-Storefront-Id`.
+
+### Examples
+
+```ruby
+require 'time'
+require 'crossly'
+# setup authorization
+Crossly.configure do |config|
+  # Configure Bearer authorization: PersonalAccessToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Crossly::BillingApi.new
+update_billing_usage_policy_request = Crossly::UpdateBillingUsagePolicyRequest.new({at_limit: 'notify'}) # UpdateBillingUsagePolicyRequest | 
+
+begin
+  # Set a store's usage policy: what happens at 100% of a monthly plan limit.
+  result = api_instance.update_billing_usage_policy(update_billing_usage_policy_request)
+  p result
+rescue Crossly::ApiError => e
+  puts "Error when calling BillingApi->update_billing_usage_policy: #{e}"
+end
+```
+
+#### Using the update_billing_usage_policy_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetBillingUsagePolicyResponse>, Integer, Hash)> update_billing_usage_policy_with_http_info(update_billing_usage_policy_request)
+
+```ruby
+begin
+  # Set a store's usage policy: what happens at 100% of a monthly plan limit.
+  data, status_code, headers = api_instance.update_billing_usage_policy_with_http_info(update_billing_usage_policy_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetBillingUsagePolicyResponse>
+rescue Crossly::ApiError => e
+  puts "Error when calling BillingApi->update_billing_usage_policy_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **update_billing_usage_policy_request** | **UpdateBillingUsagePolicyRequest** |  |  |
+
+### Return type
+
+**GetBillingUsagePolicyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 

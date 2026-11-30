@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -21,6 +21,8 @@ module Crossly
 
     attr_accessor :action_type
 
+    attr_accessor :rule_id
+
     attr_accessor :target_user_id
 
     attr_accessor :engager_user_id
@@ -28,8 +30,6 @@ module Crossly
     attr_accessor :target_listing_id
 
     attr_accessor :target_platform_listing_id
-
-    attr_accessor :rule_id
 
     attr_accessor :performed_at
 
@@ -39,11 +39,11 @@ module Crossly
         :'id' => :'id',
         :'platform' => :'platform',
         :'action_type' => :'actionType',
+        :'rule_id' => :'ruleId',
         :'target_user_id' => :'targetUserId',
         :'engager_user_id' => :'engagerUserId',
         :'target_listing_id' => :'targetListingId',
         :'target_platform_listing_id' => :'targetPlatformListingId',
-        :'rule_id' => :'ruleId',
         :'performed_at' => :'performedAt'
       }
     end
@@ -59,11 +59,11 @@ module Crossly
         :'id' => :'String',
         :'platform' => :'String',
         :'action_type' => :'String',
+        :'rule_id' => :'String',
         :'target_user_id' => :'String',
         :'engager_user_id' => :'String',
         :'target_listing_id' => :'String',
         :'target_platform_listing_id' => :'String',
-        :'rule_id' => :'String',
         :'performed_at' => :'Time'
       }
     end
@@ -71,9 +71,9 @@ module Crossly
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'rule_id',
         :'target_listing_id',
         :'target_platform_listing_id',
-        :'rule_id',
       ])
     end
 
@@ -104,6 +104,10 @@ module Crossly
         self.action_type = attributes[:'action_type']
       end
 
+      if attributes.key?(:'rule_id')
+        self.rule_id = attributes[:'rule_id']
+      end
+
       if attributes.key?(:'target_user_id')
         self.target_user_id = attributes[:'target_user_id']
       end
@@ -118,10 +122,6 @@ module Crossly
 
       if attributes.key?(:'target_platform_listing_id')
         self.target_platform_listing_id = attributes[:'target_platform_listing_id']
-      end
-
-      if attributes.key?(:'rule_id')
-        self.rule_id = attributes[:'rule_id']
       end
 
       if attributes.key?(:'performed_at')
@@ -180,11 +180,11 @@ module Crossly
           id == o.id &&
           platform == o.platform &&
           action_type == o.action_type &&
+          rule_id == o.rule_id &&
           target_user_id == o.target_user_id &&
           engager_user_id == o.engager_user_id &&
           target_listing_id == o.target_listing_id &&
           target_platform_listing_id == o.target_platform_listing_id &&
-          rule_id == o.rule_id &&
           performed_at == o.performed_at
     end
 
@@ -197,7 +197,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, platform, action_type, target_user_id, engager_user_id, target_listing_id, target_platform_listing_id, rule_id, performed_at].hash
+      [id, platform, action_type, rule_id, target_user_id, engager_user_id, target_listing_id, target_platform_listing_id, performed_at].hash
     end
 
     # Builds the object from hash

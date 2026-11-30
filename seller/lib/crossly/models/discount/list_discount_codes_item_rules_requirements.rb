@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -31,6 +31,9 @@ module Crossly
     attr_accessor :verified_trade_buyer
 
     attr_accessor :channel
+
+    # A store segment id (Hub → Marketing → Audiences): only people in that segment may use the code.
+    attr_accessor :segment_id
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -64,7 +67,8 @@ module Crossly
         :'must_follow_store' => :'mustFollowStore',
         :'loyalty_tier_min_id' => :'loyaltyTierMinId',
         :'verified_trade_buyer' => :'verifiedTradeBuyer',
-        :'channel' => :'channel'
+        :'channel' => :'channel',
+        :'segment_id' => :'segmentId'
       }
     end
 
@@ -83,7 +87,8 @@ module Crossly
         :'must_follow_store' => :'Boolean',
         :'loyalty_tier_min_id' => :'String',
         :'verified_trade_buyer' => :'Boolean',
-        :'channel' => :'String'
+        :'channel' => :'String',
+        :'segment_id' => :'String'
       }
     end
 
@@ -91,6 +96,7 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'loyalty_tier_min_id',
+        :'segment_id'
       ])
     end
 
@@ -139,6 +145,10 @@ module Crossly
 
       if attributes.key?(:'channel')
         self.channel = attributes[:'channel']
+      end
+
+      if attributes.key?(:'segment_id')
+        self.segment_id = attributes[:'segment_id']
       end
     end
 
@@ -214,7 +224,8 @@ module Crossly
           must_follow_store == o.must_follow_store &&
           loyalty_tier_min_id == o.loyalty_tier_min_id &&
           verified_trade_buyer == o.verified_trade_buyer &&
-          channel == o.channel
+          channel == o.channel &&
+          segment_id == o.segment_id
     end
 
     # @see the `==` method
@@ -226,7 +237,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [min_subtotal_cents, min_item_count, first_order_only, returning_only, must_follow_store, loyalty_tier_min_id, verified_trade_buyer, channel].hash
+      [min_subtotal_cents, min_item_count, first_order_only, returning_only, must_follow_store, loyalty_tier_min_id, verified_trade_buyer, channel, segment_id].hash
     end
 
     # Builds the object from hash

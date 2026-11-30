@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -22,6 +22,8 @@ module Crossly
     attr_accessor :trade
 
     attr_accessor :buyer_company
+
+    attr_accessor :buyer_address
 
     # DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).
     attr_accessor :sale_price
@@ -228,6 +230,7 @@ module Crossly
         :'carrier_tracking' => :'carrierTracking',
         :'trade' => :'trade',
         :'buyer_company' => :'buyerCompany',
+        :'buyer_address' => :'buyerAddress',
         :'sale_price' => :'salePrice',
         :'platform_fee' => :'platformFee',
         :'tax_collected' => :'taxCollected',
@@ -329,6 +332,7 @@ module Crossly
         :'carrier_tracking' => :'String',
         :'trade' => :'GetOrderResponseTrade',
         :'buyer_company' => :'GetOrderResponseBuyerCompany',
+        :'buyer_address' => :'GetOrderResponseBuyerAddress',
         :'sale_price' => :'Float',
         :'platform_fee' => :'Float',
         :'tax_collected' => :'Float',
@@ -424,6 +428,7 @@ module Crossly
         :'app_share',
         :'trade',
         :'buyer_company',
+        :'buyer_address',
         :'sale_price',
         :'platform_fee',
         :'tax_collected',
@@ -526,6 +531,10 @@ module Crossly
 
       if attributes.key?(:'buyer_company')
         self.buyer_company = attributes[:'buyer_company']
+      end
+
+      if attributes.key?(:'buyer_address')
+        self.buyer_address = attributes[:'buyer_address']
       end
 
       if attributes.key?(:'sale_price')
@@ -960,7 +969,7 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @carrier_tracking.nil?
-      carrier_tracking_validator = EnumAttributeValidator.new('String', ["platform", "crossly", "none", "off", "crossly_label"])
+      carrier_tracking_validator = EnumAttributeValidator.new('String', ["off", "platform", "crossly", "none", "crossly_label"])
       return false unless carrier_tracking_validator.valid?(@carrier_tracking)
       return false if @details_pending.nil?
       return false if @quantity.nil?
@@ -984,7 +993,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] carrier_tracking Object to be assigned
     def carrier_tracking=(carrier_tracking)
-      validator = EnumAttributeValidator.new('String', ["platform", "crossly", "none", "off", "crossly_label"])
+      validator = EnumAttributeValidator.new('String', ["off", "platform", "crossly", "none", "crossly_label"])
       unless validator.valid?(carrier_tracking)
         fail ArgumentError, "invalid value for \"carrier_tracking\", must be one of #{validator.allowable_values}."
       end
@@ -1000,6 +1009,7 @@ module Crossly
           carrier_tracking == o.carrier_tracking &&
           trade == o.trade &&
           buyer_company == o.buyer_company &&
+          buyer_address == o.buyer_address &&
           sale_price == o.sale_price &&
           platform_fee == o.platform_fee &&
           tax_collected == o.tax_collected &&
@@ -1097,7 +1107,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [app_share, carrier_tracking, trade, buyer_company, sale_price, platform_fee, tax_collected, shipping_charged, fee_source, details_pending, sku, quantity, line_items, id, created_at, updated_at, user_id, platform, status, notes, storefront_id, source, assignee_member_id, inventory_item_id, listing_id, platform_listing_id, handling_time_days, platform_order_id, order_number, reported_by_app_id, buyer_username, pickup_point, consolidation_id, duties_cents, duties_refunded_at, sales_channel, channel_location_id, channel, invoice_id, buyer_company_id, package_preset_id, carrier, service, tracking_number, easypost_shipment_id, easypost_tracker_id, easypost_rate_id, shipping_label_url, label_purchased_at, shipped_at, estimated_delivery, delivered_at, carrier_status, carrier_status_detail, tracking_history, delivery_location, delivery_signature, tracking_submitted_at, tracking_submit_status, label_cost, cost_of_goods, requested_carrier, requested_service, ship_by_at, ship_by_alerted_at, oversold_by, last_status_check_at, last_chat_check_at, last_tracking_check_at, is_disputed, dispute_reason, dispute_platform_case_id, dispute_resolved_at, refund_amount, refund_reason, refund_platform_id, refunded_at, cancelled_at, cancellation_reason, arrival_condition_requested_at, arrival_condition_submitted_at, arrival_condition_declined_at, delivery_photo_url, delivery_photo_source, purchase_order_ref, arrival_condition_photos, buyer_email, fulfillment_method, platform_confirmed_at, deleted_at].hash
+      [app_share, carrier_tracking, trade, buyer_company, buyer_address, sale_price, platform_fee, tax_collected, shipping_charged, fee_source, details_pending, sku, quantity, line_items, id, created_at, updated_at, user_id, platform, status, notes, storefront_id, source, assignee_member_id, inventory_item_id, listing_id, platform_listing_id, handling_time_days, platform_order_id, order_number, reported_by_app_id, buyer_username, pickup_point, consolidation_id, duties_cents, duties_refunded_at, sales_channel, channel_location_id, channel, invoice_id, buyer_company_id, package_preset_id, carrier, service, tracking_number, easypost_shipment_id, easypost_tracker_id, easypost_rate_id, shipping_label_url, label_purchased_at, shipped_at, estimated_delivery, delivered_at, carrier_status, carrier_status_detail, tracking_history, delivery_location, delivery_signature, tracking_submitted_at, tracking_submit_status, label_cost, cost_of_goods, requested_carrier, requested_service, ship_by_at, ship_by_alerted_at, oversold_by, last_status_check_at, last_chat_check_at, last_tracking_check_at, is_disputed, dispute_reason, dispute_platform_case_id, dispute_resolved_at, refund_amount, refund_reason, refund_platform_id, refunded_at, cancelled_at, cancellation_reason, arrival_condition_requested_at, arrival_condition_submitted_at, arrival_condition_declined_at, delivery_photo_url, delivery_photo_source, purchase_order_ref, arrival_condition_photos, buyer_email, fulfillment_method, platform_confirmed_at, deleted_at].hash
     end
 
     # Builds the object from hash

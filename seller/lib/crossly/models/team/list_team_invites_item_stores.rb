@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -27,6 +27,9 @@ module Crossly
 
     attr_accessor :summary
 
+    # The saved team role this store's access will follow (null = custom), kept when the invite is sent again.
+    attr_accessor :role_id
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -35,7 +38,8 @@ module Crossly
         :'store_name' => :'storeName',
         :'permissions' => :'permissions',
         :'limits' => :'limits',
-        :'summary' => :'summary'
+        :'summary' => :'summary',
+        :'role_id' => :'roleId'
       }
     end
 
@@ -52,7 +56,8 @@ module Crossly
         :'store_name' => :'String',
         :'permissions' => :'Array<String>',
         :'limits' => :'TeamMemberStoreResponseDataAccessLimits',
-        :'summary' => :'String'
+        :'summary' => :'String',
+        :'role_id' => :'String'
       }
     end
 
@@ -60,6 +65,7 @@ module Crossly
     def self.openapi_nullable
       Set.new([
         :'storefront_id',
+        :'role_id'
       ])
     end
 
@@ -102,6 +108,10 @@ module Crossly
 
       if attributes.key?(:'summary')
         self.summary = attributes[:'summary']
+      end
+
+      if attributes.key?(:'role_id')
+        self.role_id = attributes[:'role_id']
       end
     end
 
@@ -153,7 +163,8 @@ module Crossly
           store_name == o.store_name &&
           permissions == o.permissions &&
           limits == o.limits &&
-          summary == o.summary
+          summary == o.summary &&
+          role_id == o.role_id
     end
 
     # @see the `==` method
@@ -165,7 +176,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [storefront_id, key, store_name, permissions, limits, summary].hash
+      [storefront_id, key, store_name, permissions, limits, summary, role_id].hash
     end
 
     # Builds the object from hash

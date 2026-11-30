@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -37,9 +37,13 @@ module Crossly
 
     attr_accessor :category
 
+    attr_accessor :payout_method
+
     attr_accessor :listed_at
 
     attr_accessor :verified
+
+    attr_accessor :featured
 
     attr_accessor :audience
 
@@ -63,7 +67,7 @@ module Crossly
 
     attr_accessor :privacy_url
 
-    attr_accessor :featured
+    attr_accessor :secret_rotated_at
 
     attr_accessor :banner_url
 
@@ -72,8 +76,6 @@ module Crossly
     attr_accessor :needs_store_choice
 
     attr_accessor :client_secret_prefix
-
-    attr_accessor :secret_rotated_at
 
     attr_accessor :redirect_uris
 
@@ -99,8 +101,6 @@ module Crossly
 
     attr_accessor :rev_share_min_order_cents
 
-    attr_accessor :payout_method
-
     attr_accessor :payout_state
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -117,8 +117,10 @@ module Crossly
         :'scopes' => :'scopes',
         :'slug' => :'slug',
         :'category' => :'category',
+        :'payout_method' => :'payoutMethod',
         :'listed_at' => :'listedAt',
         :'verified' => :'verified',
+        :'featured' => :'featured',
         :'audience' => :'audience',
         :'is_public' => :'isPublic',
         :'verified_at' => :'verifiedAt',
@@ -130,12 +132,11 @@ module Crossly
         :'rev_share_bps' => :'revShareBps',
         :'support_url' => :'supportUrl',
         :'privacy_url' => :'privacyUrl',
-        :'featured' => :'featured',
+        :'secret_rotated_at' => :'secretRotatedAt',
         :'banner_url' => :'bannerUrl',
         :'owner_storefront_id' => :'ownerStorefrontId',
         :'needs_store_choice' => :'needsStoreChoice',
         :'client_secret_prefix' => :'clientSecretPrefix',
-        :'secret_rotated_at' => :'secretRotatedAt',
         :'redirect_uris' => :'redirectUris',
         :'screenshots' => :'screenshots',
         :'support_email' => :'supportEmail',
@@ -148,7 +149,6 @@ module Crossly
         :'monetization' => :'monetization',
         :'rev_share_cap_cents' => :'revShareCapCents',
         :'rev_share_min_order_cents' => :'revShareMinOrderCents',
-        :'payout_method' => :'payoutMethod',
         :'payout_state' => :'payoutState'
       }
     end
@@ -172,8 +172,10 @@ module Crossly
         :'scopes' => :'Array<String>',
         :'slug' => :'String',
         :'category' => :'String',
+        :'payout_method' => :'String',
         :'listed_at' => :'Time',
         :'verified' => :'Boolean',
+        :'featured' => :'Boolean',
         :'audience' => :'String',
         :'is_public' => :'Boolean',
         :'verified_at' => :'Time',
@@ -185,12 +187,11 @@ module Crossly
         :'rev_share_bps' => :'Float',
         :'support_url' => :'String',
         :'privacy_url' => :'String',
-        :'featured' => :'Boolean',
+        :'secret_rotated_at' => :'Time',
         :'banner_url' => :'String',
         :'owner_storefront_id' => :'String',
         :'needs_store_choice' => :'Boolean',
         :'client_secret_prefix' => :'String',
-        :'secret_rotated_at' => :'Time',
         :'redirect_uris' => :'Array<String>',
         :'screenshots' => :'Array<String>',
         :'support_email' => :'String',
@@ -203,7 +204,6 @@ module Crossly
         :'monetization' => :'String',
         :'rev_share_cap_cents' => :'Float',
         :'rev_share_min_order_cents' => :'Float',
-        :'payout_method' => :'String',
         :'payout_state' => :'String'
       }
     end
@@ -225,9 +225,9 @@ module Crossly
         :'rev_share_bps',
         :'support_url',
         :'privacy_url',
+        :'secret_rotated_at',
         :'banner_url',
         :'owner_storefront_id',
-        :'secret_rotated_at',
         :'support_email',
         :'audience_override',
         :'long_description',
@@ -300,12 +300,20 @@ module Crossly
         self.category = attributes[:'category']
       end
 
+      if attributes.key?(:'payout_method')
+        self.payout_method = attributes[:'payout_method']
+      end
+
       if attributes.key?(:'listed_at')
         self.listed_at = attributes[:'listed_at']
       end
 
       if attributes.key?(:'verified')
         self.verified = attributes[:'verified']
+      end
+
+      if attributes.key?(:'featured')
+        self.featured = attributes[:'featured']
       end
 
       if attributes.key?(:'audience')
@@ -352,8 +360,8 @@ module Crossly
         self.privacy_url = attributes[:'privacy_url']
       end
 
-      if attributes.key?(:'featured')
-        self.featured = attributes[:'featured']
+      if attributes.key?(:'secret_rotated_at')
+        self.secret_rotated_at = attributes[:'secret_rotated_at']
       end
 
       if attributes.key?(:'banner_url')
@@ -370,10 +378,6 @@ module Crossly
 
       if attributes.key?(:'client_secret_prefix')
         self.client_secret_prefix = attributes[:'client_secret_prefix']
-      end
-
-      if attributes.key?(:'secret_rotated_at')
-        self.secret_rotated_at = attributes[:'secret_rotated_at']
       end
 
       if attributes.key?(:'redirect_uris')
@@ -430,10 +434,6 @@ module Crossly
         self.rev_share_min_order_cents = attributes[:'rev_share_min_order_cents']
       end
 
-      if attributes.key?(:'payout_method')
-        self.payout_method = attributes[:'payout_method']
-      end
-
       if attributes.key?(:'payout_state')
         self.payout_state = attributes[:'payout_state']
       end
@@ -467,8 +467,16 @@ module Crossly
         invalid_properties.push('invalid value for "scopes", scopes cannot be nil.')
       end
 
+      if @payout_method.nil?
+        invalid_properties.push('invalid value for "payout_method", payout_method cannot be nil.')
+      end
+
       if @verified.nil?
         invalid_properties.push('invalid value for "verified", verified cannot be nil.')
+      end
+
+      if @featured.nil?
+        invalid_properties.push('invalid value for "featured", featured cannot be nil.')
       end
 
       if @audience.nil?
@@ -481,10 +489,6 @@ module Crossly
 
       if @listing_status.nil?
         invalid_properties.push('invalid value for "listing_status", listing_status cannot be nil.')
-      end
-
-      if @featured.nil?
-        invalid_properties.push('invalid value for "featured", featured cannot be nil.')
       end
 
       if @needs_store_choice.nil?
@@ -511,10 +515,6 @@ module Crossly
         invalid_properties.push('invalid value for "monetization", monetization cannot be nil.')
       end
 
-      if @payout_method.nil?
-        invalid_properties.push('invalid value for "payout_method", payout_method cannot be nil.')
-      end
-
       if @payout_state.nil?
         invalid_properties.push('invalid value for "payout_state", payout_state cannot be nil.')
       end
@@ -531,18 +531,18 @@ module Crossly
       return false if @name.nil?
       return false if @created_at.nil?
       return false if @scopes.nil?
+      return false if @payout_method.nil?
       return false if @verified.nil?
+      return false if @featured.nil?
       return false if @audience.nil?
       return false if @is_public.nil?
       return false if @listing_status.nil?
-      return false if @featured.nil?
       return false if @needs_store_choice.nil?
       return false if @client_secret_prefix.nil?
       return false if @redirect_uris.nil?
       return false if @screenshots.nil?
       return false if @docs_links.nil?
       return false if @monetization.nil?
-      return false if @payout_method.nil?
       return false if @payout_state.nil?
       true
     end
@@ -563,8 +563,10 @@ module Crossly
           scopes == o.scopes &&
           slug == o.slug &&
           category == o.category &&
+          payout_method == o.payout_method &&
           listed_at == o.listed_at &&
           verified == o.verified &&
+          featured == o.featured &&
           audience == o.audience &&
           is_public == o.is_public &&
           verified_at == o.verified_at &&
@@ -576,12 +578,11 @@ module Crossly
           rev_share_bps == o.rev_share_bps &&
           support_url == o.support_url &&
           privacy_url == o.privacy_url &&
-          featured == o.featured &&
+          secret_rotated_at == o.secret_rotated_at &&
           banner_url == o.banner_url &&
           owner_storefront_id == o.owner_storefront_id &&
           needs_store_choice == o.needs_store_choice &&
           client_secret_prefix == o.client_secret_prefix &&
-          secret_rotated_at == o.secret_rotated_at &&
           redirect_uris == o.redirect_uris &&
           screenshots == o.screenshots &&
           support_email == o.support_email &&
@@ -594,7 +595,6 @@ module Crossly
           monetization == o.monetization &&
           rev_share_cap_cents == o.rev_share_cap_cents &&
           rev_share_min_order_cents == o.rev_share_min_order_cents &&
-          payout_method == o.payout_method &&
           payout_state == o.payout_state
     end
 
@@ -607,7 +607,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [client_secret, client_id, store_name, id, name, created_at, revoked_at, description, scopes, slug, category, listed_at, verified, audience, is_public, verified_at, terms_url, tagline, listing_status, logo_url, homepage_url, rev_share_bps, support_url, privacy_url, featured, banner_url, owner_storefront_id, needs_store_choice, client_secret_prefix, secret_rotated_at, redirect_uris, screenshots, support_email, audience_override, long_description, docs_links, demo_video_url, pricing_note, install_url, monetization, rev_share_cap_cents, rev_share_min_order_cents, payout_method, payout_state].hash
+      [client_secret, client_id, store_name, id, name, created_at, revoked_at, description, scopes, slug, category, payout_method, listed_at, verified, featured, audience, is_public, verified_at, terms_url, tagline, listing_status, logo_url, homepage_url, rev_share_bps, support_url, privacy_url, secret_rotated_at, banner_url, owner_storefront_id, needs_store_choice, client_secret_prefix, redirect_uris, screenshots, support_email, audience_override, long_description, docs_links, demo_video_url, pricing_note, install_url, monetization, rev_share_cap_cents, rev_share_min_order_cents, payout_state].hash
     end
 
     # Builds the object from hash

@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -21,9 +21,9 @@ module Crossly
 
     attr_accessor :updated_at
 
-    attr_accessor :cosmetic_id
-
     attr_accessor :merchant_id
+
+    attr_accessor :cosmetic_id
 
     attr_accessor :creator_subject_id
 
@@ -41,8 +41,8 @@ module Crossly
         :'id' => :'id',
         :'created_at' => :'createdAt',
         :'updated_at' => :'updatedAt',
-        :'cosmetic_id' => :'cosmeticId',
         :'merchant_id' => :'merchantId',
+        :'cosmetic_id' => :'cosmeticId',
         :'creator_subject_id' => :'creatorSubjectId',
         :'spec' => :'spec',
         :'physical_opt_out' => :'physicalOptOut',
@@ -62,8 +62,8 @@ module Crossly
         :'id' => :'String',
         :'created_at' => :'Time',
         :'updated_at' => :'Time',
-        :'cosmetic_id' => :'String',
         :'merchant_id' => :'String',
+        :'cosmetic_id' => :'String',
         :'creator_subject_id' => :'String',
         :'spec' => :'CreateProductionDesignSpecResponsePrefsSpec',
         :'physical_opt_out' => :'Boolean',
@@ -108,12 +108,12 @@ module Crossly
         self.updated_at = attributes[:'updated_at']
       end
 
-      if attributes.key?(:'cosmetic_id')
-        self.cosmetic_id = attributes[:'cosmetic_id']
-      end
-
       if attributes.key?(:'merchant_id')
         self.merchant_id = attributes[:'merchant_id']
+      end
+
+      if attributes.key?(:'cosmetic_id')
+        self.cosmetic_id = attributes[:'cosmetic_id']
       end
 
       if attributes.key?(:'creator_subject_id')
@@ -153,12 +153,12 @@ module Crossly
         invalid_properties.push('invalid value for "updated_at", updated_at cannot be nil.')
       end
 
-      if @cosmetic_id.nil?
-        invalid_properties.push('invalid value for "cosmetic_id", cosmetic_id cannot be nil.')
-      end
-
       if @merchant_id.nil?
         invalid_properties.push('invalid value for "merchant_id", merchant_id cannot be nil.')
+      end
+
+      if @cosmetic_id.nil?
+        invalid_properties.push('invalid value for "cosmetic_id", cosmetic_id cannot be nil.')
       end
 
       if @creator_subject_id.nil?
@@ -178,8 +178,8 @@ module Crossly
       return false if @id.nil?
       return false if @created_at.nil?
       return false if @updated_at.nil?
-      return false if @cosmetic_id.nil?
       return false if @merchant_id.nil?
+      return false if @cosmetic_id.nil?
       return false if @creator_subject_id.nil?
       return false if @physical_opt_out.nil?
       true
@@ -193,8 +193,8 @@ module Crossly
           id == o.id &&
           created_at == o.created_at &&
           updated_at == o.updated_at &&
-          cosmetic_id == o.cosmetic_id &&
           merchant_id == o.merchant_id &&
+          cosmetic_id == o.cosmetic_id &&
           creator_subject_id == o.creator_subject_id &&
           spec == o.spec &&
           physical_opt_out == o.physical_opt_out &&
@@ -211,7 +211,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, updated_at, cosmetic_id, merchant_id, creator_subject_id, spec, physical_opt_out, brief, physical_line_at].hash
+      [id, created_at, updated_at, merchant_id, cosmetic_id, creator_subject_id, spec, physical_opt_out, brief, physical_line_at].hash
     end
 
     # Builds the object from hash

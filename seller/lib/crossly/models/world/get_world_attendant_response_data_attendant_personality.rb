@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -137,7 +137,7 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @tone.nil?
-      tone_validator = EnumAttributeValidator.new('String', ["friendly", "formal", "playful", "expert", "calm"])
+      tone_validator = EnumAttributeValidator.new('String', ["friendly", "playful", "formal", "expert", "calm"])
       return false unless tone_validator.valid?(@tone)
       return false if @verbosity.nil?
       verbosity_validator = EnumAttributeValidator.new('String', ["brief", "normal", "detailed"])
@@ -150,7 +150,7 @@ module Crossly
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] tone Object to be assigned
     def tone=(tone)
-      validator = EnumAttributeValidator.new('String', ["friendly", "formal", "playful", "expert", "calm"])
+      validator = EnumAttributeValidator.new('String', ["friendly", "playful", "formal", "expert", "calm"])
       unless validator.valid?(tone)
         fail ArgumentError, "invalid value for \"tone\", must be one of #{validator.allowable_values}."
       end

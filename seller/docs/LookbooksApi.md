@@ -725,9 +725,9 @@ end
 api_instance = Crossly::LookbooksApi.new
 id = 'id_example' # String | 
 opts = {
-  status: 'skipped', # String | 
   page: 8.14, # Float | 
-  limit: 8.14 # Float | 
+  limit: 8.14, # Float | 
+  status: 'skipped' # String | 
 }
 
 begin
@@ -762,9 +762,9 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  |  |
-| **status** | **String** |  | [optional] |
 | **page** | **Float** |  | [optional] |
 | **limit** | **Float** |  | [optional] |
+| **status** | **String** |  | [optional] |
 
 ### Return type
 

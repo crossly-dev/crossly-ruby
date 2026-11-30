@@ -1,7 +1,7 @@
 =begin
 #Crossly Seller API
 
-#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+#The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -23,11 +23,18 @@ module Crossly
 
     attr_accessor :address
 
+    # Line F, the accounting method the books (and so every line) are kept on.
+    attr_accessor :accounting_method
+
+    # Line 1: sales, rental income and tips.
     attr_accessor :gross_receipts
 
     attr_accessor :returns_and_allowances
 
     attr_accessor :net_sales
+
+    # Line 6: rental deposits kept (damage claims recovered, deposits forfeited).
+    attr_accessor :other_income
 
     attr_accessor :expenses
 
@@ -46,6 +53,28 @@ module Crossly
 
     attr_accessor :counts
 
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -53,9 +82,11 @@ module Crossly
         :'business_name' => :'businessName',
         :'ein' => :'ein',
         :'address' => :'address',
+        :'accounting_method' => :'accountingMethod',
         :'gross_receipts' => :'grossReceipts',
         :'returns_and_allowances' => :'returnsAndAllowances',
         :'net_sales' => :'netSales',
+        :'other_income' => :'otherIncome',
         :'expenses' => :'expenses',
         :'total_expenses' => :'totalExpenses',
         :'net_profit' => :'netProfit',
@@ -78,9 +109,11 @@ module Crossly
         :'business_name' => :'String',
         :'ein' => :'String',
         :'address' => :'String',
+        :'accounting_method' => :'String',
         :'gross_receipts' => :'Float',
         :'returns_and_allowances' => :'Float',
         :'net_sales' => :'Float',
+        :'other_income' => :'Float',
         :'expenses' => :'GetTaxScheduleCResponseExpenses',
         :'total_expenses' => :'Float',
         :'net_profit' => :'Float',
@@ -131,6 +164,10 @@ module Crossly
         self.address = attributes[:'address']
       end
 
+      if attributes.key?(:'accounting_method')
+        self.accounting_method = attributes[:'accounting_method']
+      end
+
       if attributes.key?(:'gross_receipts')
         self.gross_receipts = attributes[:'gross_receipts']
       end
@@ -141,6 +178,10 @@ module Crossly
 
       if attributes.key?(:'net_sales')
         self.net_sales = attributes[:'net_sales']
+      end
+
+      if attributes.key?(:'other_income')
+        self.other_income = attributes[:'other_income']
       end
 
       if attributes.key?(:'expenses')
@@ -182,6 +223,10 @@ module Crossly
         invalid_properties.push('invalid value for "year", year cannot be nil.')
       end
 
+      if @accounting_method.nil?
+        invalid_properties.push('invalid value for "accounting_method", accounting_method cannot be nil.')
+      end
+
       if @gross_receipts.nil?
         invalid_properties.push('invalid value for "gross_receipts", gross_receipts cannot be nil.')
       end
@@ -192,6 +237,10 @@ module Crossly
 
       if @net_sales.nil?
         invalid_properties.push('invalid value for "net_sales", net_sales cannot be nil.')
+      end
+
+      if @other_income.nil?
+        invalid_properties.push('invalid value for "other_income", other_income cannot be nil.')
       end
 
       if @expenses.nil?
@@ -229,9 +278,13 @@ module Crossly
     # @return true if the model is valid
     def valid?
       return false if @year.nil?
+      return false if @accounting_method.nil?
+      accounting_method_validator = EnumAttributeValidator.new('String', ["cash", "accrual"])
+      return false unless accounting_method_validator.valid?(@accounting_method)
       return false if @gross_receipts.nil?
       return false if @returns_and_allowances.nil?
       return false if @net_sales.nil?
+      return false if @other_income.nil?
       return false if @expenses.nil?
       return false if @total_expenses.nil?
       return false if @net_profit.nil?
@@ -240,6 +293,16 @@ module Crossly
       return false if @cents.nil?
       return false if @counts.nil?
       true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] accounting_method Object to be assigned
+    def accounting_method=(accounting_method)
+      validator = EnumAttributeValidator.new('String', ["cash", "accrual"])
+      unless validator.valid?(accounting_method)
+        fail ArgumentError, "invalid value for \"accounting_method\", must be one of #{validator.allowable_values}."
+      end
+      @accounting_method = accounting_method
     end
 
     # Checks equality by comparing each attribute.
@@ -251,9 +314,11 @@ module Crossly
           business_name == o.business_name &&
           ein == o.ein &&
           address == o.address &&
+          accounting_method == o.accounting_method &&
           gross_receipts == o.gross_receipts &&
           returns_and_allowances == o.returns_and_allowances &&
           net_sales == o.net_sales &&
+          other_income == o.other_income &&
           expenses == o.expenses &&
           total_expenses == o.total_expenses &&
           net_profit == o.net_profit &&
@@ -272,7 +337,7 @@ module Crossly
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [year, business_name, ein, address, gross_receipts, returns_and_allowances, net_sales, expenses, total_expenses, net_profit, part_ii, part_iii, cents, counts].hash
+      [year, business_name, ein, address, accounting_method, gross_receipts, returns_and_allowances, net_sales, other_income, expenses, total_expenses, net_profit, part_ii, part_iii, cents, counts].hash
     end
 
     # Builds the object from hash
