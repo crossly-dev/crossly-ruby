@@ -104,7 +104,8 @@ jobs:
             sed -i -E \
               -e 's|^( *s\.license *= *).*|\1"MIT"|' \
               -e 's|^( *s\.authors *= *).*|\1["Crossly"]|' \
-              -e 's|^( *s\.homepage *= *).*|\1"https://github.com/crossly-dev/crossly-ruby"|' \
+              -e '/^ *s\.metadata *=/d' \
+              -e 's|^( *)(s\.homepage *= *).*|\1\2"https://crossly.net/docs"\n\1s.metadata    = { "homepage_uri" => "https://crossly.net/docs", "source_code_uri" => "https://github.com/crossly-dev/crossly-ruby", "documentation_uri" => "https://crossly.net/docs", "changelog_uri" => "https://github.com/crossly-dev/crossly-ruby/blob/main/CHANGELOG.md" }|' \
               "$d/$spec"
             (cd "$d" && gem build "$spec" && mv ./*.gem ../dist/)
           done
